@@ -1,7 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, ArrowLeft, ChevronLeft, ChevronRight, MessageSquare, BarChart2, Share2, CheckCircle2, Sparkles, MapPin, X } from 'lucide-react';
-import ecosystemArticles from '../data/ecosystemArticles.json';
+import { ArrowRight, ArrowLeft, ChevronLeft, ChevronRight, MessageSquare, BarChart2, Share2, CheckCircle2, Sparkles, MapPin, X, Calculator, BookOpen } from 'lucide-react';
 import polistepGuides from '../data/polistepGuides.json';
 import { buildPoliStepUtmUrl } from '../lib/analytics';
 
@@ -109,11 +108,11 @@ export default function LandingPage() {
           PoliStep
         </Link>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <a href="/simulator" data-cta-location="header_simulator" className="desktop-only" style={{ padding: '0.5rem 0.75rem', fontSize: '0.85rem', fontWeight: 700, color: '#1D4ED8', textDecoration: 'none', whiteSpace: 'nowrap' }}>
-            無料シミュレーター
+          <a href="/simulator" data-cta-location="header_simulator" className="desktop-only tap-scale" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 0.9rem', fontSize: '0.84rem', fontWeight: 800, color: '#1D4ED8', background: '#EFF6FF', border: '1px solid #BFDBFE', borderRadius: '9999px', textDecoration: 'none', whiteSpace: 'nowrap' }}>
+            <Calculator size={15} /> 無料シミュレーター
           </a>
           <a href="/guides/" data-cta-location="header_guides" className="desktop-only" style={{ padding: '0.5rem 0.75rem', fontSize: '0.85rem', fontWeight: 700, color: '#334155', textDecoration: 'none', whiteSpace: 'nowrap' }}>
-            実践ガイド
+            ブログ
           </a>
           <Link to="/auth?mode=login" className="btn-outline tap-scale" style={{ padding: '0.5rem 0.75rem', fontSize: '0.85rem', borderRadius: '9999px', whiteSpace: 'nowrap' }}>
             ログイン
@@ -145,6 +144,9 @@ export default function LandingPage() {
               <Link to="/auth?mode=register" data-cta-location="home_hero_signup" className="btn-primary hero-btn-glow tap-scale">
                 無料でアカウント作成 <ArrowRight size={18} />
               </Link>
+              <a href="/simulator" data-cta-location="home_hero_simulator" className="hero-sim-btn tap-scale">
+                <Calculator size={18} /> 10秒で活動量＆費用を試算
+              </a>
             </div>
           </div>
 
@@ -320,6 +322,82 @@ export default function LandingPage() {
               );
             })()}
           </div>
+        </div>
+      </section>
+
+      {/* ===== 無料シミュレーター 特設スポットライト ===== */}
+      <section className="simulator-spotlight-section" aria-label="地方選挙 活動ノルマ＆費用シミュレーター">
+        <div className="simulator-spotlight-inner">
+          <div>
+            <div className="simulator-spotlight-badge">
+              <Calculator size={15} /> 登録不要・10秒で無料試算
+            </div>
+            <h2 className="simulator-spotlight-title">
+              あなたの選挙区で<br />
+              <span>「1日何件・いくら必要？」</span>を即計算
+            </h2>
+            <p className="simulator-spotlight-desc">
+              自治体規模と残り日数を選ぶだけ。会社員・子育て両立ペースでの1日ノルマから、法定供託金・公費負担・無料DXによるコスト削減目安まで、アカウント登録なしで今すぐ試算できます。
+            </p>
+            <div className="simulator-spotlight-points">
+              <div className="simulator-spotlight-point">
+                <CheckCircle2 size={18} color="#60A5FA" style={{ flexShrink: 0 }} />
+                <span>町村議・市議・区議・政令市議・首長選の規模別に対応</span>
+              </div>
+              <div className="simulator-spotlight-point">
+                <CheckCircle2 size={18} color="#60A5FA" style={{ flexShrink: 0 }} />
+                <span>平日朝＋土日祝の「両立ペース」で現実的なノルマを逆算</span>
+              </div>
+              <div className="simulator-spotlight-point">
+                <CheckCircle2 size={18} color="#60A5FA" style={{ flexShrink: 0 }} />
+                <span>供託金・自己資金目安とPoliStep＋PoliDash活用の節約額を可視化</span>
+              </div>
+            </div>
+            <a href="/simulator" data-cta-location="home_simulator_spotlight" className="simulator-spotlight-cta tap-scale">
+              無料でシミュレーションする <ArrowRight size={18} />
+            </a>
+            <div className="simulator-spotlight-note">
+              ※ メールアドレス入力・会員登録は一切不要です（完全無料）
+            </div>
+          </div>
+
+          <a href="/simulator" data-cta-location="home_simulator_preview_card" className="simulator-preview-card">
+            <div className="simulator-preview-header">
+              <span className="simulator-preview-pill">
+                <Calculator size={13} /> 試算プレビュー
+              </span>
+              <span className="simulator-preview-tag">例：一般市議選・残180日・会社員両立</span>
+            </div>
+
+            <div className="simulator-preview-hero">
+              <div className="simulator-preview-hero-label">1人あたりの推奨活動ノルマ（1日平均）</div>
+              <div className="simulator-preview-hero-num">17件 / 日</div>
+              <div className="simulator-preview-hero-sub">平日 10件/日 ＋ 土日祝 35件/日（週3回の朝駅立ち推奨）</div>
+            </div>
+
+            <div className="simulator-preview-grid">
+              <div className="simulator-preview-metric">
+                <div className="simulator-preview-metric-label">法定供託金（返還条件あり）</div>
+                <div className="simulator-preview-metric-val">30万円</div>
+              </div>
+              <div className="simulator-preview-metric">
+                <div className="simulator-preview-metric-label">自己資金の現実的目安</div>
+                <div className="simulator-preview-metric-val">60〜120万円</div>
+              </div>
+              <div className="simulator-preview-metric">
+                <div className="simulator-preview-metric-label">公営ポスター掲示板の目安</div>
+                <div className="simulator-preview-metric-val">約100箇所</div>
+              </div>
+              <div className="simulator-preview-metric saving">
+                <div className="simulator-preview-metric-label">無料DXでのコスト削減目安</div>
+                <div className="simulator-preview-metric-val">約25〜40万円</div>
+              </div>
+            </div>
+
+            <div className="simulator-preview-footer">
+              自分の選挙区・残日数で試算してみる <ArrowRight size={15} />
+            </div>
+          </a>
         </div>
       </section>
 
@@ -534,108 +612,27 @@ export default function LandingPage() {
             </div>
           </div>
 
-          {/* 無料ツール：地方選挙 活動ノルマ＆費用シミュレーター */}
-          <div style={{ marginTop: '2.5rem', background: 'linear-gradient(135deg, #EFF6FF 0%, #F0F9FF 100%)', border: '1.5px solid #93C5FD', borderRadius: 'var(--radius-xl)', padding: '1.75rem 2rem', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '1.25rem' }}>
-            <div style={{ flex: '1 1 320px' }}>
-              <span style={{ display: 'inline-block', background: '#2563EB', color: '#FFFFFF', padding: '0.2rem 0.7rem', borderRadius: '9999px', fontSize: '0.72rem', fontWeight: 800, marginBottom: '0.5rem' }}>
-                登録不要・10秒で無料試算
-              </span>
-              <h3 style={{ fontSize: '1.2rem', fontWeight: 900, color: '#0F172A', margin: '0 0 0.4rem 0' }}>
-                地方選挙 活動ノルマ＆費用・供託金シミュレーター
-              </h3>
-              <p style={{ fontSize: '0.88rem', color: '#475569', margin: 0, lineHeight: 1.6 }}>
-                選挙規模と残日数を選ぶだけで「今日から1日何件動けば間に合うか」「供託金・自己資金の目安」「無料DXでの節約額」を即計算できます。
-              </p>
+          {/* スリムなブログ・実践ガイド導線（記事一覧は /guides/ に集約） */}
+          <div className="blog-callout-bar">
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flex: '1 1 320px' }}>
+              <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#EFF6FF', color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <BookOpen size={22} />
+              </div>
+              <div>
+                <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#2563EB', letterSpacing: '0.04em', marginBottom: '0.15rem' }}>
+                  POLISTEP BLOG · 全{polistepGuides.length}記事
+                </div>
+                <h3 style={{ fontSize: '1.05rem', fontWeight: 900, color: '#0F172A', margin: '0 0 0.2rem 0' }}>
+                  政治活動DXブログ・実践ガイド
+                </h3>
+                <p style={{ fontSize: '0.84rem', color: '#475569', margin: 0, lineHeight: 1.55 }}>
+                  地域回り・目標逆算・公職選挙法チェックリスト・SNS発信ノウハウをブログ形式でまとめて読めます。
+                </p>
+              </div>
             </div>
-            <a href="/simulator" data-cta-location="home_simulator_banner" className="btn-primary tap-scale" style={{ padding: '0.85rem 1.5rem', fontSize: '0.92rem', borderRadius: '9999px', textDecoration: 'none', whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-              無料でシミュレーションする <ArrowRight size={16} />
+            <a href="/guides/" data-cta-location="home_guides_all" className="btn-outline tap-scale" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.7rem 1.35rem', fontSize: '0.88rem', fontWeight: 800, color: '#1D4ED8', borderColor: '#BFDBFE', background: '#FFFFFF', whiteSpace: 'nowrap' }}>
+              ブログ一覧を見る <ArrowRight size={15} />
             </a>
-          </div>
-
-          {/* PoliStep独自コンテンツ：政治活動DX実践ガイド */}
-          <div style={{ marginTop: '2rem', background: '#FFFFFF', border: '1.5px solid #BFDBFE', borderRadius: 'var(--radius-xl)', padding: '2rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1.25rem', paddingBottom: '1rem', borderBottom: '1px solid var(--border-light)' }}>
-              <div>
-                <span style={{ display: 'inline-block', background: '#DBEAFE', color: '#1D4ED8', padding: '0.2rem 0.65rem', borderRadius: '9999px', fontSize: '0.7rem', fontWeight: 800, marginBottom: '0.4rem' }}>
-                  POLISTEP OFFICIAL GUIDES
-                </span>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 900, color: 'var(--text-main)', margin: 0 }}>
-                  政治活動DX実践ガイド（PoliStep公式）
-                </h3>
-              </div>
-              <a href="/guides/" data-cta-location="home_guides_all" style={{ color: '#2563EB', fontSize: '0.85rem', fontWeight: 800, textDecoration: 'none' }}>
-                ガイド一覧を見る（全{polistepGuides.length}本） →
-              </a>
-            </div>
-
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '0.85rem' }}>
-              {polistepGuides.slice(0, 9).map((guide) => (
-                <a
-                  key={guide.slug}
-                  href={guide.url}
-                  data-cta-location="home_guide_card"
-                  style={{ display: 'block', background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '14px', padding: '1.1rem 1.25rem', textDecoration: 'none' }}
-                >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem', fontSize: '0.75rem' }}>
-                    <span style={{ background: '#DBEAFE', color: '#1D4ED8', fontWeight: 800, padding: '0.15rem 0.55rem', borderRadius: '6px' }}>
-                      {guide.category}
-                    </span>
-                    <span style={{ color: '#64748B', fontWeight: 600 }}>約{guide.read_minutes}分</span>
-                  </div>
-                  <h4 style={{ fontSize: '0.95rem', fontWeight: 800, color: '#0F172A', margin: '0 0 0.35rem 0', lineHeight: 1.45 }}>
-                    {guide.title}
-                  </h4>
-                  <p style={{ fontSize: '0.82rem', color: '#475569', margin: 0, lineHeight: 1.55 }}>
-                    {guide.description}
-                  </p>
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* 姉妹メディア連携：政治活動・選挙準備の最新ノウハウ記事 */}
-          <div style={{ marginTop: '2rem', background: 'var(--bg-main)', border: '1px solid var(--border-light)', borderRadius: 'var(--radius-xl)', padding: '2rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1.25rem', paddingBottom: '1rem', borderBottom: '1px solid var(--border-light)' }}>
-              <div>
-                <span style={{ display: 'inline-block', background: '#E2E8F0', color: '#334155', padding: '0.2rem 0.65rem', borderRadius: '9999px', fontSize: '0.7rem', fontWeight: 800, marginBottom: '0.4rem' }}>
-                  DAILY KNOWLEDGE
-                </span>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 900, color: 'var(--text-main)', margin: 0 }}>
-                  選挙準備・政治活動の総合ノウハウ（PoliSide新着）
-                </h3>
-              </div>
-              <a href={buildPoliStepUtmUrl('https://poliside.net/insight/', 'home_ecosystem_feed_all', 'homepage')} data-cta-location="home_ecosystem_feed_all" target="_blank" rel="noopener noreferrer" style={{ color: '#2563EB', fontSize: '0.85rem', fontWeight: 800, textDecoration: 'none' }}>
-                すべての記事を見る（PoliSide） ↗
-              </a>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-              {ecosystemArticles.slice(0, 3).map((article) => (
-                <a
-                  key={article.slug}
-                  href={buildPoliStepUtmUrl(article.url, `home_feed_${article.slug}`, 'homepage')}
-                  data-cta-location="home_ecosystem_article"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ display: 'block', background: '#FFFFFF', border: '1px solid var(--border-light)', borderRadius: '14px', padding: '1.1rem 1.25rem', textDecoration: 'none', transition: 'transform 0.15s ease, box-shadow 0.15s ease' }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.4rem', fontSize: '0.75rem' }}>
-                    <span style={{ background: '#EFF6FF', color: '#1D4ED8', fontWeight: 800, padding: '0.15rem 0.55rem', borderRadius: '6px' }}>
-                      {article.category}
-                    </span>
-                    <time dateTime={article.published_at} style={{ color: '#64748B', fontWeight: 600 }}>
-                      {article.date_jp}
-                    </time>
-                  </div>
-                  <h4 style={{ fontSize: '0.98rem', fontWeight: 800, color: '#0F172A', margin: '0 0 0.35rem 0', lineHeight: 1.45 }}>
-                    {article.title}
-                  </h4>
-                  <p style={{ fontSize: '0.85rem', color: '#475569', margin: 0, lineHeight: 1.6 }}>
-                    {article.digest}
-                  </p>
-                </a>
-              ))}
-            </div>
           </div>
         </div>
       </section>
@@ -702,7 +699,7 @@ export default function LandingPage() {
             
             <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', fontSize: '0.875rem' }}>
               <a href="/simulator" data-cta-location="footer_simulator" style={{ color: '#94A3B8', textDecoration: 'none' }}>活動ノルマ＆費用シミュレーター</a>
-              <a href="/guides/" data-cta-location="footer_guides" style={{ color: '#94A3B8', textDecoration: 'none' }}>政治活動DX実践ガイド</a>
+              <a href="/guides/" data-cta-location="footer_guides" style={{ color: '#94A3B8', textDecoration: 'none' }}>政治活動DXブログ（実践ガイド）</a>
               <a href={buildPoliStepUtmUrl('https://poliside.net/', 'footer_poliside', 'footer')} data-cta-location="footer_poliside" target="_blank" rel="noopener noreferrer" style={{ color: '#94A3B8', textDecoration: 'none' }}>PoliSide（伴走支援・HP制作）</a>
               <a href={buildPoliStepUtmUrl('https://polidash.jp/', 'footer_polidash', 'footer')} data-cta-location="footer_polidash" target="_blank" rel="noopener noreferrer" style={{ color: '#94A3B8', textDecoration: 'none' }}>PoliDash（ポスター管理）</a>
               <a href={buildPoliStepUtmUrl('https://poliside.net/insight/', 'footer_insight', 'footer')} data-cta-location="footer_insight" target="_blank" rel="noopener noreferrer" style={{ color: '#94A3B8', textDecoration: 'none' }}>政治活動ノウハウ記事</a>

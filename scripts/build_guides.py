@@ -16,6 +16,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GUIDES_DIR = os.path.join(BASE_DIR, "public", "guides")
 GUIDES_JSON_PATH = os.path.join(BASE_DIR, "src", "data", "polistepGuides.json")
 GENERATED_GUIDES_PATH = os.path.join(BASE_DIR, "src", "data", "generated_guides.json")
+ECOSYSTEM_ARTICLES_PATH = os.path.join(BASE_DIR, "src", "data", "ecosystemArticles.json")
 INDEX_HTML_PATH = os.path.join(BASE_DIR, "index.html")
 SITEMAP_PATH = os.path.join(BASE_DIR, "public", "sitemap.xml")
 LLMS_PATH = os.path.join(BASE_DIR, "public", "llms.txt")
@@ -711,7 +712,7 @@ def render_guide_html(guide, all_guides):
       <a href="/" class="logo"><img src="/polistep_logo_new.jpg" alt="PoliStep" />PoliStep</a>
       <nav class="nav">
         <a href="/simulator" data-cta-location="guide_header_simulator">無料シミュレーター</a>
-        <a href="/guides/">実践ガイド一覧</a>
+        <a href="/guides/">ブログ一覧</a>
         <a href="{signup_mid}" data-cta-location="guide_header_signup" class="btn-primary">無料で始める</a>
       </nav>
     </div>
@@ -720,7 +721,7 @@ def render_guide_html(guide, all_guides):
   <main class="main">
     <nav class="breadcrumb" aria-label="パンくずリスト">
       <a href="/">TOP</a><span>/</span>
-      <a href="/guides/">政治活動DX実践ガイド</a><span>/</span>
+      <a href="/guides/">政治活動DXブログ</a><span>/</span>
       <span>{html_lib.escape(cat)}</span>
     </nav>
 
@@ -767,7 +768,8 @@ def render_guide_html(guide, all_guides):
     <div class="footer__inner">
       <div>
         <a href="/">PoliStep TOP</a>
-        <a href="/guides/">実践ガイド</a>
+        <a href="/simulator">無料シミュレーター</a>
+        <a href="/guides/">ブログ一覧</a>
         <a href="{polidash_url}" target="_blank" rel="noopener noreferrer">PoliDash</a>
         <a href="{poliside_url}" target="_blank" rel="noopener noreferrer">PoliSide</a>
         <a href="/terms">利用規約</a>
@@ -801,29 +803,144 @@ def render_guide_html(guide, all_guides):
 """
 
 
-def render_index_html(all_guides):
-    cards = []
+def get_category_style(category):
+    c = category or ""
+    if any(k in c for k in ("地図", "マッピング", "地域")):
+        return {"emoji": "🗺️", "accent": "#2563EB", "bg": "linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%)", "pill_bg": "#DBEAFE", "pill_color": "#1D4ED8"}
+    if any(k in c for k in ("逆算", "目標", "予算", "スケジュール")):
+        return {"emoji": "🎯", "accent": "#EA580C", "bg": "linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%)", "pill_bg": "#FFEDD5", "pill_color": "#C2410C"}
+    if any(k in c for k in ("SNS", "日報", "報告", "可視化")):
+        return {"emoji": "📱", "accent": "#7C3AED", "bg": "linear-gradient(135deg, #FAF5FF 0%, #EDE9FE 100%)", "pill_bg": "#EDE9FE", "pill_color": "#6D28D9"}
+    if any(k in c for k in ("チーム", "支援者", "セキュリティ", "共有")):
+        return {"emoji": "🤝", "accent": "#059669", "bg": "linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%)", "pill_bg": "#D1FAE5", "pill_color": "#047857"}
+    if any(k in c for k in ("公職選挙法", "法令", "手続き", "チェック")):
+        return {"emoji": "⚖️", "accent": "#4338CA", "bg": "linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%)", "pill_bg": "#E0E7FF", "pill_color": "#3730A3"}
+    if any(k in c for k in ("駅頭", "辻立ち")):
+        return {"emoji": "🎤", "accent": "#0284C7", "bg": "linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%)", "pill_bg": "#E0F2FE", "pill_color": "#0369A1"}
+    return {"emoji": "📝", "accent": "#2563EB", "bg": "linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%)", "pill_bg": "#DBEAFE", "pill_color": "#1D4ED8"}
+
+
+def load_ecosystem_articles():
+    if not os.path.exists(ECOSYSTEM_ARTICLES_PATH):
+        return []
+    try:
+        with open(ECOSYSTEM_ARTICLES_PATH, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, list) else []
+    except Exception as exc:
+        print(f"[WARN] Failed reading ecosystemArticles.json: {exc}")
+        return []
+
+
+def render_index_html(all_guides, ecosystem_articles=None):
+    ecosystem_articles = ecosystem_articles or []
+
+    # Collect ordered unique categories with counts
+    cat_counts = {}
     for g in all_guides:
-        cards.append(f"""
-        <a href="/guides/{g['slug']}" class="card" data-cta-location="guides_index_card">
-          <div class="card__meta">
-            <span class="badge">{html_lib.escape(g['category'])}</span>
-            <span>約{g['read_minutes']}分</span>
+        cat = g.get("category", "実践ガイド")
+        cat_counts[cat] = cat_counts.get(cat, 0) + 1
+
+    filter_pills = [
+        f'<button type="button" class="cat-pill active" data-category="all">すべて <span>{len(all_guides)}</span></button>'
+    ]
+    for cat, cnt in cat_counts.items():
+        esc_cat = html_lib.escape(cat)
+        filter_pills.append(
+            f'<button type="button" class="cat-pill" data-category="{esc_cat}">{esc_cat} <span>{cnt}</span></button>'
+        )
+
+    # Featured post (latest article)
+    featured_html = ""
+    if all_guides:
+        fg = all_guides[0]
+        fstyle = get_category_style(fg["category"])
+        featured_html = f"""
+        <a href="/guides/{fg['slug']}" class="featured-card" data-cta-location="guides_blog_featured" data-category="{html_lib.escape(fg['category'])}" data-search="{html_lib.escape((fg['title'] + ' ' + fg['description'] + ' ' + fg['category']).lower())}">
+          <div class="featured-card__visual" style="background: {fstyle['bg']};">
+            <span class="featured-tag">NEW · PICK UP</span>
+            <div class="featured-emoji" aria-hidden="true">{fstyle['emoji']}</div>
+            <span class="featured-cat-label" style="color: {fstyle['pill_color']};">{html_lib.escape(fg['category'])}</span>
           </div>
-          <h2>{html_lib.escape(g['title'])}</h2>
-          <p>{html_lib.escape(g['description'])}</p>
-          <span class="card__more">ガイドを読む →</span>
+          <div class="featured-card__body">
+            <div class="card__meta">
+              <span class="badge" style="background: {fstyle['pill_bg']}; color: {fstyle['pill_color']};">{html_lib.escape(fg['category'])}</span>
+              <span class="meta-info"><time datetime="{fg['published_at']}">{fg['published_at']}</time> · 約{fg['read_minutes']}分</span>
+            </div>
+            <h2>{html_lib.escape(fg['title'])}</h2>
+            <p>{html_lib.escape(fg['description'])}</p>
+            <span class="card__more">この記事を読む →</span>
+          </div>
+        </a>"""
+
+    # Article grid cards (all articles included so filtering works seamlessly; index 0 hidden when unfiltered since it's in featured)
+    cards = []
+    for idx, g in enumerate(all_guides):
+        style = get_category_style(g["category"])
+        extra_cls = " is-featured-dup" if idx == 0 else ""
+        cards.append(f"""
+        <a href="/guides/{g['slug']}" class="card{extra_cls}" data-cta-location="guides_index_card" data-category="{html_lib.escape(g['category'])}" data-search="{html_lib.escape((g['title'] + ' ' + g['description'] + ' ' + g['category']).lower())}">
+          <div class="card__cover" style="background: {style['bg']};">
+            <span class="card__cover-emoji" aria-hidden="true">{style['emoji']}</span>
+            <span class="badge" style="background: {style['pill_bg']}; color: {style['pill_color']};">{html_lib.escape(g['category'])}</span>
+          </div>
+          <div class="card__body">
+            <div class="card__date">
+              <time datetime="{g['published_at']}">{g['published_at']}</time>
+              <span>約{g['read_minutes']}分で読了</span>
+            </div>
+            <h2>{html_lib.escape(g['title'])}</h2>
+            <p>{html_lib.escape(g['description'])}</p>
+            <span class="card__more">記事を読む →</span>
+          </div>
         </a>""")
+
+    # Sister media (PoliSide) articles block
+    poliside_insight = build_utm("https://poliside.net/insight/", "guides_index", "guides_index_poliside")
+    polidash_url = build_utm("https://polidash.jp/", "guides_index", "guides_index_polidash")
+    ecosystem_section_html = ""
+    if ecosystem_articles:
+        eco_cards = []
+        for art in ecosystem_articles[:6]:
+            raw_url = art.get("url", "https://poliside.net/insight/")
+            eco_cards.append(f"""
+            <a href="{html_lib.escape(raw_url)}" target="_blank" rel="noopener noreferrer" class="eco-card" data-cta-location="guides_blog_poliside_article">
+              <div class="eco-card__meta">
+                <span class="eco-pill">{html_lib.escape(art.get('category', 'コラム'))}</span>
+                <time datetime="{html_lib.escape(art.get('published_at', ''))}">{html_lib.escape(art.get('date_jp', art.get('published_at', '')))}</time>
+              </div>
+              <h3>{html_lib.escape(art.get('title', ''))}</h3>
+              <p>{html_lib.escape(art.get('digest', ''))}</p>
+              <span class="eco-card__more">PoliSideで読む ↗</span>
+            </a>""")
+        ecosystem_section_html = f"""
+        <section class="eco-section" aria-label="姉妹メディアPoliSideの新着コラム">
+          <div class="eco-section__head">
+            <div>
+              <span class="eco-label">PARTNER COLUMN · POLISIDE</span>
+              <h2>選挙準備・広報の総合ノウハウ（PoliSide新着）</h2>
+            </div>
+            <a href="{poliside_insight}" data-cta-location="guides_index_poliside_all" target="_blank" rel="noopener noreferrer" class="eco-all-link">すべての記事を見る ↗</a>
+          </div>
+          <div class="eco-grid">{''.join(eco_cards)}</div>
+        </section>"""
 
     bc_ld = {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://polistep.jp/"},
-            {"@type": "ListItem", "position": 2, "name": "政治活動DX実践ガイド", "item": "https://polistep.jp/guides/"}
+            {"@type": "ListItem", "position": 2, "name": "政治活動DXブログ（実践ガイド）", "item": "https://polistep.jp/guides/"}
         ]
     }
-    poliside_insight = build_utm("https://poliside.net/insight/", "guides_index", "guides_index_poliside")
+    blog_ld = {
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        "name": "PoliStep 政治活動DXブログ（実践ガイド）",
+        "url": "https://polistep.jp/guides/",
+        "description": "日々の地域回り・目標逆算・SNS日報・公職選挙法チェックリストなど、少人数陣営や無所属新人のための政治活動DX実践ブログ。",
+        "publisher": {"@type": "Organization", "name": "PoliStep", "url": "https://polistep.jp/"}
+    }
 
     return f"""<!DOCTYPE html>
 <html lang="ja">
@@ -831,8 +948,8 @@ def render_index_html(all_guides):
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3" />
-  <title>政治活動DX実践ガイド一覧 | PoliStep - 地域訪問・目標逆算・SNS日報アプリ</title>
-  <meta name="description" content="紙の住宅地図からの脱却、選挙日からの1日ノルマ逆算、30秒SNS日報ルーティン、アプリ不要のボランティアマップ共有まで、日々の政治活動を可視化する実践ガイド集。" />
+  <title>政治活動DXブログ（実践ガイド一覧） | PoliStep</title>
+  <meta name="description" content="紙の住宅地図からの脱却、選挙日からの1日ノルマ逆算、30秒SNS日報ルーティン、公職選挙法チェックリストまで。日々の政治活動を可視化するPoliStep公式ブログ・実践ガイド集。" />
   <link rel="canonical" href="https://polistep.jp/guides/" />
   <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
   <script>
@@ -841,54 +958,155 @@ def render_index_html(all_guides):
     gtag('js', new Date());
     gtag('config', '{GA_ID}');
   </script>
-  <meta property="og:title" content="政治活動DX実践ガイド一覧 | PoliStep" />
-  <meta property="og:description" content="日々の政治活動をスマホ地図とグラフで可視化する実践ノウハウ集。" />
+  <meta property="og:title" content="政治活動DXブログ（実践ガイド一覧） | PoliStep" />
+  <meta property="og:description" content="日々の政治活動をスマホ地図とグラフで可視化する実践ノウハウブログ。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://polistep.jp/guides/" />
   <meta property="og:image" content="https://polistep.jp/polistep_ogp_banner.jpg" />
   <style>
-    :root {{ --primary: #2563EB; --primary-dark: #1D4ED8; --bg: #F8FAFC; --text: #0F172A; --muted: #475569; --border: #E2E8F0; }}
+    :root {{ --primary: #2563EB; --primary-dark: #1D4ED8; --bg: #F8FAFC; --surface: #FFFFFF; --text: #0F172A; --muted: #475569; --border: #E2E8F0; }}
     * {{ box-sizing: border-box; }}
     body {{ margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }}
-    .header {{ background: #fff; border-bottom: 1px solid var(--border); }}
-    .header__inner {{ max-width: 980px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }}
-    .logo {{ display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); font-weight: 900; font-size: 1.2rem; }}
+    .header {{ position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }}
+    .header__inner {{ max-width: 1080px; margin: 0 auto; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }}
+    .logo {{ display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); font-weight: 900; font-size: 1.18rem; }}
     .logo img {{ width: 28px; height: 28px; border-radius: 50%; }}
-    .btn-primary {{ display: inline-flex; align-items: center; gap: 6px; background: var(--primary); color: #fff; text-decoration: none; font-weight: 800; padding: 10px 20px; border-radius: 999px; font-size: 0.9rem; }}
-    .main {{ max-width: 980px; margin: 0 auto; padding: 40px 20px 80px; }}
-    .breadcrumb {{ font-size: 0.82rem; color: var(--muted); margin-bottom: 16px; }}
+    .nav {{ display: flex; align-items: center; gap: 14px; }}
+    .nav a {{ text-decoration: none; font-size: 0.86rem; font-weight: 700; color: var(--muted); white-space: nowrap; }}
+    .nav a:hover {{ color: var(--primary); }}
+    .nav a.nav-active {{ color: var(--primary); font-weight: 800; }}
+    .nav a.nav-sim {{ background: #EFF6FF; color: #1D4ED8; padding: 6px 12px; border-radius: 999px; border: 1px solid #BFDBFE; }}
+    .btn-primary {{ display: inline-flex; align-items: center; gap: 6px; background: var(--primary); color: #fff !important; text-decoration: none; font-weight: 800; padding: 9px 18px; border-radius: 999px; font-size: 0.86rem; transition: background 0.15s; }}
+    .btn-primary:hover {{ background: var(--primary-dark); }}
+    .blog-hero {{ background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%); border-bottom: 1px solid var(--border); padding: 40px 20px 36px; }}
+    .blog-hero__inner {{ max-width: 1080px; margin: 0 auto; }}
+    .breadcrumb {{ font-size: 0.8rem; color: var(--muted); margin-bottom: 14px; }}
     .breadcrumb a {{ color: var(--muted); text-decoration: none; }}
-    .badge {{ display: inline-block; background: #DBEAFE; color: #1D4ED8; font-size: 0.74rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }}
-    h1 {{ font-size: clamp(1.6rem, 3.6vw, 2.2rem); font-weight: 900; margin: 10px 0 12px; }}
-    .lead {{ color: var(--muted); max-width: 720px; margin: 0 0 32px; }}
-    .grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 48px; }}
-    .card {{ display: flex; flex-direction: column; justify-content: space-between; background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 24px; text-decoration: none; color: var(--text); transition: border-color 0.15s, transform 0.15s; }}
-    .card:hover {{ border-color: var(--primary); transform: translateY(-2px); }}
-    .card__meta {{ display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; }}
-    .card h2 {{ font-size: 1.08rem; font-weight: 900; line-height: 1.45; margin: 0 0 10px; }}
-    .card p {{ font-size: 0.88rem; color: var(--muted); margin: 0 0 16px; }}
+    .breadcrumb a:hover {{ color: var(--primary); }}
+    .hero-top-row {{ display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }}
+    .badge {{ display: inline-block; background: #DBEAFE; color: #1D4ED8; font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }}
+    .hero-stat {{ font-size: 0.76rem; font-weight: 700; color: #475569; background: #FFFFFF; border: 1px solid var(--border); padding: 3px 10px; border-radius: 999px; }}
+    h1 {{ font-size: clamp(1.65rem, 3.5vw, 2.3rem); font-weight: 900; margin: 6px 0 10px; letter-spacing: -0.02em; }}
+    .lead {{ color: var(--muted); max-width: 720px; margin: 0 0 22px; font-size: 0.96rem; }}
+    .filter-bar {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }}
+    .cat-pills {{ display: flex; flex-wrap: wrap; gap: 8px; }}
+    .cat-pill {{ appearance: none; border: 1px solid var(--border); background: #FFFFFF; color: #334155; font-size: 0.8rem; font-weight: 700; padding: 6px 13px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s; }}
+    .cat-pill span {{ font-size: 0.72rem; color: #64748B; background: #F1F5F9; padding: 1px 7px; border-radius: 999px; }}
+    .cat-pill:hover {{ border-color: var(--primary); color: var(--primary); }}
+    .cat-pill.active {{ background: #0F172A; color: #FFFFFF; border-color: #0F172A; }}
+    .cat-pill.active span {{ background: rgba(255,255,255,0.2); color: #FFFFFF; }}
+    .search-input {{ min-width: 220px; padding: 8px 14px; border: 1px solid #CBD5E1; border-radius: 999px; font-size: 0.84rem; background: #FFFFFF; color: var(--text); outline: none; }}
+    .search-input:focus {{ border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }}
+    .main {{ max-width: 1080px; margin: 0 auto; padding: 36px 20px 80px; }}
+    .featured-card {{ display: grid; grid-template-columns: 320px 1fr; background: var(--surface); border: 1.5px solid #BFDBFE; border-radius: 22px; overflow: hidden; text-decoration: none; color: var(--text); margin-bottom: 32px; box-shadow: 0 8px 24px rgba(15,23,42,0.05); transition: transform 0.18s, box-shadow 0.18s; }}
+    .featured-card:hover {{ transform: translateY(-2px); box-shadow: 0 14px 32px rgba(37,99,235,0.12); }}
+    .featured-card__visual {{ padding: 28px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; min-height: 220px; }}
+    .featured-tag {{ background: #0F172A; color: #FFFFFF; font-size: 0.7rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.05em; }}
+    .featured-emoji {{ font-size: 3.4rem; line-height: 1; margin: 14px 0; }}
+    .featured-cat-label {{ font-size: 0.84rem; font-weight: 900; }}
+    .featured-card__body {{ padding: 28px 30px; display: flex; flex-direction: column; justify-content: center; }}
+    .featured-card__body h2 {{ font-size: 1.32rem; font-weight: 900; line-height: 1.45; margin: 10px 0 10px; }}
+    .featured-card__body p {{ font-size: 0.9rem; color: var(--muted); margin: 0 0 16px; }}
+    .card__meta {{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.78rem; color: var(--muted); }}
+    .meta-info {{ font-weight: 600; color: #64748B; }}
+    .grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; margin-bottom: 44px; }}
+    .card {{ display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; text-decoration: none; color: var(--text); transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s; }}
+    .card.is-featured-dup {{ display: none; }}
+    .grid.is-filtered .card.is-featured-dup {{ display: flex; }}
+    .card:hover {{ border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15,23,42,0.06); }}
+    .card__cover {{ padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(15,23,42,0.05); }}
+    .card__cover-emoji {{ font-size: 1.85rem; line-height: 1; }}
+    .card__body {{ padding: 18px 20px 22px; display: flex; flex-direction: column; flex: 1; }}
+    .card__date {{ display: flex; justify-content: space-between; font-size: 0.76rem; color: #64748B; font-weight: 600; margin-bottom: 8px; }}
+    .card h2 {{ font-size: 1.04rem; font-weight: 900; line-height: 1.48; margin: 0 0 10px; }}
+    .card p {{ font-size: 0.85rem; color: var(--muted); margin: 0 0 16px; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }}
     .card__more {{ font-size: 0.84rem; font-weight: 800; color: var(--primary); }}
+    .empty-state {{ display: none; text-align: center; padding: 48px 20px; background: #FFFFFF; border: 1px dashed #CBD5E1; border-radius: 18px; color: var(--muted); margin-bottom: 40px; }}
+    .sim-banner {{ background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%); color: #FFFFFF; border-radius: 22px; padding: 30px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 48px; }}
+    .sim-banner__tag {{ display: inline-block; background: rgba(249,115,22,0.22); color: #FDBA74; border: 1px solid rgba(251,146,60,0.45); font-size: 0.74rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }}
+    .sim-banner h2 {{ margin: 0 0 6px; font-size: 1.32rem; font-weight: 900; }}
+    .sim-banner p {{ margin: 0; font-size: 0.9rem; color: #CBD5E1; max-width: 600px; }}
+    .btn-orange {{ display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #F97316 0%, #EA580C 100%); color: #FFFFFF !important; text-decoration: none; font-weight: 900; padding: 13px 24px; border-radius: 999px; font-size: 0.94rem; white-space: nowrap; box-shadow: 0 8px 20px rgba(249,115,22,0.35); }}
+    .eco-section {{ margin-bottom: 48px; padding-top: 36px; border-top: 1px solid var(--border); }}
+    .eco-section__head {{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 20px; }}
+    .eco-label {{ display: inline-block; font-size: 0.7rem; font-weight: 800; color: #475569; letter-spacing: 0.05em; margin-bottom: 4px; }}
+    .eco-section h2 {{ margin: 0; font-size: 1.25rem; font-weight: 900; }}
+    .eco-all-link {{ color: var(--primary); font-size: 0.85rem; font-weight: 800; text-decoration: none; }}
+    .eco-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }}
+    .eco-card {{ display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; text-decoration: none; color: var(--text); transition: border-color 0.15s; }}
+    .eco-card:hover {{ border-color: var(--primary); }}
+    .eco-card__meta {{ display: flex; align-items: center; gap: 8px; font-size: 0.74rem; color: #64748B; margin-bottom: 8px; }}
+    .eco-pill {{ background: #F1F5F9; color: #334155; font-weight: 800; padding: 2px 8px; border-radius: 6px; }}
+    .eco-card h3 {{ font-size: 0.96rem; font-weight: 800; line-height: 1.48; margin: 0 0 8px; }}
+    .eco-card p {{ font-size: 0.82rem; color: var(--muted); margin: 0 0 12px; flex: 1; }}
+    .eco-card__more {{ font-size: 0.8rem; font-weight: 800; color: var(--primary); }}
     .cta {{ background: #0F172A; color: #fff; border-radius: 22px; padding: 36px 24px; text-align: center; }}
     .cta h2 {{ margin: 0 0 10px; font-size: 1.45rem; font-weight: 900; }}
     .cta p {{ color: #CBD5E1; margin: 0 0 22px; font-size: 0.94rem; }}
     .cta__actions {{ display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }}
     .btn-ghost {{ display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.1); color: #fff; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 999px; font-size: 0.88rem; }}
+    .footer {{ background: #0F172A; color: #94A3B8; padding: 36px 20px; font-size: 0.84rem; }}
+    .footer__inner {{ max-width: 1080px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }}
+    .footer a {{ color: #CBD5E1; text-decoration: none; margin-right: 16px; }}
+    @media (max-width: 780px) {{
+      .featured-card {{ grid-template-columns: 1fr; }}
+      .featured-card__visual {{ min-height: 140px; padding: 20px; }}
+      .featured-card__body {{ padding: 20px; }}
+      .nav a.hide-sm {{ display: none; }}
+      .search-input {{ width: 100%; }}
+    }}
   </style>
   <script type="application/ld+json">{json.dumps(bc_ld, ensure_ascii=False)}</script>
+  <script type="application/ld+json">{json.dumps(blog_ld, ensure_ascii=False)}</script>
 </head>
 <body>
   <header class="header">
     <div class="header__inner">
       <a href="/" class="logo"><img src="/polistep_logo_new.jpg" alt="PoliStep" />PoliStep</a>
-      <a href="/auth?mode=register&utm_source=polistep&utm_medium=guide&utm_campaign=guides_index&utm_content=header_signup" class="btn-primary">無料で始める</a>
+      <nav class="nav">
+        <a href="/" class="hide-sm">TOP</a>
+        <a href="/simulator" data-cta-location="guides_header_simulator" class="nav-sim">無料シミュレーター</a>
+        <a href="/guides/" class="nav-active hide-sm">ブログ</a>
+        <a href="/auth?mode=register&utm_source=polistep&utm_medium=guide&utm_campaign=guides_index&utm_content=header_signup" data-cta-location="guides_index_header_signup" class="btn-primary">無料で始める</a>
+      </nav>
     </div>
   </header>
+
+  <section class="blog-hero">
+    <div class="blog-hero__inner">
+      <nav class="breadcrumb"><a href="/">TOP</a> / 政治活動DXブログ（実践ガイド）</nav>
+      <div class="hero-top-row">
+        <span class="badge">POLISTEP OFFICIAL BLOG</span>
+        <span class="hero-stat">全{len(all_guides)}記事公開中</span>
+        <span class="hero-stat">週3回 実務ガイド更新</span>
+      </div>
+      <h1>政治活動DXブログ・実践ガイド</h1>
+      <p class="lead">日々の地域回り・対話記録・駅頭・目標逆算・SNS日報・公職選挙法チェックリストまで。無所属新人や少人数陣営が「迷わず続けられる」実務ノウハウをまとめました。</p>
+      <div class="filter-bar">
+        <div class="cat-pills" id="catPills" role="tablist" aria-label="記事カテゴリ絞り込み">
+          {''.join(filter_pills)}
+        </div>
+        <input type="search" id="blogSearch" class="search-input" placeholder="キーワードで記事を検索..." aria-label="記事を検索" />
+      </div>
+    </div>
+  </section>
+
   <main class="main">
-    <nav class="breadcrumb"><a href="/">TOP</a> / 政治活動DX実践ガイド</nav>
-    <span class="badge">PoliStep Official Guides</span>
-    <h1>政治活動DX実践ガイド</h1>
-    <p class="lead">日々の地域回り・対話記録・駅頭・目標逆算・SNS日報まで。少人数陣営や無所属新人でも「続けられる・成果が見える」政治活動DXの実務ノウハウをまとめました。</p>
-    <div class="grid">{''.join(cards)}</div>
+    <div id="featuredWrap">{featured_html}</div>
+    <div class="grid" id="blogGrid">{''.join(cards)}</div>
+    <div class="empty-state" id="emptyState">該当する記事が見つかりませんでした。別のカテゴリやキーワードでお試しください。</div>
+
+    <section class="sim-banner" aria-label="無料シミュレーター">
+      <div>
+        <span class="sim-banner__tag">登録不要・10秒で無料試算</span>
+        <h2>あなたの選挙区で「1日何件・費用いくら？」を即計算</h2>
+        <p>自治体規模と残日数を選ぶだけで、会社員・子育て両立ペースの1日ノルマや法定供託金・DXコスト削減額をシミュレーションできます。</p>
+      </div>
+      <a href="/simulator" data-cta-location="guides_blog_simulator_banner" class="btn-orange">無料シミュレーターを試す →</a>
+    </section>
+
+    {ecosystem_section_html}
+
     <section class="cta">
       <h2>今すぐ無料で活動マップを作成</h2>
       <p>2027年統一地方選挙応援キャンペーン中。すべての機能を完全0円でお試しいただけます。</p>
@@ -898,7 +1116,61 @@ def render_index_html(all_guides):
       </div>
     </section>
   </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div>
+        <a href="/">PoliStep TOP</a>
+        <a href="/simulator">無料シミュレーター</a>
+        <a href="/guides/">政治活動DXブログ</a>
+        <a href="{polidash_url}" target="_blank" rel="noopener noreferrer">PoliDash</a>
+        <a href="{poliside_insight}" target="_blank" rel="noopener noreferrer">PoliSide</a>
+        <a href="/terms">利用規約</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </div>
+      <div>&copy; 2026 PoliStep. All rights reserved.</div>
+    </div>
+  </footer>
+
   <script>
+    (function() {{
+      var activeCat = 'all';
+      var pills = document.querySelectorAll('#catPills .cat-pill');
+      var grid = document.getElementById('blogGrid');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('#blogGrid .card'));
+      var featuredWrap = document.getElementById('featuredWrap');
+      var searchInput = document.getElementById('blogSearch');
+      var emptyState = document.getElementById('emptyState');
+
+      function applyFilter() {{
+        var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        var isFiltering = activeCat !== 'all' || q.length > 0;
+        if (featuredWrap) featuredWrap.style.display = isFiltering ? 'none' : 'block';
+        if (grid) grid.classList.toggle('is-filtered', isFiltering);
+
+        var visibleCount = 0;
+        cards.forEach(function(card, idx) {{
+          var cat = card.getAttribute('data-category') || '';
+          var text = card.getAttribute('data-search') || '';
+          var matchCat = activeCat === 'all' || cat === activeCat;
+          var matchQ = !q || text.indexOf(q) !== -1;
+          var show = matchCat && matchQ && (isFiltering || idx !== 0);
+          card.style.display = show ? 'flex' : 'none';
+          if (matchCat && matchQ) visibleCount++;
+        }});
+        if (emptyState) emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+      }}
+
+      pills.forEach(function(btn) {{
+        btn.addEventListener('click', function() {{
+          activeCat = btn.getAttribute('data-category') || 'all';
+          pills.forEach(function(p) {{ p.classList.toggle('active', p === btn); }});
+          applyFilter();
+        }});
+      }});
+      if (searchInput) searchInput.addEventListener('input', applyFilter);
+    }})();
+
     document.addEventListener('click', function(e) {{
       var link = e.target.closest('a');
       if (!link || typeof gtag !== 'function') return;
@@ -1047,6 +1319,7 @@ def sync_index_noscript(all_guides):
 
 def main():
     all_guides = get_all_guides()
+    ecosystem_articles = load_ecosystem_articles()
     os.makedirs(GUIDES_DIR, exist_ok=True)
     for g in all_guides:
         out_path = os.path.join(GUIDES_DIR, f"{g['slug']}.html")
@@ -1054,7 +1327,7 @@ def main():
             f.write(render_guide_html(g, all_guides))
 
     with open(os.path.join(GUIDES_DIR, "index.html"), "w", encoding="utf-8") as f:
-        f.write(render_index_html(all_guides))
+        f.write(render_index_html(all_guides, ecosystem_articles))
 
     summary_json = [
         {

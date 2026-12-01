@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3" />
-  <title>政治活動DX実践ガイド一覧 | PoliStep - 地域訪問・目標逆算・SNS日報アプリ</title>
-  <meta name="description" content="紙の住宅地図からの脱却、選挙日からの1日ノルマ逆算、30秒SNS日報ルーティン、アプリ不要のボランティアマップ共有まで、日々の政治活動を可視化する実践ガイド集。" />
+  <title>政治活動DXブログ（実践ガイド一覧） | PoliStep</title>
+  <meta name="description" content="紙の住宅地図からの脱却、選挙日からの1日ノルマ逆算、30秒SNS日報ルーティン、公職選挙法チェックリストまで。日々の政治活動を可視化するPoliStep公式ブログ・実践ガイド集。" />
   <link rel="canonical" href="https://polistep.jp/guides/" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-6WMVBF786R"></script>
   <script>
@@ -14,144 +14,385 @@
     gtag('js', new Date());
     gtag('config', 'G-6WMVBF786R');
   </script>
-  <meta property="og:title" content="政治活動DX実践ガイド一覧 | PoliStep" />
-  <meta property="og:description" content="日々の政治活動をスマホ地図とグラフで可視化する実践ノウハウ集。" />
+  <meta property="og:title" content="政治活動DXブログ（実践ガイド一覧） | PoliStep" />
+  <meta property="og:description" content="日々の政治活動をスマホ地図とグラフで可視化する実践ノウハウブログ。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://polistep.jp/guides/" />
   <meta property="og:image" content="https://polistep.jp/polistep_ogp_banner.jpg" />
   <style>
-    :root { --primary: #2563EB; --primary-dark: #1D4ED8; --bg: #F8FAFC; --text: #0F172A; --muted: #475569; --border: #E2E8F0; }
+    :root { --primary: #2563EB; --primary-dark: #1D4ED8; --bg: #F8FAFC; --surface: #FFFFFF; --text: #0F172A; --muted: #475569; --border: #E2E8F0; }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }
-    .header { background: #fff; border-bottom: 1px solid var(--border); }
-    .header__inner { max-width: 980px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
-    .logo { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); font-weight: 900; font-size: 1.2rem; }
+    .header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    .header__inner { max-width: 1080px; margin: 0 auto; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .logo { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); font-weight: 900; font-size: 1.18rem; }
     .logo img { width: 28px; height: 28px; border-radius: 50%; }
-    .btn-primary { display: inline-flex; align-items: center; gap: 6px; background: var(--primary); color: #fff; text-decoration: none; font-weight: 800; padding: 10px 20px; border-radius: 999px; font-size: 0.9rem; }
-    .main { max-width: 980px; margin: 0 auto; padding: 40px 20px 80px; }
-    .breadcrumb { font-size: 0.82rem; color: var(--muted); margin-bottom: 16px; }
+    .nav { display: flex; align-items: center; gap: 14px; }
+    .nav a { text-decoration: none; font-size: 0.86rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .nav a:hover { color: var(--primary); }
+    .nav a.nav-active { color: var(--primary); font-weight: 800; }
+    .nav a.nav-sim { background: #EFF6FF; color: #1D4ED8; padding: 6px 12px; border-radius: 999px; border: 1px solid #BFDBFE; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 6px; background: var(--primary); color: #fff !important; text-decoration: none; font-weight: 800; padding: 9px 18px; border-radius: 999px; font-size: 0.86rem; transition: background 0.15s; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .blog-hero { background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%); border-bottom: 1px solid var(--border); padding: 40px 20px 36px; }
+    .blog-hero__inner { max-width: 1080px; margin: 0 auto; }
+    .breadcrumb { font-size: 0.8rem; color: var(--muted); margin-bottom: 14px; }
     .breadcrumb a { color: var(--muted); text-decoration: none; }
-    .badge { display: inline-block; background: #DBEAFE; color: #1D4ED8; font-size: 0.74rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
-    h1 { font-size: clamp(1.6rem, 3.6vw, 2.2rem); font-weight: 900; margin: 10px 0 12px; }
-    .lead { color: var(--muted); max-width: 720px; margin: 0 0 32px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 48px; }
-    .card { display: flex; flex-direction: column; justify-content: space-between; background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 24px; text-decoration: none; color: var(--text); transition: border-color 0.15s, transform 0.15s; }
-    .card:hover { border-color: var(--primary); transform: translateY(-2px); }
-    .card__meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; }
-    .card h2 { font-size: 1.08rem; font-weight: 900; line-height: 1.45; margin: 0 0 10px; }
-    .card p { font-size: 0.88rem; color: var(--muted); margin: 0 0 16px; }
+    .breadcrumb a:hover { color: var(--primary); }
+    .hero-top-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .badge { display: inline-block; background: #DBEAFE; color: #1D4ED8; font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+    .hero-stat { font-size: 0.76rem; font-weight: 700; color: #475569; background: #FFFFFF; border: 1px solid var(--border); padding: 3px 10px; border-radius: 999px; }
+    h1 { font-size: clamp(1.65rem, 3.5vw, 2.3rem); font-weight: 900; margin: 6px 0 10px; letter-spacing: -0.02em; }
+    .lead { color: var(--muted); max-width: 720px; margin: 0 0 22px; font-size: 0.96rem; }
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cat-pill { appearance: none; border: 1px solid var(--border); background: #FFFFFF; color: #334155; font-size: 0.8rem; font-weight: 700; padding: 6px 13px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s; }
+    .cat-pill span { font-size: 0.72rem; color: #64748B; background: #F1F5F9; padding: 1px 7px; border-radius: 999px; }
+    .cat-pill:hover { border-color: var(--primary); color: var(--primary); }
+    .cat-pill.active { background: #0F172A; color: #FFFFFF; border-color: #0F172A; }
+    .cat-pill.active span { background: rgba(255,255,255,0.2); color: #FFFFFF; }
+    .search-input { min-width: 220px; padding: 8px 14px; border: 1px solid #CBD5E1; border-radius: 999px; font-size: 0.84rem; background: #FFFFFF; color: var(--text); outline: none; }
+    .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+    .main { max-width: 1080px; margin: 0 auto; padding: 36px 20px 80px; }
+    .featured-card { display: grid; grid-template-columns: 320px 1fr; background: var(--surface); border: 1.5px solid #BFDBFE; border-radius: 22px; overflow: hidden; text-decoration: none; color: var(--text); margin-bottom: 32px; box-shadow: 0 8px 24px rgba(15,23,42,0.05); transition: transform 0.18s, box-shadow 0.18s; }
+    .featured-card:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(37,99,235,0.12); }
+    .featured-card__visual { padding: 28px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; min-height: 220px; }
+    .featured-tag { background: #0F172A; color: #FFFFFF; font-size: 0.7rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.05em; }
+    .featured-emoji { font-size: 3.4rem; line-height: 1; margin: 14px 0; }
+    .featured-cat-label { font-size: 0.84rem; font-weight: 900; }
+    .featured-card__body { padding: 28px 30px; display: flex; flex-direction: column; justify-content: center; }
+    .featured-card__body h2 { font-size: 1.32rem; font-weight: 900; line-height: 1.45; margin: 10px 0 10px; }
+    .featured-card__body p { font-size: 0.9rem; color: var(--muted); margin: 0 0 16px; }
+    .card__meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.78rem; color: var(--muted); }
+    .meta-info { font-weight: 600; color: #64748B; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; margin-bottom: 44px; }
+    .card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; text-decoration: none; color: var(--text); transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s; }
+    .card.is-featured-dup { display: none; }
+    .grid.is-filtered .card.is-featured-dup { display: flex; }
+    .card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15,23,42,0.06); }
+    .card__cover { padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(15,23,42,0.05); }
+    .card__cover-emoji { font-size: 1.85rem; line-height: 1; }
+    .card__body { padding: 18px 20px 22px; display: flex; flex-direction: column; flex: 1; }
+    .card__date { display: flex; justify-content: space-between; font-size: 0.76rem; color: #64748B; font-weight: 600; margin-bottom: 8px; }
+    .card h2 { font-size: 1.04rem; font-weight: 900; line-height: 1.48; margin: 0 0 10px; }
+    .card p { font-size: 0.85rem; color: var(--muted); margin: 0 0 16px; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .card__more { font-size: 0.84rem; font-weight: 800; color: var(--primary); }
+    .empty-state { display: none; text-align: center; padding: 48px 20px; background: #FFFFFF; border: 1px dashed #CBD5E1; border-radius: 18px; color: var(--muted); margin-bottom: 40px; }
+    .sim-banner { background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%); color: #FFFFFF; border-radius: 22px; padding: 30px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 48px; }
+    .sim-banner__tag { display: inline-block; background: rgba(249,115,22,0.22); color: #FDBA74; border: 1px solid rgba(251,146,60,0.45); font-size: 0.74rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .sim-banner h2 { margin: 0 0 6px; font-size: 1.32rem; font-weight: 900; }
+    .sim-banner p { margin: 0; font-size: 0.9rem; color: #CBD5E1; max-width: 600px; }
+    .btn-orange { display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #F97316 0%, #EA580C 100%); color: #FFFFFF !important; text-decoration: none; font-weight: 900; padding: 13px 24px; border-radius: 999px; font-size: 0.94rem; white-space: nowrap; box-shadow: 0 8px 20px rgba(249,115,22,0.35); }
+    .eco-section { margin-bottom: 48px; padding-top: 36px; border-top: 1px solid var(--border); }
+    .eco-section__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 20px; }
+    .eco-label { display: inline-block; font-size: 0.7rem; font-weight: 800; color: #475569; letter-spacing: 0.05em; margin-bottom: 4px; }
+    .eco-section h2 { margin: 0; font-size: 1.25rem; font-weight: 900; }
+    .eco-all-link { color: var(--primary); font-size: 0.85rem; font-weight: 800; text-decoration: none; }
+    .eco-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+    .eco-card { display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; text-decoration: none; color: var(--text); transition: border-color 0.15s; }
+    .eco-card:hover { border-color: var(--primary); }
+    .eco-card__meta { display: flex; align-items: center; gap: 8px; font-size: 0.74rem; color: #64748B; margin-bottom: 8px; }
+    .eco-pill { background: #F1F5F9; color: #334155; font-weight: 800; padding: 2px 8px; border-radius: 6px; }
+    .eco-card h3 { font-size: 0.96rem; font-weight: 800; line-height: 1.48; margin: 0 0 8px; }
+    .eco-card p { font-size: 0.82rem; color: var(--muted); margin: 0 0 12px; flex: 1; }
+    .eco-card__more { font-size: 0.8rem; font-weight: 800; color: var(--primary); }
     .cta { background: #0F172A; color: #fff; border-radius: 22px; padding: 36px 24px; text-align: center; }
     .cta h2 { margin: 0 0 10px; font-size: 1.45rem; font-weight: 900; }
     .cta p { color: #CBD5E1; margin: 0 0 22px; font-size: 0.94rem; }
     .cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
     .btn-ghost { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.1); color: #fff; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 999px; font-size: 0.88rem; }
+    .footer { background: #0F172A; color: #94A3B8; padding: 36px 20px; font-size: 0.84rem; }
+    .footer__inner { max-width: 1080px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    .footer a { color: #CBD5E1; text-decoration: none; margin-right: 16px; }
+    @media (max-width: 780px) {
+      .featured-card { grid-template-columns: 1fr; }
+      .featured-card__visual { min-height: 140px; padding: 20px; }
+      .featured-card__body { padding: 20px; }
+      .nav a.hide-sm { display: none; }
+      .search-input { width: 100%; }
+    }
   </style>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://polistep.jp/"}, {"@type": "ListItem", "position": 2, "name": "政治活動DX実践ガイド", "item": "https://polistep.jp/guides/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://polistep.jp/"}, {"@type": "ListItem", "position": 2, "name": "政治活動DXブログ（実践ガイド）", "item": "https://polistep.jp/guides/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "PoliStep 政治活動DXブログ（実践ガイド）", "url": "https://polistep.jp/guides/", "description": "日々の地域回り・目標逆算・SNS日報・公職選挙法チェックリストなど、少人数陣営や無所属新人のための政治活動DX実践ブログ。", "publisher": {"@type": "Organization", "name": "PoliStep", "url": "https://polistep.jp/"}}</script>
 </head>
 <body>
   <header class="header">
     <div class="header__inner">
       <a href="/" class="logo"><img src="/polistep_logo_new.jpg" alt="PoliStep" />PoliStep</a>
-      <a href="/auth?mode=register&utm_source=polistep&utm_medium=guide&utm_campaign=guides_index&utm_content=header_signup" class="btn-primary">無料で始める</a>
+      <nav class="nav">
+        <a href="/" class="hide-sm">TOP</a>
+        <a href="/simulator" data-cta-location="guides_header_simulator" class="nav-sim">無料シミュレーター</a>
+        <a href="/guides/" class="nav-active hide-sm">ブログ</a>
+        <a href="/auth?mode=register&utm_source=polistep&utm_medium=guide&utm_campaign=guides_index&utm_content=header_signup" data-cta-location="guides_index_header_signup" class="btn-primary">無料で始める</a>
+      </nav>
     </div>
   </header>
+
+  <section class="blog-hero">
+    <div class="blog-hero__inner">
+      <nav class="breadcrumb"><a href="/">TOP</a> / 政治活動DXブログ（実践ガイド）</nav>
+      <div class="hero-top-row">
+        <span class="badge">POLISTEP OFFICIAL BLOG</span>
+        <span class="hero-stat">全10記事公開中</span>
+        <span class="hero-stat">週3回 実務ガイド更新</span>
+      </div>
+      <h1>政治活動DXブログ・実践ガイド</h1>
+      <p class="lead">日々の地域回り・対話記録・駅頭・目標逆算・SNS日報・公職選挙法チェックリストまで。無所属新人や少人数陣営が「迷わず続けられる」実務ノウハウをまとめました。</p>
+      <div class="filter-bar">
+        <div class="cat-pills" id="catPills" role="tablist" aria-label="記事カテゴリ絞り込み">
+          <button type="button" class="cat-pill active" data-category="all">すべて <span>10</span></button><button type="button" class="cat-pill" data-category="手続き・法令基礎">手続き・法令基礎 <span>1</span></button><button type="button" class="cat-pill" data-category="地域活動マッピング">地域活動マッピング <span>1</span></button><button type="button" class="cat-pill" data-category="目標逆算・モチベーション管理">目標逆算・モチベーション管理 <span>1</span></button><button type="button" class="cat-pill" data-category="SNS発信・日報自動化">SNS発信・日報自動化 <span>1</span></button><button type="button" class="cat-pill" data-category="チーム共有・対話ログ管理">チーム共有・対話ログ管理 <span>1</span></button><button type="button" class="cat-pill" data-category="公職選挙法・実務チェック">公職選挙法・実務チェック <span>1</span></button><button type="button" class="cat-pill" data-category="駅頭・辻立ちデータ化">駅頭・辻立ちデータ化 <span>1</span></button><button type="button" class="cat-pill" data-category="支援者管理・セキュリティ">支援者管理・セキュリティ <span>1</span></button><button type="button" class="cat-pill" data-category="準備スケジュール・予算">準備スケジュール・予算 <span>1</span></button><button type="button" class="cat-pill" data-category="議会報告・実績可視化">議会報告・実績可視化 <span>1</span></button>
+        </div>
+        <input type="search" id="blogSearch" class="search-input" placeholder="キーワードで記事を検索..." aria-label="記事を検索" />
+      </div>
+    </div>
+  </section>
+
   <main class="main">
-    <nav class="breadcrumb"><a href="/">TOP</a> / 政治活動DX実践ガイド</nav>
-    <span class="badge">PoliStep Official Guides</span>
-    <h1>政治活動DX実践ガイド</h1>
-    <p class="lead">日々の地域回り・対話記録・駅頭・目標逆算・SNS日報まで。少人数陣営や無所属新人でも「続けられる・成果が見える」政治活動DXの実務ノウハウをまとめました。</p>
-    <div class="grid">
-        <a href="/guides/political-group-registration-steps-for-beginners" class="card" data-cta-location="guides_index_card">
-          <div class="card__meta">
-            <span class="badge">手続き・法令基礎</span>
-            <span>約5分</span>
+    <div id="featuredWrap">
+        <a href="/guides/political-group-registration-steps-for-beginners" class="featured-card" data-cta-location="guides_blog_featured" data-category="手続き・法令基礎" data-search="政治団体設立届の出し方完全ガイド｜無所属新人が最小2名体制で適法に活動開始する手順 政治団体設立届の出し方完全ガイドについて、無所属新人や少人数陣営が公職選挙法を守りながら無理なく実践できる具体手順とチェックリスト、無料dxツールpolistepの活用法を解説します。 手続き・法令基礎">
+          <div class="featured-card__visual" style="background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%);">
+            <span class="featured-tag">NEW · PICK UP</span>
+            <div class="featured-emoji" aria-hidden="true">⚖️</div>
+            <span class="featured-cat-label" style="color: #3730A3;">手続き・法令基礎</span>
           </div>
-          <h2>政治団体設立届の出し方完全ガイド｜無所属新人が最小2名体制で適法に活動開始する手順</h2>
-          <p>政治団体設立届の出し方完全ガイドについて、無所属新人や少人数陣営が公職選挙法を守りながら無理なく実践できる具体手順とチェックリスト、無料DXツールPoliStepの活用法を解説します。</p>
-          <span class="card__more">ガイドを読む →</span>
-        </a>
-        <a href="/guides/door-to-door-activity-map-dx" class="card" data-cta-location="guides_index_card">
-          <div class="card__meta">
-            <span class="badge">地域活動マッピング</span>
-            <span>約5分</span>
+          <div class="featured-card__body">
+            <div class="card__meta">
+              <span class="badge" style="background: #E0E7FF; color: #3730A3;">手続き・法令基礎</span>
+              <span class="meta-info"><time datetime="2026-12-01">2026-12-01</time> · 約5分</span>
+            </div>
+            <h2>政治団体設立届の出し方完全ガイド｜無所属新人が最小2名体制で適法に活動開始する手順</h2>
+            <p>政治団体設立届の出し方完全ガイドについて、無所属新人や少人数陣営が公職選挙法を守りながら無理なく実践できる具体手順とチェックリスト、無料DXツールPoliStepの活用法を解説します。</p>
+            <span class="card__more">この記事を読む →</span>
           </div>
-          <h2>紙の住宅地図は卒業！スマホ地図で重複訪問ゼロを実現する地域活動マッピング実践ガイド</h2>
-          <p>政治活動の地域回り・ポスティング・2連ポスター交渉で紙の住宅地図を使う非効率を解消。スマホ地図アプリ「PoliStep」で留守・対話・ポスター許可をリアルタイム管理する実践手順を解説します。</p>
-          <span class="card__more">ガイドを読む →</span>
-        </a>
-        <a href="/guides/daily-activity-goal-reverse-calculation" class="card" data-cta-location="guides_index_card">
-          <div class="card__meta">
-            <span class="badge">目標逆算・モチベーション管理</span>
-            <span>約5分</span>
-          </div>
-          <h2>選挙日から逆算する1日の訪問・駅頭ノルマ設計法｜モチベーションが続く数値可視化のコツ</h2>
-          <p>「今のペースで本当に間に合うのか？」という政治活動特有の不安を解消。目標日から1日あたりの必要活動件数を自動逆算し、進捗グラフで継続力を高める実践メソッドを解説します。</p>
-          <span class="card__more">ガイドを読む →</span>
-        </a>
-        <a href="/guides/sns-daily-report-activity-workflow" class="card" data-cta-location="guides_index_card">
-          <div class="card__meta">
-            <span class="badge">SNS発信・日報自動化</span>
-            <span>約4分</span>
-          </div>
-          <h2>毎日の駅頭・地域回りを30秒でSNS日報画像にする発信ルーティン｜発信ネタ切れをゼロにする仕組み</h2>
-          <p>「政治活動は毎日しているのにSNS更新が続かない」悩みを解決。PoliStepの活動ログからワンタップで縦型日報画像を生成し、X・Instagram・公式LINEへ即発信する時短ルーティンを紹介します。</p>
-          <span class="card__more">ガイドを読む →</span>
-        </a>
-        <a href="/guides/volunteer-team-activity-log-sharing" class="card" data-cta-location="guides_index_card">
-          <div class="card__meta">
-            <span class="badge">チーム共有・対話ログ管理</span>
-            <span>約5分</span>
-          </div>
-          <h2>アプリ登録不要でボランティアと活動マップをリアルタイム共有する方法｜少人数陣営の対話ログ管理</h2>
-          <p>3〜5人の少人数陣営やスポット参加のボランティアと、会員登録・アプリインストール不要で活動マップと対話ログを安全に共有する運用手順を解説します。</p>
-          <span class="card__more">ガイドを読む →</span>
-        </a>
-        <a href="/guides/pre-election-activity-legal-checklist" class="card" data-cta-location="guides_index_card">
-          <div class="card__meta">
-            <span class="badge">公職選挙法・実務チェック</span>
-            <span>約6分</span>
-          </div>
-          <h2>政治活動の事前運動違反ライン完全チェックリスト｜戸別訪問・名刺・ビラ配りでOK/NGな境界線</h2>
-          <p>告示日前の政治活動で公職選挙法の「事前運動」や「戸別訪問違反」とみなされないためのOK/NGチェックリスト。地域対話・討議資料配布・名刺渡し・2連ポスターで気をつけるべき実務境界線を整理します。</p>
-          <span class="card__more">ガイドを読む →</span>
-        </a>
-        <a href="/guides/station-speech-log-and-effect-tracking" class="card" data-cta-location="guides_index_card">
-          <div class="card__meta">
-            <span class="badge">駅頭・辻立ちデータ化</span>
-            <span>約5分</span>
-          </div>
-          <h2>朝の駅立ち（辻立ち）の活動記録と効果測定ガイド｜場所別・時間帯別の反応をデータ化する方法</h2>
-          <p>「毎日駅に立っているのに手応えが分からない」を解消。駅・出口・時間帯ごとのチラシ受取数や対話件数を記録し、反応の良いスポットへ活動時間を集中させるデータ活用メソッドを解説します。</p>
-          <span class="card__more">ガイドを読む →</span>
-        </a>
-        <a href="/guides/supporter-contact-history-excel-migration" class="card" data-cta-location="guides_index_card">
-          <div class="card__meta">
-            <span class="badge">支援者管理・セキュリティ</span>
-            <span>約5分</span>
-          </div>
-          <h2>後援会・支援者との接点管理をExcelから脱却する方法｜個人情報保護と活動履歴の安全な一元化</h2>
-          <p>Excelや紙ノートでの支援者・地域対話管理に潜む情報漏えいリスクと更新停止を解決。個人情報の厳格管理と、現場のフィールド活動ログを安全に切り分けて運用する実践ルールを解説します。</p>
-          <span class="card__more">ガイドを読む →</span>
-        </a>
-        <a href="/guides/independent-newcomer-6month-activity-budget" class="card" data-cta-location="guides_index_card">
-          <div class="card__meta">
-            <span class="badge">準備スケジュール・予算</span>
-            <span>約6分</span>
-          </div>
-          <h2>地盤なしの無所属新人が半年間でやるべき日々の政治活動スケジュールと最低限の費用配分</h2>
-          <p>地盤・看板・カバンなしの完全無所属新人が、告示6ヶ月前から当選ラインへ届くための月別アクション計画と、無料DXツールを活用して自己資金を抑える現実的な予算配分を解説します。</p>
-          <span class="card__more">ガイドを読む →</span>
-        </a>
-        <a href="/guides/activity-report-data-visualization-guide" class="card" data-cta-location="guides_index_card">
-          <div class="card__meta">
-            <span class="badge">議会報告・実績可視化</span>
-            <span>約5分</span>
-          </div>
-          <h2>政治活動レポート・議会報告チラシに使える活動実績のまとめ方｜数字と地図で有権者の信頼を得るコツ</h2>
-          <p>「何をやっているか分からない政治家」から脱却。日々の駅頭回数・地域訪問件数・市民相談の実績を数字とグラフで分かりやすく議会報告チラシやSNSへ落とし込む構成テンプレートを解説します。</p>
-          <span class="card__more">ガイドを読む →</span>
         </a></div>
+    <div class="grid" id="blogGrid">
+        <a href="/guides/political-group-registration-steps-for-beginners" class="card is-featured-dup" data-cta-location="guides_index_card" data-category="手続き・法令基礎" data-search="政治団体設立届の出し方完全ガイド｜無所属新人が最小2名体制で適法に活動開始する手順 政治団体設立届の出し方完全ガイドについて、無所属新人や少人数陣営が公職選挙法を守りながら無理なく実践できる具体手順とチェックリスト、無料dxツールpolistepの活用法を解説します。 手続き・法令基礎">
+          <div class="card__cover" style="background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%);">
+            <span class="card__cover-emoji" aria-hidden="true">⚖️</span>
+            <span class="badge" style="background: #E0E7FF; color: #3730A3;">手続き・法令基礎</span>
+          </div>
+          <div class="card__body">
+            <div class="card__date">
+              <time datetime="2026-12-01">2026-12-01</time>
+              <span>約5分で読了</span>
+            </div>
+            <h2>政治団体設立届の出し方完全ガイド｜無所属新人が最小2名体制で適法に活動開始する手順</h2>
+            <p>政治団体設立届の出し方完全ガイドについて、無所属新人や少人数陣営が公職選挙法を守りながら無理なく実践できる具体手順とチェックリスト、無料DXツールPoliStepの活用法を解説します。</p>
+            <span class="card__more">記事を読む →</span>
+          </div>
+        </a>
+        <a href="/guides/door-to-door-activity-map-dx" class="card" data-cta-location="guides_index_card" data-category="地域活動マッピング" data-search="紙の住宅地図は卒業！スマホ地図で重複訪問ゼロを実現する地域活動マッピング実践ガイド 政治活動の地域回り・ポスティング・2連ポスター交渉で紙の住宅地図を使う非効率を解消。スマホ地図アプリ「polistep」で留守・対話・ポスター許可をリアルタイム管理する実践手順を解説します。 地域活動マッピング">
+          <div class="card__cover" style="background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);">
+            <span class="card__cover-emoji" aria-hidden="true">🗺️</span>
+            <span class="badge" style="background: #DBEAFE; color: #1D4ED8;">地域活動マッピング</span>
+          </div>
+          <div class="card__body">
+            <div class="card__date">
+              <time datetime="2026-11-28">2026-11-28</time>
+              <span>約5分で読了</span>
+            </div>
+            <h2>紙の住宅地図は卒業！スマホ地図で重複訪問ゼロを実現する地域活動マッピング実践ガイド</h2>
+            <p>政治活動の地域回り・ポスティング・2連ポスター交渉で紙の住宅地図を使う非効率を解消。スマホ地図アプリ「PoliStep」で留守・対話・ポスター許可をリアルタイム管理する実践手順を解説します。</p>
+            <span class="card__more">記事を読む →</span>
+          </div>
+        </a>
+        <a href="/guides/daily-activity-goal-reverse-calculation" class="card" data-cta-location="guides_index_card" data-category="目標逆算・モチベーション管理" data-search="選挙日から逆算する1日の訪問・駅頭ノルマ設計法｜モチベーションが続く数値可視化のコツ 「今のペースで本当に間に合うのか？」という政治活動特有の不安を解消。目標日から1日あたりの必要活動件数を自動逆算し、進捗グラフで継続力を高める実践メソッドを解説します。 目標逆算・モチベーション管理">
+          <div class="card__cover" style="background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);">
+            <span class="card__cover-emoji" aria-hidden="true">🎯</span>
+            <span class="badge" style="background: #FFEDD5; color: #C2410C;">目標逆算・モチベーション管理</span>
+          </div>
+          <div class="card__body">
+            <div class="card__date">
+              <time datetime="2026-11-28">2026-11-28</time>
+              <span>約5分で読了</span>
+            </div>
+            <h2>選挙日から逆算する1日の訪問・駅頭ノルマ設計法｜モチベーションが続く数値可視化のコツ</h2>
+            <p>「今のペースで本当に間に合うのか？」という政治活動特有の不安を解消。目標日から1日あたりの必要活動件数を自動逆算し、進捗グラフで継続力を高める実践メソッドを解説します。</p>
+            <span class="card__more">記事を読む →</span>
+          </div>
+        </a>
+        <a href="/guides/sns-daily-report-activity-workflow" class="card" data-cta-location="guides_index_card" data-category="SNS発信・日報自動化" data-search="毎日の駅頭・地域回りを30秒でsns日報画像にする発信ルーティン｜発信ネタ切れをゼロにする仕組み 「政治活動は毎日しているのにsns更新が続かない」悩みを解決。polistepの活動ログからワンタップで縦型日報画像を生成し、x・instagram・公式lineへ即発信する時短ルーティンを紹介します。 sns発信・日報自動化">
+          <div class="card__cover" style="background: linear-gradient(135deg, #FAF5FF 0%, #EDE9FE 100%);">
+            <span class="card__cover-emoji" aria-hidden="true">📱</span>
+            <span class="badge" style="background: #EDE9FE; color: #6D28D9;">SNS発信・日報自動化</span>
+          </div>
+          <div class="card__body">
+            <div class="card__date">
+              <time datetime="2026-11-28">2026-11-28</time>
+              <span>約4分で読了</span>
+            </div>
+            <h2>毎日の駅頭・地域回りを30秒でSNS日報画像にする発信ルーティン｜発信ネタ切れをゼロにする仕組み</h2>
+            <p>「政治活動は毎日しているのにSNS更新が続かない」悩みを解決。PoliStepの活動ログからワンタップで縦型日報画像を生成し、X・Instagram・公式LINEへ即発信する時短ルーティンを紹介します。</p>
+            <span class="card__more">記事を読む →</span>
+          </div>
+        </a>
+        <a href="/guides/volunteer-team-activity-log-sharing" class="card" data-cta-location="guides_index_card" data-category="チーム共有・対話ログ管理" data-search="アプリ登録不要でボランティアと活動マップをリアルタイム共有する方法｜少人数陣営の対話ログ管理 3〜5人の少人数陣営やスポット参加のボランティアと、会員登録・アプリインストール不要で活動マップと対話ログを安全に共有する運用手順を解説します。 チーム共有・対話ログ管理">
+          <div class="card__cover" style="background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);">
+            <span class="card__cover-emoji" aria-hidden="true">🤝</span>
+            <span class="badge" style="background: #D1FAE5; color: #047857;">チーム共有・対話ログ管理</span>
+          </div>
+          <div class="card__body">
+            <div class="card__date">
+              <time datetime="2026-11-28">2026-11-28</time>
+              <span>約5分で読了</span>
+            </div>
+            <h2>アプリ登録不要でボランティアと活動マップをリアルタイム共有する方法｜少人数陣営の対話ログ管理</h2>
+            <p>3〜5人の少人数陣営やスポット参加のボランティアと、会員登録・アプリインストール不要で活動マップと対話ログを安全に共有する運用手順を解説します。</p>
+            <span class="card__more">記事を読む →</span>
+          </div>
+        </a>
+        <a href="/guides/pre-election-activity-legal-checklist" class="card" data-cta-location="guides_index_card" data-category="公職選挙法・実務チェック" data-search="政治活動の事前運動違反ライン完全チェックリスト｜戸別訪問・名刺・ビラ配りでok/ngな境界線 告示日前の政治活動で公職選挙法の「事前運動」や「戸別訪問違反」とみなされないためのok/ngチェックリスト。地域対話・討議資料配布・名刺渡し・2連ポスターで気をつけるべき実務境界線を整理します。 公職選挙法・実務チェック">
+          <div class="card__cover" style="background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%);">
+            <span class="card__cover-emoji" aria-hidden="true">⚖️</span>
+            <span class="badge" style="background: #E0E7FF; color: #3730A3;">公職選挙法・実務チェック</span>
+          </div>
+          <div class="card__body">
+            <div class="card__date">
+              <time datetime="2026-11-28">2026-11-28</time>
+              <span>約6分で読了</span>
+            </div>
+            <h2>政治活動の事前運動違反ライン完全チェックリスト｜戸別訪問・名刺・ビラ配りでOK/NGな境界線</h2>
+            <p>告示日前の政治活動で公職選挙法の「事前運動」や「戸別訪問違反」とみなされないためのOK/NGチェックリスト。地域対話・討議資料配布・名刺渡し・2連ポスターで気をつけるべき実務境界線を整理します。</p>
+            <span class="card__more">記事を読む →</span>
+          </div>
+        </a>
+        <a href="/guides/station-speech-log-and-effect-tracking" class="card" data-cta-location="guides_index_card" data-category="駅頭・辻立ちデータ化" data-search="朝の駅立ち（辻立ち）の活動記録と効果測定ガイド｜場所別・時間帯別の反応をデータ化する方法 「毎日駅に立っているのに手応えが分からない」を解消。駅・出口・時間帯ごとのチラシ受取数や対話件数を記録し、反応の良いスポットへ活動時間を集中させるデータ活用メソッドを解説します。 駅頭・辻立ちデータ化">
+          <div class="card__cover" style="background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);">
+            <span class="card__cover-emoji" aria-hidden="true">🎤</span>
+            <span class="badge" style="background: #E0F2FE; color: #0369A1;">駅頭・辻立ちデータ化</span>
+          </div>
+          <div class="card__body">
+            <div class="card__date">
+              <time datetime="2026-11-28">2026-11-28</time>
+              <span>約5分で読了</span>
+            </div>
+            <h2>朝の駅立ち（辻立ち）の活動記録と効果測定ガイド｜場所別・時間帯別の反応をデータ化する方法</h2>
+            <p>「毎日駅に立っているのに手応えが分からない」を解消。駅・出口・時間帯ごとのチラシ受取数や対話件数を記録し、反応の良いスポットへ活動時間を集中させるデータ活用メソッドを解説します。</p>
+            <span class="card__more">記事を読む →</span>
+          </div>
+        </a>
+        <a href="/guides/supporter-contact-history-excel-migration" class="card" data-cta-location="guides_index_card" data-category="支援者管理・セキュリティ" data-search="後援会・支援者との接点管理をexcelから脱却する方法｜個人情報保護と活動履歴の安全な一元化 excelや紙ノートでの支援者・地域対話管理に潜む情報漏えいリスクと更新停止を解決。個人情報の厳格管理と、現場のフィールド活動ログを安全に切り分けて運用する実践ルールを解説します。 支援者管理・セキュリティ">
+          <div class="card__cover" style="background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);">
+            <span class="card__cover-emoji" aria-hidden="true">🤝</span>
+            <span class="badge" style="background: #D1FAE5; color: #047857;">支援者管理・セキュリティ</span>
+          </div>
+          <div class="card__body">
+            <div class="card__date">
+              <time datetime="2026-11-28">2026-11-28</time>
+              <span>約5分で読了</span>
+            </div>
+            <h2>後援会・支援者との接点管理をExcelから脱却する方法｜個人情報保護と活動履歴の安全な一元化</h2>
+            <p>Excelや紙ノートでの支援者・地域対話管理に潜む情報漏えいリスクと更新停止を解決。個人情報の厳格管理と、現場のフィールド活動ログを安全に切り分けて運用する実践ルールを解説します。</p>
+            <span class="card__more">記事を読む →</span>
+          </div>
+        </a>
+        <a href="/guides/independent-newcomer-6month-activity-budget" class="card" data-cta-location="guides_index_card" data-category="準備スケジュール・予算" data-search="地盤なしの無所属新人が半年間でやるべき日々の政治活動スケジュールと最低限の費用配分 地盤・看板・カバンなしの完全無所属新人が、告示6ヶ月前から当選ラインへ届くための月別アクション計画と、無料dxツールを活用して自己資金を抑える現実的な予算配分を解説します。 準備スケジュール・予算">
+          <div class="card__cover" style="background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);">
+            <span class="card__cover-emoji" aria-hidden="true">🎯</span>
+            <span class="badge" style="background: #FFEDD5; color: #C2410C;">準備スケジュール・予算</span>
+          </div>
+          <div class="card__body">
+            <div class="card__date">
+              <time datetime="2026-11-28">2026-11-28</time>
+              <span>約6分で読了</span>
+            </div>
+            <h2>地盤なしの無所属新人が半年間でやるべき日々の政治活動スケジュールと最低限の費用配分</h2>
+            <p>地盤・看板・カバンなしの完全無所属新人が、告示6ヶ月前から当選ラインへ届くための月別アクション計画と、無料DXツールを活用して自己資金を抑える現実的な予算配分を解説します。</p>
+            <span class="card__more">記事を読む →</span>
+          </div>
+        </a>
+        <a href="/guides/activity-report-data-visualization-guide" class="card" data-cta-location="guides_index_card" data-category="議会報告・実績可視化" data-search="政治活動レポート・議会報告チラシに使える活動実績のまとめ方｜数字と地図で有権者の信頼を得るコツ 「何をやっているか分からない政治家」から脱却。日々の駅頭回数・地域訪問件数・市民相談の実績を数字とグラフで分かりやすく議会報告チラシやsnsへ落とし込む構成テンプレートを解説します。 議会報告・実績可視化">
+          <div class="card__cover" style="background: linear-gradient(135deg, #FAF5FF 0%, #EDE9FE 100%);">
+            <span class="card__cover-emoji" aria-hidden="true">📱</span>
+            <span class="badge" style="background: #EDE9FE; color: #6D28D9;">議会報告・実績可視化</span>
+          </div>
+          <div class="card__body">
+            <div class="card__date">
+              <time datetime="2026-11-28">2026-11-28</time>
+              <span>約5分で読了</span>
+            </div>
+            <h2>政治活動レポート・議会報告チラシに使える活動実績のまとめ方｜数字と地図で有権者の信頼を得るコツ</h2>
+            <p>「何をやっているか分からない政治家」から脱却。日々の駅頭回数・地域訪問件数・市民相談の実績を数字とグラフで分かりやすく議会報告チラシやSNSへ落とし込む構成テンプレートを解説します。</p>
+            <span class="card__more">記事を読む →</span>
+          </div>
+        </a></div>
+    <div class="empty-state" id="emptyState">該当する記事が見つかりませんでした。別のカテゴリやキーワードでお試しください。</div>
+
+    <section class="sim-banner" aria-label="無料シミュレーター">
+      <div>
+        <span class="sim-banner__tag">登録不要・10秒で無料試算</span>
+        <h2>あなたの選挙区で「1日何件・費用いくら？」を即計算</h2>
+        <p>自治体規模と残日数を選ぶだけで、会社員・子育て両立ペースの1日ノルマや法定供託金・DXコスト削減額をシミュレーションできます。</p>
+      </div>
+      <a href="/simulator" data-cta-location="guides_blog_simulator_banner" class="btn-orange">無料シミュレーターを試す →</a>
+    </section>
+
+    
+        <section class="eco-section" aria-label="姉妹メディアPoliSideの新着コラム">
+          <div class="eco-section__head">
+            <div>
+              <span class="eco-label">PARTNER COLUMN · POLISIDE</span>
+              <h2>選挙準備・広報の総合ノウハウ（PoliSide新着）</h2>
+            </div>
+            <a href="https://poliside.net/insight/?utm_source=polistep&utm_medium=guide&utm_campaign=guides_index&utm_content=guides_index_poliside" data-cta-location="guides_index_poliside_all" target="_blank" rel="noopener noreferrer" class="eco-all-link">すべての記事を見る ↗</a>
+          </div>
+          <div class="eco-grid">
+            <a href="https://poliside.net/insight/posts/why-campaign-insiders-cannot-see-voters-perspective.html?utm_source=polistep&amp;utm_medium=ecosystem_feed&amp;utm_campaign=homepage&amp;utm_content=feed_why-campaign-insiders-cannot-see-voters-perspective" target="_blank" rel="noopener noreferrer" class="eco-card" data-cta-location="guides_blog_poliside_article">
+              <div class="eco-card__meta">
+                <span class="eco-pill">考え方</span>
+                <time datetime="2026-11-30">2026年11月30日</time>
+              </div>
+              <h3>陣営の身内だけでチラシやHPを作ってはいけない理由｜有権者目線を取り戻す「思考の壁打ち」の重要性</h3>
+              <p>地域回りの現場で得た「初見の住民の反応」を客観的にフィードバックし、政策を磨き直す思考プロセス。</p>
+              <span class="eco-card__more">PoliSideで読む ↗</span>
+            </a>
+            <a href="https://poliside.net/insight/posts/first-three-seconds-web-funnel-from-business-cards.html?utm_source=polistep&amp;utm_medium=ecosystem_feed&amp;utm_campaign=homepage&amp;utm_content=feed_first-three-seconds-web-funnel-from-business-cards" target="_blank" rel="noopener noreferrer" class="eco-card" data-cta-location="guides_blog_poliside_article">
+              <div class="eco-card__meta">
+                <span class="eco-pill">発信</span>
+                <time datetime="2026-11-29">2026年11月29日</time>
+              </div>
+              <h3>名刺交換・駅頭のあと有権者はどこを見る？QRコードから公式HPへつなぐ「初見3秒」のWeb導線設計</h3>
+              <p>日々の街頭活動や名刺配布で配った枚数を無駄にしない、QRコード着地ページの最適化ノウハウ。</p>
+              <span class="eco-card__more">PoliSideで読む ↗</span>
+            </a>
+            <a href="https://poliside.net/insight/posts/social-media-buzz-vs-actual-votes-in-local-elections.html?utm_source=polistep&amp;utm_medium=ecosystem_feed&amp;utm_campaign=homepage&amp;utm_content=feed_social-media-buzz-vs-actual-votes-in-local-elections" target="_blank" rel="noopener noreferrer" class="eco-card" data-cta-location="guides_blog_poliside_article">
+              <div class="eco-card__meta">
+                <span class="eco-pill">考え方</span>
+                <time datetime="2026-11-28">2026年11月28日</time>
+              </div>
+              <h3>「SNSでバズったのに落選？」ネットの数字と現場の票の決定的な違い｜地方議会選で本当に追うべき指標</h3>
+              <p>「バズ＝当選」ではない。PoliStepを使って選挙区内の確実な行動量を指標化し、着実に勝つための活動管理術。</p>
+              <span class="eco-card__more">PoliSideで読む ↗</span>
+            </a>
+            <a href="https://poliside.net/insight/posts/integrating-senkyo-dot-com-line-and-official-website.html?utm_source=polistep&amp;utm_medium=ecosystem_feed&amp;utm_campaign=homepage&amp;utm_content=feed_integrating-senkyo-dot-com-line-and-official-website" target="_blank" rel="noopener noreferrer" class="eco-card" data-cta-location="guides_blog_poliside_article">
+              <div class="eco-card__meta">
+                <span class="eco-pill">発信</span>
+                <time datetime="2026-11-27">2026年11月27日</time>
+              </div>
+              <h3>選挙ドットコム・公式LINE・自前HPの3大ツール連携術｜作っただけで放置しない運用ルーティン</h3>
+              <p>PoliStepの日報記録をフックにして、選挙ドットコム・公式LINE・HPの3媒体を短時間で同時更新する実践術。</p>
+              <span class="eco-card__more">PoliSideで読む ↗</span>
+            </a>
+            <a href="https://poliside.net/insight/posts/politician-profile-writing-guide-first-sentence.html?utm_source=polistep&amp;utm_medium=ecosystem_feed&amp;utm_campaign=homepage&amp;utm_content=feed_politician-profile-writing-guide-first-sentence" target="_blank" rel="noopener noreferrer" class="eco-card" data-cta-location="guides_blog_poliside_article">
+              <div class="eco-card__meta">
+                <span class="eco-pill">発信</span>
+                <time datetime="2026-11-26">2026年11月26日</time>
+              </div>
+              <h3>経歴を並べるだけでは読まれない！有権者に信頼される「政治家プロフィール」の書き方と先頭の1文</h3>
+              <p>日々の地域回りで名刺を渡した後に読まれる、「共感を生む候補者プロフィール」の書き方。</p>
+              <span class="eco-card__more">PoliSideで読む ↗</span>
+            </a>
+            <a href="https://poliside.net/insight/posts/consistent-policy-pillars-across-flyers-and-website.html?utm_source=polistep&amp;utm_medium=ecosystem_feed&amp;utm_campaign=homepage&amp;utm_content=feed_consistent-policy-pillars-across-flyers-and-website" target="_blank" rel="noopener noreferrer" class="eco-card" data-cta-location="guides_blog_poliside_article">
+              <div class="eco-card__meta">
+                <span class="eco-pill">発信</span>
+                <time datetime="2026-11-25">2026年11月25日</time>
+              </div>
+              <h3>チラシと公式HPで主張がバラバラになっていませんか？有権者の心に残る「政策3本柱」の絞り込み方</h3>
+              <p>日々の地域回りで拾った住民の声から、チラシとHPに共通する「政策3本柱」を磨き上げる実践ステップ。</p>
+              <span class="eco-card__more">PoliSideで読む ↗</span>
+            </a></div>
+        </section>
+
     <section class="cta">
       <h2>今すぐ無料で活動マップを作成</h2>
       <p>2027年統一地方選挙応援キャンペーン中。すべての機能を完全0円でお試しいただけます。</p>
@@ -161,7 +402,61 @@
       </div>
     </section>
   </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div>
+        <a href="/">PoliStep TOP</a>
+        <a href="/simulator">無料シミュレーター</a>
+        <a href="/guides/">政治活動DXブログ</a>
+        <a href="https://polidash.jp/?utm_source=polistep&utm_medium=guide&utm_campaign=guides_index&utm_content=guides_index_polidash" target="_blank" rel="noopener noreferrer">PoliDash</a>
+        <a href="https://poliside.net/insight/?utm_source=polistep&utm_medium=guide&utm_campaign=guides_index&utm_content=guides_index_poliside" target="_blank" rel="noopener noreferrer">PoliSide</a>
+        <a href="/terms">利用規約</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </div>
+      <div>&copy; 2026 PoliStep. All rights reserved.</div>
+    </div>
+  </footer>
+
   <script>
+    (function() {
+      var activeCat = 'all';
+      var pills = document.querySelectorAll('#catPills .cat-pill');
+      var grid = document.getElementById('blogGrid');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('#blogGrid .card'));
+      var featuredWrap = document.getElementById('featuredWrap');
+      var searchInput = document.getElementById('blogSearch');
+      var emptyState = document.getElementById('emptyState');
+
+      function applyFilter() {
+        var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        var isFiltering = activeCat !== 'all' || q.length > 0;
+        if (featuredWrap) featuredWrap.style.display = isFiltering ? 'none' : 'block';
+        if (grid) grid.classList.toggle('is-filtered', isFiltering);
+
+        var visibleCount = 0;
+        cards.forEach(function(card, idx) {
+          var cat = card.getAttribute('data-category') || '';
+          var text = card.getAttribute('data-search') || '';
+          var matchCat = activeCat === 'all' || cat === activeCat;
+          var matchQ = !q || text.indexOf(q) !== -1;
+          var show = matchCat && matchQ && (isFiltering || idx !== 0);
+          card.style.display = show ? 'flex' : 'none';
+          if (matchCat && matchQ) visibleCount++;
+        });
+        if (emptyState) emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+
+      pills.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          activeCat = btn.getAttribute('data-category') || 'all';
+          pills.forEach(function(p) { p.classList.toggle('active', p === btn); });
+          applyFilter();
+        });
+      });
+      if (searchInput) searchInput.addEventListener('input', applyFilter);
+    })();
+
     document.addEventListener('click', function(e) {
       var link = e.target.closest('a');
       if (!link || typeof gtag !== 'function') return;

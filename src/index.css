@@ -1785,3 +1785,287 @@ body, html {
   word-break: keep-all;
   overflow-wrap: break-word;
 }
+
+/* ==================== HERO SIMULATOR SECONDARY CTA ==================== */
+.hero-sim-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 1.75rem;
+  background: #FFFFFF;
+  color: #1D4ED8;
+  font-size: 1rem;
+  font-weight: 800;
+  border: 2px solid #93C5FD;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.1);
+  transition: all 0.2s ease;
+}
+.hero-sim-btn:hover {
+  background: #EFF6FF;
+  border-color: #2563EB;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.18);
+}
+
+/* ==================== SIMULATOR SPOTLIGHT SECTION ==================== */
+.simulator-spotlight-section {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0F172A 0%, #172554 55%, #1E3A8A 100%);
+  padding: 5rem 1.5rem;
+  color: #FFFFFF;
+}
+.simulator-spotlight-section::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.35) 0%, transparent 70%);
+  pointer-events: none;
+}
+.simulator-spotlight-section::after {
+  content: '';
+  position: absolute;
+  bottom: -140px;
+  left: -80px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.22) 0%, transparent 70%);
+  pointer-events: none;
+}
+.simulator-spotlight-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 3rem;
+  align-items: center;
+}
+.simulator-spotlight-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(249, 115, 22, 0.18);
+  color: #FDBA74;
+  border: 1px solid rgba(251, 146, 60, 0.45);
+  padding: 0.35rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-bottom: 1.1rem;
+  letter-spacing: 0.02em;
+}
+.simulator-spotlight-title {
+  font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+  font-weight: 900;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+  color: #FFFFFF;
+}
+.simulator-spotlight-title span {
+  color: #60A5FA;
+}
+.simulator-spotlight-desc {
+  font-size: 0.98rem;
+  line-height: 1.8;
+  color: #CBD5E1;
+  margin: 0 0 1.5rem;
+}
+.simulator-spotlight-points {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 2rem;
+}
+.simulator-spotlight-point {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #F1F5F9;
+}
+.simulator-spotlight-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+  color: #FFFFFF;
+  font-size: 1.05rem;
+  font-weight: 900;
+  padding: 1rem 2rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgba(249, 115, 22, 0.38);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.simulator-spotlight-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(249, 115, 22, 0.5);
+}
+.simulator-spotlight-note {
+  margin-top: 0.75rem;
+  font-size: 0.78rem;
+  color: #94A3B8;
+  font-weight: 600;
+}
+.simulator-preview-card {
+  display: block;
+  text-decoration: none;
+  color: #0F172A;
+  background: #FFFFFF;
+  border-radius: 24px;
+  padding: 1.75rem;
+  box-shadow: 0 24px 50px rgba(2, 6, 23, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.simulator-preview-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 60px rgba(2, 6, 23, 0.55);
+}
+.simulator-preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+.simulator-preview-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #EFF6FF;
+  color: #1D4ED8;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.25rem 0.7rem;
+  border-radius: 9999px;
+}
+.simulator-preview-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #64748B;
+}
+.simulator-preview-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+  color: #FFFFFF;
+  border-radius: 16px;
+  padding: 1.25rem 1.35rem;
+  margin-bottom: 1rem;
+}
+.simulator-preview-hero-label {
+  font-size: 0.75rem;
+  color: #93C5FD;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+.simulator-preview-hero-num {
+  font-size: 2.15rem;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.simulator-preview-hero-sub {
+  font-size: 0.76rem;
+  color: #CBD5E1;
+  margin-top: 0.35rem;
+}
+.simulator-preview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.simulator-preview-metric {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 0.8rem 0.9rem;
+}
+.simulator-preview-metric-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #64748B;
+  margin-bottom: 0.2rem;
+}
+.simulator-preview-metric-val {
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #0F172A;
+}
+.simulator-preview-metric.saving {
+  background: #ECFDF5;
+  border-color: #A7F3D0;
+}
+.simulator-preview-metric.saving .simulator-preview-metric-label {
+  color: #047857;
+}
+.simulator-preview-metric.saving .simulator-preview-metric-val {
+  color: #065F46;
+}
+.simulator-preview-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.7rem;
+  border-radius: 12px;
+  background: #EFF6FF;
+  color: #1D4ED8;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+/* ==================== SLIM BLOG CALLOUT BAR ==================== */
+.blog-callout-bar {
+  margin-top: 2.5rem;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 18px;
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .simulator-spotlight-inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .simulator-spotlight-section {
+    padding: 3.75rem 1.25rem;
+  }
+  .simulator-spotlight-cta {
+    width: 100%;
+  }
+}
+@media (max-width: 640px) {
+  .hero-sim-btn {
+    width: 100%;
+    padding: 0.875rem 1.25rem;
+    font-size: 0.95rem;
+  }
+  .simulator-preview-card {
+    padding: 1.25rem;
+  }
+  .simulator-preview-hero-num {
+    font-size: 1.85rem;
+  }
+}
