@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3" />
+  <title>地方選挙 活動ノルマ＆費用・供託金シミュレーター【無料・登録不要】 | PoliStep</title>
+  <meta name="description" content="市議選・区議選・町村議選・首長選の「1日の必要活動件数（駅立ち・地域訪問）」と「供託金・公費負担・自己資金の目安」を10秒で無料計算。2027年統一地方選挙に向けた逆算計画づくりにそのまま使えます。" />
+  <meta name="keywords" content="地方選挙 費用 シミュレーション, 市議選 供託金 計算, 選挙 活動量 ノルマ 逆算, 統一地方選挙 準備 計算, PoliStep" />
+  <link rel="canonical" href="https://polistep.jp/simulator" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6WMVBF786R"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6WMVBF786R');
+  </script>
+
+  <meta property="og:title" content="地方選挙 活動ノルマ＆費用・供託金シミュレーター【無料・登録不要】 | PoliStep" />
+  <meta property="og:description" content="自治体規模と残日数を選ぶだけで、1日の必要活動ノルマ・供託金・公費負担・自己資金削減目安を10秒で無料試算。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://polistep.jp/simulator" />
+  <meta property="og:image" content="https://polistep.jp/polistep_ogp_banner.jpg" />
+  <meta property="og:site_name" content="PoliStep" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="地方選挙 活動ノルマ＆費用・供託金シミュレーター（無料）" />
+  <meta name="twitter:description" content="1日の必要活動件数と供託金・公費負担目安を10秒で自動逆算。登録不要・完全無料。" />
+  <meta name="twitter:image" content="https://polistep.jp/polistep_ogp_banner.jpg" />
+
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "地方選挙 活動ノルマ＆費用・供託金シミュレーター",
+      "url": "https://polistep.jp/simulator",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+      "description": "地方選挙（町村議・市議・区議・政令市議・首長選）の残日数から1日あたりの必要活動ノルマと供託金・公費負担・自己資金の目安を無料計算できるWebツール。",
+      "publisher": { "@type": "Organization", "name": "PoliStep", "url": "https://polistep.jp/" }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "市議会議員選挙の供託金はいくら必要ですか？また返還されますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "一般の市議会議員選挙・特別区議会議員選挙の供託金は30万円、政令指定都市の市議選は50万円、町村議会議員選挙は15万円です。有効投票総数÷定数÷10（供託金没収点）以上の得票があれば選挙後に全額返還されます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "公費負担（選挙公営）を使うと自己負担はどこまで下がりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "供託金没収点以上の得票を満たせば、条例の上限額の範囲内で選挙ポスター印刷費・選挙カーのレンタル/燃料/運転手代・選挙運動用ビラ印刷費などが公費負担の対象となります。一方、告示前の政治活動費やポスター貼りの外注費は全額自己負担となるため、PoliStepやPoliDashなどの無料DXツール活用で大きなコスト削減が可能です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "会社員として働きながらでも1日の活動ノルマをこなせますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい。本シミュレーターの「会社員・子育て両立（平日朝＋週末集中）」モードでは、平日と土日で無理なく配分した件数を自動算出します。限られた時間だからこそPoliStepで未訪問エリアを可視化することで移動ロスを大幅に削減できます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "シミュレーションした目標をそのまま管理できるアプリはありますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい。PoliStep（2027年統一地方選挙応援キャンペーンにつき全機能0円）に目標日と目標活動件数を入力すれば、毎日の進捗バー・残日数からの自動再計算・スマホ地図記録・30秒SNS日報画像生成まで一元管理できます。"
+          }
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "TOP", "item": "https://polistep.jp/" },
+        { "@type": "ListItem", "position": 2, "name": "活動ノルマ＆費用シミュレーター", "item": "https://polistep.jp/simulator" }
+      ]
+    }
+  ]
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563EB;
+      --primary-dark: #1D4ED8;
+      --accent: #F97316;
+      --emerald: #059669;
+      --bg: #F8FAFC;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header__inner {
+      max-width: 1020px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .logo { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); font-weight: 900; font-size: 1.2rem; }
+    .logo img { width: 28px; height: 28px; border-radius: 50%; }
+    .nav { display: flex; align-items: center; gap: 14px; font-size: 0.88rem; font-weight: 700; }
+    .nav a { text-decoration: none; color: var(--muted); }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: var(--primary); color: #fff !important; text-decoration: none;
+      font-weight: 800; padding: 10px 20px; border-radius: 999px; font-size: 0.9rem;
+      border: none; cursor: pointer; transition: background 0.15s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-x {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: #0F172A; color: #fff !important; text-decoration: none;
+      font-weight: 800; padding: 10px 18px; border-radius: 999px; font-size: 0.86rem;
+    }
+    .main { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+    .breadcrumb { font-size: 0.8rem; color: var(--muted); margin-bottom: 14px; }
+    .breadcrumb a { color: var(--muted); text-decoration: none; }
+    .badge { display: inline-block; background: #DBEAFE; color: #1D4ED8; font-size: 0.76rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
+    h1 { font-size: clamp(1.5rem, 3.6vw, 2.15rem); font-weight: 900; line-height: 1.35; margin: 0 0 10px; }
+    .lead { color: var(--muted); margin: 0 0 28px; font-size: 0.96rem; }
+
+    .sim-grid { display: grid; grid-template-columns: 1fr 1.12fr; gap: 22px; align-items: start; }
+    @media (max-width: 820px) { .sim-grid { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: #fff; border: 1px solid var(--border); border-radius: 20px;
+      padding: 24px; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+    }
+    .panel h2 { margin: 0 0 18px; font-size: 1.1rem; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+    .field { margin-bottom: 20px; }
+    .field label { display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; font-weight: 800; margin-bottom: 8px; color: var(--text); }
+    .field .val-pill { background: #EFF6FF; color: var(--primary-dark); padding: 2px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; }
+    select, input[type="range"] { width: 100%; }
+    select {
+      padding: 11px 14px; border-radius: 12px; border: 1.5px solid var(--border);
+      font-size: 0.94rem; font-weight: 700; color: var(--text); background: #fff;
+    }
+    input[type="range"] { accent-color: var(--primary); cursor: pointer; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .preset-btn {
+      font-size: 0.76rem; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--muted); cursor: pointer;
+    }
+    .preset-btn:hover, .preset-btn.active { background: #EFF6FF; border-color: var(--primary); color: var(--primary-dark); }
+    .radio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .radio-card {
+      border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px;
+      cursor: pointer; background: #fff; text-align: left;
+    }
+    .radio-card.active { border-color: var(--primary); background: #EFF6FF; }
+    .radio-card strong { display: block; font-size: 0.86rem; color: var(--text); }
+    .radio-card span { font-size: 0.75rem; color: var(--muted); }
+
+    .result-hero {
+      background: linear-gradient(135deg, #1E3A8A, #2563EB);
+      color: #fff; border-radius: 18px; padding: 22px; margin-bottom: 16px;
+    }
+    .result-hero__label { font-size: 0.8rem; font-weight: 700; opacity: 0.9; }
+    .result-hero__num { font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 900; line-height: 1.2; margin: 4px 0 8px; }
+    .result-hero__sub { font-size: 0.86rem; opacity: 0.92; margin: 0; }
+
+    .metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .metric-box { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .metric-box__label { font-size: 0.75rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .metric-box__val { font-size: 1.2rem; font-weight: 900; color: var(--text); }
+    .metric-box__note { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+
+    .saving-box {
+      background: #ECFDF5; border: 1.5px solid #6EE7B7; border-radius: 14px;
+      padding: 14px 16px; margin-bottom: 18px;
+    }
+    .saving-box strong { color: #065F46; font-size: 0.9rem; display: block; margin-bottom: 4px; }
+    .saving-box p { margin: 0; font-size: 0.82rem; color: #047857; }
+
+    .result-actions { display: flex; flex-direction: column; gap: 10px; }
+    .result-actions .btn-primary { width: 100%; padding: 14px 20px; font-size: 0.96rem; }
+    .result-actions .btn-x { width: 100%; }
+
+    .content-section {
+      margin-top: 44px; background: #fff; border: 1px solid var(--border);
+      border-radius: 20px; padding: 28px 24px;
+    }
+    .content-section h2 { font-size: 1.32rem; font-weight: 900; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--primary); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; margin: 16px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 11px 13px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #F1F5F9; font-weight: 800; }
+    tr:last-child td { border-bottom: none; }
+
+    .faq-item { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; margin-bottom: 12px; }
+    .faq-item h3 { margin: 0 0 6px; font-size: 0.98rem; font-weight: 800; }
+    .faq-item p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+    .guide-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 16px; }
+    .guide-link { display: block; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 0.88rem; }
+    .guide-link:hover { border-color: var(--primary); }
+    .guide-link span { display: block; font-size: 0.74rem; color: var(--primary); margin-top: 6px; }
+
+    .footer { background: #0F172A; color: #94A3B8; padding: 32px 20px; font-size: 0.84rem; margin-top: 60px; }
+    .footer__inner { max-width: 980px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+    .footer a { color: #CBD5E1; text-decoration: none; margin-right: 14px; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <a href="/" class="logo"><img src="/polistep_logo_new.jpg" alt="PoliStep" />PoliStep</a>
+      <nav class="nav">
+        <a href="/guides/">実践ガイド</a>
+        <a href="/auth?mode=register&utm_source=polistep&utm_medium=simulator&utm_campaign=election_simulator&utm_content=header_signup" data-cta-location="simulator_header_signup" class="btn-primary">無料で始める</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <nav class="breadcrumb"><a href="/">TOP</a> / 地方選挙 活動ノルマ＆費用シミュレーター</nav>
+    <span class="badge">登録不要・完全無料ツール</span>
+    <h1>地方選挙 活動ノルマ＆費用・供託金シミュレーター</h1>
+    <p class="lead">選挙の種類・告示日までの残り日数・稼働スタイルを選ぶだけで、「今日から1日何件動けば間に合うか」と「供託金・公費負担・自己資金の目安」を10秒で逆算できます。</p>
+
+    <div class="sim-grid">
+      <!-- 入力パネル -->
+      <section class="panel" aria-label="シミュレーション条件入力">
+        <h2>1. 条件を入力してください</h2>
+
+        <div class="field">
+          <label for="electionType">選挙の種類・自治体規模</label>
+          <select id="electionType">
+            <option value="town">町村議会議員選挙（供託金 15万円）</option>
+            <option value="city_small" selected>中小市議会議員選挙・人口5〜15万人（供託金 30万円）</option>
+            <option value="city_core">中核市・特別区議会議員選挙（供託金 30万円）</option>
+            <option value="city_major">政令指定都市 市議会議員選挙（供託金 50万円）</option>
+            <option value="mayor">市区町村長選挙・首長選（供託金 100万円 ※町村長50万円）</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="daysLeft">
+            <span>告示日（目標日）までの残り日数</span>
+            <span class="val-pill" id="daysLeftVal">180日（約6ヶ月）</span>
+          </label>
+          <input type="range" id="daysLeft" min="30" max="365" step="5" value="180" />
+          <div class="preset-row">
+            <button type="button" class="preset-btn" data-days="90">3ヶ月前（90日）</button>
+            <button type="button" class="preset-btn active" data-days="180">6ヶ月前（180日）</button>
+            <button type="button" class="preset-btn" id="btnUnified2027">2027年統一地方選まで自動計算</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="goalActions">
+            <span>目標の地域活動総数（対話・配布・挨拶）</span>
+            <span class="val-pill" id="goalActionsVal">3,000件</span>
+          </label>
+          <input type="range" id="goalActions" min="500" max="12000" step="100" value="3000" />
+        </div>
+
+        <div class="field">
+          <label>稼働スタイル</label>
+          <div class="radio-grid">
+            <button type="button" class="radio-card active" data-style="parttime">
+              <strong>会社員・子育て両立</strong>
+              <span>平日朝＋土日祝メイン</span>
+            </button>
+            <button type="button" class="radio-card" data-style="fulltime">
+              <strong>フルタイム活動</strong>
+              <span>毎日コンスタントに稼働</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:0;">
+          <label for="teamSize">
+            <span>稼働メンバー数（候補者＋ボランティア）</span>
+            <span class="val-pill" id="teamSizeVal">1名（ひとりで挑戦）</span>
+          </label>
+          <input type="range" id="teamSize" min="1" max="10" step="1" value="1" />
+        </div>
+      </section>
+
+      <!-- 結果パネル -->
+      <section class="panel" aria-label="シミュレーション結果">
+        <h2>2. 逆算シミュレーション結果</h2>
+
+        <div class="result-hero">
+          <div class="result-hero__label">1人あたりの推奨活動ノルマ（1日平均）</div>
+          <div class="result-hero__num" id="dailyQuota">17件 / 日</div>
+          <p class="result-hero__sub" id="paceBreakdown">会社員・両立ペース目安：平日 10件/日 ＋ 土日祝 35件/日（週3回の朝駅立ち推奨）</p>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="metric-box__label">法定供託金（返還条件あり）</div>
+            <div class="metric-box__val" id="depositVal">30万円</div>
+            <div class="metric-box__note" id="depositNote">没収点超えで全額返還</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-box__label">自己資金の現実的目安</div>
+            <div class="metric-box__val" id="budgetVal">60〜120万円</div>
+            <div class="metric-box__note">公費負担活用・無料DX前提</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-box__label">公営ポスター掲示板の目安</div>
+            <div class="metric-box__val" id="boardsVal">約100箇所</div>
+            <div class="metric-box__note" id="boardsTeam">推奨貼付スタッフ：4〜5名</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-box__label">月間マイルストーン目標</div>
+            <div class="metric-box__val" id="monthlyVal">500件 / 月</div>
+            <div class="metric-box__note">チーム全体での月間累計目安</div>
+          </div>
+        </div>
+
+        <div class="saving-box">
+          <strong id="savingTitle">💡 無料DX（PoliStep＋PoliDash）活用で約25〜40万円のコスト削減目安</strong>
+          <p id="savingDesc">紙の住宅地図・名簿管理ツール・告示日ポスター貼り外注（15〜30万円）を0円ツールで代替し、浮いた自己資金を討議資料チラシや公式HPへ集中投下できます。</p>
+        </div>
+
+        <div class="result-actions">
+          <a id="ctaSignupLink" href="/auth?mode=register&utm_source=polistep&utm_medium=simulator&utm_campaign=election_simulator&utm_content=result_primary_cta" data-cta-location="simulator_result_signup" class="btn-primary">
+            この目標ノルマをPoliStepで無料管理する →
+          </a>
+          <a id="btnShareX" href="#" target="_blank" rel="noopener noreferrer" class="btn-x">
+            𝕏 シミュレーション結果をポストする
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- SEO/AEO 解説＆早見表 -->
+    <section class="content-section">
+      <h2>自治体規模別の供託金・活動目標・公費負担 早見表</h2>
+      <p style="font-size:0.92rem; color:var(--muted);">地方選挙に無所属新人で挑む場合、「法定供託金」「告示後の公費負担（税金補助）」「告示前の自己負担」の3つを分けて計画するのが鉄則です。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>選挙区分</th>
+              <th>法定供託金</th>
+              <th>6ヶ月間の推奨活動総数</th>
+              <th>公営掲示板の目安</th>
+              <th>公費負担（没収点超え時）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>町村議会議員選挙</strong></td>
+              <td>15万円</td>
+              <td>1,000〜1,500件</td>
+              <td>30〜60箇所</td>
+              <td>条例によりポスター・ビラ・選挙カー等</td>
+            </tr>
+            <tr>
+              <td><strong>一般市議・特別区議選</strong></td>
+              <td>30万円</td>
+              <td>2,500〜4,500件</td>
+              <td>80〜200箇所</td>
+              <td>ポスター印刷・ビラ・選挙カー上限補助あり</td>
+            </tr>
+            <tr>
+              <td><strong>政令指定都市 市議選</strong></td>
+              <td>50万円</td>
+              <td>5,000〜7,000件</td>
+              <td>200〜350箇所</td>
+              <td>ポスター印刷・ビラ・選挙カー上限補助あり</td>
+            </tr>
+            <tr>
+              <td><strong>市区町村長選挙（首長）</strong></td>
+              <td>市100万円 / 町村50万円</td>
+              <td>6,000〜10,000件</td>
+              <td>100〜300箇所</td>
+              <td>ポスター印刷・ビラ・選挙カー上限補助あり</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.8rem; color:var(--muted); margin-top:8px;">※公費負担の上限単価や対象項目は自治体の条例によって異なります。正確な条件は必ず立候補予定自治体の選挙管理委員会へご確認ください。</p>
+    </section>
+
+    <section class="content-section">
+      <h2>よくある質問（FAQ）</h2>
+      <div class="faq-item">
+        <h3>Q. 市議会議員選挙の供託金はいくら必要ですか？返還されますか？</h3>
+        <p>一般の市議会議員選挙・特別区議会議員選挙は30万円、政令指定都市の市議選は50万円、町村議選は15万円です。有効投票総数÷定数÷10以上の得票があれば選挙後に全額返還されます。</p>
+      </div>
+      <div class="faq-item">
+        <h3>Q. 会社員として働きながらでも1日のノルマをこなせますか？</h3>
+        <p>はい。平日は出勤前の駅立ちや帰宅後のSNS発信に絞り、土日祝に地域回りを集中させる「メリハリ配分」なら現役世代でも十分に達成可能です。PoliStepを使えば未訪問エリアが一目で分かり移動ロスを削れます。</p>
+      </div>
+      <div class="faq-item">
+        <h3>Q. 告示日当日のポスター貼り管理も無料でできますか？</h3>
+        <p>はい。姉妹アプリの <a href="https://polidash.jp/?utm_source=polistep&utm_medium=simulator&utm_campaign=election_simulator&utm_content=faq_polidash" data-cta-location="simulator_faq_polidash" target="_blank" rel="noopener noreferrer">PoliDash（ポリダッシュ）</a> を使えば、選管の掲示板住所リストを一括地図化し、AIルート生成から当日のリアルタイム進捗管理まで完全0円で運用できます。</p>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>あわせて読みたい PoliStep 実践ガイド</h2>
+      <div class="guide-links">
+        <a href="/guides/daily-activity-goal-reverse-calculation" class="guide-link">選挙日から逆算する1日の訪問・駅頭ノルマ設計法<span>ガイドを読む →</span></a>
+        <a href="/guides/independent-newcomer-6month-activity-budget" class="guide-link">地盤なしの無所属新人が半年間でやるべきスケジュールと費用配分<span>ガイドを読む →</span></a>
+        <a href="/guides/pre-election-activity-legal-checklist" class="guide-link">政治活動の事前運動違反ライン完全チェックリスト<span>ガイドを読む →</span></a>
+        <a href="/guides/station-speech-log-and-effect-tracking" class="guide-link">朝の駅立ち（辻立ち）の活動記録と効果測定ガイド<span>ガイドを読む →</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div>
+        <a href="/">PoliStep TOP</a>
+        <a href="/guides/">実践ガイド一覧</a>
+        <a href="https://polidash.jp/?utm_source=polistep&utm_medium=simulator&utm_campaign=election_simulator&utm_content=footer_polidash" target="_blank" rel="noopener noreferrer">PoliDash（ポスター管理）</a>
+        <a href="https://poliside.net/?utm_source=polistep&utm_medium=simulator&utm_campaign=election_simulator&utm_content=footer_poliside" target="_blank" rel="noopener noreferrer">PoliSide（伴走・HP制作）</a>
+        <a href="/terms">利用規約</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </div>
+      <div>&copy; 2026 PoliStep. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      const PRESETS = {
+        town: { label: "町村議選", deposit: "15万円", depositNote: "没収点超えで全額返還", budget: "30〜70万円", defaultGoal: 1200, boards: "約40箇所", boardsTeam: "推奨貼付スタッフ：2〜3名", saving: "約15〜25万円" },
+        city_small: { label: "中小市議選", deposit: "30万円", depositNote: "没収点超えで全額返還", budget: "60〜120万円", defaultGoal: 3000, boards: "約100箇所", boardsTeam: "推奨貼付スタッフ：4〜5名", saving: "約25〜40万円" },
+        city_core: { label: "中核市・特別区議選", deposit: "30万円", depositNote: "没収点超えで全額返還", budget: "90〜180万円", defaultGoal: 4500, boards: "約180箇所", boardsTeam: "推奨貼付スタッフ：7〜9名", saving: "約30〜50万円" },
+        city_major: { label: "政令市議選", deposit: "50万円", depositNote: "没収点超えで全額返還", budget: "120〜250万円", defaultGoal: 6000, boards: "約250箇所", boardsTeam: "推奨貼付スタッフ：10〜12名", saving: "約35〜60万円" },
+        mayor: { label: "市区町村長選", deposit: "100万円", depositNote: "※町村長選は50万円", budget: "150〜350万円", defaultGoal: 8000, boards: "約200箇所", boardsTeam: "推奨貼付スタッフ：8〜10名", saving: "約35〜60万円" }
+      };
+
+      const elType = document.getElementById("electionType");
+      const elDays = document.getElementById("daysLeft");
+      const elGoal = document.getElementById("goalActions");
+      const elTeam = document.getElementById("teamSize");
+      let style = "parttime";
+
+      function update(track) {
+        const p = PRESETS[elType.value];
+        const days = parseInt(elDays.value, 10);
+        const goal = parseInt(elGoal.value, 10);
+        const team = parseInt(elTeam.value, 10);
+
+        const months = (days / 30).toFixed(1);
+        document.getElementById("daysLeftVal").textContent = days + "日（約" + months + "ヶ月）";
+        document.getElementById("goalActionsVal").textContent = goal.toLocaleString() + "件";
+        document.getElementById("teamSizeVal").textContent = team === 1 ? "1名（ひとりで挑戦）" : team + "名体制";
+
+        const perPersonTotal = goal / team;
+        const dailyAvg = Math.max(1, Math.ceil(perPersonTotal / days));
+        const monthlyTotal = Math.round((goal / days) * 30);
+
+        document.getElementById("dailyQuota").textContent = dailyAvg + "件 / 日";
+        if (style === "parttime") {
+          const wd = Math.max(1, Math.round(dailyAvg * 0.55));
+          const we = Math.max(wd + 2, Math.ceil((dailyAvg * 7 - wd * 5) / 2));
+          document.getElementById("paceBreakdown").textContent =
+            "会社員・両立ペース（1人あたり）：平日 " + wd + "件/日 ＋ 土日祝 " + we + "件/日（週3回の朝駅立ち推奨）";
+        } else {
+          document.getElementById("paceBreakdown").textContent =
+            "フルタイム活動（1人あたり）：毎日 " + dailyAvg + "件 ＋ 朝駅立ち週4〜5回で目標" + goal.toLocaleString() + "件に到達";
+        }
+
+        document.getElementById("depositVal").textContent = p.deposit;
+        document.getElementById("depositNote").textContent = p.depositNote;
+        document.getElementById("budgetVal").textContent = p.budget;
+        document.getElementById("boardsVal").textContent = p.boards;
+        document.getElementById("boardsTeam").textContent = p.boardsTeam;
+        document.getElementById("monthlyVal").textContent = monthlyTotal.toLocaleString() + "件 / 月";
+        document.getElementById("savingTitle").textContent = "💡 無料DX（PoliStep＋PoliDash）活用で" + p.saving + "のコスト削減目安";
+
+        const shareText = encodeURIComponent(
+          "【" + p.label + "シミュレーション】\n残り" + days + "日で目標" + goal.toLocaleString() + "件を達成するには" +
+          (team > 1 ? team + "名体制で1人" : "") + "1日" + dailyAvg + "件！\n供託金目安：" + p.deposit + "\n\n無料シミュレーター（登録不要）👇"
+        );
+        const shareUrl = encodeURIComponent("https://polistep.jp/simulator?utm_source=x&utm_medium=share&utm_campaign=simulator_share");
+        document.getElementById("btnShareX").href = "https://x.com/intent/tweet?text=" + shareText + "&url=" + shareUrl;
+
+        if (track && typeof gtag === "function") {
+          gtag("event", "simulator_calculate", {
+            event_category: "engagement",
+            election_type: elType.value,
+            days_left: days,
+            goal_actions: goal,
+            team_size: team,
+            work_style: style
+          });
+        }
+      }
+
+      elType.addEventListener("change", function() {
+        elGoal.value = PRESETS[elType.value].defaultGoal;
+        update(true);
+      });
+      elDays.addEventListener("input", function() { update(false); });
+      elDays.addEventListener("change", function() { update(true); });
+      elGoal.addEventListener("input", function() { update(false); });
+      elGoal.addEventListener("change", function() { update(true); });
+      elTeam.addEventListener("input", function() { update(false); });
+      elTeam.addEventListener("change", function() { update(true); });
+
+      document.querySelectorAll(".preset-btn[data-days]").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          document.querySelectorAll(".preset-btn").forEach(function(b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          elDays.value = btn.dataset.days;
+          update(true);
+        });
+      });
+
+      document.getElementById("btnUnified2027").addEventListener("click", function(e) {
+        document.querySelectorAll(".preset-btn").forEach(function(b) { b.classList.remove("active"); });
+        e.currentTarget.classList.add("active");
+        const target = new Date("2027-04-18T00:00:00+09:00");
+        const diff = Math.round((target.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
+        const clamped = Math.max(30, Math.min(365, diff));
+        elDays.value = clamped;
+        update(true);
+      });
+
+      document.querySelectorAll(".radio-card").forEach(function(card) {
+        card.addEventListener("click", function() {
+          document.querySelectorAll(".radio-card").forEach(function(c) { c.classList.remove("active"); });
+          card.classList.add("active");
+          style = card.dataset.style;
+          update(true);
+        });
+      });
+
+      document.addEventListener("click", function(e) {
+        var link = e.target.closest("a");
+        if (!link || typeof gtag !== "function") return;
+        var href = link.getAttribute("href") || "";
+        var loc = link.dataset.ctaLocation || "simulator_body";
+        if (href.indexOf("/auth") !== -1) {
+          gtag("event", "cta_signup_click", { event_category: "CTA", cta_location: loc, page_path: location.pathname });
+        } else if (href.indexOf("polidash.jp") !== -1 || href.indexOf("poliside.net") !== -1) {
+          gtag("event", "ecosystem_outbound_click", {
+            event_category: "ecosystem",
+            target_product: href.indexOf("polidash.jp") !== -1 ? "polidash" : "poliside",
+            cta_location: loc,
+            page_path: location.pathname,
+            link_url: href
+          });
+        }
+      });
+
+      update(false);
+    })();
+  </script>
+</body>
+</html>

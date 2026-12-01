@@ -1,0 +1,42 @@
+name: Auto-Publish PoliStep SEO/AEO Guide (3x/week)
+
+on:
+  schedule:
+    # 毎週 月・水・金 08:30 JST (日・火・木 23:30 UTC) にPoliStep公式ガイドを1記事自動追加
+    - cron: '30 23 * * 0,2,4'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-polistep-guide:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Generate and build next PoliStep guide
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 scripts/cloud_daily_guide.py
+
+      - name: Commit and push updated guides & sitemap
+        run: |
+          git config user.name "PoliStep Auto Guide Publisher"
+          git config user.email "actions@github.com"
+          git add public/guides/ public/sitemap.xml public/llms.txt src/data/polistepGuides.json src/data/generated_guides.json scripts/topic_queue_polistep.json index.html
+          if ! git diff --staged --quiet; then
+            git commit -m "feat(seo-aeo): auto-publish new PoliStep /guides article via GitHub Actions"
+            git pull --rebase origin main
+            git push origin main
+          else
+            echo "No new PoliStep guide changes to commit."
+          fi

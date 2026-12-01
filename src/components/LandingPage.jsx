@@ -109,6 +109,9 @@ export default function LandingPage() {
           PoliStep
         </Link>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <a href="/simulator" data-cta-location="header_simulator" className="desktop-only" style={{ padding: '0.5rem 0.75rem', fontSize: '0.85rem', fontWeight: 700, color: '#1D4ED8', textDecoration: 'none', whiteSpace: 'nowrap' }}>
+            無料シミュレーター
+          </a>
           <a href="/guides/" data-cta-location="header_guides" className="desktop-only" style={{ padding: '0.5rem 0.75rem', fontSize: '0.85rem', fontWeight: 700, color: '#334155', textDecoration: 'none', whiteSpace: 'nowrap' }}>
             実践ガイド
           </a>
@@ -531,8 +534,26 @@ export default function LandingPage() {
             </div>
           </div>
 
+          {/* 無料ツール：地方選挙 活動ノルマ＆費用シミュレーター */}
+          <div style={{ marginTop: '2.5rem', background: 'linear-gradient(135deg, #EFF6FF 0%, #F0F9FF 100%)', border: '1.5px solid #93C5FD', borderRadius: 'var(--radius-xl)', padding: '1.75rem 2rem', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '1.25rem' }}>
+            <div style={{ flex: '1 1 320px' }}>
+              <span style={{ display: 'inline-block', background: '#2563EB', color: '#FFFFFF', padding: '0.2rem 0.7rem', borderRadius: '9999px', fontSize: '0.72rem', fontWeight: 800, marginBottom: '0.5rem' }}>
+                登録不要・10秒で無料試算
+              </span>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 900, color: '#0F172A', margin: '0 0 0.4rem 0' }}>
+                地方選挙 活動ノルマ＆費用・供託金シミュレーター
+              </h3>
+              <p style={{ fontSize: '0.88rem', color: '#475569', margin: 0, lineHeight: 1.6 }}>
+                選挙規模と残日数を選ぶだけで「今日から1日何件動けば間に合うか」「供託金・自己資金の目安」「無料DXでの節約額」を即計算できます。
+              </p>
+            </div>
+            <a href="/simulator" data-cta-location="home_simulator_banner" className="btn-primary tap-scale" style={{ padding: '0.85rem 1.5rem', fontSize: '0.92rem', borderRadius: '9999px', textDecoration: 'none', whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+              無料でシミュレーションする <ArrowRight size={16} />
+            </a>
+          </div>
+
           {/* PoliStep独自コンテンツ：政治活動DX実践ガイド */}
-          <div style={{ marginTop: '2.5rem', background: '#FFFFFF', border: '1.5px solid #BFDBFE', borderRadius: 'var(--radius-xl)', padding: '2rem' }}>
+          <div style={{ marginTop: '2rem', background: '#FFFFFF', border: '1.5px solid #BFDBFE', borderRadius: 'var(--radius-xl)', padding: '2rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1.25rem', paddingBottom: '1rem', borderBottom: '1px solid var(--border-light)' }}>
               <div>
                 <span style={{ display: 'inline-block', background: '#DBEAFE', color: '#1D4ED8', padding: '0.2rem 0.65rem', borderRadius: '9999px', fontSize: '0.7rem', fontWeight: 800, marginBottom: '0.4rem' }}>
@@ -543,12 +564,12 @@ export default function LandingPage() {
                 </h3>
               </div>
               <a href="/guides/" data-cta-location="home_guides_all" style={{ color: '#2563EB', fontSize: '0.85rem', fontWeight: 800, textDecoration: 'none' }}>
-                ガイド一覧を見る →
+                ガイド一覧を見る（全{polistepGuides.length}本） →
               </a>
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '0.85rem' }}>
-              {polistepGuides.map((guide) => (
+              {polistepGuides.slice(0, 9).map((guide) => (
                 <a
                   key={guide.slug}
                   href={guide.url}
@@ -680,6 +701,7 @@ export default function LandingPage() {
             </div>
             
             <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', fontSize: '0.875rem' }}>
+              <a href="/simulator" data-cta-location="footer_simulator" style={{ color: '#94A3B8', textDecoration: 'none' }}>活動ノルマ＆費用シミュレーター</a>
               <a href="/guides/" data-cta-location="footer_guides" style={{ color: '#94A3B8', textDecoration: 'none' }}>政治活動DX実践ガイド</a>
               <a href={buildPoliStepUtmUrl('https://poliside.net/', 'footer_poliside', 'footer')} data-cta-location="footer_poliside" target="_blank" rel="noopener noreferrer" style={{ color: '#94A3B8', textDecoration: 'none' }}>PoliSide（伴走支援・HP制作）</a>
               <a href={buildPoliStepUtmUrl('https://polidash.jp/', 'footer_polidash', 'footer')} data-cta-location="footer_polidash" target="_blank" rel="noopener noreferrer" style={{ color: '#94A3B8', textDecoration: 'none' }}>PoliDash（ポスター管理）</a>

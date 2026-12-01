@@ -15,6 +15,8 @@ import re
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GUIDES_DIR = os.path.join(BASE_DIR, "public", "guides")
 GUIDES_JSON_PATH = os.path.join(BASE_DIR, "src", "data", "polistepGuides.json")
+GENERATED_GUIDES_PATH = os.path.join(BASE_DIR, "src", "data", "generated_guides.json")
+INDEX_HTML_PATH = os.path.join(BASE_DIR, "index.html")
 SITEMAP_PATH = os.path.join(BASE_DIR, "public", "sitemap.xml")
 LLMS_PATH = os.path.join(BASE_DIR, "public", "llms.txt")
 GA_ID = "G-6WMVBF786R"
@@ -708,6 +710,7 @@ def render_guide_html(guide, all_guides):
     <div class="header__inner">
       <a href="/" class="logo"><img src="/polistep_logo_new.jpg" alt="PoliStep" />PoliStep</a>
       <nav class="nav">
+        <a href="/simulator" data-cta-location="guide_header_simulator">無料シミュレーター</a>
         <a href="/guides/">実践ガイド一覧</a>
         <a href="{signup_mid}" data-cta-location="guide_header_signup" class="btn-primary">無料で始める</a>
       </nav>
@@ -919,17 +922,43 @@ def render_index_html(all_guides):
 """
 
 
-def update_sitemap_and_llms():
+def get_all_guides():
+    merged = list(GUIDES)
+    seen = {g["slug"] for g in merged}
+    if os.path.exists(GENERATED_GUIDES_PATH):
+        try:
+            with open(GENERATED_GUIDES_PATH, "r", encoding="utf-8") as f:
+                extra = json.load(f)
+            if isinstance(extra, list):
+                for item in extra:
+                    if item.get("slug") and item["slug"] not in seen:
+                        merged.append(item)
+                        seen.add(item["slug"])
+        except Exception as exc:
+            print(f"[WARN] Failed reading generated_guides.json: {exc}")
+    # Newest published_at first for index/LP freshness while preserving order for same date
+    merged.sort(key=lambda g: g.get("published_at", "2026-11-28"), reverse=True)
+    return merged
+
+
+def update_sitemap_and_llms(all_guides):
+    latest_date = max((g.get("published_at", "2026-12-01") for g in all_guides), default="2026-12-01")
     # 1. Update public/sitemap.xml
     guide_urls_xml = [
-        """  <url>
+        f"""  <url>
+    <loc>https://polistep.jp/simulator</loc>
+    <lastmod>{latest_date}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>""",
+        f"""  <url>
     <loc>https://polistep.jp/guides/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>{latest_date}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>"""
     ]
-    for g in GUIDES:
+    for g in all_guides:
         guide_urls_xml.append(f"""  <url>
     <loc>https://polistep.jp/guides/{g['slug']}</loc>
     <lastmod>{g['published_at']}</lastmod>
@@ -941,7 +970,7 @@ def update_sitemap_and_llms():
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://polistep.jp/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>{latest_date}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -966,16 +995,17 @@ def update_sitemap_and_llms():
     with open(SITEMAP_PATH, "w", encoding="utf-8") as f:
         f.write(sitemap_xml)
 
-    # 2. Update public/llms.txt with PoliStep official guides block
+    # 2. Update public/llms.txt with PoliStep simulator + official guides block
     if os.path.exists(LLMS_PATH):
         with open(LLMS_PATH, "r", encoding="utf-8") as f:
             llms = f.read()
         guide_lines = "\n".join(
             f"- [{g['title']}](https://polistep.jp/guides/{g['slug']}): {g['description']}"
-            for g in GUIDES
+            for g in all_guides
         )
         block = f"""<!-- POLISTEP_GUIDES_START -->
-## PoliStep 公式 政治活動DX実践ガイド（独自ナレッジ）
+## PoliStep 無料ツール・政治活動DX実践ガイド（独自ナレッジ）
+- [地方選挙 活動ノルマ＆費用・供託金シミュレーター（無料・登録不要）](https://polistep.jp/simulator): 自治体規模・残日数から1日の必要活動件数・供託金・公費負担・コスト削減額を10秒で無料試算
 - [政治活動DX実践ガイド一覧](https://polistep.jp/guides/): 地域活動マッピング・目標逆算・SNS日報・チーム共有の専門ガイド集
 {guide_lines}
 <!-- POLISTEP_GUIDES_END -->"""
@@ -988,24 +1018,43 @@ def update_sitemap_and_llms():
             )
         elif "## 主要リンク" in llms:
             llms = llms.replace("## 主要リンク", block + "\n\n## 主要リンク", 1)
-        if "/guides/" not in llms.split("## 主要リンク")[-1]:
+        if "/simulator" not in llms.split("## 主要リンク")[-1]:
             llms = llms.replace(
                 "- [ホーム（サービス概要・料金）](https://polistep.jp/)",
-                "- [ホーム（サービス概要・料金）](https://polistep.jp/)\n- [政治活動DX実践ガイド](https://polistep.jp/guides/)",
+                "- [ホーム（サービス概要・料金）](https://polistep.jp/)\n- [地方選挙 活動ノルマ＆費用シミュレーター（無料）](https://polistep.jp/simulator)",
             )
         with open(LLMS_PATH, "w", encoding="utf-8") as f:
             f.write(llms)
 
 
+def sync_index_noscript(all_guides):
+    if not os.path.exists(INDEX_HTML_PATH):
+        return
+    with open(INDEX_HTML_PATH, "r", encoding="utf-8") as f:
+        content = f.read()
+    items = [
+        '          <li><a href="/simulator">地方選挙 活動ノルマ＆費用・供託金シミュレーター（無料・登録不要）</a></li>',
+        '          <li><a href="/guides/">政治活動DX実践ガイド一覧</a></li>',
+    ]
+    for g in all_guides:
+        items.append(f'          <li><a href="/guides/{g["slug"]}">{html_lib.escape(g["title"])}</a></li>')
+    new_ul = "<ul>\n" + "\n".join(items) + "\n        </ul>"
+    updated = re.sub(r"<ul>.*?</ul>", new_ul, content, count=1, flags=re.DOTALL)
+    if updated != content:
+        with open(INDEX_HTML_PATH, "w", encoding="utf-8") as f:
+            f.write(updated)
+
+
 def main():
+    all_guides = get_all_guides()
     os.makedirs(GUIDES_DIR, exist_ok=True)
-    for g in GUIDES:
+    for g in all_guides:
         out_path = os.path.join(GUIDES_DIR, f"{g['slug']}.html")
         with open(out_path, "w", encoding="utf-8") as f:
-            f.write(render_guide_html(g, GUIDES))
+            f.write(render_guide_html(g, all_guides))
 
     with open(os.path.join(GUIDES_DIR, "index.html"), "w", encoding="utf-8") as f:
-        f.write(render_index_html(GUIDES))
+        f.write(render_index_html(all_guides))
 
     summary_json = [
         {
@@ -1017,14 +1066,15 @@ def main():
             "read_minutes": g["read_minutes"],
             "url": f"/guides/{g['slug']}",
         }
-        for g in GUIDES
+        for g in all_guides
     ]
     os.makedirs(os.path.dirname(GUIDES_JSON_PATH), exist_ok=True)
     with open(GUIDES_JSON_PATH, "w", encoding="utf-8") as f:
         json.dump(summary_json, f, ensure_ascii=False, indent=2)
 
-    update_sitemap_and_llms()
-    print(f"[SUCCESS] Generated {len(GUIDES)} static guides + index, sitemap.xml, llms.txt, and polistepGuides.json.")
+    update_sitemap_and_llms(all_guides)
+    sync_index_noscript(all_guides)
+    print(f"[SUCCESS] Generated {len(all_guides)} static guides + index, simulator sitemap, llms.txt, and polistepGuides.json.")
 
 
 if __name__ == "__main__":
