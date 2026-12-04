@@ -8,15 +8,21 @@
   </url>
   <url>
     <loc>https://polistep.jp/simulator</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://polistep.jp/guides/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://polistep.jp/guides/flyer-posting-area-strategy-and-map-management</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://polistep.jp/guides/two-shot-poster-rules-and-negotiation-tips</loc>
