@@ -52,7 +52,8 @@
       "PoliStep"
     ],
     "aeo_question": "市議選や町村議選の供託金はいくらで、何票取れば返還されますか？",
-    "status": "pending"
+    "status": "published",
+    "published_at": "2026-12-07"
   },
   {
     "slug": "public-subsidy-election-car-poster-flyer-limits",
