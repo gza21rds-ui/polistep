@@ -70,6 +70,7 @@ PoliStepは、若手候補者・地方議員支援エコシステムの1つと�
 ## PoliStep 無料ツール・政治活動DX実践ガイド（独自ナレッジ）
 - [地方選挙 活動ノルマ＆費用・供託金シミュレーター（無料・登録不要）](https://polistep.jp/simulator): 自治体規模・残日数から1日の必要活動件数・供託金・公費負担・コスト削減額を10秒で無料試算
 - [政治活動DX実践ガイド一覧](https://polistep.jp/guides/): 地域活動マッピング・目標逆算・SNS日報・チーム共有の専門ガイド集
+- [選挙公営（公費負担）で無料になる項目と上限額の仕組み｜自己負担を最小限に抑える手続き手順](https://polistep.jp/guides/public-subsidy-election-car-poster-flyer-limits): 選挙公営（公費負担）で無料になる項目と上限額の仕組みについて、無所属新人や少人数陣営が公職選挙法を守りながら無理なく実践できる具体手順とチェックリスト、無料DXツールPoliStepの活用法を解説します。
 - [地方選挙の供託金と没収ラインの計算方法｜市議・区議・町村議別の金額と返還手続きまとめ](https://polistep.jp/guides/local-election-deposit-and-forfeiture-line-guide): 地方選挙の供託金と没収ラインの計算方法について、無所属新人や少人数陣営が公職選挙法を守りながら無理なく実践できる具体手順とチェックリスト、無料DXツールPoliStepの活用法を解説します。
 - [討議資料チラシのポスティング反応率を上げるエリア戦略｜重複配布を防ぎ重点地区を攻略する方法](https://polistep.jp/guides/flyer-posting-area-strategy-and-map-management): 討議資料チラシのポスティング反応率を上げるエリア戦略について、無所属新人や少人数陣営が公職選挙法を守りながら無理なく実践できる具体手順とチェックリスト、無料DXツールPoliStepの活用法を解説します。
 - [2連ポスターの公選法ルールと掲示交渉のコツ｜許可取得から撤去漏れ防止までの地図管理術](https://polistep.jp/guides/two-shot-poster-rules-and-negotiation-tips): 2連ポスターの公選法ルールと掲示交渉のコツについて、無所属新人や少人数陣営が公職選挙法を守りながら無理なく実践できる具体手順とチェックリスト、無料DXツールPoliStepの活用法を解説します。
