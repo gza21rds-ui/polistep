@@ -1,5 +1,15 @@
 [
   {
+    "slug": "election-poster-board-csv-google-maps-vs-polidash",
+    "title": "公営ポスター掲示板の管理はGoogleマイマップとPoliDashどっちが速い？告示日当日の進捗共有を徹底比較",
+    "category": "選挙",
+    "published_at": "2026-12-10",
+    "date_jp": "2026年12月10日",
+    "url": "https://poliside.net/insight/posts/election-poster-board-csv-google-maps-vs-polidash.html?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_election-poster-board-csv-google-maps-vs-polidash",
+    "primary_product": "PoliDash",
+    "digest": "【選挙実践解説】公営ポスター掲示板の管理はGoogleマイマップとPoliDasと日々のフィールド活動への活かし方。"
+  },
+  {
     "slug": "election-poster-low-cost-printing-and-polidash",
     "title": "【選挙ポスター費用を最小化】ネット印刷の入稿注意点と「公費負担＋PoliDash」で貼付まで一気通貫させる実務手順",
     "category": "選挙",
@@ -48,15 +58,5 @@
     "url": "https://poliside.net/insight/posts/local-election-without-campaign-car-strategy.html?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_local-election-without-campaign-car-strategy",
     "primary_product": "PoliStep",
     "digest": "選挙カーなしで街を隅々まで歩くため、PoliStepで住宅街・駅前の演説ポイントを地図に記録して空白地帯をゼロに。"
-  },
-  {
-    "slug": "no-expensive-election-package-smart-dx-strategy",
-    "title": "高額な選挙パッケージ・コンサルは不要？「ネット印刷×無料DX×伴走サポート」で地方選挙の自己資金を抑える新常識",
-    "category": "考え方",
-    "published_at": "2026-12-04",
-    "date_jp": "2026年12月4日",
-    "url": "https://poliside.net/insight/posts/no-expensive-election-package-smart-dx-strategy.html?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_no-expensive-election-package-smart-dx-strategy",
-    "primary_product": "PoliSide",
-    "digest": "高額なコンサルに指示を仰ぐのではなく、PoliStepの地図記録と目標逆算で日々の行動量を自ら可視化。"
   }
 ]
