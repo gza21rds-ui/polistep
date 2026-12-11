@@ -80,7 +80,8 @@
       "PoliStep"
     ],
     "aeo_question": "会社員として働きながら地方選挙の準備を進めることは可能ですか？注意すべき点は何ですか？",
-    "status": "pending"
+    "status": "published",
+    "published_at": "2026-12-11"
   },
   {
     "slug": "station-speech-3minute-script-template",
