@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, ChevronRight, ChevronDown, BarChart2, Share2, CheckCircle2, MapPin, Calculator, BookOpen, Users } from 'lucide-react';
 import polistepGuides from '../data/polistepGuides.json';
 import { buildPoliStepUtmUrl } from '../lib/analytics';
+import { MapTapDemo, QuotaCalcDemo, SnsReportDemo, TeamSyncDemo } from './FeatureDemos';
 
 const STORY_PAGES = [
   {
@@ -419,8 +420,8 @@ export default function LandingPage() {
                 留守・対話・ポスター・マンション・駅頭まで片手で記録。メモも写真もその場で添付。
               </p>
             </div>
-            <div className="bento-card-visual">
-              <img src="/feature_map_blue.jpg" alt="PoliStepのマップ画面" loading="lazy" decoding="async" />
+            <div className="bento-card-visual bento-demo-wrap">
+              <MapTapDemo />
             </div>
           </div>
 
@@ -435,8 +436,8 @@ export default function LandingPage() {
                 残り日数と目標から、今日あと何件動くべきか進捗バーで自動表示。
               </p>
             </div>
-            <div className="bento-card-visual">
-              <img src="/feature_dashboard_jp.jpg" alt="PoliStepのダッシュボード画面" loading="lazy" decoding="async" />
+            <div className="bento-card-visual bento-demo-wrap">
+              <QuotaCalcDemo />
             </div>
           </div>
 
@@ -448,11 +449,11 @@ export default function LandingPage() {
               </div>
               <h3 className="bento-card-title">活動実績を1タップで画像化</h3>
               <p className="bento-card-desc">
-                縦型レポート画像を自動合成。X・Instagram・LINEへ即シェア。
+                縦型レポート画像を自動合成。背景写真の切り替えやSNS共有もワンタップ。
               </p>
             </div>
-            <div className="bento-card-visual">
-              <img src="/feature_sns_blue.jpg" alt="SNSシェアジェネレーター画面" loading="lazy" decoding="async" />
+            <div className="bento-card-visual bento-demo-wrap">
+              <SnsReportDemo />
             </div>
           </div>
 
@@ -467,8 +468,8 @@ export default function LandingPage() {
                 スタッフは登録・アプリ不要。共有マップがリアルタイム更新され、手分けして一気に回れます。
               </p>
             </div>
-            <div className="bento-card-visual">
-              <img src="/feature_team_blue.jpg" alt="リアルタイムな共有イメージ" loading="lazy" decoding="async" />
+            <div className="bento-card-visual bento-demo-wrap">
+              <TeamSyncDemo />
             </div>
           </div>
         </div>
