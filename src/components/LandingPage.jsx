@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, ArrowLeft, ChevronLeft, ChevronRight, MessageSquare, BarChart2, Share2, CheckCircle2, Sparkles, MapPin, X, Calculator, BookOpen } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, ChevronDown, BarChart2, Share2, CheckCircle2, MapPin, Calculator, BookOpen, Users } from 'lucide-react';
 import polistepGuides from '../data/polistepGuides.json';
 import { buildPoliStepUtmUrl } from '../lib/analytics';
 
@@ -11,8 +11,8 @@ const STORY_PAGES = [
     badgeColor: '#F8FAFC',
     img: '/story1_anxiety.jpg',
     alt: '夕暮れの住宅街で紙の地図を見て途方に暮れる',
-    title: '「このペースで、本当に間に合うのか…？」',
-    desc: '紙の地図と勘だけが頼りの活動では、ゴールが見えず常に漠然とした不安がつきまといます。自分が今日どれだけ進んだのかも分からず、焦りだけが募る日々。'
+    title: '「このペースで、間に合うのか…？」',
+    desc: '紙の地図と勘頼みの活動。ゴールが見えず、焦りだけが募る日々。'
   },
   {
     step: 'STEP 02 · 逆算計画',
@@ -20,8 +20,8 @@ const STORY_PAGES = [
     badgeColor: '#FFFFFF',
     img: '/story2_clarity.jpg',
     alt: '夜の街でスマホのPoliStepアプリを操作',
-    title: '目標日からの逆算で、1日のノルマが明確に',
-    desc: 'PoliStepに決戦日と目標支持者数を入力すると、1日に必要な訪問件数やチラシ配布枚数を自動計算。今日やるべき行動量がクリアになり、迷いが自信に変わります。'
+    title: '決戦日から「今日のノルマ」を自動逆算',
+    desc: '目標日と件数を入れるだけ。今日やるべき行動量がひと目で明確に。'
   },
   {
     step: 'STEP 03 · 日々の可視化',
@@ -29,8 +29,8 @@ const STORY_PAGES = [
     badgeColor: '#FFFFFF',
     img: '/story3_map.jpg',
     alt: 'スマホの画面を支援者に見せる',
-    title: '歩いた軌跡が「ピン」と「達成率（％）」に',
-    desc: '歩いた場所をタップするだけで、地図が鮮やかなピンで埋まり、ダッシュボードの進捗バーがぐんぐん伸びる。「あと少しで今日クリアだ」と、足が自然と前へ進みます。'
+    title: '歩いた軌跡が「ピン」と「達成率」に',
+    desc: '現在地をタップするだけで地図が埋まり、進捗バーが伸びていく。'
   },
   {
     step: 'STEP 04 · 達成と団結',
@@ -38,8 +38,8 @@ const STORY_PAGES = [
     badgeColor: '#FFFFFF',
     img: '/story4_success.jpg',
     alt: 'チーム全員でスマホを持ち笑顔で歩く',
-    title: '「やり切った！」確信とチームの一体感',
-    desc: '蓄積された活動ログは、自動で美しいSNS・日報画像に変換。毎晩チームのLINEグループで共有することで、陣営全体のモチベーションと結束力が爆発的に高まります。'
+    title: '毎晩の日報画像で、チームが一つに',
+    desc: '実績を30秒でSNS・LINE用画像に変換。仲間の熱量が一気に高まる。'
   }
 ];
 
@@ -135,11 +135,14 @@ export default function LandingPage() {
             <h1 className="hero-title">
               孤独なドブ板は、<br/><span className="text-gradient-animated">可視化</span>で終わる。
             </h1>
-            <p className="hero-subtitle">
-              終わりの見えないポスター貼りや地域へのご挨拶回り。<br/>
-              タップ一つであなたの活動をマップとグラフに変換し、<br/>
-              自身のモチベーション維持と、チームへの日報共有を圧倒的に簡単にします。
+            <p className="hero-subtitle" style={{ marginBottom: '1.25rem' }}>
+              地域回り・ポスター・駅頭の記録を、地図とグラフでひと目で管理。
             </p>
+            <div className="hero-quick-chips">
+              <span className="hero-quick-chip"><MapPin size={15} color="#2563EB" /> 片手で地図記録</span>
+              <span className="hero-quick-chip"><BarChart2 size={15} color="#EA580C" /> ノルマ自動逆算</span>
+              <span className="hero-quick-chip"><Share2 size={15} color="#7C3AED" /> 30秒SNS日報</span>
+            </div>
             <div className="hero-cta-group">
               <Link to="/auth?mode=register" data-cta-location="home_hero_signup" className="btn-primary hero-btn-glow tap-scale">
                 無料でアカウント作成 <ArrowRight size={18} />
@@ -178,18 +181,17 @@ export default function LandingPage() {
       </div>
 
       {/* ===== Photo Story (Page-Flip Story Book) ===== */}
-      <section className="section" style={{ background: 'var(--bg-main)', padding: '6rem 1.5rem' }}>
-        <div className="section-inner" style={{ textAlign: 'center', maxWidth: '800px', margin: '0 auto 3rem auto' }}>
-          <div className="section-label" style={{ margin: '0 auto 1rem', background: '#DBEAFE', color: '#1D4ED8' }}>Story</div>
-          <h2 className="section-title">政治活動の「見えない不安」を打ち破る</h2>
-          <p className="section-desc" style={{ margin: '0 auto', fontSize: '1.05rem', color: '#475569' }}>
-            果てしないドブ板活動。いつまでに、何をすべきか。<br className="desktop-only" />
-            ページをめくるように、PoliStepがもたらす変化をご覧ください。
+      <section className="section" style={{ background: 'var(--bg-main)', padding: '4.5rem 1.5rem' }}>
+        <div className="section-inner" style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 2.25rem auto' }}>
+          <div className="section-label" style={{ margin: '0 auto 0.75rem', background: '#DBEAFE', color: '#1D4ED8' }}>Story</div>
+          <h2 className="section-title" style={{ marginBottom: '0.6rem' }}>「見えない不安」を、見える確信へ</h2>
+          <p className="section-desc" style={{ margin: '0 auto', fontSize: '0.96rem', color: '#64748B' }}>
+            紙の地図からスマホ管理へ。4ステップの変化をめくって体感してください。
           </p>
         </div>
 
         <div className="storybook-container">
-          {/* 上部ステップタブ */}
+          {/* 上部ステップタブ（サムネイル写真付きで4シーンを一目表示） */}
           <div className="storybook-tabs" role="tablist" aria-label="ストーリーステップ">
             {STORY_PAGES.map((p, idx) => (
               <button
@@ -198,10 +200,13 @@ export default function LandingPage() {
                 role="tab"
                 aria-selected={storyPage === idx}
                 onClick={() => changeStoryPage(idx)}
-                className={`storybook-tab ${storyPage === idx ? 'active' : ''}`}
+                className={`storybook-tab storybook-tab-visual ${storyPage === idx ? 'active' : ''}`}
               >
-                <span className="storybook-tab-num">0{idx + 1}</span>
-                <span className="storybook-tab-label">{p.step.split(' · ')[1]}</span>
+                <img src={p.img} alt="" aria-hidden="true" className="storybook-tab-thumb" loading="lazy" />
+                <div className="storybook-tab-text">
+                  <span className="storybook-tab-num">0{idx + 1}</span>
+                  <span className="storybook-tab-label">{p.step.split(' · ')[1]}</span>
+                </div>
               </button>
             ))}
           </div>
@@ -330,84 +335,75 @@ export default function LandingPage() {
         <div className="simulator-spotlight-inner">
           <div>
             <div className="simulator-spotlight-badge">
-              <Calculator size={15} /> 登録不要・10秒で無料試算
+              <Calculator size={15} /> 登録不要・10秒で試算
             </div>
             <h2 className="simulator-spotlight-title">
-              あなたの選挙区で<br />
-              <span>「1日何件・いくら必要？」</span>を即計算
+              <span>「1日何件・いくら？」</span>を<br />
+              10秒で逆算
             </h2>
-            <p className="simulator-spotlight-desc">
-              自治体規模と残り日数を選ぶだけ。会社員・子育て両立ペースでの1日ノルマから、法定供託金・公費負担・無料DXによるコスト削減目安まで、アカウント登録なしで今すぐ試算できます。
+            <p className="simulator-spotlight-desc" style={{ marginBottom: '1.25rem' }}>
+              選挙規模と残日数を選ぶだけ。仕事・子育て両立ペースの必要行動量と費用目安が一瞬で出ます。
             </p>
-            <div className="simulator-spotlight-points">
-              <div className="simulator-spotlight-point">
-                <CheckCircle2 size={18} color="#60A5FA" style={{ flexShrink: 0 }} />
-                <span>町村議・市議・区議・政令市議・首長選の規模別に対応</span>
-              </div>
-              <div className="simulator-spotlight-point">
-                <CheckCircle2 size={18} color="#60A5FA" style={{ flexShrink: 0 }} />
-                <span>平日朝＋土日祝の「両立ペース」で現実的なノルマを逆算</span>
-              </div>
-              <div className="simulator-spotlight-point">
-                <CheckCircle2 size={18} color="#60A5FA" style={{ flexShrink: 0 }} />
-                <span>供託金・自己資金目安とPoliStep＋PoliDash活用の節約額を可視化</span>
-              </div>
+            <div className="simulator-pill-row">
+              <span className="simulator-pill-chip">🗓️ 1日ノルマ</span>
+              <span className="simulator-pill-chip">💰 供託金・自己資金</span>
+              <span className="simulator-pill-chip">📉 無料DX節約額</span>
             </div>
             <a href="/simulator" data-cta-location="home_simulator_spotlight" className="simulator-spotlight-cta tap-scale">
               無料でシミュレーションする <ArrowRight size={18} />
             </a>
             <div className="simulator-spotlight-note">
-              ※ メールアドレス入力・会員登録は一切不要です（完全無料）
+              ※ 登録不要・完全無料
             </div>
           </div>
 
           <a href="/simulator" data-cta-location="home_simulator_preview_card" className="simulator-preview-card">
             <div className="simulator-preview-header">
               <span className="simulator-preview-pill">
-                <Calculator size={13} /> 試算プレビュー
+                <Calculator size={13} /> 試算イメージ
               </span>
-              <span className="simulator-preview-tag">例：一般市議選・残180日・会社員両立</span>
+              <span className="simulator-preview-tag">一般市議選・残180日</span>
             </div>
 
             <div className="simulator-preview-hero">
-              <div className="simulator-preview-hero-label">1人あたりの推奨活動ノルマ（1日平均）</div>
+              <div className="simulator-preview-hero-label">1人あたりの推奨ノルマ</div>
               <div className="simulator-preview-hero-num">17件 / 日</div>
-              <div className="simulator-preview-hero-sub">平日 10件/日 ＋ 土日祝 35件/日（週3回の朝駅立ち推奨）</div>
+              <div className="simulator-preview-hero-sub">平日 10件 ＋ 土日祝 35件（会社員両立）</div>
             </div>
 
             <div className="simulator-preview-grid">
               <div className="simulator-preview-metric">
-                <div className="simulator-preview-metric-label">法定供託金（返還条件あり）</div>
+                <div className="simulator-preview-metric-label">法定供託金</div>
                 <div className="simulator-preview-metric-val">30万円</div>
               </div>
               <div className="simulator-preview-metric">
-                <div className="simulator-preview-metric-label">自己資金の現実的目安</div>
+                <div className="simulator-preview-metric-label">自己資金目安</div>
                 <div className="simulator-preview-metric-val">60〜120万円</div>
               </div>
               <div className="simulator-preview-metric">
-                <div className="simulator-preview-metric-label">公営ポスター掲示板の目安</div>
+                <div className="simulator-preview-metric-label">公営掲示板</div>
                 <div className="simulator-preview-metric-val">約100箇所</div>
               </div>
               <div className="simulator-preview-metric saving">
-                <div className="simulator-preview-metric-label">無料DXでのコスト削減目安</div>
+                <div className="simulator-preview-metric-label">無料DX節約目安</div>
                 <div className="simulator-preview-metric-val">約25〜40万円</div>
               </div>
             </div>
 
             <div className="simulator-preview-footer">
-              自分の選挙区・残日数で試算してみる <ArrowRight size={15} />
+              自分の条件で計算してみる <ArrowRight size={15} />
             </div>
           </a>
         </div>
       </section>
 
       {/* ===== 4つの特徴 (Bento Grid) ===== */}
-      <section className="section" style={{ background: '#FFFFFF', padding: '6rem 2rem' }}>
-        <div className="section-inner" style={{ textAlign: 'center', marginBottom: '4rem', maxWidth: '800px', margin: '0 auto 3.5rem auto' }}>
-          <div className="section-label" style={{ margin: '0 auto 1rem' }}>Features</div>
-          <h2 className="section-title">活動のすべてを、手のひらで最大化する</h2>
-          <p className="section-desc" style={{ color: 'var(--text-muted)', fontSize: '1.05rem' }}>
-            現場で歩くスタッフから、戦略を練る管理者まで。全員が迷わず動ける機能群を搭載。
+      <section className="section" style={{ background: '#FFFFFF', padding: '4.5rem 2rem' }}>
+        <div className="section-inner" style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 2.5rem auto' }}>
+          <div className="section-label" style={{ margin: '0 auto 0.75rem' }}>Features</div>
+          <h2 className="section-title" style={{ marginBottom: '0.6rem' }}>スマホひとつで、ぜんぶ完結</h2>
+          <p className="section-desc" style={{ color: 'var(--text-muted)', fontSize: '0.96rem' }}>
+            現場で歩くスタッフも、管理者も、迷わず直感操作。
           </p>
         </div>
 
@@ -416,11 +412,11 @@ export default function LandingPage() {
           <div className="bento-card bento-span-8">
             <div className="bento-card-header">
               <div className="bento-pill-tag" style={{ background: '#EFF6FF', color: '#2563EB', border: '1px solid #BFDBFE' }}>
-                直感的な現場操作
+                地図ワンタップ
               </div>
-              <h3 className="bento-card-title">片手で瞬時に記録。有権者の声も逃さない</h3>
+              <h3 className="bento-card-title">歩きながら3秒でピン留め</h3>
               <p className="bento-card-desc">
-                歩きながらでも迷わず操作。「留守」「対話」「ポスター」に加え、「街頭演説」「ビラ配り」もワンタップ。対話時にはメモや写真もその場で添付できます。
+                留守・対話・ポスター・マンション・駅頭まで片手で記録。メモも写真もその場で添付。
               </p>
             </div>
             <div className="bento-card-visual">
@@ -432,26 +428,12 @@ export default function LandingPage() {
           <div className="bento-card bento-span-4">
             <div className="bento-card-header">
               <div className="bento-pill-tag" style={{ background: '#FFF7ED', color: '#EA580C', border: '1px solid #FED7AA' }}>
-                逆算プランニング
+                自動逆算
               </div>
-              <h3 className="bento-card-title">1日のノルマを自動逆算。迷いを確信に変える</h3>
+              <h3 className="bento-card-title">今日のノルマがひと目でわかる</h3>
               <p className="bento-card-desc">
-                投票日と目標数を設定するだけで、「今日あと何件回るべきか」を自動算出。進捗バーで残りがひと目で分かり、陣営のモチベーションを常に最高潮に保ちます。
+                残り日数と目標から、今日あと何件動くべきか進捗バーで自動表示。
               </p>
-              <div className="bento-feature-points">
-                <div className="bento-point-item">
-                  <CheckCircle2 size={14} color="#EA580C" style={{ flexShrink: 0 }} />
-                  <span>決戦日までの残り日数を自動カウント</span>
-                </div>
-                <div className="bento-point-item">
-                  <CheckCircle2 size={14} color="#EA580C" style={{ flexShrink: 0 }} />
-                  <span>訪問・挨拶とビラ配布の個別進捗バー</span>
-                </div>
-                <div className="bento-point-item">
-                  <CheckCircle2 size={14} color="#EA580C" style={{ flexShrink: 0 }} />
-                  <span>チーム全体の達成率をリアルタイム合算</span>
-                </div>
-              </div>
             </div>
             <div className="bento-card-visual">
               <img src="/feature_dashboard_jp.jpg" alt="PoliStepのダッシュボード画面" loading="lazy" decoding="async" />
@@ -462,26 +444,12 @@ export default function LandingPage() {
           <div className="bento-card bento-span-4">
             <div className="bento-card-header">
               <div className="bento-pill-tag" style={{ background: '#FAF5FF', color: '#7C3AED', border: '1px solid #E9D5FF' }}>
-                自動日報合成
+                30秒SNS日報
               </div>
-              <h3 className="bento-card-title">ワンタップでSNS・日報用画像を瞬時に生成</h3>
+              <h3 className="bento-card-title">活動実績を1タップで画像化</h3>
               <p className="bento-card-desc">
-                歩行距離・ピン数・時間別実績を、洗練された縦型レポート画像に即座にレイアウト。活動後の報告業務がゼロになり、毎晩のLINE共有やX発信を加速させます。
+                縦型レポート画像を自動合成。X・Instagram・LINEへ即シェア。
               </p>
-              <div className="bento-feature-points">
-                <div className="bento-point-item">
-                  <CheckCircle2 size={14} color="#7C3AED" style={{ flexShrink: 0 }} />
-                  <span>日報作成にかかる事務作業をゼロに短縮</span>
-                </div>
-                <div className="bento-point-item">
-                  <CheckCircle2 size={14} color="#7C3AED" style={{ flexShrink: 0 }} />
-                  <span>LINEグループやX（旧Twitter）へ即共有</span>
-                </div>
-                <div className="bento-point-item">
-                  <CheckCircle2 size={14} color="#7C3AED" style={{ flexShrink: 0 }} />
-                  <span>支援者の熱量を高めるビジュアル活動報告</span>
-                </div>
-              </div>
             </div>
             <div className="bento-card-visual">
               <img src="/feature_sns_blue.jpg" alt="SNSシェアジェネレーター画面" loading="lazy" decoding="async" />
@@ -492,11 +460,11 @@ export default function LandingPage() {
           <div className="bento-card bento-span-8">
             <div className="bento-card-header">
               <div className="bento-pill-tag" style={{ background: '#F0FDF4', color: '#16A34A', border: '1px solid #BBF7D0' }}>
-                リアルタイム同期
+                チーム同期
               </div>
-              <h3 className="bento-card-title">URLを渡すだけ。手分けして一気に地域を制覇</h3>
+              <h3 className="bento-card-title">URLを送るだけで重複訪問ゼロ</h3>
               <p className="bento-card-desc">
-                スタッフはアカウント登録不要。共有URLを開くだけで同一マップ上で活動可能。誰がどこを回ったかが即座に反映され、重複訪問をゼロにします。
+                スタッフは登録・アプリ不要。共有マップがリアルタイム更新され、手分けして一気に回れます。
               </p>
             </div>
             <div className="bento-card-visual">
@@ -506,176 +474,158 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ===== Pricing Section (Stripe-Grade Clean Tier Card) ===== */}
-      <section className="section" style={{ background: 'var(--bg-main)', textAlign: 'center', padding: '6rem 2rem' }}>
-        <div className="section-inner" style={{ maxWidth: '800px', margin: '0 auto' }}>
-          <div className="section-label" style={{ margin: '0 auto 1rem' }}>Pricing</div>
-          <h2 className="section-title">2027年 統一地方選挙 応援プラン</h2>
-          <p className="section-desc" style={{ color: 'var(--text-muted)' }}>
-            地域のために立ち上がる挑戦者を応援するため、現在すべての機能を無料開放しています。
+      {/* ===== Pricing Section (Visual Split Campaign Card) ===== */}
+      <section className="section" style={{ background: 'var(--bg-main)', textAlign: 'center', padding: '4.5rem 1.5rem' }}>
+        <div className="section-inner" style={{ maxWidth: '960px', margin: '0 auto' }}>
+          <div className="section-label" style={{ margin: '0 auto 0.75rem' }}>Pricing</div>
+          <h2 className="section-title" style={{ marginBottom: '0.6rem' }}>2027年 統一地方選挙 応援プラン</h2>
+          <p className="section-desc" style={{ color: 'var(--text-muted)', fontSize: '0.96rem' }}>
+            挑戦者を応援するため、全機能を完全0円で開放中。
           </p>
 
-          <div className="pricing-tier-card">
-            <div className="pricing-badge-pill">
-              <span>● 特別応援キャンペーン</span>
-            </div>
-            
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', borderBottom: '1px solid var(--border-light)', paddingBottom: '1.5rem', marginBottom: '1.5rem' }}>
-              <div>
-                <h3 style={{ fontSize: '1.5rem', fontWeight: 900, color: 'var(--text-main)', margin: 0 }}>フルアクセスプラン</h3>
-                <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: 0 }}>通常 月額 980円 (税込)</p>
+          <div className="pricing-visual-card">
+            <div className="pricing-visual-media">
+              <img src="/pricing_campaign_visual.jpg" alt="スマホで地域活動を可視化するイメージ" loading="lazy" decoding="async" />
+              <div className="pricing-visual-overlay">
+                <span className="pricing-visual-pill">● 2027 統一地方選 応援</span>
+                <div className="pricing-visual-caption">登録30秒・クレカ不要で全機能オープン</div>
               </div>
-              <div style={{ textAlign: 'right' }}>
-                <div style={{ fontSize: '3rem', fontWeight: 900, color: 'var(--text-main)', lineHeight: 1 }}>
-                  ¥0
-                  <span style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-light)', marginLeft: '0.25rem' }}>/ 月</span>
+            </div>
+
+            <div className="pricing-visual-body">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', borderBottom: '1px solid var(--border-light)', paddingBottom: '1.15rem', marginBottom: '1.25rem', gap: '0.75rem' }}>
+                <div>
+                  <h3 style={{ fontSize: '1.3rem', fontWeight: 900, color: 'var(--text-main)', margin: '0 0 0.2rem 0' }}>フルアクセス</h3>
+                  <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: 0, textDecoration: 'line-through' }}>通常 月額 980円</p>
+                </div>
+                <div style={{ textAlign: 'right' }}>
+                  <div style={{ fontSize: '2.85rem', fontWeight: 900, color: '#2563EB', lineHeight: 1 }}>
+                    ¥0
+                    <span style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-light)', marginLeft: '0.2rem' }}>/ 月</span>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="pricing-feature-list">
-              <div className="pricing-feature-item">
-                <CheckCircle2 size={18} color="#16A34A" /> マップGPS無制限ピン打ち（留守・対話・ポスター等）
+              <div className="pricing-chip-grid">
+                <div className="pricing-chip-item"><MapPin size={15} color="#2563EB" /> 地図ピン無制限</div>
+                <div className="pricing-chip-item"><BarChart2 size={15} color="#EA580C" /> ノルマ自動逆算</div>
+                <div className="pricing-chip-item"><Users size={15} color="#16A34A" /> スタッフ登録不要</div>
+                <div className="pricing-chip-item"><Share2 size={15} color="#7C3AED" /> 30秒SNS日報</div>
               </div>
-              <div className="pricing-feature-item">
-                <CheckCircle2 size={18} color="#16A34A" /> 目標日からの自動逆算ノルマ算出ダッシュボード
-              </div>
-              <div className="pricing-feature-item">
-                <CheckCircle2 size={18} color="#16A34A" /> ボランティアスタッフ無制限招待（登録不要URL共有）
-              </div>
-              <div className="pricing-feature-item">
-                <CheckCircle2 size={18} color="#16A34A" /> 対話メモ・写真添付・タイムライン検索機能
-              </div>
-              <div className="pricing-feature-item">
-                <CheckCircle2 size={18} color="#16A34A" /> チーム日報・SNS報告画像の自動合成機能
-              </div>
-            </div>
 
-            <Link to="/auth?mode=register" className="btn-primary tap-scale" style={{ width: '100%', padding: '1rem', fontSize: '1.05rem', fontWeight: 800, justifyContent: 'center', borderRadius: 'var(--radius-md)' }}>
-              今すぐ無料でアカウント作成 <ArrowRight size={18} />
-            </Link>
+              <Link to="/auth?mode=register" data-cta-location="home_pricing_signup" className="btn-primary tap-scale" style={{ width: '100%', padding: '0.95rem', fontSize: '1rem', fontWeight: 800, justifyContent: 'center', borderRadius: 'var(--radius-md)' }}>
+                今すぐ無料で始める <ArrowRight size={18} />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
       {/* ===== PoliSide Ecosystem (姉妹サービス & 専門コンサル) ===== */}
-      <section style={{ background: '#FFFFFF', padding: '6rem 2rem', borderTop: '1px solid var(--border-light)' }}>
-        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
-            <div className="section-label" style={{ margin: '0 auto 1rem' }}>Ecosystem</div>
-            <h2 className="section-title">勝利を確実にする「PoliSide」連携</h2>
-            <p style={{ color: 'var(--text-muted)', fontSize: '1.05rem' }}>
-              アプリによる日々の活動可視化に加え、ポスター最適化やプロの戦略分析で強力にバックアップします。
+      <section style={{ background: '#FFFFFF', padding: '4.5rem 1.5rem', borderTop: '1px solid var(--border-light)' }}>
+        <div style={{ maxWidth: '1080px', margin: '0 auto' }}>
+          <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+            <div className="section-label" style={{ margin: '0 auto 0.75rem' }}>Ecosystem</div>
+            <h2 className="section-title" style={{ marginBottom: '0.6rem' }}>姉妹ツール・伴走支援</h2>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.96rem', margin: 0 }}>
+              ポスター貼り最適化とHP・広報の伴走サポートで、活動全体をバックアップ。
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2rem' }}>
+          <div className="ecosystem-visual-grid">
             {/* PoliDash */}
-            <div style={{ background: 'var(--bg-main)', border: '1px solid var(--border-light)', borderRadius: 'var(--radius-xl)', padding: '2.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-              <div>
-                <div style={{ display: 'inline-block', background: '#DBEAFE', color: '#1D4ED8', padding: '0.25rem 0.75rem', borderRadius: '9999px', fontSize: '0.75rem', fontWeight: 800, marginBottom: '1rem' }}>
-                  SISTER APP
-                </div>
-                <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: 'var(--text-main)', marginBottom: '0.75rem' }}>
-                  ポスター貼り最適化「PoliDash」
-                </h3>
-                <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', lineHeight: 1.7, marginBottom: '2rem' }}>
-                  公営掲示場へのポスター貼りを最速で完了。掲示場の自動マッピングと巡回ルート最適化により、掲示初日の混乱をゼロにします。
-                </p>
+            <div className="ecosystem-visual-card light">
+              <div className="ecosystem-visual-thumb">
+                <img src="/ecosystem_polidash.jpg" alt="PoliDash ポスター貼り最適化イメージ" loading="lazy" decoding="async" />
+                <span className="ecosystem-thumb-badge light">SISTER APP · 完全0円</span>
               </div>
-              <a href={buildPoliStepUtmUrl('https://polidash.jp/', 'home_ecosystem_polidash', 'homepage')} data-cta-location="home_ecosystem_polidash" target="_blank" rel="noopener noreferrer" className="btn-outline tap-scale" style={{ textAlign: 'center', textDecoration: 'none', fontWeight: 700, padding: '0.75rem' }}>
-                PoliDash を詳しく見る →
-              </a>
+              <div className="ecosystem-visual-body">
+                <h3>ポスター貼り最適化「PoliDash」</h3>
+                <p>公営掲示場を自動マッピング＆最短ルート案内。告示初日の貼付を最速完了。</p>
+                <a href={buildPoliStepUtmUrl('https://polidash.jp/', 'home_ecosystem_polidash', 'homepage')} data-cta-location="home_ecosystem_polidash" target="_blank" rel="noopener noreferrer" className="btn-outline tap-scale" style={{ textAlign: 'center', textDecoration: 'none', fontWeight: 800, padding: '0.75rem' }}>
+                  PoliDash を見る →
+                </a>
+              </div>
             </div>
 
             {/* PoliSide */}
-            <div style={{ background: '#0F172A', color: 'white', borderRadius: 'var(--radius-xl)', padding: '2.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', boxShadow: 'var(--shadow-lg)' }}>
-              <div>
-                <div style={{ display: 'inline-block', background: 'rgba(56, 189, 248, 0.2)', color: '#38BDF8', border: '1px solid rgba(56, 189, 248, 0.3)', padding: '0.25rem 0.75rem', borderRadius: '9999px', fontSize: '0.75rem', fontWeight: 800, marginBottom: '1rem' }}>
-                  PARTNER SUPPORT · 先着10名 初期HP制作0円
-                </div>
-                <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: 'white', marginBottom: '0.75rem' }}>
-                  伴走サポート＆HP構築「PoliSide」
-                </h3>
-                <p style={{ color: '#94A3B8', fontSize: '0.95rem', lineHeight: 1.7, marginBottom: '1.25rem' }}>
-                  先着10名限定で候補者ホームページ制作の初期費用が<strong style={{ color: '#38BDF8' }}>0円モニター</strong>（通常5万円・継続サポート＋ポスター印刷委託条件あり）。月1回60分のオンライン個別相談・広報戦略や議会質問の壁打ち（月額5,000円〜）まで、立候補経験者があなたの隣で伴走します。
-                </p>
-                <div style={{ marginBottom: '1.5rem' }}>
-                  <a href={buildPoliStepUtmUrl('https://poliside.net/insight/', 'home_ecosystem_insight', 'homepage')} data-cta-location="home_ecosystem_insight" target="_blank" rel="noopener noreferrer" style={{ color: '#38BDF8', fontSize: '0.85rem', fontWeight: 700, textDecoration: 'underline' }}>
-                    📚 政治活動ノウハウ記事（公式メディア）を読む →
-                  </a>
-                </div>
+            <div className="ecosystem-visual-card dark">
+              <div className="ecosystem-visual-thumb">
+                <img src="/ecosystem_poliside.jpg" alt="PoliSide 伴走サポート＆HP構築イメージ" loading="lazy" decoding="async" />
+                <span className="ecosystem-thumb-badge dark">先着10名 · 初期HP制作0円モニター</span>
               </div>
-              <a href={buildPoliStepUtmUrl('https://poliside.net/', 'home_ecosystem_poliside', 'homepage')} data-cta-location="home_ecosystem_poliside" target="_blank" rel="noopener noreferrer" className="btn-primary tap-scale" style={{ textAlign: 'center', textDecoration: 'none', fontWeight: 700, padding: '0.75rem', background: '#2563EB' }}>
-                PoliSide 公式サイトを見る →
-              </a>
+              <div className="ecosystem-visual-body">
+                <h3>HP構築＆伴走相談「PoliSide」</h3>
+                <p>候補者HP制作（通常5万円→モニター0円※）と、月1回の個別壁打ち（月額5,000円〜）で並走。</p>
+                <div style={{ fontSize: '0.72rem', color: '#64748B', marginBottom: '1rem' }}>※継続サポート＋ポスター印刷委託条件あり</div>
+                <a href={buildPoliStepUtmUrl('https://poliside.net/', 'home_ecosystem_poliside', 'homepage')} data-cta-location="home_ecosystem_poliside" target="_blank" rel="noopener noreferrer" className="btn-primary tap-scale" style={{ textAlign: 'center', textDecoration: 'none', fontWeight: 800, padding: '0.75rem', background: '#2563EB' }}>
+                  PoliSide を見る →
+                </a>
+              </div>
             </div>
           </div>
 
           {/* スリムなブログ・実践ガイド導線（記事一覧は /guides/ に集約） */}
           <div className="blog-callout-bar">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flex: '1 1 320px' }}>
-              <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#EFF6FF', color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                <BookOpen size={22} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flex: '1 1 280px' }}>
+              <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: '#EFF6FF', color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <BookOpen size={20} />
               </div>
               <div>
-                <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#2563EB', letterSpacing: '0.04em', marginBottom: '0.15rem' }}>
+                <div style={{ fontSize: '0.7rem', fontWeight: 800, color: '#2563EB', letterSpacing: '0.04em' }}>
                   POLISTEP BLOG · 全{polistepGuides.length}記事
                 </div>
-                <h3 style={{ fontSize: '1.05rem', fontWeight: 900, color: '#0F172A', margin: '0 0 0.2rem 0' }}>
-                  政治活動DXブログ・実践ガイド
-                </h3>
-                <p style={{ fontSize: '0.84rem', color: '#475569', margin: 0, lineHeight: 1.55 }}>
-                  地域回り・目標逆算・公職選挙法チェックリスト・SNS発信ノウハウをブログ形式でまとめて読めます。
-                </p>
+                <div style={{ fontSize: '0.96rem', fontWeight: 900, color: '#0F172A' }}>
+                  政治活動DXブログ・公選法チェックリスト集
+                </div>
               </div>
             </div>
-            <a href="/guides/" data-cta-location="home_guides_all" className="btn-outline tap-scale" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.7rem 1.35rem', fontSize: '0.88rem', fontWeight: 800, color: '#1D4ED8', borderColor: '#BFDBFE', background: '#FFFFFF', whiteSpace: 'nowrap' }}>
-              ブログ一覧を見る <ArrowRight size={15} />
+            <a href="/guides/" data-cta-location="home_guides_all" className="btn-outline tap-scale" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.6rem 1.2rem', fontSize: '0.85rem', fontWeight: 800, color: '#1D4ED8', borderColor: '#BFDBFE', background: '#FFFFFF', whiteSpace: 'nowrap' }}>
+              ブログを読む <ArrowRight size={15} />
             </a>
           </div>
         </div>
       </section>
 
-      {/* ===== FAQ Section (SEO & AEO) ===== */}
-      <section className="section" style={{ background: 'var(--bg-main)', padding: '5.5rem 2rem', borderTop: '1px solid var(--border-light)' }}>
-        <div style={{ maxWidth: '860px', margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-            <div className="section-label" style={{ margin: '0 auto 1rem' }}>FAQ</div>
-            <h2 className="section-title">よくあるご質問</h2>
-            <p style={{ color: 'var(--text-muted)', fontSize: '1rem' }}>
-              導入前によくいただくご質問をまとめました。
-            </p>
+      {/* ===== FAQ Section (Accordion for clean visuals + SEO/AEO retention) ===== */}
+      <section className="section" style={{ background: 'var(--bg-main)', padding: '4rem 1.5rem', borderTop: '1px solid var(--border-light)' }}>
+        <div style={{ maxWidth: '820px', margin: '0 auto' }}>
+          <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+            <div className="section-label" style={{ margin: '0 auto 0.75rem' }}>FAQ</div>
+            <h2 className="section-title" style={{ marginBottom: 0 }}>よくあるご質問</h2>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             {[
               {
-                q: 'ボランティアスタッフもアカウント登録やアプリのインストールが必要ですか？',
-                a: 'いいえ、不要です。候補者や管理者が発行した専用マップURLをLINEやメールで共有するだけで、スタッフはブラウザから即座にマップを開いて活動記録を共有できます。'
+                q: 'ボランティアスタッフも登録やアプリ導入が必要ですか？',
+                a: '不要です。管理者が発行した専用URLをLINE等で送るだけで、スマホブラウザからすぐ地図に参加できます。'
               },
               {
                 q: '利用料金は本当に無料ですか？',
-                a: 'はい、2027年統一地方選挙応援キャンペーンとして、マップ共有・目標からの自動逆算・対話ログ管理・SNS日報画像生成などすべての基本機能を完全無料でご利用いただけます。'
+                a: 'はい。2027年統一地方選挙応援キャンペーン中は、マップ共有・目標逆算・SNS日報生成まで全機能を完全無料でご利用いただけます。'
               },
               {
                 q: '紙の住宅地図やGoogleマイマップと何が違いますか？',
-                a: 'PoliStepはリアルタイムでの重複訪問防止、留守・対話・ポスター許可のワンタップ記録、目標日からの1日あたりノルマ自動逆算、ワンタップでのSNS日報画像生成が一体化している点が特徴です。'
+                a: 'リアルタイム重複訪問防止、留守・対話・ポスター・マンションのワンタップ記録、目標日からの1日ノルマ自動逆算、30秒SNS日報生成が一体化している点が特徴です。'
               },
               {
-                q: 'スマートフォンからでも操作しやすいですか？',
-                a: 'はい、歩きながら片手で操作できるようモバイルファーストで設計されています。GPS連動で現在地を中心に即座にピン留めでき、対話メモや写真もその場で記録できます。'
+                q: 'スマートフォン片手でも操作しやすいですか？',
+                a: 'はい。歩きながら片手で操作できるよう設計されており、GPS連動で現在地から3秒でピン留めできます。'
               }
             ].map((item, idx) => (
-              <div key={idx} style={{ background: '#FFFFFF', border: '1px solid var(--border-light)', borderRadius: '16px', padding: '1.5rem 1.75rem', boxShadow: '0 2px 8px rgba(15, 23, 42, 0.03)' }}>
-                <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0F172A', margin: '0 0 0.65rem 0', display: 'flex', alignItems: 'flex-start', gap: '0.6rem', lineHeight: 1.5 }}>
-                  <span style={{ color: '#2563EB', fontWeight: 900, flexShrink: 0 }}>Q.</span>
-                  <span>{item.q}</span>
-                </h3>
-                <p style={{ fontSize: '0.94rem', color: '#475569', margin: 0, lineHeight: 1.7, paddingLeft: '1.65rem' }}>
+              <details key={idx} className="faq-accordion">
+                <summary className="faq-accordion-summary">
+                  <span className="faq-accordion-q">
+                    <span className="faq-q-mark">Q</span>
+                    <span>{item.q}</span>
+                  </span>
+                  <ChevronDown size={18} className="faq-chevron" />
+                </summary>
+                <div className="faq-accordion-body">
                   {item.a}
-                </p>
-              </div>
+                </div>
+              </details>
             ))}
           </div>
         </div>
