@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3" />
-  <title>地方選挙 活動ノルマ＆費用・供託金シミュレーター【無料・登録不要】 | PoliStep</title>
-  <meta name="description" content="市議選・区議選・町村議選・首長選の「1日の必要活動件数（駅立ち・地域訪問）」と「供託金・公費負担・自己資金の目安」を10秒で無料計算。2027年統一地方選挙に向けた逆算計画づくりにそのまま使えます。" />
+  <title>地方選挙 活動ノルマ＆費用・供託金シミュレーター【市議選・統一地方選対応・無料】 | PoliStep</title>
+  <meta name="description" content="市議選・区議選・町村議選・首長選の「1日の必要活動件数（駅立ち・地域訪問）」と「供託金・公費負担・自己資金の目安」を登録不要・10秒で無料計算。算出した目標はそのままPoliStepに引き継いで毎日管理できます。" />
   <meta name="keywords" content="地方選挙 費用 シミュレーション, 市議選 供託金 計算, 選挙 活動量 ノルマ 逆算, 統一地方選挙 準備 計算, PoliStep" />
   <link rel="canonical" href="https://polistep.jp/simulator" />
 
@@ -400,6 +400,10 @@
         </table>
       </div>
       <p style="font-size:0.8rem; color:var(--muted); margin-top:8px;">※公費負担の上限単価や対象項目は自治体の条例によって異なります。正確な条件は必ず立候補予定自治体の選挙管理委員会へご確認ください。</p>
+      <div style="margin-top:20px; padding:16px 18px; background:#FFF7ED; border:1px solid #FDBA74; border-radius:14px; font-size:0.88rem; color:#7C2D12;">
+        <strong>💡 候補者ホームページ制作費も抑えたい方へ（PoliSide 先着10名モニター）</strong><br />
+        姉妹サービスの <a href="https://poliside.net/?utm_source=polistep&utm_medium=simulator&utm_campaign=election_simulator&utm_content=monitor_note_poliside" data-cta-location="simulator_monitor_poliside" target="_blank" rel="noopener noreferrer" style="color:#EA580C; font-weight:800;">PoliSide（ポリサイド）</a> では、先着10名限定で<strong>初期HP制作費0円モニター（月額5,000円〜）</strong>を実施中。無料アプリ（PoliStep・PoliDash）と組み合わせれば、初期の自己資金負担を最小限に抑えて出馬準備を進められます。
+      </div>
     </section>
 
     <section class="content-section">
@@ -492,6 +496,27 @@
         document.getElementById("boardsTeam").textContent = p.boardsTeam;
         document.getElementById("monthlyVal").textContent = monthlyTotal.toLocaleString() + "件 / 月";
         document.getElementById("savingTitle").textContent = "💡 無料DX（PoliStep＋PoliDash）活用で" + p.saving + "のコスト削減目安";
+
+        // Pass simulation result seamlessly to PoliStep signup -> onboarding
+        var ctaEl = document.getElementById("ctaSignupLink");
+        if (ctaEl) {
+          ctaEl.textContent = "この目標（残り" + days + "日・1日" + dailyAvg + "件）をPoliStepに保存して無料開始 →";
+          ctaEl.href = "/auth?mode=register&sim_days=" + days + "&sim_goal=" + goal + "&sim_label=" + encodeURIComponent(p.label) + "&utm_source=polistep&utm_medium=simulator&utm_campaign=election_simulator&utm_content=result_primary_cta";
+        }
+        try {
+          var targetDateObj = new Date(Date.now() + days * 24 * 60 * 60 * 1000);
+          var yyyy = targetDateObj.getFullYear();
+          var mm = String(targetDateObj.getMonth() + 1).padStart(2, "0");
+          var dd = String(targetDateObj.getDate()).padStart(2, "0");
+          localStorage.setItem("polistep_sim_preset", JSON.stringify({
+            days: days,
+            goal: goal,
+            dailyAvg: dailyAvg,
+            label: p.label,
+            electionDate: yyyy + "-" + mm + "-" + dd,
+            savedAt: Date.now()
+          }));
+        } catch (err) {}
 
         const shareText = encodeURIComponent(
           "【" + p.label + "シミュレーション】\n残り" + days + "日で目標" + goal.toLocaleString() + "件を達成するには" +

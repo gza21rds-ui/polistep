@@ -754,7 +754,7 @@ def render_guide_html(guide, all_guides):
       <div class="bottom-cta__actions">
         <a href="{signup_bottom}" data-cta-location="guide_bottom_signup" class="btn-primary">PoliStepを無料で始める →</a>
         <a href="{polidash_url}" data-cta-location="guide_bottom_polidash" target="_blank" rel="noopener noreferrer" class="btn-ghost">選挙ポスター管理なら PoliDash ↗</a>
-        <a href="{poliside_url}" data-cta-location="guide_bottom_poliside" target="_blank" rel="noopener noreferrer" class="btn-ghost">HP作成・伴走相談なら PoliSide ↗</a>
+        <a href="{poliside_url}" data-cta-location="guide_bottom_poliside" target="_blank" rel="noopener noreferrer" class="btn-ghost">初期HP制作0円モニター＆伴走相談（PoliSide） ↗</a>
       </div>
     </section>
 

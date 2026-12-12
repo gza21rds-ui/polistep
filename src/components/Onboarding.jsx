@@ -16,6 +16,7 @@ export default function Onboarding() {
   const [loading, setLoading] = useState(false);
   const [initialLoading, setInitialLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [appliedSimPreset, setAppliedSimPreset] = useState(null);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
@@ -25,14 +26,33 @@ export default function Onboarding() {
           .eq('id', session.user.id)
           .single()
           .then(({ data }) => {
+            const hasExisting = Boolean(data && data.election_date && data.target_votes);
             if (data) {
-              if (data.election_date && data.target_votes) {
+              if (hasExisting) {
                 setIsReconfiguring(true);
               }
               if (data.election_date) setElectionDate(data.election_date);
               if (data.target_votes) setTargetVotes(data.target_votes.toString());
               if (data.target_visits) setTargetVisits(data.target_visits.toString());
               if (data.target_flyers) setTargetFlyers(data.target_flyers.toString());
+            }
+            if (!hasExisting) {
+              try {
+                const raw = localStorage.getItem('polistep_sim_preset');
+                if (raw) {
+                  const preset = JSON.parse(raw);
+                  if (preset && preset.goal && Date.now() - (preset.savedAt || 0) < 24 * 60 * 60 * 1000) {
+                    const estVotes = Math.max(100, Math.round(preset.goal / 4));
+                    if (preset.electionDate) setElectionDate(preset.electionDate);
+                    setTargetVotes(String(estVotes));
+                    setTargetVisits(String(preset.goal));
+                    setTargetFlyers(String(estVotes * 15));
+                    setAppliedSimPreset(preset);
+                  }
+                }
+              } catch {
+                // ignore storage errors
+              }
             }
             setInitialLoading(false);
           });
@@ -78,6 +98,7 @@ export default function Onboarding() {
         .eq('id', session.user.id);
 
       if (error) throw error;
+      try { localStorage.removeItem('polistep_sim_preset'); } catch {}
       if (isReconfiguring) {
         navigate('/admin');
       } else {
@@ -118,6 +139,11 @@ export default function Onboarding() {
                 <Target size={40} color="#2563EB" />
               </div>
             </div>
+            {appliedSimPreset && (
+              <div style={{ background: '#EFF6FF', border: '1.5px solid #93C5FD', borderRadius: '12px', padding: '0.75rem 1rem', marginBottom: '1.25rem', fontSize: '0.84rem', color: '#1E40AF', fontWeight: 700, textAlign: 'center' }}>
+                🎯 シミュレーターの計算結果（{appliedSimPreset.label}・目標 {Number(appliedSimPreset.goal).toLocaleString()}件）を自動入力しました！（このまま調整もできます）
+              </div>
+            )}
             
             <h2 className="auth-title" style={{ textAlign: 'center', fontSize: '2rem', marginBottom: '0.5rem' }}>活動目標の設定 🎯</h2>
             <p className="auth-subtitle" style={{ textAlign: 'center', marginBottom: '2.5rem', fontSize: '1rem' }}>

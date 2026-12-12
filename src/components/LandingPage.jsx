@@ -592,13 +592,13 @@ export default function LandingPage() {
             <div style={{ background: '#0F172A', color: 'white', borderRadius: 'var(--radius-xl)', padding: '2.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', boxShadow: 'var(--shadow-lg)' }}>
               <div>
                 <div style={{ display: 'inline-block', background: 'rgba(56, 189, 248, 0.2)', color: '#38BDF8', border: '1px solid rgba(56, 189, 248, 0.3)', padding: '0.25rem 0.75rem', borderRadius: '9999px', fontSize: '0.75rem', fontWeight: 800, marginBottom: '1rem' }}>
-                  PARTNER SUPPORT
+                  PARTNER SUPPORT · 先着10名 初期HP制作0円
                 </div>
                 <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: 'white', marginBottom: '0.75rem' }}>
                   伴走サポート＆HP構築「PoliSide」
                 </h3>
                 <p style={{ color: '#94A3B8', fontSize: '0.95rem', lineHeight: 1.7, marginBottom: '1.25rem' }}>
-                  候補者ホームページ作成（初期5万円）から、月1回60分のオンライン個別相談・広報戦略や議会質問の壁打ち（月額5,000円）まで。立候補経験者があなたの隣で伴走します。
+                  先着10名限定で候補者ホームページ制作の初期費用が<strong style={{ color: '#38BDF8' }}>0円モニター</strong>（通常5万円・継続サポート＋ポスター印刷委託条件あり）。月1回60分のオンライン個別相談・広報戦略や議会質問の壁打ち（月額5,000円〜）まで、立候補経験者があなたの隣で伴走します。
                 </p>
                 <div style={{ marginBottom: '1.5rem' }}>
                   <a href={buildPoliStepUtmUrl('https://poliside.net/insight/', 'home_ecosystem_insight', 'homepage')} data-cta-location="home_ecosystem_insight" target="_blank" rel="noopener noreferrer" style={{ color: '#38BDF8', fontSize: '0.85rem', fontWeight: 700, textDecoration: 'underline' }}>
@@ -700,7 +700,7 @@ export default function LandingPage() {
             <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', fontSize: '0.875rem' }}>
               <a href="/simulator" data-cta-location="footer_simulator" style={{ color: '#94A3B8', textDecoration: 'none' }}>活動ノルマ＆費用シミュレーター</a>
               <a href="/guides/" data-cta-location="footer_guides" style={{ color: '#94A3B8', textDecoration: 'none' }}>政治活動DXブログ（実践ガイド）</a>
-              <a href={buildPoliStepUtmUrl('https://poliside.net/', 'footer_poliside', 'footer')} data-cta-location="footer_poliside" target="_blank" rel="noopener noreferrer" style={{ color: '#94A3B8', textDecoration: 'none' }}>PoliSide（伴走支援・HP制作）</a>
+              <a href={buildPoliStepUtmUrl('https://poliside.net/', 'footer_poliside', 'footer')} data-cta-location="footer_poliside" target="_blank" rel="noopener noreferrer" style={{ color: '#94A3B8', textDecoration: 'none' }}>PoliSide（伴走支援・初期HP制作0円）</a>
               <a href={buildPoliStepUtmUrl('https://polidash.jp/', 'footer_polidash', 'footer')} data-cta-location="footer_polidash" target="_blank" rel="noopener noreferrer" style={{ color: '#94A3B8', textDecoration: 'none' }}>PoliDash（ポスター管理）</a>
               <a href={buildPoliStepUtmUrl('https://poliside.net/insight/', 'footer_insight', 'footer')} data-cta-location="footer_insight" target="_blank" rel="noopener noreferrer" style={{ color: '#94A3B8', textDecoration: 'none' }}>政治活動ノウハウ記事</a>
               <Link to="/terms" style={{ color: '#94A3B8', textDecoration: 'none' }}>利用規約</Link>

@@ -29,13 +29,36 @@ export default function AuthScreen() {
   const [displayName, setDisplayName] = useState('');
   const [referralCategory, setReferralCategory] = useState('');
   const [referralDetail, setReferralDetail] = useState('');
+  const [simPreset, setSimPreset] = useState(null);
 
   useEffect(() => {
     const utm = captureUtmParams();
     if (!referralCategory && (utm.utm_source === 'poliside' || utm.utm_source === 'polidash')) {
       setReferralCategory('poliside');
     }
-  }, [referralCategory]);
+    try {
+      const simDays = parseInt(searchParams.get('sim_days') || '', 10);
+      const simGoal = parseInt(searchParams.get('sim_goal') || '', 10);
+      const simLabel = searchParams.get('sim_label') || '';
+      if (simDays > 0 && simGoal > 0) {
+        const d = new Date(Date.now() + simDays * 24 * 60 * 60 * 1000);
+        const electionDate = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const preset = { days: simDays, goal: simGoal, dailyAvg: Math.max(1, Math.ceil(simGoal / simDays)), label: simLabel || '地方選挙', electionDate, savedAt: Date.now() };
+        localStorage.setItem('polistep_sim_preset', JSON.stringify(preset));
+        setSimPreset(preset);
+      } else {
+        const raw = localStorage.getItem('polistep_sim_preset');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.goal && Date.now() - (parsed.savedAt || 0) < 24 * 60 * 60 * 1000) {
+            setSimPreset(parsed);
+          }
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [referralCategory, searchParams]);
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -393,6 +416,15 @@ export default function AuthScreen() {
               </>
             )}
             
+            {!isLogin && simPreset && (
+              <div style={{ fontSize: '0.8rem', color: '#1E40AF', background: 'linear-gradient(135deg, #EFF6FF, #DBEAFE)', border: '1.5px solid #93C5FD', borderRadius: '12px', padding: '0.7rem 0.85rem', marginBottom: '0.75rem', lineHeight: 1.5, fontWeight: 700 }}>
+                🎯 シミュレーターの目標を引き継ぎます<br />
+                <span style={{ fontSize: '0.76rem', fontWeight: 600, color: '#1E3A8A' }}>
+                  {simPreset.label}・残り{simPreset.days}日 / 目標 {Number(simPreset.goal).toLocaleString()}件（1日約{simPreset.dailyAvg}件）を登録後に自動セット
+                </span>
+              </div>
+            )}
+
             {!isLogin && (
               <div style={{ fontSize: '0.78rem', color: '#1D4ED8', background: '#EFF6FF', border: '1px solid #BFDBFE', borderRadius: '10px', padding: '0.55rem 0.75rem', marginBottom: '0.75rem', textAlign: 'center', fontWeight: 700 }}>
                 クレジットカード不要・登録後30秒で活動マップを作成できます（完全0円）
