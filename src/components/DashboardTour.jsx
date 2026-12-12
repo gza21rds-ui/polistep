@@ -81,7 +81,7 @@ export default function DashboardTour({ run, onFinish }) {
           arrowColor: '#ffffff',
           backgroundColor: '#ffffff',
           overlayColor: 'rgba(15, 23, 42, 0.7)',
-          primaryColor: '#2563EB',
+          primaryColor: '#0284C7',
           textColor: '#0F172A',
           zIndex: 10000,
         },
@@ -103,12 +103,12 @@ export default function DashboardTour({ run, onFinish }) {
           color: '#334155',
         },
         buttonNext: {
-          backgroundColor: '#2563EB',
+          backgroundColor: '#0284C7',
           borderRadius: '8px',
           fontWeight: 700,
           padding: '0.6rem 1.2rem',
           fontSize: '0.9rem',
-          boxShadow: '0 4px 12px rgba(37, 99, 235, 0.3)',
+          boxShadow: '0 4px 12px rgba(14, 165, 233, 0.3)',
         },
         buttonBack: {
           color: '#64748B',

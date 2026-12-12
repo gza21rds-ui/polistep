@@ -36,7 +36,7 @@ export default function Legal() {
                 <th style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0', backgroundColor: '#F8FAFC', textAlign: 'left', fontWeight: 'bold', color: '#1E293B' }}>販売価格</th>
                 <td style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0' }}>
                   各サービスの購入ページにて表示する価格<br />
-                  <strong style={{ color: '#2563EB' }}>※【2027年 統一地方選挙 応援キャンペーン】現在、通常有料（月額980円）の全機能を「完全0円」で提供しております。</strong>
+                  <strong style={{ color: '#0284C7' }}>※【2027年 統一地方選挙 応援キャンペーン】現在、通常有料（月額980円）の全機能を「完全0円」で提供しております。</strong>
                 </td>
               </tr>
               <tr>

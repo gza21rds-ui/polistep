@@ -226,7 +226,7 @@ export default function AuthScreen() {
 
         {/* 上部ロゴ */}
         <Link to="/" className="auth-logo tap-scale" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.65rem' }}>
-          <img src="/polistep_logo_new.jpg" alt="Logo" style={{ width: '38px', height: '38px', borderRadius: '50%', boxShadow: '0 4px 12px rgba(0,0,0,0.25)' }} />
+          <img src="/polistep_logo_new.jpg?v=4" alt="Logo" style={{ width: '38px', height: '38px', borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.25)' }} />
           <span>PoliStep</span>
         </Link>
 
@@ -245,13 +245,13 @@ export default function AuthScreen() {
 
           <div className="auth-feature-pills">
             <span className="auth-pill-item">
-              <CheckCircle2 size={13} color="#60A5FA" /> GPSリアルタイム同期
+              <CheckCircle2 size={13} color="#38BDF8" /> GPSリアルタイム同期
             </span>
             <span className="auth-pill-item">
-              <CheckCircle2 size={13} color="#60A5FA" /> 目標自動逆算
+              <CheckCircle2 size={13} color="#38BDF8" /> 目標自動逆算
             </span>
             <span className="auth-pill-item">
-              <CheckCircle2 size={13} color="#60A5FA" /> 日報画像ワンタップ生成
+              <CheckCircle2 size={13} color="#38BDF8" /> 日報画像ワンタップ生成
             </span>
           </div>
         </div>
@@ -267,7 +267,7 @@ export default function AuthScreen() {
           
           {/* モバイル用ロゴ表示 */}
           <div className="auth-mobile-logo" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.75rem', marginBottom: '1.75rem' }}>
-            <img src="/polistep_logo_new.jpg" alt="Logo" style={{ width: '44px', height: '44px', borderRadius: '50%', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }} />
+            <img src="/polistep_logo_new.jpg?v=4" alt="Logo" style={{ width: '44px', height: '44px', borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }} />
             <span style={{ fontSize: '1.45rem', fontWeight: 900, color: '#0F172A', letterSpacing: '-0.5px' }}>PoliStep</span>
           </div>
 
@@ -417,16 +417,16 @@ export default function AuthScreen() {
             )}
             
             {!isLogin && simPreset && (
-              <div style={{ fontSize: '0.8rem', color: '#1E40AF', background: 'linear-gradient(135deg, #EFF6FF, #DBEAFE)', border: '1.5px solid #93C5FD', borderRadius: '12px', padding: '0.7rem 0.85rem', marginBottom: '0.75rem', lineHeight: 1.5, fontWeight: 700 }}>
+              <div style={{ fontSize: '0.8rem', color: '#1E40AF', background: 'linear-gradient(135deg, #F0F9FF, #E0F2FE)', border: '1.5px solid #7DD3FC', borderRadius: '12px', padding: '0.7rem 0.85rem', marginBottom: '0.75rem', lineHeight: 1.5, fontWeight: 700 }}>
                 🎯 シミュレーターの目標を引き継ぎます<br />
-                <span style={{ fontSize: '0.76rem', fontWeight: 600, color: '#1E3A8A' }}>
+                <span style={{ fontSize: '0.76rem', fontWeight: 600, color: '#0C4A6E' }}>
                   {simPreset.label}・残り{simPreset.days}日 / 目標 {Number(simPreset.goal).toLocaleString()}件（1日約{simPreset.dailyAvg}件）を登録後に自動セット
                 </span>
               </div>
             )}
 
             {!isLogin && (
-              <div style={{ fontSize: '0.78rem', color: '#1D4ED8', background: '#EFF6FF', border: '1px solid #BFDBFE', borderRadius: '10px', padding: '0.55rem 0.75rem', marginBottom: '0.75rem', textAlign: 'center', fontWeight: 700 }}>
+              <div style={{ fontSize: '0.78rem', color: '#0369A1', background: '#F0F9FF', border: '1px solid #BAE6FD', borderRadius: '10px', padding: '0.55rem 0.75rem', marginBottom: '0.75rem', textAlign: 'center', fontWeight: 700 }}>
                 クレジットカード不要・登録後30秒で活動マップを作成できます（完全0円）
               </div>
             )}
@@ -460,7 +460,7 @@ export default function AuthScreen() {
 
           {/* ボランティアスタッフ向けガイダンス */}
           <div style={{ marginTop: '2rem', padding: '1rem 1.15rem', background: '#F8FAFC', borderRadius: '14px', border: '1px solid #E2E8F0', display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
-            <div style={{ background: '#EFF6FF', color: '#2563EB', padding: '0.45rem', borderRadius: '8px', flexShrink: 0 }}>
+            <div style={{ background: '#F0F9FF', color: '#0284C7', padding: '0.45rem', borderRadius: '8px', flexShrink: 0 }}>
               <Users size={18} />
             </div>
             <div style={{ fontSize: '0.825rem', color: '#475569', lineHeight: 1.5 }}>

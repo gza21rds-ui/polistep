@@ -135,12 +135,12 @@ export default function Onboarding() {
               </div>
             )}
             <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.5rem' }}>
-              <div style={{ background: '#EFF6FF', padding: '1rem', borderRadius: '50%', display: 'inline-flex' }}>
-                <Target size={40} color="#2563EB" />
+              <div style={{ background: '#F0F9FF', padding: '1rem', borderRadius: '50%', display: 'inline-flex' }}>
+                <Target size={40} color="#0284C7" />
               </div>
             </div>
             {appliedSimPreset && (
-              <div style={{ background: '#EFF6FF', border: '1.5px solid #93C5FD', borderRadius: '12px', padding: '0.75rem 1rem', marginBottom: '1.25rem', fontSize: '0.84rem', color: '#1E40AF', fontWeight: 700, textAlign: 'center' }}>
+              <div style={{ background: '#F0F9FF', border: '1.5px solid #7DD3FC', borderRadius: '12px', padding: '0.75rem 1rem', marginBottom: '1.25rem', fontSize: '0.84rem', color: '#1E40AF', fontWeight: 700, textAlign: 'center' }}>
                 🎯 シミュレーターの計算結果（{appliedSimPreset.label}・目標 {Number(appliedSimPreset.goal).toLocaleString()}件）を自動入力しました！（このまま調整もできます）
               </div>
             )}
@@ -198,7 +198,7 @@ export default function Onboarding() {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', padding: '0 0.5rem', animation: 'popIn 0.3s ease-out', animationDelay: '0.3s', animationFillMode: 'both' }}>
                 <div>
                   <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 'bold', marginBottom: '0.5rem', color: '#1E293B' }}>
-                    <UserPlus size={18} color="#2563EB" /> 個別訪問・ご挨拶の目標件数 🤝
+                    <UserPlus size={18} color="#0284C7" /> 個別訪問・ご挨拶の目標件数 🤝
                   </label>
                   <p style={{ fontSize: '0.85rem', color: '#64748B', marginBottom: '0.5rem' }}>※セオリー：目標数の <strong>3〜5倍</strong></p>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -233,7 +233,7 @@ export default function Onboarding() {
                 </div>
               </div>
               
-              <button type="submit" className="btn-premium tap-scale" style={{ marginTop: '1rem', display: 'flex', justifyContent: 'center', gap: '0.5rem', padding: '1.25rem', fontSize: '1.15rem', borderRadius: '12px', boxShadow: '0 10px 25px -5px rgba(37,99,235,0.4)', animation: 'popIn 0.3s ease-out', animationDelay: '0.4s', animationFillMode: 'both' }} disabled={loading}>
+              <button type="submit" className="btn-premium tap-scale" style={{ marginTop: '1rem', display: 'flex', justifyContent: 'center', gap: '0.5rem', padding: '1.25rem', fontSize: '1.15rem', borderRadius: '12px', boxShadow: '0 10px 25px -5px rgba(14,165,233,0.4)', animation: 'popIn 0.3s ease-out', animationDelay: '0.4s', animationFillMode: 'both' }} disabled={loading}>
                 {loading ? '保存中...' : '目標を設定して進む'} <ArrowRight size={22} />
               </button>
             </form>

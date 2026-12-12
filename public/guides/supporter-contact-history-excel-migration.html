@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=4" />
   <title>後援会・支援者との接点管理をExcelから脱却する方法｜個人情報保護と活動履歴の安全な一元化 | PoliStep</title>
   <meta name="description" content="Excelや紙ノートでの支援者・地域対話管理に潜む情報漏えいリスクと更新停止を解決。個人情報の厳格管理と、現場のフィールド活動ログを安全に切り分けて運用する実践ルールを解説します。" />
   <meta name="keywords" content="後援会 名簿 管理 アプリ 無料, 政治活動 支援者 記録 Excel, 個人情報保護 選挙 名簿, 支援者 接点管理 DX, PoliStep" />
@@ -31,14 +32,14 @@
   <meta name="twitter:image" content="https://polistep.jp/polistep_ogp_banner.jpg" />
 
   <style>
-    :root { --primary: #2563EB; --primary-dark: #1D4ED8; --bg: #F8FAFC; --text: #0F172A; --muted: #475569; --border: #E2E8F0; }
+    :root { --primary: #0284C7; --primary-dark: #0369A1; --bg: #F8FAFC; --text: #0F172A; --muted: #475569; --border: #E2E8F0; }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; background: #fff; color: var(--text); line-height: 1.8; }
     a { color: var(--primary); }
     .header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
     .header__inner { max-width: 960px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .logo { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); font-weight: 900; font-size: 1.2rem; }
-    .logo img { width: 28px; height: 28px; border-radius: 50%; }
+    .logo img { width: 28px; height: 28px; border-radius: 7px; box-shadow: 0 2px 6px rgba(14,165,233,0.18); }
     .nav { display: flex; align-items: center; gap: 14px; font-size: 0.9rem; font-weight: 700; }
     .nav a { text-decoration: none; color: var(--muted); }
     .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--primary); color: #fff !important; text-decoration: none; font-weight: 800; padding: 10px 20px; border-radius: 999px; font-size: 0.9rem; white-space: nowrap; transition: background 0.15s; }
@@ -46,10 +47,10 @@
     .main { max-width: 780px; margin: 0 auto; padding: 36px 20px 80px; }
     .breadcrumb { font-size: 0.8rem; color: var(--muted); margin-bottom: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
     .breadcrumb a { text-decoration: none; color: var(--muted); }
-    .badge { display: inline-block; background: #DBEAFE; color: #1D4ED8; font-size: 0.75rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+    .badge { display: inline-block; background: #E0F2FE; color: #0369A1; font-size: 0.75rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
     .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 0.85rem; color: var(--muted); }
     h1 { font-size: clamp(1.5rem, 3.5vw, 2.05rem); line-height: 1.4; margin: 0 0 24px; font-weight: 900; }
-    .tldr { background: #EFF6FF; border-left: 4px solid var(--primary); border-radius: 0 14px 14px 0; padding: 20px 24px; margin-bottom: 36px; }
+    .tldr { background: #F0F9FF; border-left: 4px solid var(--primary); border-radius: 0 14px 14px 0; padding: 20px 24px; margin-bottom: 36px; }
     .tldr__label { font-size: 0.78rem; font-weight: 900; color: var(--primary-dark); margin-bottom: 6px; letter-spacing: 0.04em; }
     .tldr p { margin: 0; font-size: 0.96rem; font-weight: 600; color: var(--text); }
     .guide-section { margin-bottom: 42px; }
@@ -62,7 +63,7 @@
     th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
     th { background: #F1F5F9; font-weight: 800; color: var(--text); }
     tr:last-child td { border-bottom: none; }
-    .mid-cta { margin: 32px 0; padding: 22px 24px; border-radius: 18px; background: linear-gradient(135deg, #EFF6FF, #F0F9FF); border: 1.5px solid #93C5FD; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .mid-cta { margin: 32px 0; padding: 22px 24px; border-radius: 18px; background: linear-gradient(135deg, #F0F9FF, #F0F9FF); border: 1.5px solid #7DD3FC; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
     .mid-cta__badge { font-size: 0.75rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 4px; }
     .mid-cta__title { font-size: 1.05rem; font-weight: 900; color: var(--text); margin-bottom: 4px; }
     .mid-cta__desc { margin: 0; font-size: 0.86rem; color: var(--muted); }
@@ -97,7 +98,7 @@
 <body>
   <header class="header">
     <div class="header__inner">
-      <a href="/" class="logo"><img src="/polistep_logo_new.jpg" alt="PoliStep" />PoliStep</a>
+      <a href="/" class="logo"><img src="/polistep_logo_new.jpg?v=4" alt="PoliStep" />PoliStep</a>
       <nav class="nav">
         <a href="/simulator" data-cta-location="guide_header_simulator">無料シミュレーター</a>
         <a href="/guides/">ブログ一覧</a>

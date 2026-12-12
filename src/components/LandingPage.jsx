@@ -17,7 +17,7 @@ const STORY_PAGES = [
   },
   {
     step: 'STEP 02 · 逆算計画',
-    badgeBg: '#2563EB',
+    badgeBg: '#0284C7',
     badgeColor: '#FFFFFF',
     img: '/story2_clarity.jpg',
     alt: '夜の街でスマホのPoliStepアプリを操作',
@@ -105,11 +105,11 @@ export default function LandingPage() {
       {/* ===== Header ===== */}
       <header className="glass-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.875rem 1.25rem' }}>
         <Link to="/" style={{ textDecoration: 'none', color: 'inherit', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.25rem', fontWeight: 900 }} className="logo-text">
-          <img src="/polistep_logo_new.jpg" alt="PoliStep Logo" style={{ width: '30px', height: '30px', borderRadius: '50%', boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }} />
+          <img src="/polistep_logo_new.jpg?v=4" alt="PoliStep Logo" style={{ width: '30px', height: '30px', borderRadius: '8px', boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }} />
           PoliStep
         </Link>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <a href="/simulator" data-cta-location="header_simulator" className="desktop-only tap-scale" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 0.9rem', fontSize: '0.84rem', fontWeight: 800, color: '#1D4ED8', background: '#EFF6FF', border: '1px solid #BFDBFE', borderRadius: '9999px', textDecoration: 'none', whiteSpace: 'nowrap' }}>
+          <a href="/simulator" data-cta-location="header_simulator" className="desktop-only tap-scale" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 0.9rem', fontSize: '0.84rem', fontWeight: 800, color: '#0369A1', background: '#F0F9FF', border: '1px solid #BAE6FD', borderRadius: '9999px', textDecoration: 'none', whiteSpace: 'nowrap' }}>
             <Calculator size={15} /> 無料シミュレーター
           </a>
           <a href="/guides/" data-cta-location="header_guides" className="desktop-only" style={{ padding: '0.5rem 0.75rem', fontSize: '0.85rem', fontWeight: 700, color: '#334155', textDecoration: 'none', whiteSpace: 'nowrap' }}>
@@ -140,7 +140,7 @@ export default function LandingPage() {
               地域回り・ポスター・駅頭の記録を、地図とグラフでひと目で管理。
             </p>
             <div className="hero-quick-chips">
-              <span className="hero-quick-chip"><MapPin size={15} color="#2563EB" /> 片手で地図記録</span>
+              <span className="hero-quick-chip"><MapPin size={15} color="#0284C7" /> 片手で地図記録</span>
               <span className="hero-quick-chip"><BarChart2 size={15} color="#EA580C" /> ノルマ自動逆算</span>
               <span className="hero-quick-chip"><Share2 size={15} color="#7C3AED" /> 30秒SNS日報</span>
             </div>
@@ -184,7 +184,7 @@ export default function LandingPage() {
       {/* ===== Photo Story (Page-Flip Story Book) ===== */}
       <section className="section" style={{ background: 'var(--bg-main)', padding: '4.5rem 1.5rem' }}>
         <div className="section-inner" style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 2.25rem auto' }}>
-          <div className="section-label" style={{ margin: '0 auto 0.75rem', background: '#DBEAFE', color: '#1D4ED8' }}>Story</div>
+          <div className="section-label" style={{ margin: '0 auto 0.75rem', background: '#E0F2FE', color: '#0369A1' }}>Story</div>
           <h2 className="section-title" style={{ marginBottom: '0.6rem' }}>「見えない不安」を、見える確信へ</h2>
           <p className="section-desc" style={{ margin: '0 auto', fontSize: '0.96rem', color: '#64748B' }}>
             紙の地図からスマホ管理へ。4ステップの変化をめくって体感してください。
@@ -412,7 +412,7 @@ export default function LandingPage() {
           {/* Bento 1 (Span 8): 直感タップ記録 */}
           <div className="bento-card bento-span-8">
             <div className="bento-card-header">
-              <div className="bento-pill-tag" style={{ background: '#EFF6FF', color: '#2563EB', border: '1px solid #BFDBFE' }}>
+              <div className="bento-pill-tag" style={{ background: '#F0F9FF', color: '#0284C7', border: '1px solid #BAE6FD' }}>
                 地図ワンタップ
               </div>
               <h3 className="bento-card-title">歩きながら3秒でピン留め</h3>
@@ -500,7 +500,7 @@ export default function LandingPage() {
                   <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: 0, textDecoration: 'line-through' }}>通常 月額 980円</p>
                 </div>
                 <div style={{ textAlign: 'right' }}>
-                  <div style={{ fontSize: '2.85rem', fontWeight: 900, color: '#2563EB', lineHeight: 1 }}>
+                  <div style={{ fontSize: '2.85rem', fontWeight: 900, color: '#0284C7', lineHeight: 1 }}>
                     ¥0
                     <span style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-light)', marginLeft: '0.2rem' }}>/ 月</span>
                   </div>
@@ -508,7 +508,7 @@ export default function LandingPage() {
               </div>
 
               <div className="pricing-chip-grid">
-                <div className="pricing-chip-item"><MapPin size={15} color="#2563EB" /> 地図ピン無制限</div>
+                <div className="pricing-chip-item"><MapPin size={15} color="#0284C7" /> 地図ピン無制限</div>
                 <div className="pricing-chip-item"><BarChart2 size={15} color="#EA580C" /> ノルマ自動逆算</div>
                 <div className="pricing-chip-item"><Users size={15} color="#16A34A" /> スタッフ登録不要</div>
                 <div className="pricing-chip-item"><Share2 size={15} color="#7C3AED" /> 30秒SNS日報</div>
@@ -559,7 +559,7 @@ export default function LandingPage() {
                 <h3>HP構築＆伴走相談「PoliSide」</h3>
                 <p>候補者HP制作（通常5万円→モニター0円※）と、月1回の個別壁打ち（月額5,000円〜）で並走。</p>
                 <div style={{ fontSize: '0.72rem', color: '#64748B', marginBottom: '1rem' }}>※継続サポート＋ポスター印刷委託条件あり</div>
-                <a href={buildPoliStepUtmUrl('https://poliside.net/', 'home_ecosystem_poliside', 'homepage')} data-cta-location="home_ecosystem_poliside" target="_blank" rel="noopener noreferrer" className="btn-primary tap-scale" style={{ textAlign: 'center', textDecoration: 'none', fontWeight: 800, padding: '0.75rem', background: '#2563EB' }}>
+                <a href={buildPoliStepUtmUrl('https://poliside.net/', 'home_ecosystem_poliside', 'homepage')} data-cta-location="home_ecosystem_poliside" target="_blank" rel="noopener noreferrer" className="btn-primary tap-scale" style={{ textAlign: 'center', textDecoration: 'none', fontWeight: 800, padding: '0.75rem', background: '#0284C7' }}>
                   PoliSide を見る →
                 </a>
               </div>
@@ -569,11 +569,11 @@ export default function LandingPage() {
           {/* スリムなブログ・実践ガイド導線（記事一覧は /guides/ に集約） */}
           <div className="blog-callout-bar">
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flex: '1 1 280px' }}>
-              <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: '#EFF6FF', color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: '#F0F9FF', color: '#0284C7', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                 <BookOpen size={20} />
               </div>
               <div>
-                <div style={{ fontSize: '0.7rem', fontWeight: 800, color: '#2563EB', letterSpacing: '0.04em' }}>
+                <div style={{ fontSize: '0.7rem', fontWeight: 800, color: '#0284C7', letterSpacing: '0.04em' }}>
                   POLISTEP BLOG · 全{polistepGuides.length}記事
                 </div>
                 <div style={{ fontSize: '0.96rem', fontWeight: 900, color: '#0F172A' }}>
@@ -581,7 +581,7 @@ export default function LandingPage() {
                 </div>
               </div>
             </div>
-            <a href="/guides/" data-cta-location="home_guides_all" className="btn-outline tap-scale" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.6rem 1.2rem', fontSize: '0.85rem', fontWeight: 800, color: '#1D4ED8', borderColor: '#BFDBFE', background: '#FFFFFF', whiteSpace: 'nowrap' }}>
+            <a href="/guides/" data-cta-location="home_guides_all" className="btn-outline tap-scale" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.6rem 1.2rem', fontSize: '0.85rem', fontWeight: 800, color: '#0369A1', borderColor: '#BAE6FD', background: '#FFFFFF', whiteSpace: 'nowrap' }}>
               ブログを読む <ArrowRight size={15} />
             </a>
           </div>
@@ -644,7 +644,7 @@ export default function LandingPage() {
 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1.5rem', borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '2rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.25rem', fontWeight: 900, color: 'white' }}>
-              <img src="/polistep_logo_new.jpg" alt="Logo" style={{ width: '28px', height: '28px', borderRadius: '50%' }} />
+              <img src="/polistep_logo_new.jpg?v=4" alt="Logo" style={{ width: '28px', height: '28px', borderRadius: '8px' }} />
               PoliStep
             </div>
             
@@ -671,10 +671,10 @@ export default function LandingPage() {
       {showFloatingCta && (
         <div className="mobile-floating-cta" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.75rem 1.25rem' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.15rem' }}>
-            <span style={{ fontSize: '0.75rem', color: '#1E3A8A', fontWeight: 800 }}>統一地方選 応援</span>
+            <span style={{ fontSize: '0.75rem', color: '#0C4A6E', fontWeight: 800 }}>統一地方選 応援</span>
             <span style={{ fontSize: '0.9rem', color: '#EF4444', fontWeight: 900 }}>完全0円で全機能開放！</span>
           </div>
-          <Link to="/auth?mode=register" data-cta-location="mobile_floating_signup" className="btn-primary tap-scale" style={{ padding: '0.6rem 1rem', fontSize: '0.9rem', borderRadius: '9999px', display: 'inline-flex', alignItems: 'center', gap: '0.25rem', boxShadow: '0 4px 12px rgba(37,99,235,0.3)', whiteSpace: 'nowrap' }}>
+          <Link to="/auth?mode=register" data-cta-location="mobile_floating_signup" className="btn-primary tap-scale" style={{ padding: '0.6rem 1rem', fontSize: '0.9rem', borderRadius: '9999px', display: 'inline-flex', alignItems: 'center', gap: '0.25rem', boxShadow: '0 4px 12px rgba(14,165,233,0.3)', whiteSpace: 'nowrap' }}>
             無料で始める <ArrowRight size={16} />
           </Link>
         </div>
@@ -684,7 +684,7 @@ export default function LandingPage() {
       {lineGuideModal && (
         <div style={{ position: 'fixed', inset: 0, zIndex: 99999, background: 'rgba(15, 23, 42, 0.75)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
           <div style={{ background: '#ffffff', borderRadius: '24px', padding: '28px 24px', maxWidth: '380px', width: '100%', textAlign: 'center', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)', border: '1px solid rgba(226, 232, 240, 0.8)' }}>
-            <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: '#EFF6FF', color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', boxShadow: '0 4px 12px rgba(37,99,235,0.15)' }}>
+            <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: '#F0F9FF', color: '#0284C7', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', boxShadow: '0 4px 12px rgba(14,165,233,0.15)' }}>
               <MapPin size={28} />
             </div>
             <h3 style={{ fontSize: '1.25rem', fontWeight: 900, color: '#0F172A', marginBottom: '8px' }}>
@@ -697,7 +697,7 @@ export default function LandingPage() {
             <button 
               onClick={() => setLineGuideModal(false)}
               className="tap-scale"
-              style={{ width: '100%', padding: '14px', background: '#2563EB', color: '#ffffff', border: 'none', borderRadius: '9999px', fontWeight: 800, fontSize: '0.95rem', boxShadow: '0 4px 12px rgba(37,99,235,0.25)', cursor: 'pointer' }}
+              style={{ width: '100%', padding: '14px', background: '#0284C7', color: '#ffffff', border: 'none', borderRadius: '9999px', fontWeight: 800, fontSize: '0.95rem', boxShadow: '0 4px 12px rgba(14,165,233,0.25)', cursor: 'pointer' }}
             >
               閉じる（トップページを見る）
             </button>

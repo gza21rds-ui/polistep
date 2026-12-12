@@ -615,7 +615,8 @@ def render_guide_html(guide, all_guides):
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=4" />
   <title>{html_lib.escape(title)} | PoliStep</title>
   <meta name="description" content="{html_lib.escape(desc)}" />
   <meta name="keywords" content="{html_lib.escape(keywords)}" />
@@ -643,14 +644,14 @@ def render_guide_html(guide, all_guides):
   <meta name="twitter:image" content="https://polistep.jp/polistep_ogp_banner.jpg" />
 
   <style>
-    :root {{ --primary: #2563EB; --primary-dark: #1D4ED8; --bg: #F8FAFC; --text: #0F172A; --muted: #475569; --border: #E2E8F0; }}
+    :root {{ --primary: #0284C7; --primary-dark: #0369A1; --bg: #F8FAFC; --text: #0F172A; --muted: #475569; --border: #E2E8F0; }}
     * {{ box-sizing: border-box; }}
     body {{ margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; background: #fff; color: var(--text); line-height: 1.8; }}
     a {{ color: var(--primary); }}
     .header {{ position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }}
     .header__inner {{ max-width: 960px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }}
     .logo {{ display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); font-weight: 900; font-size: 1.2rem; }}
-    .logo img {{ width: 28px; height: 28px; border-radius: 50%; }}
+    .logo img {{ width: 28px; height: 28px; border-radius: 7px; box-shadow: 0 2px 6px rgba(14,165,233,0.18); }}
     .nav {{ display: flex; align-items: center; gap: 14px; font-size: 0.9rem; font-weight: 700; }}
     .nav a {{ text-decoration: none; color: var(--muted); }}
     .btn-primary {{ display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--primary); color: #fff !important; text-decoration: none; font-weight: 800; padding: 10px 20px; border-radius: 999px; font-size: 0.9rem; white-space: nowrap; transition: background 0.15s; }}
@@ -658,10 +659,10 @@ def render_guide_html(guide, all_guides):
     .main {{ max-width: 780px; margin: 0 auto; padding: 36px 20px 80px; }}
     .breadcrumb {{ font-size: 0.8rem; color: var(--muted); margin-bottom: 20px; display: flex; flex-wrap: wrap; gap: 8px; }}
     .breadcrumb a {{ text-decoration: none; color: var(--muted); }}
-    .badge {{ display: inline-block; background: #DBEAFE; color: #1D4ED8; font-size: 0.75rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }}
+    .badge {{ display: inline-block; background: #E0F2FE; color: #0369A1; font-size: 0.75rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }}
     .meta {{ display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 0.85rem; color: var(--muted); }}
     h1 {{ font-size: clamp(1.5rem, 3.5vw, 2.05rem); line-height: 1.4; margin: 0 0 24px; font-weight: 900; }}
-    .tldr {{ background: #EFF6FF; border-left: 4px solid var(--primary); border-radius: 0 14px 14px 0; padding: 20px 24px; margin-bottom: 36px; }}
+    .tldr {{ background: #F0F9FF; border-left: 4px solid var(--primary); border-radius: 0 14px 14px 0; padding: 20px 24px; margin-bottom: 36px; }}
     .tldr__label {{ font-size: 0.78rem; font-weight: 900; color: var(--primary-dark); margin-bottom: 6px; letter-spacing: 0.04em; }}
     .tldr p {{ margin: 0; font-size: 0.96rem; font-weight: 600; color: var(--text); }}
     .guide-section {{ margin-bottom: 42px; }}
@@ -674,7 +675,7 @@ def render_guide_html(guide, all_guides):
     th, td {{ padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }}
     th {{ background: #F1F5F9; font-weight: 800; color: var(--text); }}
     tr:last-child td {{ border-bottom: none; }}
-    .mid-cta {{ margin: 32px 0; padding: 22px 24px; border-radius: 18px; background: linear-gradient(135deg, #EFF6FF, #F0F9FF); border: 1.5px solid #93C5FD; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }}
+    .mid-cta {{ margin: 32px 0; padding: 22px 24px; border-radius: 18px; background: linear-gradient(135deg, #F0F9FF, #F0F9FF); border: 1.5px solid #7DD3FC; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }}
     .mid-cta__badge {{ font-size: 0.75rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 4px; }}
     .mid-cta__title {{ font-size: 1.05rem; font-weight: 900; color: var(--text); margin-bottom: 4px; }}
     .mid-cta__desc {{ margin: 0; font-size: 0.86rem; color: var(--muted); }}
@@ -709,7 +710,7 @@ def render_guide_html(guide, all_guides):
 <body>
   <header class="header">
     <div class="header__inner">
-      <a href="/" class="logo"><img src="/polistep_logo_new.jpg" alt="PoliStep" />PoliStep</a>
+      <a href="/" class="logo"><img src="/polistep_logo_new.jpg?v=4" alt="PoliStep" />PoliStep</a>
       <nav class="nav">
         <a href="/simulator" data-cta-location="guide_header_simulator">無料シミュレーター</a>
         <a href="/guides/">ブログ一覧</a>
@@ -806,7 +807,7 @@ def render_guide_html(guide, all_guides):
 def get_category_style(category):
     c = category or ""
     if any(k in c for k in ("地図", "マッピング", "地域")):
-        return {"emoji": "🗺️", "accent": "#2563EB", "bg": "linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%)", "pill_bg": "#DBEAFE", "pill_color": "#1D4ED8"}
+        return {"emoji": "🗺️", "accent": "#0284C7", "bg": "linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%)", "pill_bg": "#E0F2FE", "pill_color": "#0369A1"}
     if any(k in c for k in ("逆算", "目標", "予算", "スケジュール")):
         return {"emoji": "🎯", "accent": "#EA580C", "bg": "linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%)", "pill_bg": "#FFEDD5", "pill_color": "#C2410C"}
     if any(k in c for k in ("SNS", "日報", "報告", "可視化")):
@@ -817,7 +818,7 @@ def get_category_style(category):
         return {"emoji": "⚖️", "accent": "#4338CA", "bg": "linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%)", "pill_bg": "#E0E7FF", "pill_color": "#3730A3"}
     if any(k in c for k in ("駅頭", "辻立ち")):
         return {"emoji": "🎤", "accent": "#0284C7", "bg": "linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%)", "pill_bg": "#E0F2FE", "pill_color": "#0369A1"}
-    return {"emoji": "📝", "accent": "#2563EB", "bg": "linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%)", "pill_bg": "#DBEAFE", "pill_color": "#1D4ED8"}
+    return {"emoji": "📝", "accent": "#0284C7", "bg": "linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%)", "pill_bg": "#E0F2FE", "pill_color": "#0369A1"}
 
 
 def load_ecosystem_articles():
@@ -947,7 +948,8 @@ def render_index_html(all_guides, ecosystem_articles=None):
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=4" />
   <title>政治活動DXブログ（実践ガイド一覧） | PoliStep</title>
   <meta name="description" content="紙の住宅地図からの脱却、選挙日からの1日ノルマ逆算、30秒SNS日報ルーティン、公職選挙法チェックリストまで。日々の政治活動を可視化するPoliStep公式ブログ・実践ガイド集。" />
   <link rel="canonical" href="https://polistep.jp/guides/" />
@@ -964,18 +966,18 @@ def render_index_html(all_guides, ecosystem_articles=None):
   <meta property="og:url" content="https://polistep.jp/guides/" />
   <meta property="og:image" content="https://polistep.jp/polistep_ogp_banner.jpg" />
   <style>
-    :root {{ --primary: #2563EB; --primary-dark: #1D4ED8; --bg: #F8FAFC; --surface: #FFFFFF; --text: #0F172A; --muted: #475569; --border: #E2E8F0; }}
+    :root {{ --primary: #0284C7; --primary-dark: #0369A1; --bg: #F8FAFC; --surface: #FFFFFF; --text: #0F172A; --muted: #475569; --border: #E2E8F0; }}
     * {{ box-sizing: border-box; }}
     body {{ margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }}
     .header {{ position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }}
     .header__inner {{ max-width: 1080px; margin: 0 auto; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }}
     .logo {{ display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); font-weight: 900; font-size: 1.18rem; }}
-    .logo img {{ width: 28px; height: 28px; border-radius: 50%; }}
+    .logo img {{ width: 28px; height: 28px; border-radius: 7px; box-shadow: 0 2px 6px rgba(14,165,233,0.18); }}
     .nav {{ display: flex; align-items: center; gap: 14px; }}
     .nav a {{ text-decoration: none; font-size: 0.86rem; font-weight: 700; color: var(--muted); white-space: nowrap; }}
     .nav a:hover {{ color: var(--primary); }}
     .nav a.nav-active {{ color: var(--primary); font-weight: 800; }}
-    .nav a.nav-sim {{ background: #EFF6FF; color: #1D4ED8; padding: 6px 12px; border-radius: 999px; border: 1px solid #BFDBFE; }}
+    .nav a.nav-sim {{ background: #F0F9FF; color: #0369A1; padding: 6px 12px; border-radius: 999px; border: 1px solid #BAE6FD; }}
     .btn-primary {{ display: inline-flex; align-items: center; gap: 6px; background: var(--primary); color: #fff !important; text-decoration: none; font-weight: 800; padding: 9px 18px; border-radius: 999px; font-size: 0.86rem; transition: background 0.15s; }}
     .btn-primary:hover {{ background: var(--primary-dark); }}
     .blog-hero {{ background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%); border-bottom: 1px solid var(--border); padding: 40px 20px 36px; }}
@@ -984,7 +986,7 @@ def render_index_html(all_guides, ecosystem_articles=None):
     .breadcrumb a {{ color: var(--muted); text-decoration: none; }}
     .breadcrumb a:hover {{ color: var(--primary); }}
     .hero-top-row {{ display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }}
-    .badge {{ display: inline-block; background: #DBEAFE; color: #1D4ED8; font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }}
+    .badge {{ display: inline-block; background: #E0F2FE; color: #0369A1; font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }}
     .hero-stat {{ font-size: 0.76rem; font-weight: 700; color: #475569; background: #FFFFFF; border: 1px solid var(--border); padding: 3px 10px; border-radius: 999px; }}
     h1 {{ font-size: clamp(1.65rem, 3.5vw, 2.3rem); font-weight: 900; margin: 6px 0 10px; letter-spacing: -0.02em; }}
     .lead {{ color: var(--muted); max-width: 720px; margin: 0 0 22px; font-size: 0.96rem; }}
@@ -996,10 +998,10 @@ def render_index_html(all_guides, ecosystem_articles=None):
     .cat-pill.active {{ background: #0F172A; color: #FFFFFF; border-color: #0F172A; }}
     .cat-pill.active span {{ background: rgba(255,255,255,0.2); color: #FFFFFF; }}
     .search-input {{ min-width: 220px; padding: 8px 14px; border: 1px solid #CBD5E1; border-radius: 999px; font-size: 0.84rem; background: #FFFFFF; color: var(--text); outline: none; }}
-    .search-input:focus {{ border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }}
+    .search-input:focus {{ border-color: var(--primary); box-shadow: 0 0 0 3px rgba(14,165,233,0.12); }}
     .main {{ max-width: 1080px; margin: 0 auto; padding: 36px 20px 80px; }}
-    .featured-card {{ display: grid; grid-template-columns: 320px 1fr; background: var(--surface); border: 1.5px solid #BFDBFE; border-radius: 22px; overflow: hidden; text-decoration: none; color: var(--text); margin-bottom: 32px; box-shadow: 0 8px 24px rgba(15,23,42,0.05); transition: transform 0.18s, box-shadow 0.18s; }}
-    .featured-card:hover {{ transform: translateY(-2px); box-shadow: 0 14px 32px rgba(37,99,235,0.12); }}
+    .featured-card {{ display: grid; grid-template-columns: 320px 1fr; background: var(--surface); border: 1.5px solid #BAE6FD; border-radius: 22px; overflow: hidden; text-decoration: none; color: var(--text); margin-bottom: 32px; box-shadow: 0 8px 24px rgba(15,23,42,0.05); transition: transform 0.18s, box-shadow 0.18s; }}
+    .featured-card:hover {{ transform: translateY(-2px); box-shadow: 0 14px 32px rgba(14,165,233,0.12); }}
     .featured-card__visual {{ padding: 28px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; min-height: 220px; }}
     .featured-tag {{ background: #0F172A; color: #FFFFFF; font-size: 0.7rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.05em; }}
     .featured-emoji {{ font-size: 3.4rem; line-height: 1; margin: 14px 0; }}
@@ -1022,7 +1024,7 @@ def render_index_html(all_guides, ecosystem_articles=None):
     .card p {{ font-size: 0.85rem; color: var(--muted); margin: 0 0 16px; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }}
     .card__more {{ font-size: 0.84rem; font-weight: 800; color: var(--primary); }}
     .empty-state {{ display: none; text-align: center; padding: 48px 20px; background: #FFFFFF; border: 1px dashed #CBD5E1; border-radius: 18px; color: var(--muted); margin-bottom: 40px; }}
-    .sim-banner {{ background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%); color: #FFFFFF; border-radius: 22px; padding: 30px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 48px; }}
+    .sim-banner {{ background: linear-gradient(135deg, #0F172A 0%, #0C4A6E 100%); color: #FFFFFF; border-radius: 22px; padding: 30px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 48px; }}
     .sim-banner__tag {{ display: inline-block; background: rgba(249,115,22,0.22); color: #FDBA74; border: 1px solid rgba(251,146,60,0.45); font-size: 0.74rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }}
     .sim-banner h2 {{ margin: 0 0 6px; font-size: 1.32rem; font-weight: 900; }}
     .sim-banner p {{ margin: 0; font-size: 0.9rem; color: #CBD5E1; max-width: 600px; }}
@@ -1062,7 +1064,7 @@ def render_index_html(all_guides, ecosystem_articles=None):
 <body>
   <header class="header">
     <div class="header__inner">
-      <a href="/" class="logo"><img src="/polistep_logo_new.jpg" alt="PoliStep" />PoliStep</a>
+      <a href="/" class="logo"><img src="/polistep_logo_new.jpg?v=4" alt="PoliStep" />PoliStep</a>
       <nav class="nav">
         <a href="/" class="hide-sm">TOP</a>
         <a href="/simulator" data-cta-location="guides_header_simulator" class="nav-sim">無料シミュレーター</a>

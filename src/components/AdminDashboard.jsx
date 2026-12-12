@@ -233,13 +233,13 @@ ${url}`;
       <header className="glass-header admin-glass-header">
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
           <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }} title="トップ画面へ戻る">
-            <img src="/polistep_logo_new.jpg" alt="PoliStep Logo" style={{ width: '28px', height: '28px', borderRadius: '50%', boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }} />
+            <img src="/polistep_logo_new.jpg?v=4" alt="PoliStep Logo" style={{ width: '28px', height: '28px', borderRadius: '8px', boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }} />
             <h2 className="logo-text" style={{ fontSize: '1.25rem', letterSpacing: '-0.5px', margin: 0 }}>PoliStep</h2>
           </Link>
           <button
             onClick={() => setTourRun(true)}
             className="btn-header-outline"
-            style={{ fontSize: '0.8rem', padding: '0.35rem 0.65rem', display: 'flex', alignItems: 'center', gap: '0.25rem', color: '#2563EB', borderColor: '#BFDBFE', background: '#EFF6FF' }}
+            style={{ fontSize: '0.8rem', padding: '0.35rem 0.65rem', display: 'flex', alignItems: 'center', gap: '0.25rem', color: '#0284C7', borderColor: '#BAE6FD', background: '#F0F9FF' }}
             title="使い方チュートリアルを開始"
           >
             <HelpCircle size={14} /> <span className="guide-text">使い方ガイド</span>
@@ -263,10 +263,10 @@ ${url}`;
             <h1 className="candidate-name" style={{ fontSize: '1.85rem', fontWeight: 900, letterSpacing: '-0.5px', color: 'var(--text-main)' }}>{user.display_name} 陣営</h1>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', fontWeight: 600 }}>管理者ダッシュボード</p>
           </div>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: '#EFF6FF', border: '1px solid #BFDBFE', padding: '0.5rem 1rem', borderRadius: '9999px', boxShadow: 'var(--shadow-sm)' }}>
-            <Calendar size={16} color="#2563EB" />
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: '#F0F9FF', border: '1px solid #BAE6FD', padding: '0.5rem 1rem', borderRadius: '9999px', boxShadow: 'var(--shadow-sm)' }}>
+            <Calendar size={16} color="#0284C7" />
             <span style={{ fontSize: '0.875rem', fontWeight: 700, color: '#1E40AF' }}>
-              目標日まで あと <strong style={{ fontSize: '1.15rem', color: '#1D4ED8' }}>{daysLeft}</strong> 日
+              目標日まで あと <strong style={{ fontSize: '1.15rem', color: '#0369A1' }}>{daysLeft}</strong> 日
             </span>
           </div>
         </div>
@@ -276,10 +276,10 @@ ${url}`;
           {/* 個別訪問（対話）進捗 */}
           <section className="progress-card">
             <div className="progress-card-header">
-              <h3 style={{ fontSize: '1.05rem', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#1E3A8A', margin: 0 }}>
+              <h3 style={{ fontSize: '1.05rem', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#0C4A6E', margin: 0 }}>
                 <Users size={18} color="#EA580C" /> 訪問・対話の進捗
               </h3>
-              <Link to="/onboarding" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.2rem', fontSize: '0.75rem', color: '#2563EB', textDecoration: 'none', background: '#EFF6FF', padding: '0.35rem 0.65rem', borderRadius: '6px', fontWeight: 700 }}>
+              <Link to="/onboarding" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.2rem', fontSize: '0.75rem', color: '#0284C7', textDecoration: 'none', background: '#F0F9FF', padding: '0.35rem 0.65rem', borderRadius: '6px', fontWeight: 700 }}>
                 再設定
               </Link>
             </div>
@@ -347,8 +347,8 @@ ${url}`;
           {/* ビラ・チラシ配布の進捗 */}
           <section className="progress-card">
             <div className="progress-card-header">
-              <h3 style={{ fontSize: '1.05rem', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#1E3A8A', margin: 0 }}>
-                <FileText size={18} color="#2563EB" /> ビラ配布の進捗
+              <h3 style={{ fontSize: '1.05rem', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#0C4A6E', margin: 0 }}>
+                <FileText size={18} color="#0284C7" /> ビラ配布の進捗
               </h3>
             </div>
             
@@ -357,7 +357,7 @@ ${url}`;
               <div className="progress-chart-desktop">
                 <CircularProgress 
                   percentage={Math.min(100, ((stats.absent + stats.flyer + (stats.flyerCount || 0)) / (user.target_flyers || 1)) * 100)} 
-                  color="#2563EB" 
+                  color="#0284C7" 
                   valueText={(stats.absent + stats.flyer + (stats.flyerCount || 0)).toString()} 
                   size={110}
                   strokeWidth={11}
@@ -366,7 +366,7 @@ ${url}`;
               <div className="progress-chart-mobile">
                 <CircularProgress 
                   percentage={Math.min(100, ((stats.absent + stats.flyer + (stats.flyerCount || 0)) / (user.target_flyers || 1)) * 100)} 
-                  color="#2563EB" 
+                  color="#0284C7" 
                   valueText={(stats.absent + stats.flyer + (stats.flyerCount || 0)).toString()} 
                   size={76}
                   strokeWidth={8}
@@ -382,23 +382,23 @@ ${url}`;
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', borderBottom: '1px dashed #E2E8F0', paddingBottom: '0.35rem' }}>
                   <span style={{ color: '#64748B', fontSize: '0.85rem', fontWeight: 700 }}>実績</span>
                   <div style={{ textAlign: 'right' }}>
-                    <span style={{ fontSize: '1.25rem', fontWeight: 900, color: '#2563EB' }}>{(stats.absent + stats.flyer + (stats.flyerCount || 0)).toLocaleString()}</span>
+                    <span style={{ fontSize: '1.25rem', fontWeight: 900, color: '#0284C7' }}>{(stats.absent + stats.flyer + (stats.flyerCount || 0)).toLocaleString()}</span>
                     <span style={{ color: '#64748B', fontSize: '0.85rem', fontWeight: 700 }}> / {user.target_flyers?.toLocaleString() || '---'} 枚</span>
                   </div>
                 </div>
                 
-                <div style={{ background: '#EFF6FF', padding: '0.5rem 0.75rem', borderRadius: 'var(--radius-md)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', border: '1px solid #DBEAFE' }}>
+                <div style={{ background: '#F0F9FF', padding: '0.5rem 0.75rem', borderRadius: 'var(--radius-md)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', border: '1px solid #E0F2FE' }}>
                   <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#1E40AF', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
-                    <Flame size={14} color="#2563EB" /> 1日ノルマ
+                    <Flame size={14} color="#0284C7" /> 1日ノルマ
                   </span>
-                  <span style={{ fontSize: '0.95rem', fontWeight: 900, color: '#1D4ED8' }}>
+                  <span style={{ fontSize: '0.95rem', fontWeight: 900, color: '#0369A1' }}>
                     {Math.max(0, Math.ceil(((user.target_flyers || 0) - (stats.absent + stats.flyer + (stats.flyerCount || 0))) / daysLeft)).toLocaleString()} <span style={{ fontSize: '0.7rem', color: '#1E40AF' }}>枚/日</span>
                   </span>
                 </div>
 
                 <div>
                   <div className="progress-container" style={{ height: '0.65rem', background: '#E2E8F0', borderRadius: '9999px', overflow: 'hidden' }}>
-                    <div className="progress-fill" style={{ '--target-width': `${Math.min(100, ((stats.absent + stats.flyer + (stats.flyerCount || 0)) / (user.target_flyers || 1)) * 100)}%`, fontSize: '0.65rem', background: '#2563EB', display: 'flex', alignItems: 'center', padding: (((stats.absent + stats.flyer + (stats.flyerCount || 0)) / (user.target_flyers || 1)) * 100) > 12 ? '0 0.4rem' : '0', fontWeight: 'bold', color: 'white' }}>
+                    <div className="progress-fill" style={{ '--target-width': `${Math.min(100, ((stats.absent + stats.flyer + (stats.flyerCount || 0)) / (user.target_flyers || 1)) * 100)}%`, fontSize: '0.65rem', background: '#0284C7', display: 'flex', alignItems: 'center', padding: (((stats.absent + stats.flyer + (stats.flyerCount || 0)) / (user.target_flyers || 1)) * 100) > 12 ? '0 0.4rem' : '0', fontWeight: 'bold', color: 'white' }}>
                       {(((stats.absent + stats.flyer + (stats.flyerCount || 0)) / (user.target_flyers || 1)) * 100) > 12 ? `${(((stats.absent + stats.flyer + (stats.flyerCount || 0)) / (user.target_flyers || 1)) * 100).toFixed(0)}%` : ''}
                     </div>
                   </div>
@@ -424,8 +424,8 @@ ${url}`;
           <section id="tour-share-link" className="glass-card dashboard-card-clean" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#FFFFFF', border: '1px solid var(--border-light)', borderRadius: 'var(--radius-lg)' }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem' }}>
-                <div style={{ width: '40px', height: '40px', borderRadius: 'var(--radius-md)', background: '#EFF6FF', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Share2 size={20} color="#2563EB" />
+                <div style={{ width: '40px', height: '40px', borderRadius: 'var(--radius-md)', background: '#F0F9FF', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <Share2 size={20} color="#0284C7" />
                 </div>
                 <div>
                   <h3 className="heading-responsive-tight" style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-main)' }}>スタッフ共有リンク</h3>
@@ -620,7 +620,7 @@ ${url}`;
                     )}
 
                     <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '0.25rem' }}>
-                      <Link to={`/m/${user.team_id}?lat=${log.lat}&lng=${log.lng}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', fontSize: '0.9rem', color: '#2563EB', textDecoration: 'none', background: '#EFF6FF', padding: '0.4rem 0.8rem', borderRadius: '8px', fontWeight: 600 }}>
+                      <Link to={`/m/${user.team_id}?lat=${log.lat}&lng=${log.lng}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', fontSize: '0.9rem', color: '#0284C7', textDecoration: 'none', background: '#F0F9FF', padding: '0.4rem 0.8rem', borderRadius: '8px', fontWeight: 600 }}>
                         <Map size={16} /> マップで見る
                       </Link>
                     </div>

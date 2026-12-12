@@ -13,7 +13,7 @@ const ACTION_TYPES = [
    ========================================================================== */
 export function MapTapDemo() {
   const initialPins = [
-    { id: 1, x: 24, y: 34, color: '#2563EB', label: '' },
+    { id: 1, x: 24, y: 34, color: '#0284C7', label: '' },
     { id: 2, x: 68, y: 28, color: '#EA580C', label: '' },
     { id: 3, x: 78, y: 58, color: '#DC2626', label: '' },
     { id: 4, x: 34, y: 62, color: '#4F46E5', label: '🏢 8戸' },
@@ -434,7 +434,7 @@ export function SnsReportDemo() {
                 <strong>3,000<small>件</small></strong>
               </div>
             </div>
-            <div className="demo-sns-bar"><span style={{ width: '43%', background: '#3B82F6' }} /></div>
+            <div className="demo-sns-bar"><span style={{ width: '43%', background: '#0EA5E9' }} /></div>
           </div>
 
           <div className="demo-sns-kpi-box">
@@ -470,13 +470,13 @@ export function SnsReportDemo() {
    ========================================================================== */
 export function TeamSyncDemo() {
   const basePins = [
-    { id: 'b1', x: 20, y: 36, color: '#2563EB', who: '田中' },
+    { id: 'b1', x: 20, y: 36, color: '#0284C7', who: '田中' },
     { id: 'b2', x: 45, y: 58, color: '#EA580C', who: '佐藤' },
     { id: 'b3', x: 74, y: 34, color: '#DC2626', who: '候補者' },
   ];
 
   const streamEvents = [
-    { id: 's1', x: 33, y: 28, color: '#2563EB', who: 'スタッフ田中', text: '北エリアで「留守・投函」を記録', badge: '📩' },
+    { id: 's1', x: 33, y: 28, color: '#0284C7', who: 'スタッフ田中', text: '北エリアで「留守・投函」を記録', badge: '📩' },
     { id: 's2', x: 62, y: 52, color: '#EA580C', who: 'スタッフ佐藤', text: '駅前で「対話メモ」を同期', badge: '🤝' },
     { id: 's3', x: 80, y: 60, color: '#4F46E5', who: '候補者', text: 'マンション12戸をまとめて記録', badge: '🏢' },
   ];

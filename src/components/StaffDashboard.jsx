@@ -66,7 +66,7 @@ export default function StaffDashboard() {
     <div className="page-container" style={{ padding: 0 }}>
       <header className="glass-header">
         <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }} title="トップ画面へ戻る">
-          <img src="/polistep_logo_new.jpg" alt="PoliStep Logo" style={{ width: '28px', height: '28px', borderRadius: '50%', boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }} />
+          <img src="/polistep_logo_new.jpg?v=4" alt="PoliStep Logo" style={{ width: '28px', height: '28px', borderRadius: '8px', boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }} />
           <h2 className="logo-text" style={{ fontSize: '1.25rem', margin: 0 }}>PoliStep Staff</h2>
         </Link>
         <button onClick={handleLogout} className="btn-outline" style={{ padding: '0.4rem 0.8rem', borderRadius: '9999px', display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.85rem' }}>
@@ -87,10 +87,10 @@ export default function StaffDashboard() {
 
         {/* チームの進捗サマリー */}
         <section className="glass-card" style={{ padding: '1.5rem', background: 'linear-gradient(135deg, #1E293B, #0F172A)', color: 'white', border: 'none', position: 'relative', overflow: 'hidden' }}>
-          <div style={{ position: 'absolute', top: '-50px', right: '-50px', width: '150px', height: '150px', background: 'radial-gradient(circle, rgba(59,130,246,0.2) 0%, rgba(59,130,246,0) 70%)', borderRadius: '50%' }}></div>
+          <div style={{ position: 'absolute', top: '-50px', right: '-50px', width: '150px', height: '150px', background: 'radial-gradient(circle, rgba(14,165,233,0.2) 0%, rgba(14,165,233,0) 70%)', borderRadius: '50%' }}></div>
           
           <h3 style={{ fontSize: '1.1rem', fontWeight: 800, marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Target size={20} color="#60A5FA" /> チームの活動実績
+            <Target size={20} color="#38BDF8" /> チームの活動実績
           </h3>
           
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
@@ -100,7 +100,7 @@ export default function StaffDashboard() {
             </div>
             <div style={{ background: 'rgba(255,255,255,0.1)', padding: '1rem', borderRadius: '12px' }}>
               <div style={{ fontSize: '0.75rem', color: '#94A3B8', marginBottom: '0.25rem' }}>🤝 対話・挨拶</div>
-              <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#60A5FA' }}>{teamStats.talked} <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#94A3B8' }}>件</span></div>
+              <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#38BDF8' }}>{teamStats.talked} <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#94A3B8' }}>件</span></div>
             </div>
           </div>
         </section>
