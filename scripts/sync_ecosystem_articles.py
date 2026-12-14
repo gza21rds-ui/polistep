@@ -76,19 +76,25 @@ def main():
     with open(FEED_PATH, "w", encoding="utf-8") as f:
         json.dump(feed_items, f, ensure_ascii=False, indent=2)
 
-    # 2. Update public/llms.txt if new articles exist
+    # 2. Rebuild public/llms.txt ARTICLES block cleanly from latest articles.json
     if os.path.exists(LLMS_PATH):
         with open(LLMS_PATH, "r", encoding="utf-8") as f:
             llms_content = f.read()
 
-        marker = "<!-- ARTICLES_START -->"
-        if marker in llms_content:
-            for art in reversed(articles):
-                url = f"https://poliside.net/insight/posts/{art['slug']}"
-                if url not in llms_content:
-                    line = f"- [{art['title']}]({url}): {art['lead']}"
-                    llms_content = llms_content.replace(marker, f"{marker}\n{line}")
-
+        start_marker = "<!-- ARTICLES_START -->"
+        end_marker = "<!-- ARTICLES_END -->"
+        if start_marker in llms_content and end_marker in llms_content:
+            lines = [
+                f"- [{art['title']}](https://poliside.net/insight/posts/{art['slug']}): {art['lead']}"
+                for art in articles
+            ]
+            block = f"{start_marker}\n" + "\n".join(lines) + f"\n{end_marker}"
+            llms_content = re.sub(
+                r"<!-- ARTICLES_START -->.*?<!-- ARTICLES_END -->",
+                block,
+                llms_content,
+                flags=re.DOTALL,
+            )
             with open(LLMS_PATH, "w", encoding="utf-8") as f:
                 f.write(llms_content)
 

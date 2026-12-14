@@ -62,10 +62,36 @@ export default function AuthScreen() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [notice, setNotice] = useState(null);
+  const [resetMode, setResetMode] = useState(false);
 
   const handleToggleMode = (loginMode) => {
     setError(null);
+    setNotice(null);
+    setResetMode(false);
     setSearchParams({ mode: loginMode ? 'login' : 'register' });
+  };
+
+  const handlePasswordReset = async (e) => {
+    e.preventDefault();
+    if (!email) {
+      setError('再設定メールを送るメールアドレスを入力してください。');
+      return;
+    }
+    setLoading(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const { error: resetErr } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/auth?mode=login`,
+      });
+      if (resetErr) throw resetErr;
+      setNotice('パスワード再設定用のメールを送信しました。受信トレイ（迷惑メール含む）をご確認ください。');
+    } catch (err) {
+      setError(err?.message || '再設定メールの送信に失敗しました。時間をおいて再度お試しください。');
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -163,30 +189,27 @@ export default function AuthScreen() {
             utm_campaign: utm.utm_campaign || '(none)',
           });
 
-          // Slack通知の送信
-          const notifySlack = async () => {
-            const payload = {
-              email: email,
-              displayName: displayName || '管理者',
-              role: 'admin',
-              referralSource: referralSourceText || '未回答',
-              referral_source: referralSourceText || '未回答',
-            };
-            try {
-              const res = await fetch('/api/notify-slack', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-              });
-              if (!res.ok) throw new Error('API route failed');
-            } catch (err) {
-              console.error('Slack API notify error:', err);
-            }
-          };
+          // Slack通知の送信（ユーザー遷移を待たせない非同期発火）
           try {
-            await notifySlack();
+            fetch('/api/notify-slack', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              keepalive: true,
+              body: JSON.stringify({
+                email: email,
+                displayName: displayName || '管理者',
+                role: 'admin',
+                referralSource: referralSourceText || '未回答',
+                referral_source: referralSourceText || '未回答',
+              }),
+            }).catch((err) => console.error('Slack API notify error:', err));
           } catch (e) {
             console.error('notifySlack error:', e);
+          }
+
+          if (!authData.session) {
+            setNotice('仮登録が完了しました。送信された確認メール内のリンクをクリックしてログインしてください。');
+            return;
           }
 
           navigate('/onboarding');
@@ -295,6 +318,12 @@ export default function AuthScreen() {
             </button>
           </div>
 
+          {notice && (
+            <div style={{ background: '#F0FDF4', color: '#166534', padding: '0.875rem 1rem', borderRadius: '12px', marginBottom: '1.25rem', fontSize: '0.875rem', fontWeight: 600, border: '1px solid #BBF7D0', lineHeight: 1.6 }}>
+              ✅ {notice}
+            </div>
+          )}
+
           {error && (
             <div style={{ background: '#FEF2F2', color: '#B91C1C', padding: '0.875rem 1rem', borderRadius: '12px', marginBottom: '1.25rem', fontSize: '0.875rem', fontWeight: 600, border: '1px solid #FECACA', display: 'flex', alignItems: 'flex-start', gap: '0.5rem', animation: 'shake 0.4s ease-in-out' }}>
               <span style={{ flexShrink: 0, marginTop: '2px' }}>⚠️</span>
@@ -302,6 +331,37 @@ export default function AuthScreen() {
             </div>
           )}
 
+          {resetMode ? (
+            <form onSubmit={handlePasswordReset} style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              <p style={{ fontSize: '0.85rem', color: '#475569', margin: '0 0 0.25rem', lineHeight: 1.6 }}>
+                登録済みのメールアドレスを入力してください。パスワード再設定用のリンクをお送りします。
+              </p>
+              <div className="auth-input-container">
+                <span className="auth-input-icon"><Mail size={18} /></span>
+                <input
+                  type="email"
+                  aria-label="メールアドレス"
+                  placeholder="メールアドレス"
+                  className="input-premium has-icon"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  autoComplete="email"
+                  inputMode="email"
+                  required
+                />
+              </div>
+              <button type="submit" className="btn-premium tap-scale" disabled={loading}>
+                {loading ? '送信中...' : '再設定メールを送信する'}
+              </button>
+              <button
+                type="button"
+                onClick={() => { setResetMode(false); setError(null); setNotice(null); }}
+                style={{ background: 'none', border: 'none', color: '#0284C7', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer', padding: '0.4rem' }}
+              >
+                ← ログイン画面に戻る
+              </button>
+            </form>
+          ) : (
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column' }}>
             {/* メールアドレス入力 */}
             <div className="auth-input-container">
@@ -310,6 +370,7 @@ export default function AuthScreen() {
               </span>
               <input 
                 type="email" 
+                aria-label="メールアドレス"
                 placeholder="メールアドレス" 
                 className="input-premium has-icon" 
                 value={email}
@@ -327,6 +388,7 @@ export default function AuthScreen() {
               </span>
               <input 
                 type={showPassword ? 'text' : 'password'} 
+                aria-label="パスワード"
                 placeholder={isLogin ? "パスワード" : "パスワード (6文字以上)"} 
                 className="input-premium has-icon has-toggle" 
                 value={password}
@@ -345,6 +407,17 @@ export default function AuthScreen() {
                 {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
             </div>
+            {isLogin && (
+              <div style={{ textAlign: 'right', marginTop: '-0.5rem', marginBottom: '0.75rem' }}>
+                <button
+                  type="button"
+                  onClick={() => { setResetMode(true); setError(null); setNotice(null); }}
+                  style={{ background: 'none', border: 'none', color: '#0284C7', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', padding: 0 }}
+                >
+                  パスワードをお忘れですか？
+                </button>
+              </div>
+            )}
             
             {/* 候補者・代表者名入力（新規登録時のみ） */}
             {!isLogin && (
@@ -355,6 +428,7 @@ export default function AuthScreen() {
                   </span>
                   <input 
                     type="text" 
+                    aria-label="代表者・候補者名"
                     placeholder="代表者・候補者名（例: 山田太郎）" 
                     className="input-premium has-icon" 
                     value={displayName}
@@ -370,6 +444,7 @@ export default function AuthScreen() {
                     <Compass size={18} />
                   </span>
                   <select 
+                    aria-label="PoliStepを知ったきっかけ"
                     className="input-premium has-icon has-toggle" 
                     value={referralCategory}
                     onChange={(e) => setReferralCategory(e.target.value)}
@@ -457,6 +532,7 @@ export default function AuthScreen() {
               </p>
             )}
           </form>
+          )}
 
           {/* ボランティアスタッフ向けガイダンス */}
           <div style={{ marginTop: '2rem', padding: '1rem 1.15rem', background: '#F8FAFC', borderRadius: '14px', border: '1px solid #E2E8F0', display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
