@@ -1,22 +1,20 @@
-import React, { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useNavigate, useParams, useSearchParams, useLocation } from 'react-router-dom';
-import MapScreen from './components/MapScreen';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
+import { BrowserRouter, Routes, Route, Link, useNavigate, useParams, useSearchParams, useLocation } from 'react-router-dom';
 import ActionBottomSheet from './components/ActionBottomSheet';
 import UndoSnackbar from './components/UndoSnackbar';
 import PoliSideUpsellPopup from './components/PoliSideUpsellPopup';
 import PoliDashCrossSellBanner from './components/PoliDashCrossSellBanner';
-
-// 新規追加ページ群
 import LandingPage from './components/LandingPage';
-import AuthScreen from './components/AuthScreen';
-import AdminDashboard from './components/AdminDashboard';
-import Onboarding from './components/Onboarding';
 
-// 法的ページ群
-import Terms from './components/Terms';
-import Privacy from './components/Privacy';
-import Legal from './components/Legal';
-import StaffDashboard from './components/StaffDashboard';
+// 重い画面・下層ルートは遅延読み込み（LP初期JSバンドルを大幅削減）
+const MapScreen = lazy(() => import('./components/MapScreen'));
+const AuthScreen = lazy(() => import('./components/AuthScreen'));
+const AdminDashboard = lazy(() => import('./components/AdminDashboard'));
+const Onboarding = lazy(() => import('./components/Onboarding'));
+const Terms = lazy(() => import('./components/Terms'));
+const Privacy = lazy(() => import('./components/Privacy'));
+const Legal = lazy(() => import('./components/Legal'));
+const StaffDashboard = lazy(() => import('./components/StaffDashboard'));
 
 import { supabase } from './lib/supabase';
 import useNoIndex from './hooks/useNoIndex';
@@ -1054,23 +1052,44 @@ function RouteAnalyticsSync() {
   return null;
 }
 
+function NotFoundPage() {
+  useNoIndex();
+  return (
+    <main style={{ minHeight: '75vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '2rem', textAlign: 'center', background: '#F8FAFC', color: '#0F172A' }}>
+      <div style={{ fontSize: '0.85rem', fontWeight: 800, color: '#0284C7', marginBottom: '0.5rem' }}>404 NOT FOUND</div>
+      <h1 style={{ fontSize: '1.6rem', fontWeight: 900, margin: '0 0 0.75rem' }}>お探しのページが見つかりませんでした</h1>
+      <p style={{ color: '#475569', fontSize: '0.95rem', maxWidth: '460px', margin: '0 0 1.75rem', lineHeight: 1.7 }}>
+        URLが変更されたか、ページが削除された可能性があります。PoliStepのトップページや無料ツールからお探しください。
+      </p>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', justifyContent: 'center' }}>
+        <Link to="/" className="btn-primary" style={{ padding: '0.75rem 1.5rem', borderRadius: '9999px', textDecoration: 'none', fontWeight: 800 }}>PoliStep トップへ</Link>
+        <a href="/simulator" className="btn-outline" style={{ padding: '0.75rem 1.25rem', borderRadius: '9999px', textDecoration: 'none', fontWeight: 700 }}>無料シミュレーター</a>
+        <a href="/guides/" className="btn-outline" style={{ padding: '0.75rem 1.25rem', borderRadius: '9999px', textDecoration: 'none', fontWeight: 700 }}>実践ガイド一覧</a>
+      </div>
+    </main>
+  );
+}
+
 // App コンポーネントはルーティングを担当
 export default function App() {
   return (
     <BrowserRouter>
       <RouteAnalyticsSync />
-      <Routes>
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/auth" element={<AuthScreen />} />
-        <Route path="/onboarding" element={<Onboarding />} />
-        <Route path="/admin" element={<AdminDashboard />} />
-        <Route path="/staff" element={<StaffDashboard />} />
-        <Route path="/m/:teamId" element={<PublicMapApp />} />
-        <Route path="/map" element={<AuthenticatedMapRedirect />} />
-        <Route path="/terms" element={<Terms />} />
-        <Route path="/privacy" element={<Privacy />} />
-        <Route path="/legal" element={<Legal />} />
-      </Routes>
+      <Suspense fallback={<div style={{ padding: '3rem', textAlign: 'center', color: '#64748B', fontWeight: 700 }}>読み込み中...</div>}>
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/auth" element={<AuthScreen />} />
+          <Route path="/onboarding" element={<Onboarding />} />
+          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/staff" element={<StaffDashboard />} />
+          <Route path="/m/:teamId" element={<PublicMapApp />} />
+          <Route path="/map" element={<AuthenticatedMapRedirect />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/legal" element={<Legal />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }

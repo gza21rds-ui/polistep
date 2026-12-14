@@ -1,13 +1,23 @@
 [
   {
     "slug": "poster-volunteer-recruitment-and-line-briefing-template",
-    "title": "告示日ポスター貼りボランティアの募集文面＆LINE事前案内テンプレート｜当日迷わせない役割分担とURL共有",
+    "title": "選挙ポスター貼りボランティア募集と前日LINE連絡テンプレ｜少人数でも貼り切る段取り",
     "category": "選挙",
     "published_at": "2026-12-14",
     "date_jp": "2026年12月14日",
-    "url": "https://poliside.net/insight/posts/poster-volunteer-recruitment-and-line-briefing-template.html?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_poster-volunteer-recruitment-and-line-briefing-template",
+    "url": "https://poliside.net/insight/posts/poster-volunteer-recruitment-and-line-briefing-template",
     "primary_product": "PoliDash",
-    "digest": "【選挙実践解説】告示日ポスター貼りボランティアの募集文面＆LINE事前案内テンプと日々のフィールド活動への活かし方。"
+    "digest": "【少人数陣営向け】日々の地域対話から当日のポスター貼り協力者へつなぐ段取りとLINEテンプレ。"
+  },
+  {
+    "slug": "election-poster-board-csv-google-maps-vs-polidash",
+    "title": "公営ポスター掲示板管理はGoogleマイマップとPoliDashどっちが速い？告示日比較",
+    "category": "選挙",
+    "published_at": "2026-12-10",
+    "date_jp": "2026年12月10日",
+    "url": "https://poliside.net/insight/posts/election-poster-board-csv-google-maps-vs-polidash",
+    "primary_product": "PoliDash",
+    "digest": "【選挙DX比較】公営掲示板の地図管理と当日の進捗共有を最速化するツール選びの基準を解説。"
   },
   {
     "slug": "political-activity-poster-negotiation-and-tracking",
@@ -15,7 +25,7 @@
     "category": "選挙",
     "published_at": "2026-12-13",
     "date_jp": "2026年12月13日",
-    "url": "https://poliside.net/insight/posts/political-activity-poster-negotiation-and-tracking.html?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_political-activity-poster-negotiation-and-tracking",
+    "url": "https://poliside.net/insight/posts/political-activity-poster-negotiation-and-tracking?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_political-activity-poster-negotiation-and-tracking",
     "primary_product": "PoliStep",
     "digest": "2連ポスターの掲示交渉のコツから、貼付場所の写真付き記録・剥がれ点検・目標ノルマ管理までPoliStepで一元化する手順を紹介。"
   },
@@ -25,7 +35,7 @@
     "category": "選挙",
     "published_at": "2026-12-12",
     "date_jp": "2026年12月12日",
-    "url": "https://poliside.net/insight/posts/door-to-door-residential-map-vs-polistep-dx.html?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_door-to-door-residential-map-vs-polistep-dx",
+    "url": "https://poliside.net/insight/posts/door-to-door-residential-map-vs-polistep-dx?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_door-to-door-residential-map-vs-polistep-dx",
     "primary_product": "PoliStep",
     "digest": "紙の住宅地図と蛍光ペンの限界を解消し、地域訪問や対話ログ・行動ノルマをスマホ地図で一元管理する手順を紹介。"
   },
@@ -35,19 +45,9 @@
     "category": "選挙",
     "published_at": "2026-12-11",
     "date_jp": "2026年12月11日",
-    "url": "https://poliside.net/insight/posts/election-poster-size-tack-seal-and-weatherproof-tips.html?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_election-poster-size-tack-seal-and-weatherproof-tips",
+    "url": "https://poliside.net/insight/posts/election-poster-size-tack-seal-and-weatherproof-tips?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_election-poster-size-tack-seal-and-weatherproof-tips",
     "primary_product": "PoliDash",
     "digest": "告示前の政治活動（PoliStepでの日常記録）から選挙期間のポスター準備まで、法令を区別して段取りを整える実務ガイド。"
-  },
-  {
-    "slug": "election-poster-board-csv-google-maps-vs-polidash",
-    "title": "公営ポスター掲示板の管理はGoogleマイマップとPoliDashどっちが速い？告示日当日の進捗共有を徹底比較",
-    "category": "選挙",
-    "published_at": "2026-12-10",
-    "date_jp": "2026年12月10日",
-    "url": "https://poliside.net/insight/posts/election-poster-board-csv-google-maps-vs-polidash.html?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_election-poster-board-csv-google-maps-vs-polidash",
-    "primary_product": "PoliDash",
-    "digest": "【選挙実践解説】公営ポスター掲示板の管理はGoogleマイマップとPoliDasと日々のフィールド活動への活かし方。"
   },
   {
     "slug": "election-poster-low-cost-printing-and-polidash",
@@ -55,7 +55,7 @@
     "category": "選挙",
     "published_at": "2026-12-09",
     "date_jp": "2026年12月9日",
-    "url": "https://poliside.net/insight/posts/election-poster-low-cost-printing-and-polidash.html?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_election-poster-low-cost-printing-and-polidash",
+    "url": "https://poliside.net/insight/posts/election-poster-low-cost-printing-and-polidash?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_election-poster-low-cost-printing-and-polidash",
     "primary_product": "PoliDash",
     "digest": "選挙期間前の政治活動用ポスターの掲出場所管理にはPoliStepのマップ機能が活躍します。"
   }

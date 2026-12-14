@@ -51,6 +51,7 @@ export default function LandingPage() {
   const [storyPage, setStoryPage] = useState(0);
   const [flipping, setFlipping] = useState(null); // { from, to, dir: 'next' | 'prev' } | null
   const [flipActive, setFlipActive] = useState(false);
+  const [playHeroVideo, setPlayHeroVideo] = useState(false);
   const touchStartXRef = useRef(null);
 
   const changeStoryPage = (nextIndex) => {
@@ -101,7 +102,7 @@ export default function LandingPage() {
   }, [navigate]);
 
   return (
-    <div className="page-container" style={{ userSelect: 'none', WebkitUserSelect: 'none', WebkitTouchCallout: 'none', paddingBottom: showFloatingCta ? '70px' : '0' }}>
+    <div className="page-container" style={{ paddingBottom: showFloatingCta ? '70px' : '0' }}>
       {/* ===== Header ===== */}
       <header className="glass-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.875rem 1.25rem' }}>
         <Link to="/" style={{ textDecoration: 'none', color: 'inherit', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.25rem', fontWeight: 900 }} className="logo-text">
@@ -168,13 +169,35 @@ export default function LandingPage() {
                 </div>
               </div>
               <div className="video-aspect-box">
-                <iframe 
-                  className="hero-iframe"
-                  src="https://www.youtube.com/embed/1LqbyVq2ByY?autoplay=1&mute=1&rel=0&playsinline=1&cc_load_policy=3&iv_load_policy=3" 
-                  title="PoliStep 紹介動画" 
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                  allowFullScreen
-                ></iframe>
+                {playHeroVideo ? (
+                  <iframe
+                    className="hero-iframe"
+                    src="https://www.youtube-nocookie.com/embed/1LqbyVq2ByY?autoplay=1&rel=0&playsinline=1&cc_load_policy=3&iv_load_policy=3"
+                    title="PoliStep 紹介動画"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setPlayHeroVideo(true)}
+                    aria-label="PoliStep 紹介動画を再生"
+                    style={{ position: 'relative', width: '100%', height: '100%', padding: 0, border: 'none', background: '#0F172A', cursor: 'pointer', display: 'block', overflow: 'hidden' }}
+                  >
+                    <img
+                      src="https://i.ytimg.com/vi/1LqbyVq2ByY/hqdefault.jpg"
+                      alt="PoliStep 紹介動画サムネイル"
+                      width="480"
+                      height="360"
+                      fetchPriority="high"
+                      style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.9, display: 'block' }}
+                    />
+                    <span style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '8px', background: 'rgba(15,23,42,0.28)' }}>
+                      <span style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'rgba(2,132,199,0.95)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 24px rgba(2,132,199,0.45)', fontSize: '1.6rem', paddingLeft: '4px' }}>▶</span>
+                      <span style={{ background: 'rgba(15,23,42,0.82)', color: '#fff', fontSize: '0.78rem', fontWeight: 800, padding: '4px 12px', borderRadius: '999px' }}>1分でわかる紹介動画を再生</span>
+                    </span>
+                  </button>
+                )}
               </div>
             </div>
           </div>
@@ -657,7 +680,7 @@ export default function LandingPage() {
               <Link to="/terms" style={{ color: '#94A3B8', textDecoration: 'none' }}>利用規約</Link>
               <Link to="/privacy" style={{ color: '#94A3B8', textDecoration: 'none' }}>プライバシーポリシー</Link>
               <Link to="/legal" style={{ color: '#94A3B8', textDecoration: 'none' }}>特定商取引法に基づく表記</Link>
-              <Link to="/auth" style={{ color: '#94A3B8', textDecoration: 'none' }}>ログイン / 新規登録</Link>
+              <Link to="/auth?mode=register" style={{ color: '#94A3B8', textDecoration: 'none' }}>無料登録 / ログイン</Link>
             </div>
 
             <div style={{ fontSize: '0.8rem', color: '#64748B' }}>

@@ -67,7 +67,7 @@ def main():
             "category": category,
             "published_at": pub_at[:10],
             "date_jp": format_jp_date(pub_at),
-            "url": f"https://poliside.net/insight/posts/{slug}.html?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_{slug}",
+            "url": f"https://poliside.net/insight/posts/{slug}?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_{slug}",
             "primary_product": art.get("primary_product", "PoliSide"),
             "digest": digest,
         })
@@ -84,7 +84,7 @@ def main():
         marker = "<!-- ARTICLES_START -->"
         if marker in llms_content:
             for art in reversed(articles):
-                url = f"https://poliside.net/insight/posts/{art['slug']}.html"
+                url = f"https://poliside.net/insight/posts/{art['slug']}"
                 if url not in llms_content:
                     line = f"- [{art['title']}]({url}): {art['lead']}"
                     llms_content = llms_content.replace(marker, f"{marker}\n{line}")

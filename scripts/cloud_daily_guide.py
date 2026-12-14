@@ -198,8 +198,8 @@ def main():
     today_str = datetime.now(JST).strftime("%Y-%m-%d")
     guide = generate_guide_with_gemini(next_topic, today_str)
     if not guide:
-        print("[INFO] Using structured deterministic fallback generator.")
-        guide = build_fallback_guide(next_topic, today_str)
+        print(f"[SKIP] Gemini API generation unavailable/failed for {next_topic['slug']}; skipping publish to prevent boilerplate fallback.")
+        return
 
     generated.append(guide)
     save_json(GENERATED_PATH, generated)

@@ -745,6 +745,15 @@ def render_guide_html(guide, all_guides):
       {''.join(faq_items_html)}
     </section>
 
+    <aside style="margin-top:28px;padding:18px 20px;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;display:flex;align-items:flex-start;gap:14px;">
+      <div style="width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,#0284C7,#0369A1);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0;">PS</div>
+      <div>
+        <div style="font-size:0.72rem;font-weight:800;color:#0284C7;margin-bottom:2px;">執筆・監修プロフィール</div>
+        <div style="font-size:0.95rem;font-weight:800;color:#0F172A;margin-bottom:4px;">PoliStep / PoliSide 選挙DX編集部</div>
+        <p style="margin:0;font-size:0.84rem;color:#475569;line-height:1.65;">地方選挙の立候補経験者と政治活動DXアプリ開発チームが、総務省・自治体選管の公開資料および現場実務に基づき執筆・更新しています。<a href="https://poliside.net/about" target="_blank" rel="noopener noreferrer" style="color:#0284C7;font-weight:700;margin-left:6px;">運営元情報 ↗</a></p>
+      </div>
+    </aside>
+
     <div class="legal-note">
       <strong>法令遵守に関するご注意：</strong>本ガイドは平時の政治活動（地域対話・後援会活動・情報発信）の業務効率化を目的とした解説です。告示前の事前運動や戸別訪問等の禁止事項については、必ず事前に管轄の選挙管理委員会へご確認ください。
     </div>
@@ -1249,21 +1258,6 @@ def update_sitemap_and_llms(all_guides):
     <priority>1.0</priority>
   </url>
 {chr(10).join(guide_urls_xml)}
-  <url>
-    <loc>https://polistep.jp/terms</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://polistep.jp/privacy</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://polistep.jp/legal</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
 </urlset>
 """
     with open(SITEMAP_PATH, "w", encoding="utf-8") as f:
@@ -1312,8 +1306,17 @@ def sync_index_noscript(all_guides):
     ]
     for g in all_guides:
         items.append(f'          <li><a href="/guides/{g["slug"]}">{html_lib.escape(g["title"])}</a></li>')
-    new_ul = "<ul>\n" + "\n".join(items) + "\n        </ul>"
-    updated = re.sub(r"<ul>.*?</ul>", new_ul, content, count=1, flags=re.DOTALL)
+    new_block = "<!-- ROOT_FALLBACK_LIST_START -->\n        <ul>\n" + "\n".join(items) + "\n        </ul>\n        <!-- ROOT_FALLBACK_LIST_END -->"
+    if "<!-- ROOT_FALLBACK_LIST_START -->" in content:
+        updated = re.sub(
+            r"<!-- ROOT_FALLBACK_LIST_START -->.*?<!-- ROOT_FALLBACK_LIST_END -->",
+            new_block,
+            content,
+            count=1,
+            flags=re.DOTALL,
+        )
+    else:
+        updated = re.sub(r"<ul>.*?</ul>", "<ul>\n" + "\n".join(items) + "\n        </ul>", content, count=1, flags=re.DOTALL)
     if updated != content:
         with open(INDEX_HTML_PATH, "w", encoding="utf-8") as f:
             f.write(updated)

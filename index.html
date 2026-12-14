@@ -8,7 +8,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=4" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4" />
     <meta name="theme-color" content="#0EA5E9" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PoliStep（ポリステップ）｜政治活動マップ・目標逆算・SNS日報の無料DXアプリ</title>
     <meta name="description" content="PoliStep（ポリステップ）は、日々の政治活動（地域訪問・対話記録・駅頭・ビラ配り・2連ポスター管理）をスマホ地図上でワンタップ記録・リアルタイム共有できる無料DXアプリ。目標日からの自動逆算と30秒SNS日報で活動を可視化します。" />
     <meta name="keywords" content="PoliStep, ポリステップ, 政治活動DX, 地域訪問記録, 駅頭 記録 アプリ, ポスター管理, ビラ配り, 後援会活動, 政治活動アプリ 無料" />
@@ -21,11 +21,11 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
 
-      gtag('config', 'G-6WMVBF786R');
+      gtag('config', 'G-6WMVBF786R', { send_page_view: false });
     </script>
     
     <!-- Security (Content Security Policy) -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.supabase.co https://www.googletagmanager.com https://www.google-analytics.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.tile.openstreetmap.org https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net; img-src 'self' data: https://*.tile.openstreetmap.org https://unpkg.com https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; frame-src 'self' https://www.youtube.com;" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.supabase.co https://www.googletagmanager.com https://www.google-analytics.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.tile.openstreetmap.org https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net; img-src 'self' data: https://i.ytimg.com https://*.tile.openstreetmap.org https://unpkg.com https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com;" />
     
     <!-- OGP (Open Graph Protocol) -->
     <meta property="og:title" content="PoliStep | 孤独なドブ板は、可視化で終わる。" />
@@ -147,12 +147,14 @@
         console.error("UNHANDLED PROMISE:", e.reason);
       });
     </script>
-    <div id="root"></div>
-    <noscript>
+    <div id="root">
       <main style="max-width:860px;margin:40px auto;padding:0 20px;font-family:sans-serif;line-height:1.8;color:#0F172A;">
         <h1>PoliStep（ポリステップ）｜孤独なドブ板は、可視化で終わる。</h1>
         <p>PoliStepは、日々の政治活動（地域訪問・対話記録・ポスター貼付・街頭演説・ビラ配り等）をスマホ地図上でワンタップ記録・リアルタイム共有できる政治活動DXアプリです。2027年統一地方選挙応援キャンペーンにつき全機能完全0円でご利用いただけます。</p>
+        <h2>主な機能（完全0円・スタッフ登録不要）</h2>
+        <p>現在地GPS連動でのワンタップ地図記録、目標日からの1日ノルマ自動逆算ダッシュボード、30秒でのSNS・LINE日報画像自動生成、専用URLでのボランティアリアルタイム共有に対応しています。</p>
         <h2>政治活動DX実践ガイド（PoliStep公式）</h2>
+        <!-- ROOT_FALLBACK_LIST_START -->
         <ul>
           <li><a href="/simulator">地方選挙 活動ノルマ＆費用・供託金シミュレーター（無料・登録不要）</a></li>
           <li><a href="/guides/">政治活動DX実践ガイド一覧</a></li>
@@ -173,8 +175,9 @@
           <li><a href="/guides/independent-newcomer-6month-activity-budget">地盤なしの無所属新人が半年間でやるべき日々の政治活動スケジュールと最低限の費用配分</a></li>
           <li><a href="/guides/activity-report-data-visualization-guide">政治活動レポート・議会報告チラシに使える活動実績のまとめ方｜数字と地図で有権者の信頼を得るコツ</a></li>
         </ul>
+        <!-- ROOT_FALLBACK_LIST_END -->
       </main>
-    </noscript>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

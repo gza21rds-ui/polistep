@@ -1,65 +1,65 @@
 [
   {
     "slug": "station-speech-3minute-script-template",
-    "category": "駅頭・街頭演説",
+    "category": "街頭演説・トーク術",
     "title": "朝の駅頭演説で足を止めてもらう3分トーク台本テンプレート｜通勤客に伝わる構成とNG例",
-    "description": "朝の駅頭演説で足を止めてもらう3分トーク台本テンプレートについて、無所属新人や少人数陣営が公職選挙法を守りながら無理なく実践できる具体手順とチェックリスト、無料DXツールPoliStepの活用法を解説します。",
+    "description": "朝の駅立ち（辻立ち）で通勤・通学客の記憶に残る「3分トーク台本テンプレート」を公開。最初の15秒の掴み・地域課題の1点絞り・チラシ受取率を上げる締めの言い回しとNG例を解説します。",
     "published_at": "2026-12-14",
-    "read_minutes": 5,
+    "read_minutes": 6,
     "url": "/guides/station-speech-3minute-script-template"
   },
   {
     "slug": "side-job-company-employee-election-preparation",
-    "category": "両立・タイムマネジメント",
+    "category": "時間管理・両立戦略",
     "title": "会社員のまま地方選挙へ出馬準備する現実的スケジュール｜就業規則チェックと平日・週末の時間配分",
-    "description": "会社員のまま地方選挙へ出馬準備する現実的スケジュールについて、無所属新人や少人数陣営が公職選挙法を守りながら無理なく実践できる具体手順とチェックリスト、無料DXツールPoliStepの活用法を解説します。",
+    "description": "会社員として働きながら2027年統一地方選挙等へ出馬準備を進めるための就業規則・退職タイミングの確認ポイント、平日朝晩と土日祝の現実的な時間配分モデルを解説します。",
     "published_at": "2026-12-11",
-    "read_minutes": 5,
+    "read_minutes": 6,
     "url": "/guides/side-job-company-employee-election-preparation"
   },
   {
     "slug": "public-subsidy-election-car-poster-flyer-limits",
-    "category": "費用・公費負担",
+    "category": "選挙費用・制度基礎",
     "title": "選挙公営（公費負担）で無料になる項目と上限額の仕組み｜自己負担を最小限に抑える手続き手順",
-    "description": "選挙公営（公費負担）で無料になる項目と上限額の仕組みについて、無所属新人や少人数陣営が公職選挙法を守りながら無理なく実践できる具体手順とチェックリスト、無料DXツールPoliStepの活用法を解説します。",
+    "description": "地方選挙の選挙公営（公費負担）で税金補助の対象になる「選挙ポスター・選挙運動用ビラ・選挙カー（車両/燃料/運転手）」の仕組み、上限単価の注意点、自己負担を減らす実践手順を解説します。",
     "published_at": "2026-12-09",
-    "read_minutes": 5,
+    "read_minutes": 6,
     "url": "/guides/public-subsidy-election-car-poster-flyer-limits"
   },
   {
     "slug": "local-election-deposit-and-forfeiture-line-guide",
-    "category": "費用・供託金",
+    "category": "選挙費用・制度基礎",
     "title": "地方選挙の供託金と没収ラインの計算方法｜市議・区議・町村議別の金額と返還手続きまとめ",
-    "description": "地方選挙の供託金と没収ラインの計算方法について、無所属新人や少人数陣営が公職選挙法を守りながら無理なく実践できる具体手順とチェックリスト、無料DXツールPoliStepの活用法を解説します。",
+    "description": "市議選（30万円）・政令市議選（50万円）・町村議選（15万円）・首長選の供託金額一覧と、供託金没収ライン（有効投票総数÷定数÷10）の具体計算例、選挙後の法務局での返還手続きを解説します。",
     "published_at": "2026-12-07",
-    "read_minutes": 5,
+    "read_minutes": 6,
     "url": "/guides/local-election-deposit-and-forfeiture-line-guide"
   },
   {
     "slug": "flyer-posting-area-strategy-and-map-management",
     "category": "ポスティング・エリア戦略",
     "title": "討議資料チラシのポスティング反応率を上げるエリア戦略｜重複配布を防ぎ重点地区を攻略する方法",
-    "description": "討議資料チラシのポスティング反応率を上げるエリア戦略について、無所属新人や少人数陣営が公職選挙法を守りながら無理なく実践できる具体手順とチェックリスト、無料DXツールPoliStepの活用法を解説します。",
+    "description": "政治活動用チラシ（討議資料）のポスティングで反応率を高める重点エリア選定法、集合住宅・戸建て別の配布ペース目安、複数スタッフでの重複配布ゼロを実現する地図管理手順を解説します。",
     "published_at": "2026-12-04",
     "read_minutes": 5,
     "url": "/guides/flyer-posting-area-strategy-and-map-management"
   },
   {
     "slug": "two-shot-poster-rules-and-negotiation-tips",
-    "category": "ポスター・地域活動",
+    "category": "ポスター・地域交渉",
     "title": "2連ポスターの公選法ルールと掲示交渉のコツ｜許可取得から撤去漏れ防止までの地図管理術",
-    "description": "2連ポスターの公選法ルールと掲示交渉のコツについて、無所属新人や少人数陣営が公職選挙法を守りながら無理なく実践できる具体手順とチェックリスト、無料DXツールPoliStepの活用法を解説します。",
+    "description": "告示日前の政治活動で活用される「2連ポスター（弁士2名併記）」の公職選挙法上の注意点・任期満了6ヶ月前ルール・民家や店舗への掲示交渉トーク例・撤去漏れを防ぐ地図管理法を解説します。",
     "published_at": "2026-12-03",
-    "read_minutes": 5,
+    "read_minutes": 6,
     "url": "/guides/two-shot-poster-rules-and-negotiation-tips"
   },
   {
     "slug": "political-group-registration-steps-for-beginners",
     "category": "手続き・法令基礎",
     "title": "政治団体設立届の出し方完全ガイド｜無所属新人が最小2名体制で適法に活動開始する手順",
-    "description": "政治団体設立届の出し方完全ガイドについて、無所属新人や少人数陣営が公職選挙法を守りながら無理なく実践できる具体手順とチェックリスト、無料DXツールPoliStepの活用法を解説します。",
+    "description": "無所属新人が駅頭や討議資料（政治活動チラシ）配布を適法に始めるための「政治団体設立届」の必要書類・代表と会計責任者の最小2名体制・提出期限（設立7日以内）をわかりやすく解説します。",
     "published_at": "2026-12-01",
-    "read_minutes": 5,
+    "read_minutes": 6,
     "url": "/guides/political-group-registration-steps-for-beginners"
   },
   {
