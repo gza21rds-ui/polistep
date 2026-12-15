@@ -1,5 +1,15 @@
 [
   {
+    "slug": "local-election-posting-flyer-efficiency-and-legal-rules",
+    "title": "政治活動チラシのポスティング完全ガイド｜配布枚数の目安・反応率を上げるエリア選定と禁止事項チェック",
+    "category": "発信",
+    "published_at": "2026-12-15",
+    "date_jp": "2026年12月15日",
+    "url": "https://poliside.net/insight/posts/local-election-posting-flyer-efficiency-and-legal-rules",
+    "primary_product": "PoliStep",
+    "digest": "政治活動チラシの配布ルールと目標日からの1日ノルマ逆算、PoliStepの地図記録と日報自動生成で進捗を管理する手順を紹介。"
+  },
+  {
     "slug": "poster-volunteer-recruitment-and-line-briefing-template",
     "title": "選挙ポスター貼りボランティア募集と前日LINE連絡テンプレ｜少人数でも貼り切る段取り",
     "category": "選挙",
@@ -48,15 +58,5 @@
     "url": "https://poliside.net/insight/posts/election-poster-size-tack-seal-and-weatherproof-tips?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_election-poster-size-tack-seal-and-weatherproof-tips",
     "primary_product": "PoliDash",
     "digest": "告示前の政治活動（PoliStepでの日常記録）から選挙期間のポスター準備まで、法令を区別して段取りを整える実務ガイド。"
-  },
-  {
-    "slug": "election-poster-low-cost-printing-and-polidash",
-    "title": "【選挙ポスター費用を最小化】ネット印刷の入稿注意点と「公費負担＋PoliDash」で貼付まで一気通貫させる実務手順",
-    "category": "選挙",
-    "published_at": "2026-12-09",
-    "date_jp": "2026年12月9日",
-    "url": "https://poliside.net/insight/posts/election-poster-low-cost-printing-and-polidash?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_election-poster-low-cost-printing-and-polidash",
-    "primary_product": "PoliDash",
-    "digest": "選挙期間前の政治活動用ポスターの掲出場所管理にはPoliStepのマップ機能が活躍します。"
   }
 ]
