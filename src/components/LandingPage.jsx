@@ -1,15 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, ChevronDown, BarChart2, Share2, MapPin, Calculator, BookOpen, Users, Play, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, BarChart2, Share2, MapPin, Calculator, BookOpen, Users } from 'lucide-react';
 import polistepGuides from '../data/polistepGuides.json';
 import { buildPoliStepUtmUrl } from '../lib/analytics';
-import { HeroPhoneShowcase, MapTapDemo, QuotaCalcDemo, SnsReportDemo, TeamSyncDemo } from './FeatureDemos';
+import { MapTapDemo, QuotaCalcDemo, SnsReportDemo, TeamSyncDemo } from './FeatureDemos';
 
 export default function LandingPage() {
   const navigate = useNavigate();
   const [showFloatingCta, setShowFloatingCta] = useState(false);
   const [lineGuideModal, setLineGuideModal] = useState(false);
-  const [videoModalOpen, setVideoModalOpen] = useState(false);
+  const [playHeroVideo, setPlayHeroVideo] = useState(false);
 
   useEffect(() => {
     const isLine = /Line\//i.test(navigator.userAgent);
@@ -79,17 +79,54 @@ export default function LandingPage() {
                 <Calculator size={17} /> 10秒で活動量＆費用を試算
               </a>
             </div>
-            <button
-              type="button"
-              onClick={() => setVideoModalOpen(true)}
-              className="hero-video-link"
-            >
-              <Play size={13} fill="currentColor" /> 1分の紹介動画を見る
-            </button>
           </div>
 
           <div className="hero-visual-container">
-            <HeroPhoneShowcase />
+            <div className="ambient-glow"></div>
+            <div className="cinema-video-frame">
+              <div className="frame-header-minimal">
+                <div className="window-dots">
+                  <span className="window-dot dot-red"></span>
+                  <span className="window-dot dot-yellow"></span>
+                  <span className="window-dot dot-green"></span>
+                </div>
+              </div>
+              <div className="video-aspect-box">
+                {playHeroVideo ? (
+                  <iframe
+                    className="hero-iframe"
+                    src="https://www.youtube-nocookie.com/embed/1LqbyVq2ByY?autoplay=1&rel=0&playsinline=1&cc_load_policy=3&iv_load_policy=3"
+                    title="PoliStep 紹介動画"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setPlayHeroVideo(true)}
+                    aria-label="PoliStep 紹介動画を再生"
+                    style={{ position: 'relative', width: '100%', height: '100%', padding: 0, border: 'none', background: '#0F172A', cursor: 'pointer', display: 'block', overflow: 'hidden' }}
+                  >
+                    <img
+                      src="https://i.ytimg.com/vi/1LqbyVq2ByY/hqdefault.jpg"
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = '/polistep_ogp_banner.jpg';
+                      }}
+                      alt="PoliStep 紹介動画サムネイル"
+                      width="480"
+                      height="360"
+                      fetchPriority="high"
+                      style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.92, display: 'block' }}
+                    />
+                    <span style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '8px', background: 'rgba(15,23,42,0.26)' }}>
+                      <span style={{ width: '60px', height: '60px', borderRadius: '50%', background: 'rgba(2,132,199,0.95)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 24px rgba(2,132,199,0.45)', fontSize: '1.45rem', paddingLeft: '4px' }}>▶</span>
+                      <span style={{ background: 'rgba(15,23,42,0.82)', color: '#fff', fontSize: '0.78rem', fontWeight: 800, padding: '4px 12px', borderRadius: '999px' }}>1分でわかる紹介動画を再生</span>
+                    </span>
+                  </button>
+                )}
+              </div>
+            </div>
           </div>
         </section>
       </div>
@@ -367,40 +404,6 @@ export default function LandingPage() {
           <Link to="/auth?mode=register" data-cta-location="mobile_floating_signup" className="btn-primary mobile-float-btn tap-scale">
             無料で始める <ArrowRight size={15} />
           </Link>
-        </div>
-      )}
-
-      {/* ===== 紹介動画モーダル（オンデマンド再生） ===== */}
-      {videoModalOpen && (
-        <div
-          onClick={() => setVideoModalOpen(false)}
-          style={{ position: 'fixed', inset: 0, zIndex: 99999, background: 'rgba(15, 23, 42, 0.82)', backdropFilter: 'blur(6px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            style={{ width: '100%', maxWidth: '720px', background: '#0F172A', borderRadius: '18px', overflow: 'hidden', boxShadow: '0 24px 60px rgba(0,0,0,0.45)', border: '1px solid rgba(255,255,255,0.12)' }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 16px', color: '#FFFFFF', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-              <span style={{ fontSize: '0.85rem', fontWeight: 800 }}>PoliStep 紹介動画</span>
-              <button
-                type="button"
-                aria-label="動画を閉じる"
-                onClick={() => setVideoModalOpen(false)}
-                style={{ background: 'rgba(255,255,255,0.12)', color: '#FFFFFF', border: 'none', width: '32px', height: '32px', borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
-              >
-                <X size={18} />
-              </button>
-            </div>
-            <div style={{ position: 'relative', width: '100%', aspectRatio: '16 / 9', background: '#000' }}>
-              <iframe
-                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 'none' }}
-                src="https://www.youtube-nocookie.com/embed/1LqbyVq2ByY?autoplay=1&rel=0&playsinline=1&cc_load_policy=3&iv_load_policy=3"
-                title="PoliStep 紹介動画"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
-          </div>
         </div>
       )}
 

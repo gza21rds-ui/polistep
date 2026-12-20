@@ -3956,3 +3956,485 @@ body, html {
     display: none !important;
   }
 }
+
+/* ==================== RICH DEFORMED GRAPHIC STAGES ==================== */
+.rich-stage {
+  position: relative;
+  width: 100%;
+  border-radius: 18px;
+  padding: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+.rich-stage.stage-sky {
+  background: linear-gradient(145deg, #E0F2FE 0%, #F0F9FF 55%, #EFF6FF 100%);
+}
+.rich-stage.stage-amber {
+  background: linear-gradient(145deg, #FFEDD5 0%, #FFF7ED 55%, #F0F9FF 100%);
+}
+.rich-stage.stage-violet {
+  background: linear-gradient(145deg, #EDE9FE 0%, #FAF5FF 55%, #F0F9FF 100%);
+}
+.rich-stage.stage-emerald {
+  background: linear-gradient(145deg, #D1FAE5 0%, #ECFDF5 55%, #F0F9FF 100%);
+}
+.rich-stage-glow {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  top: -70px;
+  right: -60px;
+  pointer-events: none;
+  filter: blur(28px);
+  opacity: 0.55;
+}
+.rich-stage-glow.sky { background: #38BDF8; }
+.rich-stage-glow.amber { background: #FB923C; }
+.rich-stage-glow.violet { background: #A78BFA; }
+.rich-stage-glow.emerald { background: #34D399; }
+
+.rich-device-shell {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 16px 36px rgba(15, 23, 42, 0.12),
+    0 4px 12px rgba(15, 23, 42, 0.06);
+}
+.rich-device-shell.map-shell,
+.rich-device-shell.team-shell {
+  height: 318px;
+  cursor: pointer;
+}
+.rich-device-shell.pace-shell {
+  padding: 14px;
+  min-height: 318px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+}
+.rich-device-shell.sns-shell {
+  padding: 12px;
+  min-height: 318px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+}
+
+/* Vector Street Map */
+.rich-vector-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+.rich-map-route {
+  animation: routeDashMove 14s linear infinite;
+}
+@keyframes routeDashMove {
+  to { stroke-dashoffset: -120; }
+}
+
+.rich-map-topbar {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  pointer-events: none;
+}
+.rich-app-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border: 1px solid #E2E8F0;
+  padding: 4px 10px 4px 6px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 900;
+  color: #0F172A;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+}
+.rich-app-chip img {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  display: block;
+}
+.rich-count-tag {
+  background: #F0F9FF;
+  color: #0284C7;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 900;
+}
+.rich-gps-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #0F172A;
+  color: #38BDF8;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 999px;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.18);
+}
+
+/* 3D Teardrop Pins */
+.rich-pin-wrap {
+  position: absolute;
+  transform: translate(-50%, -86%);
+  z-index: 5;
+  pointer-events: none;
+}
+.rich-pin-wrap.is-pop {
+  animation: richPinDrop 0.42s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+@keyframes richPinDrop {
+  0% { transform: translate(-50%, -135%) scale(0.35); opacity: 0; }
+  70% { transform: translate(-50%, -82%) scale(1.12); opacity: 1; }
+  100% { transform: translate(-50%, -86%) scale(1); opacity: 1; }
+}
+.rich-teardrop {
+  position: relative;
+  width: 32px;
+  height: 38px;
+  filter: drop-shadow(0 4px 6px rgba(15, 23, 42, 0.2));
+}
+.rich-teardrop-icon {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.rich-pin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: 900;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.25);
+  white-space: nowrap;
+}
+
+/* Rich Confirm Floating Card */
+.rich-confirm-card {
+  position: absolute;
+  top: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(10px);
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 7px 12px 7px 8px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+  white-space: nowrap;
+  animation: demoSlideDown 0.28s ease-out;
+}
+.rich-confirm-check {
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.rich-confirm-texts {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.25;
+}
+.rich-confirm-texts strong {
+  font-size: 0.74rem;
+  font-weight: 900;
+  color: #0F172A;
+}
+.rich-confirm-texts span {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: #64748B;
+}
+
+/* Pace Gauge + Weekly Bar Chart */
+.rich-pace-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.rich-pace-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #EA580C;
+  background: #FFF7ED;
+  border: 1px solid #FED7AA;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.demo-quota-tab {
+  white-space: nowrap;
+}
+.demo-sync-feed-inner {
+  background: #FFFFFF;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
+}
+.rich-pace-maincard {
+  background: linear-gradient(135deg, #0F172A 0%, #0C4A6E 55%, #0284C7 100%);
+  border-radius: 16px;
+  padding: 14px 14px 12px;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 10px 24px rgba(2, 132, 199, 0.24);
+}
+.rich-pace-arc-wrap {
+  position: relative;
+  width: 118px;
+  height: 72px;
+  flex-shrink: 0;
+}
+.rich-pace-arc-val {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  text-align: center;
+  line-height: 1.1;
+}
+.rich-pace-arc-val strong {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #FFFFFF;
+}
+.rich-pace-arc-val span {
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #BAE6FD;
+}
+.rich-pace-numbers {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+.rich-pace-kicker {
+  font-size: 0.68rem;
+  color: #BAE6FD;
+  font-weight: 700;
+}
+.rich-pace-big {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  margin: 2px 0 4px;
+}
+.rich-pace-big strong {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #FDE047;
+  line-height: 1;
+}
+.rich-pace-big small {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #E0F2FE;
+}
+.rich-pace-sub {
+  font-size: 0.65rem;
+  color: #CBD5E1;
+  font-weight: 600;
+}
+
+.rich-week-card {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+.rich-week-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #475569;
+  margin-bottom: 8px;
+}
+.rich-week-bars {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  align-items: end;
+}
+.rich-week-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.rich-week-track {
+  width: 100%;
+  max-width: 24px;
+  height: 54px;
+  background: #E2E8F0;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+.rich-week-fill {
+  width: 100%;
+  background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%);
+  border-radius: 6px;
+  transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rich-week-fill.is-peak {
+  background: linear-gradient(180deg, #FB923C 0%, #EA580C 100%);
+}
+.rich-week-col span {
+  font-size: 0.64rem;
+  font-weight: 800;
+  color: #64748B;
+}
+
+/* Rich SNS Report */
+.rich-sns-card {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.rich-sns-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: left;
+}
+.rich-sns-mini-logo {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 7px !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3) !important;
+}
+.rich-sns-channels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.rich-ch-pill {
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 5px 6px;
+  border-radius: 9px;
+}
+.rich-ch-pill.x { background: #0F172A; color: #FFFFFF; }
+.rich-ch-pill.line { background: #DCFCE7; color: #15803D; }
+.rich-ch-pill.ig { background: #FCE7F3; color: #BE185D; }
+
+/* Rich Team Sync Avatar Pins */
+.rich-avatar-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  pointer-events: none;
+}
+.rich-avatar-pin.is-pop {
+  animation: demoPinPop 0.38s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+.rich-avatar-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 2px solid;
+  border-radius: 999px;
+  padding: 3px 9px 3px 3px;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.22);
+  white-space: nowrap;
+}
+.rich-avatar-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: #FFFFFF;
+  font-size: 0.68rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.rich-avatar-name {
+  font-size: 0.7rem;
+  font-weight: 900;
+  color: #0F172A;
+}
+.rich-feed-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .rich-stage {
+    padding: 10px;
+    border-radius: 16px;
+  }
+  .rich-device-shell.map-shell,
+  .rich-device-shell.team-shell {
+    height: 304px;
+  }
+  .rich-pace-maincard {
+    padding: 12px;
+    gap: 10px;
+  }
+  .rich-pace-big strong {
+    font-size: 1.75rem;
+  }
+}
