@@ -50,9 +50,16 @@
     .badge { display: inline-block; background: #E0F2FE; color: #0369A1; font-size: 0.75rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
     .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 0.85rem; color: var(--muted); }
     h1 { font-size: clamp(1.5rem, 3.5vw, 2.05rem); line-height: 1.4; margin: 0 0 24px; font-weight: 900; }
-    .tldr { background: #F0F9FF; border-left: 4px solid var(--primary); border-radius: 0 14px 14px 0; padding: 20px 24px; margin-bottom: 36px; }
+    .tldr { background: #F0F9FF; border-left: 4px solid var(--primary); border-radius: 0 14px 14px 0; padding: 20px 24px; margin-bottom: 18px; }
     .tldr__label { font-size: 0.78rem; font-weight: 900; color: var(--primary-dark); margin-bottom: 6px; letter-spacing: 0.04em; }
     .tldr p { margin: 0; font-size: 0.96rem; font-weight: 600; color: var(--text); }
+    .top-quick-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: #FFF7ED; border: 1.5px solid #FDBA74; border-radius: 14px; padding: 14px 18px; margin-bottom: 32px; }
+    .top-quick-cta__text { font-size: 0.88rem; font-weight: 800; color: #9A3412; line-height: 1.5; }
+    .top-quick-cta__text span { display: block; font-size: 0.76rem; font-weight: 700; color: #C2410C; }
+    .top-quick-cta__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-sim-sm { display: inline-flex; align-items: center; gap: 6px; background: #EA580C; color: #fff !important; text-decoration: none; font-weight: 800; font-size: 0.84rem; padding: 9px 16px; border-radius: 999px; white-space: nowrap; }
+    .btn-sim-sm:hover { background: #C2410C; }
+    .btn-free-sm { display: inline-flex; align-items: center; gap: 6px; background: #fff; color: var(--primary-dark) !important; border: 1.5px solid #7DD3FC; text-decoration: none; font-weight: 800; font-size: 0.84rem; padding: 8px 14px; border-radius: 999px; white-space: nowrap; }
     .guide-section { margin-bottom: 42px; }
     .guide-section h2 { font-size: 1.38rem; font-weight: 900; margin: 0 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--primary); }
     .guide-section p { margin: 0 0 18px; color: #334155; }
@@ -124,6 +131,17 @@
     <div class="tldr">
       <div class="tldr__label">この記事の結論・要点（30秒要約）</div>
       <p>有権者が政治家に対して最も不信感を持つのは「選挙のときだけ現れて、普段何をしているか見えないこと」です。日々の活動記録をPoliStepに蓄積しておけば、定例会ごとの議会報告チラシや政治活動レポートに「駅頭〇回・対話〇件・寄せられた主な地域の声3選」と具体的な数字を載せられ、圧倒的な説得力と信頼を生み出せます。</p>
+    </div>
+
+    <div class="top-quick-cta" aria-label="無料ツールクイック導線">
+      <div class="top-quick-cta__text">
+        <span>登録不要・10秒で無料試算</span>
+        あなたの選挙区の「1日ノルマ＆供託金・費用」を今すぐ計算
+      </div>
+      <div class="top-quick-cta__actions">
+        <a href="/simulator?utm_source=polistep&utm_medium=guide&utm_campaign=activity-report-data-visualization-guide&utm_content=top_simulator" data-cta-location="guide_top_simulator" class="btn-sim-sm">10秒シミュレーターを試す →</a>
+        <a href="/auth?mode=register&utm_source=polistep&utm_medium=guide&utm_campaign=activity-report-data-visualization-guide&utm_content=guide_mid_signup" data-cta-location="guide_top_signup" class="btn-free-sm">PoliStep無料登録</a>
+      </div>
     </div>
 
     
@@ -242,6 +260,8 @@
       var loc = link.dataset.ctaLocation || 'guide_body';
       if (href.indexOf('/auth') !== -1) {
         gtag('event', 'cta_signup_click', { event_category: 'CTA', cta_location: loc, page_path: location.pathname });
+      } else if (href.indexOf('/simulator') !== -1) {
+        gtag('event', 'cta_simulator_click', { event_category: 'CTA', cta_location: loc, page_path: location.pathname });
       } else if (href.indexOf('poliside.net') !== -1 || href.indexOf('polidash.jp') !== -1) {
         gtag('event', 'ecosystem_outbound_click', {
           event_category: 'ecosystem',
