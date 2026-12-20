@@ -164,12 +164,6 @@ export default function LandingPage() {
         {/* 下部：動画の下端にわずかに重なる白ベースの Top メッセージ＆CTA */}
         <div className="pd-hero-content">
           <div className="pd-hero-content-inner">
-            <div className="hero-badge-pill" style={{ marginBottom: '0.9rem' }}>
-              <span className="badge-pulse-dot"></span>
-              <span className="badge-text">2027 統一地方選 応援キャンペーン</span>
-              <span className="badge-highlight">完全0円</span>
-            </div>
-
             <h1 className="pd-hero-h1">
               孤独なドブ板は、
               <br />

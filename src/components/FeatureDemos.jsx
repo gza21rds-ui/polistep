@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
   Check,
   Sparkles,
-  Share2,
   Users,
   Flame,
   Image as ImageIcon,
@@ -19,7 +18,6 @@ import {
   Plus,
   Minus,
   FileText,
-  Send,
 } from 'lucide-react';
 
 /* ==========================================================================
@@ -813,27 +811,27 @@ export function GoalReverseCalcShowcase() {
 }
 
 /* ==========================================================================
-   STAGE 2：日々の活動登録・チーム共有・SNS日報（iPhone Pro ライブデモ）
-   ① 駅頭・対話メモ → ② マンション・チーム同期 → ③ 30秒SNS日報
+   STAGE 2：日々の活動登録・SNS日報（iPhone Pro ライブデモ）
+   ① 駅頭・ビラ → ② 訪問・対話 → ③ 30秒SNS
    ========================================================================== */
-const ACTIVITY_STEP_DURATION = 6200;
+const ACTIVITY_STEP_DURATION = 6400;
 
 const ACTIVITY_STEPS = [
   {
     idx: 0,
-    tabLabel: '① 駅頭・対話',
-    badge: 'LOG 01 · 日々の活動を蓄積',
-    badgeStyle: { background: '#FFF7ED', color: '#C2410C', borderColor: '#FED7AA' },
-    title: '駅頭・個別訪問・対話メモをその場で記録',
-    desc: '駅頭ビラ枚数や個別訪問での住民の声・要望を、地図とセットで3秒記録。活動資産が毎日貯まります。',
+    tabLabel: '① 駅頭・ビラ',
+    badge: 'LOG 01 · 駅頭・街頭活動',
+    badgeStyle: { background: '#F0F9FF', color: '#0369A1', borderColor: '#BAE6FD' },
+    title: '駅頭やビラ配布の枚数・感触を3秒記録',
+    desc: '駅前やスーパー前での配布枚数と手応えメモを場所とセットで記録。反応の良いスポットが一目でわかります。',
   },
   {
     idx: 1,
-    tabLabel: '② マンション同期',
-    badge: 'LOG 02 · 集合住宅＆即時同期',
-    badgeStyle: { background: '#EEF2FF', color: '#4338CA', borderColor: '#C7D2FE' },
-    title: 'マンション一括記録＆LINE共有で重複ゼロ',
-    desc: '集合住宅の戸数・部屋メモを1ピンに集約。LINEでURLを送るだけでスタッフ全員の記録がリアルタイム同期します。',
+    tabLabel: '② 訪問・対話',
+    badge: 'LOG 02 · 個別訪問・住民の声',
+    badgeStyle: { background: '#FFF7ED', color: '#C2410C', borderColor: '#FED7AA' },
+    title: '個別訪問や対話メモをその場で地図に蓄積',
+    desc: '地域回りで聞いた要望や反応を場所と紐づけて記録。政策のヒントになる住民の声が毎日貯まります。',
   },
   {
     idx: 2,
@@ -841,28 +839,32 @@ const ACTIVITY_STEPS = [
     badge: 'LOG 03 · 発信の自動化',
     badgeStyle: { background: '#FAF5FF', color: '#6D28D9', borderColor: '#E9D5FF' },
     title: '日々の記録を1タップでSNS日報化',
-    desc: 'その日の訪問件数・駅頭ビラ枚数を自動でレポート画像化。現場写真の背景合成もワンタップで完了します。',
+    desc: '記録した駅頭ビラ枚数や訪問件数を自動でレポート画像化。現場写真の背景合成もワンタップで完了します。',
   },
 ];
 
-const MEMO_SAMPLE_TEXT = '通学路のカーブミラー設置を要望';
+const FLYER_MEMO_TEXT = '東口で朝の駅頭。子育て世代の反応◎';
+const DIALOGUE_MEMO_TEXT = '通学路のカーブミラー設置を要望';
 
 export function DailyActivityPhoneShowcase() {
   const [step, setStep] = useState(0);
   const [phase, setPhase] = useState(0);
   const [autoPlay, setAutoPlay] = useState(true);
   const [withPhotoBg, setWithPhotoBg] = useState(false);
+  const [flyerBump, setFlyerBump] = useState(false);
 
   useEffect(() => {
     setPhase(0);
+    setFlyerBump(false);
     if (step === 2) setWithPhotoBg(false);
 
     const t1 = setTimeout(() => setPhase(1), 650);
     const t2 = setTimeout(() => setPhase(2), 1550);
+    const tBump = step === 0 ? setTimeout(() => setFlyerBump(true), 2100) : undefined;
     const t3 = setTimeout(() => {
       setPhase(3);
       if (step === 2) setWithPhotoBg(true);
-    }, 3650);
+    }, 3900);
 
     const tNext = autoPlay
       ? setTimeout(() => {
@@ -874,6 +876,7 @@ export function DailyActivityPhoneShowcase() {
       clearTimeout(t1);
       clearTimeout(t2);
       clearTimeout(t3);
+      if (tBump) clearTimeout(tBump);
       if (tNext) clearTimeout(tNext);
     };
   }, [step, autoPlay]);
@@ -883,13 +886,16 @@ export function DailyActivityPhoneShowcase() {
     setStep(idx);
   };
 
-  // Typewriter memo text in Step 0 Phase 2
-  const typedMemo = useTypewriter(MEMO_SAMPLE_TEXT, step === 0 && phase === 2, 72);
+  // Typewriter memo text per step
+  const typedFlyerMemo = useTypewriter(FLYER_MEMO_TEXT, step === 0 && phase === 2, 68);
+  const typedDialogueMemo = useTypewriter(DIALOGUE_MEMO_TEXT, step === 1 && phase === 2, 72);
 
-  // Smooth animated counters in phone HUD
-  const hudLogCount = useAnimatedNumber(step === 0 ? (phase >= 3 ? 6 : 5) : 12, 360);
-  const aptTalkCount = useAnimatedNumber(step === 1 && phase >= 1 ? 4 : 3, 300);
-  const aptTotalCount = useAnimatedNumber(step === 1 && phase >= 1 ? 12 : 11, 300);
+  // Smooth animated counters in phone HUD & flyer sheet
+  const hudLogCount = useAnimatedNumber(
+    step === 0 ? (phase >= 3 ? 5 : 4) : step === 1 ? (phase >= 3 ? 6 : 5) : 6,
+    360
+  );
+  const flyerCount = useAnimatedNumber(step === 0 && flyerBump ? 200 : 150, 380);
 
   const current = ACTIVITY_STEPS[step];
 
@@ -897,18 +903,20 @@ export function DailyActivityPhoneShowcase() {
   const cursorCfg =
     step === 0
       ? phase === 0
-        ? { x: 74, y: 54, show: true, tap: false }
+        ? { x: 64, y: 36, show: true, tap: false }
         : phase === 1
-        ? { x: 73, y: 71, show: true, tap: true }
+        ? { x: 28, y: 71, show: true, tap: true }
         : phase === 2
-        ? { x: 78, y: 88, show: true, tap: typedMemo.length >= MEMO_SAMPLE_TEXT.length }
+        ? { x: 78, y: 88, show: true, tap: typedFlyerMemo.length >= FLYER_MEMO_TEXT.length }
         : { x: 78, y: 88, show: false, tap: false }
       : step === 1
       ? phase === 0
-        ? { x: 34, y: 74, show: true, tap: false }
+        ? { x: 48, y: 48, show: true, tap: false }
         : phase === 1
-        ? { x: 34, y: 74, show: true, tap: true }
-        : { x: 50, y: 50, show: false, tap: false }
+        ? { x: 73, y: 71, show: true, tap: true }
+        : phase === 2
+        ? { x: 78, y: 88, show: true, tap: typedDialogueMemo.length >= DIALOGUE_MEMO_TEXT.length }
+        : { x: 78, y: 88, show: false, tap: false }
       : step === 2
       ? phase === 0
         ? { x: 50, y: 78, show: true, tap: false }
@@ -918,12 +926,6 @@ export function DailyActivityPhoneShowcase() {
         ? { x: 66, y: 18, show: true, tap: false }
         : { x: 66, y: 18, show: false, tap: false }
       : { x: 50, y: 50, show: false, tap: false };
-
-  const teamEvents = [
-    { id: 't1', x: 26, y: 38, color: '#2563EB', initial: '田', who: '田中', area: '北住宅街', text: '留守・ビラ投函 18件を同期' },
-    { id: 't2', x: 64, y: 49, color: '#0284C7', initial: '佐', who: '佐藤', area: '中央駅前', text: '駅頭ビラ 240枚を即時共有' },
-    { id: 't3', x: 30, y: 64, color: '#4F46E5', initial: '本', who: '候補者', area: 'サンハイツ', text: 'マンション 12戸・メモを同期' },
-  ];
 
   const tabsBar = (
     <div className="pd-tab-bar" role="tablist" aria-label="日々の活動ライブデモ">
@@ -963,9 +965,7 @@ export function DailyActivityPhoneShowcase() {
           <div className="pd-iphone-glow" />
           <div className="pd-iphone-bezel">
             <div className={`pd-iphone-screen ${step === 2 ? 'is-dark-screen' : ''}`}>
-              {step !== 2 && (
-                <DeformedVectorMap showZones={step === 1 && phase >= 2} showRoute={step === 0} />
-              )}
+              {step !== 2 && <DeformedVectorMap showZones={false} showRoute={true} />}
 
               {/* ステータスバー＆ダイナミックアイランド */}
               <div className={`pd-statusbar ${step === 2 ? 'light' : ''}`}>
@@ -979,43 +979,121 @@ export function DailyActivityPhoneShowcase() {
                 <div className="pd-map-hud">
                   <div className="rich-app-chip pd-hud-chip">
                     <img src="/polistep_logo_new.jpg?v=4" alt="" />
-                    <span>{step === 1 && phase >= 2 ? 'チーム共有' : '活動ログ'}</span>
-                    <strong className="rich-count-tag">
-                      {step === 0
-                        ? `本日 ${hudLogCount}件`
-                        : phase >= 2
-                        ? '3名'
-                        : `🏢 ${aptTotalCount}戸`}
-                    </strong>
+                    <span>活動ログ</span>
+                    <strong className="rich-count-tag">本日 {hudLogCount}件</strong>
                   </div>
-                  {step === 1 && phase >= 2 ? (
-                    <span className="demo-zero-dup-pill pd-hud-pill">
-                      <Users size={11} /> 重複0件
-                    </span>
-                  ) : (
-                    <span className="rich-gps-chip pd-hud-pill">
-                      <Navigation size={10} /> GPS
-                    </span>
-                  )}
+                  <span className="rich-gps-chip pd-hud-pill">
+                    <Navigation size={10} /> GPS
+                  </span>
                 </div>
               )}
 
               {/* =========================================================
-                  STEP 0: 駅頭・個別訪問・対話メモのライブ入力
+                  STEP 0: 駅頭・ビラ配布の枚数＆手応えメモ記録
                  ========================================================= */}
               {step === 0 && (
                 <>
-                  {/* 既存の駅頭活動バッジ＆他ピン */}
+                  {/* 既存の周辺ピン */}
+                  <TeardropPin color="#2563EB" icon={getActivityIcon('absent', 11)} style={{ left: '22%', top: '42%' }} />
+                  <TeardropPin color="#4F46E5" icon={getActivityIcon('apartment', 11)} label="8戸" style={{ left: '24%', top: '63%' }} />
+
+                  {/* 中央駅タップ波紋 */}
+                  {(phase === 1 || phase === 2) && (
+                    <div className="demo-tap-ripple" style={{ left: '64%', top: '36%' }}>
+                      <span className="demo-tap-ring" />
+                      <span className="demo-tap-core" />
+                    </div>
+                  )}
+
+                  {/* 保存後の駅頭ピン＆確認カード */}
+                  {phase >= 3 && (
+                    <>
+                      <TeardropPin
+                        color="#0284C7"
+                        icon={getActivityIcon('station', 11)}
+                        label="駅頭 200枚"
+                        isNew
+                        style={{ left: '63%', top: '46%' }}
+                      />
+                      <div className="rich-confirm-card pd-confirm-pos">
+                        <span className="rich-confirm-check" style={{ background: '#0284C7' }}>
+                          <Check size={12} strokeWidth={3} />
+                        </span>
+                        <div className="rich-confirm-texts">
+                          <strong>駅頭・ビラ 200枚を保存</strong>
+                          <span>「{FLYER_MEMO_TEXT}」</span>
+                        </div>
+                      </div>
+                    </>
+                  )}
+
+                  {/* Phase 1: 活動種別ボトムシート（駅頭・ビラを押下） */}
+                  <div className={`demo-bottom-sheet pd-phone-sheet ${phase === 1 ? 'is-open' : ''}`}>
+                    <div className="demo-sheet-handle" />
+                    <div className="demo-sheet-title">日々の活動を登録</div>
+                    <div className="demo-sheet-grid">
+                      {ACTIVITY_TYPES.map((act) => (
+                        <div
+                          key={act.id}
+                          className={`demo-action-btn ${phase === 1 && act.id === 'station' ? 'is-pressed' : ''}`}
+                        >
+                          <span className="demo-action-dotbox" style={{ background: act.bg, color: act.color }}>
+                            {getActivityIcon(act.id, 13)}
+                          </span>
+                          <span className="demo-action-texts">
+                            <strong>{act.label}</strong>
+                            <small>{act.sub}</small>
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Phase 2: ビラ枚数カウンター＋手応えメモ入力シート */}
+                  <div className={`demo-bottom-sheet pd-phone-sheet pd-memo-sheet ${phase === 2 ? 'is-open' : ''}`}>
+                    <div className="demo-sheet-handle" />
+                    <div className="pd-memo-head">
+                      <span className="pd-memo-cat sky">
+                        <Megaphone size={11} /> 駅頭・ビラ配布
+                      </span>
+                      <span className={`pd-flyer-counter-pill ${flyerBump ? 'is-bump' : ''}`}>
+                        <strong>{flyerCount}</strong>
+                        <small>枚</small>
+                        <em>+50</em>
+                      </span>
+                    </div>
+                    <div className="pd-memo-input-box">
+                      <span>{typedFlyerMemo}</span>
+                      <span className="pd-memo-caret" />
+                    </div>
+                    <div className="pd-memo-footer">
+                      <span className="pd-memo-loc">📍 中央駅 東口</span>
+                      <span
+                        className={`pd-memo-save-btn sky ${typedFlyerMemo.length >= FLYER_MEMO_TEXT.length ? 'is-ready' : ''}`}
+                      >
+                        <Check size={11} strokeWidth={3} /> 地図に保存
+                      </span>
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {/* =========================================================
+                  STEP 1: 個別訪問・対話メモのライブ入力（駅頭ピンの続き！）
+                 ========================================================= */}
+              {step === 1 && (
+                <>
+                  {/* Step 0 で記録した駅頭ピンが残っている連続ストーリー */}
                   <TeardropPin
                     color="#0284C7"
                     icon={getActivityIcon('station', 11)}
-                    label="駅頭 180枚"
+                    label="駅頭 200枚"
                     style={{ left: '66%', top: '34%' }}
                   />
                   <TeardropPin color="#2563EB" icon={getActivityIcon('absent', 11)} style={{ left: '22%', top: '42%' }} />
                   <TeardropPin color="#4F46E5" icon={getActivityIcon('apartment', 11)} label="8戸" style={{ left: '24%', top: '63%' }} />
 
-                  {/* タップ波紋 */}
+                  {/* 住宅街タップ波紋 */}
                   {(phase === 1 || phase === 2) && (
                     <div className="demo-tap-ripple" style={{ left: '48%', top: '48%' }}>
                       <span className="demo-tap-ring" />
@@ -1023,7 +1101,7 @@ export function DailyActivityPhoneShowcase() {
                     </div>
                   )}
 
-                  {/* 保存後のピン＆対話メモカード */}
+                  {/* 保存後の対話ピン＆メモカード */}
                   {phase >= 3 && (
                     <>
                       <TeardropPin
@@ -1038,13 +1116,13 @@ export function DailyActivityPhoneShowcase() {
                         </span>
                         <div className="rich-confirm-texts">
                           <strong>対話メモを保存しました</strong>
-                          <span>「{MEMO_SAMPLE_TEXT}」</span>
+                          <span>「{DIALOGUE_MEMO_TEXT}」</span>
                         </div>
                       </div>
                     </>
                   )}
 
-                  {/* Phase 1: 活動種別ボトムシート */}
+                  {/* Phase 1: 活動種別ボトムシート（訪問・対話を押下） */}
                   <div className={`demo-bottom-sheet pd-phone-sheet ${phase === 1 ? 'is-open' : ''}`}>
                     <div className="demo-sheet-handle" />
                     <div className="demo-sheet-title">日々の活動を登録</div>
@@ -1079,102 +1157,18 @@ export function DailyActivityPhoneShowcase() {
                       </span>
                     </div>
                     <div className="pd-memo-input-box">
-                      <span>{typedMemo}</span>
+                      <span>{typedDialogueMemo}</span>
                       <span className="pd-memo-caret" />
                     </div>
                     <div className="pd-memo-footer">
                       <span className="pd-memo-loc">📍 中央町2丁目付近</span>
                       <span
-                        className={`pd-memo-save-btn ${typedMemo.length >= MEMO_SAMPLE_TEXT.length ? 'is-ready' : ''}`}
+                        className={`pd-memo-save-btn ${typedDialogueMemo.length >= DIALOGUE_MEMO_TEXT.length ? 'is-ready' : ''}`}
                       >
                         <Check size={11} strokeWidth={3} /> 地図に保存
                       </span>
                     </div>
                   </div>
-                </>
-              )}
-
-              {/* =========================================================
-                  STEP 1: マンション一括 ＆ LINE URLチーム即時同期
-                 ========================================================= */}
-              {step === 1 && (
-                <>
-                  {/* Phase 0-1: マンション一括カウンター */}
-                  {phase < 2 && (
-                    <>
-                      <TeardropPin color="#0284C7" icon={getActivityIcon('station', 11)} label="駅頭" style={{ left: '72%', top: '34%' }} />
-                      <TeardropPin
-                        color="#4F46E5"
-                        icon={getActivityIcon('apartment', 11)}
-                        label={`サンハイツ ${aptTotalCount}戸`}
-                        isNew={phase === 1}
-                        style={{ left: '28%', top: '52%' }}
-                      />
-                      <div className="demo-bottom-sheet pd-phone-sheet is-open">
-                        <div className="demo-sheet-handle" />
-                        <div className="pd-apt-head">
-                          <span>🏢 サンハイツ 2F〜4F</span>
-                          <strong>計 {aptTotalCount}戸</strong>
-                        </div>
-                        <div className="pd-apt-counters">
-                          <div className={`pd-apt-box orange ${phase === 1 ? 'is-bump' : ''}`}>
-                            <span>対話</span>
-                            <strong>{aptTalkCount}戸</strong>
-                            <small>+1</small>
-                          </div>
-                          <div className="pd-apt-box blue">
-                            <span>留守</span>
-                            <strong>8戸</strong>
-                            <small>+5</small>
-                          </div>
-                        </div>
-                        <div className="pd-apt-memo">
-                          <span>📝 302号室：子育て支援に共感</span>
-                        </div>
-                      </div>
-                    </>
-                  )}
-
-                  {/* Phase 2-3: LINE共有URLからチーム全員が即時同期 */}
-                  {phase >= 2 && (
-                    <>
-                      <div className="pd-line-mini-toast">
-                        <span className="pd-line-mini-dot">LINE</span>
-                        <span>URL共有だけで登録不要・即同期</span>
-                        <Send size={11} color="#16A34A" />
-                      </div>
-
-                      {teamEvents.slice(0, phase === 2 ? 2 : 3).map((ev) => (
-                        <div key={ev.id} className="rich-avatar-pin is-pop" style={{ left: `${ev.x}%`, top: `${ev.y}%` }}>
-                          <span className="demo-sync-ping" style={{ borderColor: ev.color }} />
-                          <div className="rich-avatar-pill" style={{ borderColor: ev.color }}>
-                            <span className="rich-avatar-circle" style={{ background: ev.color }}>
-                              {ev.initial}
-                            </span>
-                            <span className="rich-avatar-name">{ev.area}</span>
-                          </div>
-                        </div>
-                      ))}
-
-                      <div className="demo-sync-feed pd-phone-feed">
-                        <div className="demo-sync-feed-inner" key={`sync-ev-${phase}`}>
-                          <span
-                            className="rich-feed-avatar"
-                            style={{ background: teamEvents[phase === 2 ? 1 : 2].color }}
-                          >
-                            {teamEvents[phase === 2 ? 1 : 2].initial}
-                          </span>
-                          <div className="demo-sync-text">
-                            <strong>
-                              {teamEvents[phase === 2 ? 1 : 2].who} · {teamEvents[phase === 2 ? 1 : 2].area}
-                            </strong>
-                            <span>{teamEvents[phase === 2 ? 1 : 2].text}</span>
-                          </div>
-                          <span className="demo-sync-time">同期済</span>
-                        </div>
-                      </div>
-                    </>
-                  )}
                 </>
               )}
 
@@ -1196,14 +1190,14 @@ export function DailyActivityPhoneShowcase() {
 
                       <div className="pd-sns-prep-list">
                         <div className="pd-sns-prep-row">
+                          <span className="dot sky"><Megaphone size={12} /></span>
+                          <span>駅頭・ビラ配布</span>
+                          <strong>200枚</strong>
+                        </div>
+                        <div className="pd-sns-prep-row">
                           <span className="dot orange"><MessageCircle size={12} /></span>
                           <span>訪問・対話</span>
                           <strong>14件</strong>
-                        </div>
-                        <div className="pd-sns-prep-row">
-                          <span className="dot sky"><Megaphone size={12} /></span>
-                          <span>駅頭・ビラ配布</span>
-                          <strong>240枚</strong>
                         </div>
                         <div className="pd-sns-prep-row">
                           <span className="dot indigo"><FileText size={12} /></span>
@@ -1264,6 +1258,18 @@ export function DailyActivityPhoneShowcase() {
                           </div>
 
                           <div className="demo-sns-kpi-box pd-kpi-tight">
+                            <div className="demo-sns-kpi-head amber">🎤 駅頭・ビラ配布</div>
+                            <div className="demo-sns-kpi-cols">
+                              <div><span>本日</span><strong className="gold">200<small>枚</small></strong></div>
+                              <div className="divider" />
+                              <div><span>累計</span><strong>8,450<small>枚</small></strong></div>
+                              <div className="divider" />
+                              <div><span>目標</span><strong>20,000<small>枚</small></strong></div>
+                            </div>
+                            <div className="demo-sns-bar"><span style={{ width: '42%', background: '#F97316' }} /></div>
+                          </div>
+
+                          <div className="demo-sns-kpi-box pd-kpi-tight">
                             <div className="demo-sns-kpi-head blue">🤝 訪問・対話</div>
                             <div className="demo-sns-kpi-cols">
                               <div><span>本日</span><strong className="gold">14<small>件</small></strong></div>
@@ -1273,18 +1279,6 @@ export function DailyActivityPhoneShowcase() {
                               <div><span>目標</span><strong>3,000<small>件</small></strong></div>
                             </div>
                             <div className="demo-sns-bar"><span style={{ width: '43%', background: '#0EA5E9' }} /></div>
-                          </div>
-
-                          <div className="demo-sns-kpi-box pd-kpi-tight">
-                            <div className="demo-sns-kpi-head amber">🎤 駅頭・ビラ配布</div>
-                            <div className="demo-sns-kpi-cols">
-                              <div><span>本日</span><strong className="gold">240<small>枚</small></strong></div>
-                              <div className="divider" />
-                              <div><span>累計</span><strong>8,450<small>枚</small></strong></div>
-                              <div className="divider" />
-                              <div><span>目標</span><strong>20,000<small>枚</small></strong></div>
-                            </div>
-                            <div className="demo-sns-bar"><span style={{ width: '42%', background: '#F97316' }} /></div>
                           </div>
                         </div>
                       </div>

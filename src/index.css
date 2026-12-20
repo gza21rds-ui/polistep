@@ -5661,6 +5661,51 @@ body, html {
   border: 1px solid #FED7AA;
   padding: 2px 8px;
   border-radius: 999px;
+  white-space: nowrap;
+}
+.pd-memo-cat.sky {
+  color: #0369A1;
+  background: #F0F9FF;
+  border-color: #BAE6FD;
+}
+.pd-flyer-counter-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  background: #F0F9FF;
+  border: 1.5px solid #7DD3FC;
+  color: #0369A1;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.pd-flyer-counter-pill strong {
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: #0284C7;
+}
+.pd-flyer-counter-pill small {
+  font-size: 0.62rem;
+  font-weight: 800;
+}
+.pd-flyer-counter-pill em {
+  font-style: normal;
+  background: #0284C7;
+  color: #FFFFFF;
+  font-size: 0.58rem;
+  font-weight: 900;
+  padding: 1px 5px;
+  border-radius: 999px;
+  margin-left: 3px;
+}
+.pd-flyer-counter-pill.is-bump {
+  transform: scale(1.07);
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.24);
+}
+.pd-memo-save-btn.sky.is-ready {
+  background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
+  box-shadow: 0 6px 14px rgba(2, 132, 199, 0.34);
 }
 .pd-memo-tags {
   display: inline-flex;
