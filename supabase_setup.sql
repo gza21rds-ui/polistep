@@ -53,16 +53,43 @@ DROP POLICY IF EXISTS "Users can update their own profile" ON public.users;
 CREATE POLICY "Users can update their own profile" ON public.users
   FOR UPDATE USING (auth.uid() = id);
 
--- pinsテーブルのアクセス権限（匿名アクセスを許可）
--- team_idを知っていれば誰でもピンを読み取れる（公開マップ）
-DROP POLICY IF EXISTS "Anyone can read pins by team_id" ON public.pins;
-CREATE POLICY "Anyone can read pins by team_id" ON public.pins
-  FOR SELECT USING (true);
+-- pinsテーブルのアクセス権限（team_id スコープの RLS 保護）
+-- 共有マップURL(/m/:teamId)保有者のみ x-team-id ヘッダー経由で対象チームに限定アクセス可能。
+-- team_id を知らない第三者による全陣営ピンの一括読み取り・無差別改ざんを防止します。
+CREATE OR REPLACE FUNCTION public.request_team_id()
+RETURNS TEXT
+LANGUAGE sql
+STABLE
+AS $$
+  SELECT COALESCE(
+    NULLIF(current_setting('request.headers', true)::json->>'x-team-id', ''),
+    ''
+  );
+$$;
 
--- team_idを知っていれば誰でもピンを追加できる（スタッフ登録不要）
+DROP POLICY IF EXISTS "Anyone can read pins by team_id" ON public.pins;
+DROP POLICY IF EXISTS "Scoped read pins by team_id" ON public.pins;
+CREATE POLICY "Scoped read pins by team_id" ON public.pins
+  FOR SELECT USING (
+    auth.uid() = team_id
+    OR team_id::text = public.request_team_id()
+    OR EXISTS (
+      SELECT 1 FROM public.users u
+      WHERE u.id = auth.uid() AND u.team_id = pins.team_id
+    )
+  );
+
 DROP POLICY IF EXISTS "Anyone can insert pins" ON public.pins;
-CREATE POLICY "Anyone can insert pins" ON public.pins
-  FOR INSERT WITH CHECK (true);
+DROP POLICY IF EXISTS "Scoped insert pins by team_id" ON public.pins;
+CREATE POLICY "Scoped insert pins by team_id" ON public.pins
+  FOR INSERT WITH CHECK (
+    auth.uid() = team_id
+    OR team_id::text = public.request_team_id()
+    OR EXISTS (
+      SELECT 1 FROM public.users u
+      WHERE u.id = auth.uid() AND u.team_id = pins.team_id
+    )
+  );
 
 -- ピンの削除はチーム管理者（オーナー）のみ許可（未認証ユーザーによる全ピン削除を防止）
 DROP POLICY IF EXISTS "Anyone can delete pins" ON public.pins;
@@ -70,10 +97,25 @@ DROP POLICY IF EXISTS "Team owner can delete pins" ON public.pins;
 CREATE POLICY "Team owner can delete pins" ON public.pins
   FOR DELETE USING (auth.uid() = team_id);
 
--- ピンの更新は誰でも可能（メモ機能用）
 DROP POLICY IF EXISTS "Anyone can update pins" ON public.pins;
-CREATE POLICY "Anyone can update pins" ON public.pins
-  FOR UPDATE USING (true);
+DROP POLICY IF EXISTS "Scoped update pins by team_id" ON public.pins;
+CREATE POLICY "Scoped update pins by team_id" ON public.pins
+  FOR UPDATE USING (
+    auth.uid() = team_id
+    OR team_id::text = public.request_team_id()
+    OR EXISTS (
+      SELECT 1 FROM public.users u
+      WHERE u.id = auth.uid() AND u.team_id = pins.team_id
+    )
+  )
+  WITH CHECK (
+    auth.uid() = team_id
+    OR team_id::text = public.request_team_id()
+    OR EXISTS (
+      SELECT 1 FROM public.users u
+      WHERE u.id = auth.uid() AND u.team_id = pins.team_id
+    )
+  );
 
 -- 以前の誤ったポリシーがあれば削除
 DROP POLICY IF EXISTS "Authenticated users can update pins" ON public.pins;
