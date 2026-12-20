@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { 
   Share2, Map, Activity, Target, LogOut, Copy, Check, Search, HelpCircle, Download,
-  Users, FileText, Mail, Pin, CheckCircle2, Megaphone, UserCheck, Calendar, Flame
+  Users, FileText, Mail, Pin, CheckCircle2, Megaphone, UserCheck, Calendar, Flame, ShieldCheck
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import SnsShareGenerator from './SnsShareGenerator';
@@ -23,6 +23,7 @@ export default function AdminDashboard() {
   const [searchText, setSearchText] = useState('');
   const [tourRun, setTourRun] = useState(false);
   const [selectedImageForModal, setSelectedImageForModal] = useState(null);
+  const [isOwner, setIsOwner] = useState(false);
 
   const fetchAndAggregatePins = async (teamId) => {
     const { data: pinsData } = await supabase.from('pins').select('*').eq('team_id', teamId);
@@ -102,6 +103,9 @@ export default function AdminDashboard() {
           }
           
           fetchAndAggregatePins(data.team_id);
+          supabase.rpc('owner_is_me').then(({ data: ownerOk }) => {
+            if (ownerOk === true) setIsOwner(true);
+          });
         });
     });
   }, [navigate]);
@@ -246,6 +250,22 @@ ${url}`;
           </button>
         </div>
         <div className="admin-header-controls">
+          {isOwner && (
+            <Link
+              to="/owner"
+              className="btn-header-outline"
+              style={{
+                color: '#0F172A',
+                borderColor: '#CBD5E1',
+                background: '#F8FAFC',
+                textDecoration: 'none',
+                fontWeight: 800,
+              }}
+              title="運営者専用ユーザー管理画面"
+            >
+              <ShieldCheck size={15} color="#0284C7" /> <span>オーナー管理</span>
+            </Link>
+          )}
           <Link to={`/m/${user.team_id}`} className="btn-fire btn-header-action" style={{ color: 'white', textDecoration: 'none' }}>
             <Map size={16} /> <span>マップ</span>
           </Link>

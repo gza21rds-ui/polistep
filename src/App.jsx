@@ -16,6 +16,7 @@ const AuthenticatedMapRedirect = lazy(() =>
 );
 const AuthScreen = lazy(() => import('./components/AuthScreen'));
 const AdminDashboard = lazy(() => import('./components/AdminDashboard'));
+const OwnerDashboard = lazy(() => import('./components/OwnerDashboard'));
 const Onboarding = lazy(() => import('./components/Onboarding'));
 const Terms = lazy(() => import('./components/Terms'));
 const Privacy = lazy(() => import('./components/Privacy'));
@@ -129,6 +130,7 @@ export default function App() {
           <Route path="/auth" element={<AuthScreen />} />
           <Route path="/onboarding" element={<Onboarding />} />
           <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/owner" element={<OwnerDashboard />} />
           <Route path="/staff" element={<StaffDashboard />} />
           <Route path="/m/:teamId" element={<PublicMapApp />} />
           <Route path="/map" element={<AuthenticatedMapRedirect />} />

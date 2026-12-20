@@ -19,6 +19,10 @@ CREATE TABLE IF NOT EXISTS public.users (
 
 -- 既存DB用 マイグレーション（既にテーブルを作成済みの場合に実行）
 ALTER TABLE public.users ADD COLUMN IF NOT EXISTS referral_source TEXT;
+ALTER TABLE public.users ADD COLUMN IF NOT EXISTS is_test BOOLEAN NOT NULL DEFAULT false;
+
+-- オーナー専用管理画面（/owner）向け非公開スキーマ・RPC は
+-- マイグレーション add_owner_management_and_referral_source で適用済み。
 
 -- 2. pins テーブル
 -- 地図上に打たれたピンの情報を管理するテーブル
