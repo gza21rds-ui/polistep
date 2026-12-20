@@ -1,144 +1,155 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { MapPin, Check, Sparkles, Share2, Users, Flame, Image as ImageIcon, Navigation, Building2, MessageCircle, Mail, Pin } from 'lucide-react';
+import {
+  Check,
+  Sparkles,
+  Share2,
+  Users,
+  Flame,
+  Image as ImageIcon,
+  Navigation,
+  Building2,
+  MessageCircle,
+  Mail,
+  Pin,
+  RotateCcw,
+  Send,
+  Smartphone,
+} from 'lucide-react';
 
 const ACTION_TYPES = [
-  { id: 'absent', label: '留守', sub: 'チラシ投函', color: '#2563EB', bg: '#EFF6FF', note: 'ポスティング完了' },
-  { id: 'talked', label: '対話・挨拶', sub: 'メモ記録', color: '#EA580C', bg: '#FFF7ED', note: '通学路の安全について対話' },
-  { id: 'poster', label: 'ポスター', sub: '貼付・許可', color: '#DC2626', bg: '#FEF2F2', note: '掲示OK・貼付完了' },
-  { id: 'apartment', label: 'マンション', sub: '戸数まとめ', color: '#4F46E5', bg: '#EEF2FF', note: 'サンハイツ 12戸記録' },
+  { id: 'absent', label: '留守', sub: 'チラシ投函', color: '#2563EB', bg: '#EFF6FF' },
+  { id: 'talked', label: '対話・挨拶', sub: 'メモ記録', color: '#EA580C', bg: '#FFF7ED' },
+  { id: 'poster', label: 'ポスター', sub: '貼付・許可', color: '#DC2626', bg: '#FEF2F2' },
+  { id: 'apartment', label: 'マンション', sub: '戸数まとめ', color: '#4F46E5', bg: '#EEF2FF' },
 ];
 
+function getActionIcon(id, size = 12) {
+  if (id === 'absent') return <Mail size={size} strokeWidth={2.5} />;
+  if (id === 'talked') return <MessageCircle size={size} strokeWidth={2.5} />;
+  if (id === 'poster') return <Pin size={size} strokeWidth={2.5} />;
+  return <Building2 size={size} strokeWidth={2.5} />;
+}
+
 /* ==========================================================================
-   高精細・立体デフォルメ街並みSVGマップ（川・公園・立体建物・幹線道路・駅前）
+   共通：高精細・立体デフォルメ街並みSVGマップ（川・公園・立体建物・幹線道路・駅前）
    ========================================================================== */
 function DeformedVectorMap({ showZones = false, showRoute = true }) {
   return (
     <svg
       className="rich-vector-map"
-      viewBox="0 0 420 320"
+      viewBox="0 0 420 380"
       preserveAspectRatio="xMidYMid slice"
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id="riverGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <linearGradient id="pdRiverGrad" x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stopColor="#BAE6FD" />
           <stop offset="50%" stopColor="#7DD3FC" />
           <stop offset="100%" stopColor="#BAE6FD" />
         </linearGradient>
-        <linearGradient id="parkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id="pdParkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#DCFCE7" />
           <stop offset="100%" stopColor="#BBF7D0" />
         </linearGradient>
-        <radialGradient id="gpsBeam" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#0EA5E9" stopOpacity="0.32" />
+        <radialGradient id="pdGpsBeam" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#0EA5E9" stopOpacity="0.34" />
           <stop offset="100%" stopColor="#0EA5E9" stopOpacity="0" />
         </radialGradient>
-        <filter id="bldgShadow" x="-10%" y="-10%" width="130%" height="130%">
+        <filter id="pdBldgShadow" x="-10%" y="-10%" width="130%" height="130%">
           <feDropShadow dx="0" dy="2" stdDeviation="1.5" floodColor="#64748B" floodOpacity="0.14" />
         </filter>
       </defs>
 
-      {/* ベース地表 */}
-      <rect width="420" height="320" fill="#F1F5F9" />
+      <rect width="420" height="380" fill="#F1F5F9" />
 
-      {/* 公園エリア（左上・右下） */}
-      <rect x="18" y="22" width="108" height="72" rx="14" fill="url(#parkGrad)" />
-      <circle cx="42" cy="46" r="11" fill="#86EFAC" opacity="0.85" />
-      <circle cx="58" cy="39" r="8" fill="#4ADE80" opacity="0.65" />
-      <circle cx="96" cy="70" r="10" fill="#86EFAC" opacity="0.8" />
-      <circle cx="108" cy="56" r="7" fill="#4ADE80" opacity="0.6" />
+      {/* 公園エリア */}
+      <rect x="18" y="34" width="108" height="76" rx="14" fill="url(#pdParkGrad)" />
+      <circle cx="42" cy="58" r="11" fill="#86EFAC" opacity="0.85" />
+      <circle cx="58" cy="50" r="8" fill="#4ADE80" opacity="0.65" />
+      <circle cx="96" cy="82" r="10" fill="#86EFAC" opacity="0.8" />
 
-      <rect x="292" y="182" width="112" height="76" rx="14" fill="url(#parkGrad)" />
-      <circle cx="322" cy="212" r="12" fill="#86EFAC" opacity="0.85" />
-      <circle cx="342" cy="224" r="9" fill="#4ADE80" opacity="0.65" />
-      <circle cx="378" cy="204" r="10" fill="#86EFAC" opacity="0.8" />
+      <rect x="292" y="214" width="112" height="78" rx="14" fill="url(#pdParkGrad)" />
+      <circle cx="324" cy="246" r="12" fill="#86EFAC" opacity="0.85" />
+      <circle cx="346" cy="258" r="9" fill="#4ADE80" opacity="0.65" />
+      <circle cx="380" cy="236" r="10" fill="#86EFAC" opacity="0.8" />
 
-      {/* 緩やかにカーブする川 */}
+      {/* 川 */}
       <path
-        d="M -10 278 Q 110 256, 215 268 T 435 248 L 435 284 Q 320 296, 215 292 T -10 306 Z"
-        fill="url(#riverGrad)"
-      />
-      <path
-        d="M -10 278 Q 110 256, 215 268 T 435 248"
-        fill="none"
-        stroke="#38BDF8"
-        strokeWidth="1.5"
-        opacity="0.45"
+        d="M -10 326 Q 110 302, 215 316 T 435 294 L 435 332 Q 320 344, 215 340 T -10 356 Z"
+        fill="url(#pdRiverGrad)"
       />
 
-      {/* チーム担当ゾーン（TeamSyncDemo 用） */}
+      {/* チーム担当ゾーン */}
       {showZones && (
-        <g opacity="0.9">
-          <rect x="24" y="28" width="152" height="106" rx="18" fill="#2563EB" fillOpacity="0.09" stroke="#3B82F6" strokeOpacity="0.35" strokeDasharray="5 4" strokeWidth="1.5" />
-          <rect x="192" y="96" width="146" height="108" rx="18" fill="#EA580C" fillOpacity="0.09" stroke="#F97316" strokeOpacity="0.4" strokeDasharray="5 4" strokeWidth="1.5" />
-          <rect x="268" y="148" width="132" height="96" rx="18" fill="#4F46E5" fillOpacity="0.09" stroke="#6366F1" strokeOpacity="0.35" strokeDasharray="5 4" strokeWidth="1.5" />
+        <g opacity="0.92">
+          <rect x="22" y="72" width="154" height="106" rx="18" fill="#2563EB" fillOpacity="0.1" stroke="#3B82F6" strokeOpacity="0.38" strokeDasharray="5 4" strokeWidth="1.5" />
+          <rect x="188" y="128" width="148" height="106" rx="18" fill="#EA580C" fillOpacity="0.1" stroke="#F97316" strokeOpacity="0.42" strokeDasharray="5 4" strokeWidth="1.5" />
+          <rect x="262" y="182" width="138" height="98" rx="18" fill="#4F46E5" fillOpacity="0.1" stroke="#6366F1" strokeOpacity="0.38" strokeDasharray="5 4" strokeWidth="1.5" />
         </g>
       )}
 
-      {/* 立体建物ブロック群（影＋上面2レイヤー） */}
-      <g filter="url(#bldgShadow)">
-        {/* 上部エリアの住宅・ビル */}
-        <rect x="150" y="24" width="38" height="24" rx="5" fill="#FFFFFF" stroke="#E2E8F0" />
-        <rect x="196" y="24" width="28" height="34" rx="5" fill="#FFFFFF" stroke="#E2E8F0" />
-        <rect x="248" y="20" width="46" height="28" rx="6" fill="#E0F2FE" stroke="#BAE6FD" />
-        <rect x="304" y="22" width="36" height="32" rx="5" fill="#FFFFFF" stroke="#E2E8F0" />
-        <rect x="350" y="24" width="48" height="28" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
+      {/* 立体建物ブロック */}
+      <g filter="url(#pdBldgShadow)">
+        <rect x="150" y="38" width="38" height="24" rx="5" fill="#FFFFFF" stroke="#E2E8F0" />
+        <rect x="196" y="38" width="28" height="34" rx="5" fill="#FFFFFF" stroke="#E2E8F0" />
+        <rect x="248" y="34" width="46" height="28" rx="6" fill="#E0F2FE" stroke="#BAE6FD" />
+        <rect x="304" y="36" width="36" height="32" rx="5" fill="#FFFFFF" stroke="#E2E8F0" />
+        <rect x="350" y="38" width="48" height="28" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
 
-        {/* 中央・駅前エリア */}
-        <rect x="24" y="114" width="44" height="30" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
-        <rect x="78" y="116" width="42" height="26" rx="5" fill="#FFFFFF" stroke="#E2E8F0" />
-        <rect x="148" y="72" width="48" height="32" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
-        <rect x="248" y="68" width="52" height="34" rx="7" fill="#FFFFFF" stroke="#CBD5E1" />
-        <rect x="312" y="70" width="44" height="30" rx="5" fill="#FFFFFF" stroke="#E2E8F0" />
-        <rect x="366" y="74" width="38" height="36" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
+        <rect x="24" y="132" width="44" height="30" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
+        <rect x="78" y="134" width="42" height="26" rx="5" fill="#FFFFFF" stroke="#E2E8F0" />
+        <rect x="148" y="90" width="48" height="32" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
+        <rect x="248" y="88" width="52" height="34" rx="7" fill="#FFFFFF" stroke="#CBD5E1" />
+        <rect x="312" y="90" width="44" height="30" rx="5" fill="#FFFFFF" stroke="#E2E8F0" />
+        <rect x="366" y="94" width="38" height="36" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
 
-        {/* 下部住宅街・マンション */}
-        <rect x="22" y="170" width="52" height="34" rx="6" fill="#EEF2FF" stroke="#C7D2FE" />
-        <rect x="86" y="172" width="38" height="28" rx="5" fill="#FFFFFF" stroke="#E2E8F0" />
-        <rect x="148" y="156" width="44" height="36" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
-        <rect x="150" y="204" width="40" height="28" rx="5" fill="#FFFFFF" stroke="#E2E8F0" />
-        <rect x="244" y="152" width="36" height="38" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
-        <rect x="242" y="202" width="38" height="32" rx="5" fill="#FFFFFF" stroke="#E2E8F0" />
-        <rect x="38" y="218" width="46" height="28" rx="5" fill="#FFFFFF" stroke="#E2E8F0" />
-        <rect x="94" y="216" width="36" height="30" rx="5" fill="#FFFFFF" stroke="#E2E8F0" />
+        {/* 集合住宅（インディゴ枠で際立たせる） */}
+        <rect x="26" y="196" width="58" height="38" rx="7" fill="#EEF2FF" stroke="#A5B4FC" strokeWidth="1.4" />
+        <rect x="94" y="198" width="34" height="28" rx="5" fill="#FFFFFF" stroke="#E2E8F0" />
+        <rect x="148" y="182" width="44" height="36" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
+        <rect x="150" y="232" width="40" height="28" rx="5" fill="#FFFFFF" stroke="#E2E8F0" />
+        <rect x="244" y="178" width="36" height="38" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
+        <rect x="242" y="230" width="38" height="32" rx="5" fill="#FFFFFF" stroke="#E2E8F0" />
+        <rect x="38" y="250" width="46" height="28" rx="5" fill="#FFFFFF" stroke="#E2E8F0" />
+        <rect x="94" y="248" width="36" height="30" rx="5" fill="#FFFFFF" stroke="#E2E8F0" />
       </g>
 
-      {/* 生活道路（白い細道） */}
+      {/* 生活道路 */}
       <g fill="none" stroke="#FFFFFF" strokeWidth="7" strokeLinecap="round">
-        <path d="M 136 0 L 136 266" />
-        <path d="M 294 0 L 294 260" />
-        <path d="M 0 106 L 420 106" />
-        <path d="M 0 202 L 294 202" />
+        <path d="M 136 0 L 136 310" />
+        <path d="M 294 0 L 294 300" />
+        <path d="M 0 124 L 420 124" />
+        <path d="M 0 230 L 294 230" />
       </g>
 
-      {/* 幹線道路（縁取り＋淡いクリームイエロー） */}
-      <path d="M 216 -10 L 228 330" fill="none" stroke="#E2E8F0" strokeWidth="18" />
-      <path d="M 216 -10 L 228 330" fill="none" stroke="#FEF9C3" strokeWidth="13" />
-      <path d="M 216 -10 L 228 330" fill="none" stroke="#FDE047" strokeWidth="1.2" strokeDasharray="6 6" opacity="0.7" />
+      {/* 幹線道路 */}
+      <path d="M 216 -10 L 228 390" fill="none" stroke="#E2E8F0" strokeWidth="18" />
+      <path d="M 216 -10 L 228 390" fill="none" stroke="#FEF9C3" strokeWidth="13" />
+      <path d="M 216 -10 L 228 390" fill="none" stroke="#FDE047" strokeWidth="1.2" strokeDasharray="6 6" opacity="0.7" />
 
-      <path d="M -10 144 Q 210 132, 430 120" fill="none" stroke="#E2E8F0" strokeWidth="16" />
-      <path d="M -10 144 Q 210 132, 430 120" fill="none" stroke="#FEF9C3" strokeWidth="11" />
+      <path d="M -10 164 Q 210 152, 430 140" fill="none" stroke="#E2E8F0" strokeWidth="16" />
+      <path d="M -10 164 Q 210 152, 430 140" fill="none" stroke="#FEF9C3" strokeWidth="11" />
 
       {/* 駅前ロータリー */}
-      <circle cx="222" cy="133" r="18" fill="#FEF9C3" stroke="#E2E8F0" strokeWidth="3" />
-      <circle cx="222" cy="133" r="7" fill="#DCFCE7" stroke="#86EFAC" strokeWidth="1.5" />
+      <circle cx="222" cy="153" r="18" fill="#FEF9C3" stroke="#E2E8F0" strokeWidth="3" />
+      <circle cx="222" cy="153" r="7" fill="#DCFCE7" stroke="#86EFAC" strokeWidth="1.5" />
 
       {/* 鉄道ライン */}
-      <path d="M -10 190 Q 210 176, 430 156" fill="none" stroke="#94A3B8" strokeWidth="3.5" />
-      <path d="M -10 190 Q 210 176, 430 156" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeDasharray="7 7" />
+      <path d="M -10 216 Q 210 202, 430 182" fill="none" stroke="#94A3B8" strokeWidth="3.5" />
+      <path d="M -10 216 Q 210 202, 430 182" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeDasharray="7 7" />
 
       {/* 駅バッジ */}
-      <g transform="translate(248, 108)">
+      <g transform="translate(248, 128)">
         <rect x="0" y="0" width="54" height="18" rx="9" fill="#0F172A" opacity="0.82" />
         <circle cx="10" cy="9" r="3" fill="#38BDF8" />
         <text x="17" y="12.5" fill="#FFFFFF" fontSize="8.5" fontWeight="800" fontFamily="sans-serif">中央駅</text>
       </g>
 
-      {/* 歩行軌跡の青い破線ルート */}
+      {/* 歩行軌跡＆GPSビーム */}
       {showRoute && (
         <>
           <path
-            d="M 96 108 L 136 108 L 136 140 L 220 133 L 224 180 L 178 180"
+            d="M 96 124 L 136 124 L 136 160 L 220 153 L 224 206 L 178 206"
             fill="none"
             stroke="#0EA5E9"
             strokeWidth="3.5"
@@ -148,8 +159,7 @@ function DeformedVectorMap({ showZones = false, showRoute = true }) {
             opacity="0.72"
             className="rich-map-route"
           />
-          {/* 現在地GPSレーダー */}
-          <circle cx="220" cy="133" r="34" fill="url(#gpsBeam)" />
+          <circle cx="220" cy="153" r="34" fill="url(#pdGpsBeam)" />
         </>
       )}
     </svg>
@@ -166,8 +176,8 @@ function TeardropPin({ color, icon, label, isNew, style }) {
           <span>{label}</span>
         </div>
       ) : (
-        <div className="rich-teardrop" style={{ '--pin-color': color }}>
-          <svg width="32" height="38" viewBox="0 0 32 38" fill="none">
+        <div className="rich-teardrop">
+          <svg width="30" height="36" viewBox="0 0 32 38" fill="none">
             <ellipse cx="16" cy="35" rx="7" ry="2.5" fill="rgba(15,23,42,0.22)" />
             <path
               d="M16 2C8.82 2 3 7.82 3 15C3 24.2 16 34 16 34C16 34 29 24.2 29 15C29 7.82 23.18 2 16 2Z"
@@ -183,230 +193,336 @@ function TeardropPin({ color, icon, label, isNew, style }) {
   );
 }
 
-function getActionIcon(id, size = 12) {
-  if (id === 'absent') return <Mail size={size} strokeWidth={2.5} />;
-  if (id === 'talked') return <MessageCircle size={size} strokeWidth={2.5} />;
-  if (id === 'poster') return <Pin size={size} strokeWidth={2.5} />;
-  return <Building2 size={size} strokeWidth={2.5} />;
-}
-
 /* ==========================================================================
-   1. 地図ワンタップ記録（立体スマホフレーム＋高精細デフォルメ街並み＋自動操作）
+   統一タブ切替①：地図上で動く 3ステップ（iPhone Pro ベゼル）
+   PC: 左 iPhone / 右 タブ＋解説  |  スマホ: 1画面収容（上部タブ→iPhone→解説）
    ========================================================================== */
-export function MapTapDemo() {
-  const initialPins = [
-    { id: 1, x: 23, y: 34, type: 'absent', color: '#2563EB', label: '' },
-    { id: 2, x: 74, y: 28, type: 'talked', color: '#EA580C', label: '' },
-    { id: 3, x: 78, y: 58, type: 'poster', color: '#DC2626', label: '' },
-    { id: 4, x: 24, y: 63, type: 'apartment', color: '#4F46E5', label: '8戸' },
-  ];
+const MAP_STEP_DURATION = 5200;
 
-  const [pins, setPins] = useState(initialPins);
-  const [sheetOpen, setSheetOpen] = useState(false);
-  const [pendingSpot, setPendingSpot] = useState(null);
-  const [pressedAction, setPressedAction] = useState(null);
-  const [confirmCard, setConfirmCard] = useState(null);
-  const [cursor, setCursor] = useState({ x: 64, y: 50, visible: false, tap: false });
-  const manualPauseUntilRef = useRef(0);
-  const stepIdxRef = useRef(0);
-  const timersRef = useRef([]);
+const MAP_STEPS = [
+  {
+    idx: 0,
+    tabLabel: '① 3秒ピン記録',
+    badge: 'STEP 01 · 片手で完結',
+    badgeStyle: { background: '#F0F9FF', color: '#0369A1', borderColor: '#BAE6FD' },
+    title: '歩いた場所を3秒で地図に記録',
+    desc: '現在地をタップして「留守・対話・ポスター」を選ぶだけ。対話メモや写真もその場で残せます。',
+  },
+  {
+    idx: 1,
+    tabLabel: '② マンション一括',
+    badge: 'STEP 02 · 集合住宅対応',
+    badgeStyle: { background: '#EEF2FF', color: '#4338CA', borderColor: '#C7D2FE' },
+    title: 'マンションは1ピンで戸数＆部屋メモ管理',
+    desc: '同じ場所で何戸も回る集合住宅も、対話・留守の戸数カウンターと部屋別メモを1つに集約できます。',
+  },
+  {
+    idx: 2,
+    tabLabel: '③ チーム同期',
+    badge: 'STEP 03 · 重複訪問ゼロ',
+    badgeStyle: { background: '#ECFDF5', color: '#047857', borderColor: '#A7F3D0' },
+    title: 'スタッフ全員のピンがリアルタイム反映',
+    desc: '誰がどのエリアを回ったか即座に地図へ共有。確認の電話や同じ家への重複訪問をなくします。',
+  },
+];
 
-  const clearTimers = () => {
-    timersRef.current.forEach((t) => clearTimeout(t));
-    timersRef.current = [];
-  };
+export function MapLivePhoneShowcase() {
+  const [step, setStep] = useState(0);
+  const [phase, setPhase] = useState(0);
+  const [autoPlay, setAutoPlay] = useState(true);
 
   useEffect(() => {
-    const spots = [
-      { x: 52, y: 42, action: ACTION_TYPES[1], btnX: 73, btnY: 66 },
-      { x: 40, y: 32, action: ACTION_TYPES[0], btnX: 28, btnY: 66 },
-      { x: 61, y: 48, action: ACTION_TYPES[3], btnX: 73, btnY: 84 },
-    ];
+    setPhase(0);
+    const t1 = setTimeout(() => setPhase(1), 650);
+    const t2 = setTimeout(() => setPhase(2), 1450);
+    const t3 = setTimeout(() => setPhase(3), 2450);
+    const tNext = autoPlay
+      ? setTimeout(() => {
+          setStep((prev) => (prev + 1) % 3);
+        }, MAP_STEP_DURATION)
+      : undefined;
 
-    const runCycle = () => {
-      if (Date.now() < manualPauseUntilRef.current) return;
-      clearTimers();
-      const s = spots[stepIdxRef.current % spots.length];
-      stepIdxRef.current += 1;
-
-      setConfirmCard(null);
-      setCursor({ x: s.x, y: s.y, visible: true, tap: false });
-      timersRef.current.push(
-        setTimeout(() => {
-          setCursor({ x: s.x, y: s.y, visible: true, tap: true });
-          setPendingSpot({ x: s.x, y: s.y });
-        }, 420)
-      );
-      timersRef.current.push(
-        setTimeout(() => {
-          setSheetOpen(true);
-          setCursor({ x: s.btnX, y: s.btnY, visible: true, tap: false });
-        }, 840)
-      );
-      timersRef.current.push(
-        setTimeout(() => {
-          setCursor({ x: s.btnX, y: s.btnY, visible: true, tap: true });
-          setPressedAction(s.action.id);
-        }, 1480)
-      );
-      timersRef.current.push(
-        setTimeout(() => {
-          setPins((prev) => [
-            ...(prev.length >= 7 ? initialPins : prev),
-            {
-              id: Date.now(),
-              x: s.x,
-              y: s.y,
-              type: s.action.id,
-              color: s.action.color,
-              label: s.action.id === 'apartment' ? '12戸' : '',
-              isNew: true,
-            },
-          ]);
-          setSheetOpen(false);
-          setPendingSpot(null);
-          setPressedAction(null);
-          setCursor((c) => ({ ...c, visible: false, tap: false }));
-          setConfirmCard({ title: s.action.label, note: s.action.note, color: s.action.color });
-        }, 1860)
-      );
-      timersRef.current.push(setTimeout(() => setConfirmCard(null), 3700));
-    };
-
-    const startTimer = setTimeout(runCycle, 550);
-    const loop = setInterval(runCycle, 4500);
     return () => {
-      clearTimeout(startTimer);
-      clearInterval(loop);
-      clearTimers();
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
+      if (tNext) clearTimeout(tNext);
     };
-  }, []);
+  }, [step, autoPlay]);
 
-  const handleMapClick = (e) => {
-    manualPauseUntilRef.current = Date.now() + 7500;
-    clearTimers();
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = Math.max(14, Math.min(86, ((e.clientX - rect.left) / rect.width) * 100));
-    const y = Math.max(22, Math.min(68, ((e.clientY - rect.top) / rect.height) * 100));
-    setCursor({ x, y, visible: false, tap: false });
-    setConfirmCard(null);
-    setPendingSpot({ x, y });
-    setSheetOpen(true);
+  const selectStep = (idx) => {
+    setAutoPlay(false);
+    setStep(idx);
   };
 
-  const handleSelectAction = (action, e) => {
-    e.stopPropagation();
-    manualPauseUntilRef.current = Date.now() + 6500;
-    clearTimers();
-    const spot = pendingSpot || { x: 52, y: 42 };
-    setPins((prev) => [
-      ...(prev.length >= 9 ? initialPins : prev),
-      {
-        id: Date.now(),
-        x: spot.x,
-        y: spot.y,
-        type: action.id,
-        color: action.color,
-        label: action.id === 'apartment' ? '10戸' : '',
-        isNew: true,
-      },
-    ]);
-    setSheetOpen(false);
-    setPendingSpot(null);
-    setConfirmCard({ title: action.label, note: action.note, color: action.color });
-    timersRef.current.push(setTimeout(() => setConfirmCard(null), 2600));
-  };
+  const current = MAP_STEPS[step];
+
+  // Cursor positions per step & phase
+  const cursorCfg =
+    step === 0
+      ? phase === 0
+        ? { x: 74, y: 54, show: true, tap: false }
+        : phase === 1
+        ? { x: 52, y: 44, show: true, tap: true }
+        : phase === 2
+        ? { x: 72, y: 74, show: true, tap: true }
+        : { x: 72, y: 74, show: false, tap: false }
+      : step === 1
+      ? phase === 0
+        ? { x: 50, y: 45, show: true, tap: false }
+        : phase === 1
+        ? { x: 26, y: 56, show: true, tap: true }
+        : phase === 2
+        ? { x: 34, y: 74, show: true, tap: true }
+        : { x: 34, y: 74, show: false, tap: false }
+      : { x: 50, y: 50, show: false, tap: false };
+
+  const teamEvents = [
+    { id: 't1', x: 26, y: 34, color: '#2563EB', initial: '田', who: '田中', area: '北エリア', text: '留守・チラシ投函を記録' },
+    { id: 't2', x: 58, y: 47, color: '#EA580C', initial: '佐', who: '佐藤', area: '中央駅前', text: '対話メモをリアルタイム共有' },
+    { id: 't3', x: 75, y: 60, color: '#4F46E5', initial: '本', who: '候補者', area: '南住宅街', text: 'マンション12戸を同期' },
+  ];
+  const visibleTeamCount = step === 2 ? Math.min(3, phase + 1) : 0;
+  const activeTeamFeed = step === 2 ? teamEvents[Math.max(0, visibleTeamCount - 1)] : null;
+
+  const tabsBar = (
+    <div className="pd-tab-bar" role="tablist" aria-label="地図ライブデモステップ">
+      {MAP_STEPS.map((tab) => {
+        const active = step === tab.idx;
+        return (
+          <button
+            key={tab.idx}
+            type="button"
+            role="tab"
+            aria-selected={active}
+            onClick={() => selectStep(tab.idx)}
+            className={`pd-tab-btn ${active ? 'active' : ''}`}
+          >
+            <span>{tab.tabLabel}</span>
+            {active && autoPlay && (
+              <span
+                key={`map-prog-${step}`}
+                className="pd-tab-prog"
+                style={{ animationDuration: `${MAP_STEP_DURATION}ms` }}
+              />
+            )}
+          </button>
+        );
+      })}
+    </div>
+  );
+
+  const captionCard = (
+    <div key={`map-cap-${step}`} className="pd-caption-card is-fade-in">
+      <span className="pd-caption-badge" style={current.badgeStyle}>
+        {current.badge}
+      </span>
+      <h3 className="pd-caption-title">{current.title}</h3>
+      <p className="pd-caption-desc">{current.desc}</p>
+    </div>
+  );
 
   return (
-    <div className="rich-stage stage-sky">
-      <div className="rich-stage-glow sky" />
-      <div
-        className="rich-device-shell map-shell"
-        onClick={handleMapClick}
-        role="region"
-        aria-label="地図ワンタップ操作デモ"
-      >
-        <DeformedVectorMap showRoute />
+    <div className="pd-showcase-grid">
+      {/* スマホ専用：上部タブ */}
+      <div className="pd-mobile-only pd-tab-wrap-mobile">{tabsBar}</div>
 
-        {/* アプリ風トップバー */}
-        <div className="rich-map-topbar" onClick={(e) => e.stopPropagation()}>
-          <div className="rich-app-chip">
-            <img src="/polistep_logo_new.jpg?v=4" alt="" />
-            <span>活動マップ</span>
-            <strong className="rich-count-tag">{pins.length}件</strong>
-          </div>
-          <span className="rich-gps-chip">
-            <Navigation size={11} /> GPS連動
-          </span>
-        </div>
+      {/* 左カラム（PC）：iPhone Pro ライブデモ本体 */}
+      <div className="pd-col-visual">
+        <div className="pd-iphone-outer">
+          <div className="pd-iphone-glow" />
+          <div className="pd-iphone-bezel">
+            <div className="pd-iphone-screen">
+              <DeformedVectorMap showZones={step === 2} showRoute={step !== 2} />
 
-        {/* 立体ティアドロップピン */}
-        {pins.map((pin) => (
-          <TeardropPin
-            key={pin.id}
-            color={pin.color}
-            icon={getActionIcon(pin.type, 12)}
-            label={pin.label}
-            isNew={pin.isNew}
-            style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
-          />
-        ))}
+              {/* ステータスバー＆ダイナミックアイランド */}
+              <div className="pd-statusbar">
+                <span>9:41</span>
+                <div className="pd-island" />
+                <span>5G</span>
+              </div>
 
-        {/* タップ波紋 */}
-        {pendingSpot && (
-          <div className="demo-tap-ripple" style={{ left: `${pendingSpot.x}%`, top: `${pendingSpot.y}%` }}>
-            <span className="demo-tap-ring" />
-            <span className="demo-tap-core" />
-          </div>
-        )}
+              {/* アプリ上部HUD */}
+              <div className="pd-map-hud">
+                <div className="rich-app-chip">
+                  <img src="/polistep_logo_new.jpg?v=4" alt="" />
+                  <span>{step === 2 ? 'チーム共有マップ' : '活動マップ'}</span>
+                  <strong className="rich-count-tag">
+                    {step === 0 ? (phase >= 3 ? '5件' : '4件') : step === 1 ? '🏢 12戸' : '3名稼働'}
+                  </strong>
+                </div>
+                {step === 2 ? (
+                  <span className="demo-zero-dup-pill">
+                    <Users size={11} /> 重複 0件
+                  </span>
+                ) : (
+                  <span className="rich-gps-chip">
+                    <Navigation size={10} /> GPS
+                  </span>
+                )}
+              </div>
 
-        {/* リッチな記録完了カード */}
-        {confirmCard && (
-          <div className="rich-confirm-card" onClick={(e) => e.stopPropagation()}>
-            <span className="rich-confirm-check" style={{ background: confirmCard.color }}>
-              <Check size={13} strokeWidth={3} />
-            </span>
-            <div className="rich-confirm-texts">
-              <strong>{confirmCard.title}を記録</strong>
-              <span>{confirmCard.note}</span>
+              {/* ===== STEP 0: 3秒ピン記録 ===== */}
+              {step === 0 && (
+                <>
+                  <TeardropPin color="#2563EB" icon={getActionIcon('absent', 11)} style={{ left: '22%', top: '38%' }} />
+                  <TeardropPin color="#DC2626" icon={getActionIcon('poster', 11)} style={{ left: '78%', top: '58%' }} />
+                  <TeardropPin color="#4F46E5" icon={getActionIcon('apartment', 11)} label="8戸" style={{ left: '24%', top: '63%' }} />
+
+                  {phase >= 1 && phase < 3 && (
+                    <div className="demo-tap-ripple" style={{ left: '52%', top: '44%' }}>
+                      <span className="demo-tap-ring" />
+                      <span className="demo-tap-core" />
+                    </div>
+                  )}
+
+                  {phase >= 3 && (
+                    <>
+                      <TeardropPin color="#EA580C" icon={getActionIcon('talked', 11)} isNew style={{ left: '52%', top: '44%' }} />
+                      <div className="rich-confirm-card pd-confirm-pos">
+                        <span className="rich-confirm-check" style={{ background: '#EA580C' }}>
+                          <Check size={12} strokeWidth={3} />
+                        </span>
+                        <div className="rich-confirm-texts">
+                          <strong>対話・ご挨拶を記録</strong>
+                          <span>通学路の安全について対話</span>
+                        </div>
+                      </div>
+                    </>
+                  )}
+
+                  <div className={`demo-bottom-sheet pd-phone-sheet ${phase === 1 || phase === 2 ? 'is-open' : ''}`}>
+                    <div className="demo-sheet-handle" />
+                    <div className="demo-sheet-title">活動内容を選択</div>
+                    <div className="demo-sheet-grid">
+                      {ACTION_TYPES.map((act) => (
+                        <div
+                          key={act.id}
+                          className={`demo-action-btn ${phase === 2 && act.id === 'talked' ? 'is-pressed' : ''}`}
+                        >
+                          <span className="demo-action-dotbox" style={{ background: act.bg, color: act.color }}>
+                            {getActionIcon(act.id, 13)}
+                          </span>
+                          <span className="demo-action-texts">
+                            <strong>{act.label}</strong>
+                            <small>{act.sub}</small>
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {/* ===== STEP 1: マンション一括 ===== */}
+              {step === 1 && (
+                <>
+                  <TeardropPin color="#2563EB" icon={getActionIcon('absent', 11)} style={{ left: '72%', top: '34%' }} />
+                  <TeardropPin color="#EA580C" icon={getActionIcon('talked', 11)} style={{ left: '76%', top: '56%' }} />
+                  <TeardropPin
+                    color="#4F46E5"
+                    icon={getActionIcon('apartment', 11)}
+                    label={phase >= 3 ? '12戸 (対話4)' : 'マンション'}
+                    isNew={phase >= 3}
+                    style={{ left: '26%', top: '56%' }}
+                  />
+
+                  {phase >= 3 && (
+                    <div className="rich-confirm-card pd-confirm-pos">
+                      <span className="rich-confirm-check" style={{ background: '#4F46E5' }}>
+                        <Building2 size={12} strokeWidth={2.5} />
+                      </span>
+                      <div className="rich-confirm-texts">
+                        <strong>サンハイツ 12戸を保存</strong>
+                        <span>302号室メモ＋留守8戸を1ピン集約</span>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* マンション専用カウンターシート */}
+                  <div className={`demo-bottom-sheet pd-phone-sheet ${phase === 1 || phase === 2 ? 'is-open' : ''}`}>
+                    <div className="demo-sheet-handle" />
+                    <div className="pd-apt-head">
+                      <span>🏢 サンハイツ 2F〜4F</span>
+                      <strong>計 {phase >= 2 ? '12' : '11'}戸</strong>
+                    </div>
+                    <div className="pd-apt-counters">
+                      <div className={`pd-apt-box orange ${phase === 2 ? 'is-bump' : ''}`}>
+                        <span>対話</span>
+                        <strong>{phase >= 2 ? '4' : '3'}戸</strong>
+                        <small>+1</small>
+                      </div>
+                      <div className="pd-apt-box blue">
+                        <span>留守</span>
+                        <strong>8戸</strong>
+                        <small>+5</small>
+                      </div>
+                    </div>
+                    <div className="pd-apt-memo">
+                      <span>📝 302号室：子育て支援に共感</span>
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {/* ===== STEP 2: チーム即時同期 ===== */}
+              {step === 2 && (
+                <>
+                  {teamEvents.slice(0, visibleTeamCount).map((ev) => (
+                    <div key={ev.id} className="rich-avatar-pin is-pop" style={{ left: `${ev.x}%`, top: `${ev.y}%` }}>
+                      <span className="demo-sync-ping" style={{ borderColor: ev.color }} />
+                      <div className="rich-avatar-pill" style={{ borderColor: ev.color }}>
+                        <span className="rich-avatar-circle" style={{ background: ev.color }}>
+                          {ev.initial}
+                        </span>
+                        <span className="rich-avatar-name">{ev.area}</span>
+                      </div>
+                    </div>
+                  ))}
+                  {activeTeamFeed && (
+                    <div className="demo-sync-feed pd-phone-feed">
+                      <div className="demo-sync-feed-inner" key={`${activeTeamFeed.id}-${visibleTeamCount}`}>
+                        <span className="rich-feed-avatar" style={{ background: activeTeamFeed.color }}>
+                          {activeTeamFeed.initial}
+                        </span>
+                        <div className="demo-sync-text">
+                          <strong>{activeTeamFeed.who} · {activeTeamFeed.area}</strong>
+                          <span>{activeTeamFeed.text}</span>
+                        </div>
+                        <span className="demo-sync-time">同期済</span>
+                      </div>
+                    </div>
+                  )}
+                </>
+              )}
+
+              {/* 自動タッチカーソル */}
+              <div
+                className={`auto-touch-cursor ${cursorCfg.show ? 'is-show' : ''} ${cursorCfg.tap ? 'is-tap' : ''}`}
+                style={{ left: `${cursorCfg.x}%`, top: `${cursorCfg.y}%` }}
+              >
+                <span className="auto-touch-ripple" />
+                <span className="auto-touch-dot" />
+              </div>
+
+              <div className="pd-homebar" />
             </div>
           </div>
-        )}
-
-        {/* グラスモーフィズム操作ボトムシート */}
-        <div
-          className={`demo-bottom-sheet rich-sheet ${sheetOpen ? 'is-open' : ''}`}
-          onClick={(e) => e.stopPropagation()}
-        >
-          <div className="demo-sheet-handle" />
-          <div className="demo-sheet-title">タップしてピン留め</div>
-          <div className="demo-sheet-grid">
-            {ACTION_TYPES.map((act) => (
-              <button
-                key={act.id}
-                type="button"
-                className={`demo-action-btn ${pressedAction === act.id ? 'is-pressed' : ''}`}
-                onClick={(e) => handleSelectAction(act, e)}
-              >
-                <span className="demo-action-dotbox" style={{ background: act.bg, color: act.color }}>
-                  {getActionIcon(act.id, 14)}
-                </span>
-                <span className="demo-action-texts">
-                  <strong>{act.label}</strong>
-                  <small>{act.sub}</small>
-                </span>
-              </button>
-            ))}
-          </div>
         </div>
+      </div>
 
-        {/* 自動指カーソル */}
-        <div
-          className={`auto-touch-cursor ${cursor.visible ? 'is-show' : ''} ${cursor.tap ? 'is-tap' : ''}`}
-          style={{ left: `${cursor.x}%`, top: `${cursor.y}%` }}
-        >
-          <span className="auto-touch-ripple" />
-          <span className="auto-touch-dot" />
+      {/* 右カラム（PC：タブ＋解説 / スマホ：直下に解説） */}
+      <div className="pd-col-info">
+        <div className="pd-desktop-only">{tabsBar}</div>
+        {captionCard}
+        <div className="pd-hint-row">
+          <span className="pd-hint-dot" />
+          <span>タブで画面と説明を切り替えできます</span>
+          {!autoPlay && (
+            <button type="button" onClick={() => setAutoPlay(true)} className="pd-replay-btn">
+              <RotateCcw size={11} /> 自動再生
+            </button>
+          )}
         </div>
       </div>
     </div>
@@ -414,9 +530,9 @@ export function MapTapDemo() {
 }
 
 /* ==========================================================================
-   2. 自動逆算ペース管理（発光アークゲージ＋7日間アクティビティ棒グラフ）
+   実務UI 個別デモA：1日ペース自動逆算（アークゲージ＋週間棒グラフ）
    ========================================================================== */
-export function QuotaCalcDemo() {
+function PaceBoardDemo() {
   const presets = [
     { days: 90, done: 1020, target: 3000, week: [42, 56, 38, 64, 52, 84, 72] },
     { days: 60, done: 1500, target: 3000, week: [55, 68, 48, 76, 62, 92, 85] },
@@ -431,7 +547,7 @@ export function QuotaCalcDemo() {
     const loop = setInterval(() => {
       if (Date.now() < manualUntilRef.current) return;
       setTickBonus((b) => (b >= 120 ? 0 : b + 40));
-    }, 1800);
+    }, 1700);
     return () => clearInterval(loop);
   }, []);
 
@@ -441,117 +557,100 @@ export function QuotaCalcDemo() {
   const dailyQuota = Math.max(1, Math.ceil(remaining / current.days));
   const pct = Math.min(100, Math.round((achieved / current.target) * 100));
 
-  // 半円アークゲージ計算
   const r = 46;
   const semiCircum = Math.PI * r;
   const dashOffset = semiCircum * (1 - pct / 100);
 
   return (
-    <div className="rich-stage stage-amber">
-      <div className="rich-stage-glow amber" />
-      <div className="rich-device-shell pace-shell" role="region" aria-label="1日ペース自動逆算デモ">
-        <div className="rich-pace-topbar">
-          <span className="rich-pace-badge">
-            <Flame size={12} /> 自動逆算
-          </span>
-          <div className="demo-quota-tabs">
-            {presets.map((p, idx) => (
-              <button
-                key={p.days}
-                type="button"
-                className={`demo-quota-tab ${presetIdx === idx ? 'active' : ''}`}
-                onClick={() => {
-                  manualUntilRef.current = Date.now() + 6000;
-                  setPresetIdx(idx);
-                  setTickBonus(0);
-                }}
-              >
-                {p.days}日
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* 立体グラデーション＆発光SVGアークゲージカード */}
-        <div className="rich-pace-maincard">
-          <div className="rich-pace-arc-wrap">
-            <svg width="118" height="72" viewBox="0 0 118 72">
-              <defs>
-                <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#34D399" />
-                  <stop offset="60%" stopColor="#38BDF8" />
-                  <stop offset="100%" stopColor="#FDE047" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M 13 60 A 46 46 0 0 1 105 60"
-                fill="none"
-                stroke="rgba(255,255,255,0.2)"
-                strokeWidth="10"
-                strokeLinecap="round"
-              />
-              <path
-                d="M 13 60 A 46 46 0 0 1 105 60"
-                fill="none"
-                stroke="url(#arcGrad)"
-                strokeWidth="10"
-                strokeLinecap="round"
-                strokeDasharray={semiCircum}
-                strokeDashoffset={dashOffset}
-                style={{ transition: 'stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1)' }}
-              />
-            </svg>
-            <div className="rich-pace-arc-val">
-              <strong>{pct}%</strong>
-              <span>達成</span>
-            </div>
-          </div>
-
-          <div className="rich-pace-numbers">
-            <div className="rich-pace-kicker">1日のペース目安</div>
-            <div className="rich-pace-big">
-              <small>約</small>
-              <strong>{dailyQuota}</strong>
-              <small>件/日</small>
-            </div>
-            <div className="rich-pace-sub">
-              {achieved.toLocaleString()} / {current.target.toLocaleString()}件（残 {remaining.toLocaleString()}）
-            </div>
-          </div>
-        </div>
-
-        {/* 週間アクティビティミニ棒グラフ */}
-        <div className="rich-week-card">
-          <div className="rich-week-head">
-            <span>今週の活動リズム</span>
+    <div className="rich-device-shell pace-shell">
+      <div className="rich-pace-topbar">
+        <span className="rich-pace-badge">
+          <Flame size={12} /> 自動逆算
+        </span>
+        <div className="demo-quota-tabs">
+          {presets.map((p, idx) => (
             <button
+              key={p.days}
               type="button"
-              className="demo-mini-add-btn"
+              className={`demo-quota-tab ${presetIdx === idx ? 'active' : ''}`}
               onClick={() => {
                 manualUntilRef.current = Date.now() + 6000;
-                setTickBonus((b) => (b >= 300 ? 0 : b + 60));
+                setPresetIdx(idx);
+                setTickBonus(0);
               }}
             >
-              ＋60件テスト
+              {p.days}日
             </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="rich-pace-maincard">
+        <div className="rich-pace-arc-wrap">
+          <svg width="118" height="72" viewBox="0 0 118 72">
+            <defs>
+              <linearGradient id="pdArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#34D399" />
+                <stop offset="60%" stopColor="#38BDF8" />
+                <stop offset="100%" stopColor="#FDE047" />
+              </linearGradient>
+            </defs>
+            <path d="M 13 60 A 46 46 0 0 1 105 60" fill="none" stroke="rgba(255,255,255,0.2)" strokeWidth="10" strokeLinecap="round" />
+            <path
+              d="M 13 60 A 46 46 0 0 1 105 60"
+              fill="none"
+              stroke="url(#pdArcGrad)"
+              strokeWidth="10"
+              strokeLinecap="round"
+              strokeDasharray={semiCircum}
+              strokeDashoffset={dashOffset}
+              style={{ transition: 'stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1)' }}
+            />
+          </svg>
+          <div className="rich-pace-arc-val">
+            <strong>{pct}%</strong>
+            <span>達成</span>
           </div>
-          <div className="rich-week-bars">
-            {current.week.map((val, i) => {
-              const boosted = Math.min(100, val + (i === 6 ? Math.round(tickBonus / 8) : 0));
-              const isPeak = i >= 5;
-              return (
-                <div key={weekLabels[i]} className="rich-week-col">
-                  <div className="rich-week-track">
-                    <div
-                      className={`rich-week-fill ${isPeak ? 'is-peak' : ''}`}
-                      style={{ height: `${boosted}%` }}
-                    />
-                  </div>
-                  <span>{weekLabels[i]}</span>
+        </div>
+        <div className="rich-pace-numbers">
+          <div className="rich-pace-kicker">1日のペース目安</div>
+          <div className="rich-pace-big">
+            <small>約</small>
+            <strong>{dailyQuota}</strong>
+            <small>件/日</small>
+          </div>
+          <div className="rich-pace-sub">
+            {achieved.toLocaleString()} / {current.target.toLocaleString()}件（残 {remaining.toLocaleString()}）
+          </div>
+        </div>
+      </div>
+
+      <div className="rich-week-card">
+        <div className="rich-week-head">
+          <span>今週の活動リズム</span>
+          <button
+            type="button"
+            className="demo-mini-add-btn"
+            onClick={() => {
+              manualUntilRef.current = Date.now() + 6000;
+              setTickBonus((b) => (b >= 300 ? 0 : b + 60));
+            }}
+          >
+            ＋60件テスト
+          </button>
+        </div>
+        <div className="rich-week-bars">
+          {current.week.map((val, i) => {
+            const boosted = Math.min(100, val + (i === 6 ? Math.round(tickBonus / 8) : 0));
+            return (
+              <div key={weekLabels[i]} className="rich-week-col">
+                <div className="rich-week-track">
+                  <div className={`rich-week-fill ${i >= 5 ? 'is-peak' : ''}`} style={{ height: `${boosted}%` }} />
                 </div>
-              );
-            })}
-          </div>
+                <span>{weekLabels[i]}</span>
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>
@@ -559,9 +658,9 @@ export function QuotaCalcDemo() {
 }
 
 /* ==========================================================================
-   3. 30秒SNS日報（立体浮遊レポートカード＋写真オーバーレイ＋SNSシェア演出）
+   実務UI 個別デモB：30秒SNS日報（ダーク⇔写真背景シマー切替）
    ========================================================================== */
-export function SnsReportDemo() {
+function SnsReportPanelDemo() {
   const [withPhotoBg, setWithPhotoBg] = useState(false);
   const [generating, setGenerating] = useState(false);
   const [shared, setShared] = useState(false);
@@ -573,175 +672,279 @@ export function SnsReportDemo() {
     setTimeout(() => {
       setWithPhotoBg((prev) => (typeof nextVal === 'boolean' ? nextVal : !prev));
       setGenerating(false);
-    }, 380);
+    }, 360);
   };
 
   useEffect(() => {
     const loop = setInterval(() => {
       if (Date.now() < manualUntilRef.current) return;
       triggerToggle();
-    }, 3400);
+    }, 2600);
     return () => clearInterval(loop);
   }, []);
 
   return (
-    <div className="rich-stage stage-violet">
-      <div className="rich-stage-glow violet" />
-      <div className="rich-device-shell sns-shell" role="region" aria-label="SNS日報画像生成デモ">
-        <div className="demo-sns-controls">
-          <button
-            type="button"
-            className={`demo-sns-chip ${!withPhotoBg ? 'active' : ''}`}
-            onClick={() => {
-              manualUntilRef.current = Date.now() + 7000;
-              triggerToggle(false);
-            }}
-          >
-            <Sparkles size={12} /> ダーク
-          </button>
-          <button
-            type="button"
-            className={`demo-sns-chip ${withPhotoBg ? 'active' : ''}`}
-            onClick={() => {
-              manualUntilRef.current = Date.now() + 7000;
-              triggerToggle(true);
-            }}
-          >
-            <ImageIcon size={12} /> 写真合成
-          </button>
-          <button
-            type="button"
-            className="demo-sns-share-btn"
-            onClick={() => {
-              manualUntilRef.current = Date.now() + 5000;
-              setShared(true);
-              setTimeout(() => setShared(false), 1800);
-            }}
-          >
-            {shared ? <><Check size={12} /> 保存OK</> : <><Share2 size={12} /> シェア</>}
-          </button>
-        </div>
+    <div className="rich-device-shell sns-shell">
+      <div className="demo-sns-controls">
+        <button
+          type="button"
+          className={`demo-sns-chip ${!withPhotoBg ? 'active' : ''}`}
+          onClick={() => {
+            manualUntilRef.current = Date.now() + 6000;
+            triggerToggle(false);
+          }}
+        >
+          <Sparkles size={12} /> ダーク
+        </button>
+        <button
+          type="button"
+          className={`demo-sns-chip ${withPhotoBg ? 'active' : ''}`}
+          onClick={() => {
+            manualUntilRef.current = Date.now() + 6000;
+            triggerToggle(true);
+          }}
+        >
+          <ImageIcon size={12} /> 写真合成
+        </button>
+        <button
+          type="button"
+          className="demo-sns-share-btn"
+          onClick={() => {
+            manualUntilRef.current = Date.now() + 4500;
+            setShared(true);
+            setTimeout(() => setShared(false), 1800);
+          }}
+        >
+          {shared ? <><Check size={12} /> 保存OK</> : <><Share2 size={12} /> シェア</>}
+        </button>
+      </div>
 
-        {/* 立体レポートカード */}
-        <div className={`demo-sns-card rich-sns-card ${withPhotoBg ? 'has-photo' : ''} ${generating ? 'is-shimmer' : ''}`}>
-          {withPhotoBg && <img src="/story4_success.jpg" alt="" aria-hidden="true" className="demo-sns-photo-bg" />}
-          <div className="demo-sns-card-inner">
-            <div className="rich-sns-top">
-              <img src="/polistep_logo_new.jpg?v=4" alt="" className="rich-sns-mini-logo" />
-              <div>
-                <div className="demo-sns-kicker">POLISTEP REPORT</div>
-                <div className="demo-sns-title">本日の活動レポート</div>
-              </div>
-            </div>
-
-            <div className="demo-sns-kpi-box">
-              <div className="demo-sns-kpi-head blue">🤝 訪問・ご挨拶</div>
-              <div className="demo-sns-kpi-cols">
-                <div><span>本日</span><strong className="gold">14<small>件</small></strong></div>
-                <div className="divider" />
-                <div><span>累計</span><strong>1,280<small>件</small></strong></div>
-                <div className="divider" />
-                <div><span>目標</span><strong>3,000<small>件</small></strong></div>
-              </div>
-              <div className="demo-sns-bar"><span style={{ width: '43%', background: '#0EA5E9' }} /></div>
-            </div>
-
-            <div className="demo-sns-kpi-box">
-              <div className="demo-sns-kpi-head amber">📄 ビラ・チラシ</div>
-              <div className="demo-sns-kpi-cols">
-                <div><span>本日</span><strong className="gold">240<small>枚</small></strong></div>
-                <div className="divider" />
-                <div><span>累計</span><strong>8,450<small>枚</small></strong></div>
-                <div className="divider" />
-                <div><span>目標</span><strong>20,000<small>枚</small></strong></div>
-              </div>
-              <div className="demo-sns-bar"><span style={{ width: '42%', background: '#F97316' }} /></div>
+      <div className={`demo-sns-card rich-sns-card ${withPhotoBg ? 'has-photo' : ''} ${generating ? 'is-shimmer' : ''}`}>
+        {withPhotoBg && <img src="/story4_success.jpg" alt="" aria-hidden="true" className="demo-sns-photo-bg" />}
+        <div className="demo-sns-card-inner">
+          <div className="rich-sns-top">
+            <img src="/polistep_logo_new.jpg?v=4" alt="" className="rich-sns-mini-logo" />
+            <div>
+              <div className="demo-sns-kicker">POLISTEP REPORT</div>
+              <div className="demo-sns-title">本日の活動レポート</div>
             </div>
           </div>
-        </div>
 
-        {/* 下部SNS出力先バッジ */}
-        <div className="rich-sns-channels">
-          <span className="rich-ch-pill x">𝕏 ポスト</span>
-          <span className="rich-ch-pill line">LINE 陣営共有</span>
-          <span className="rich-ch-pill ig">Instagram</span>
+          <div className="demo-sns-kpi-box">
+            <div className="demo-sns-kpi-head blue">🤝 訪問・ご挨拶</div>
+            <div className="demo-sns-kpi-cols">
+              <div><span>本日</span><strong className="gold">14<small>件</small></strong></div>
+              <div className="divider" />
+              <div><span>累計</span><strong>1,280<small>件</small></strong></div>
+              <div className="divider" />
+              <div><span>目標</span><strong>3,000<small>件</small></strong></div>
+            </div>
+            <div className="demo-sns-bar"><span style={{ width: '43%', background: '#0EA5E9' }} /></div>
+          </div>
+
+          <div className="demo-sns-kpi-box">
+            <div className="demo-sns-kpi-head amber">📄 ビラ・チラシ</div>
+            <div className="demo-sns-kpi-cols">
+              <div><span>本日</span><strong className="gold">240<small>枚</small></strong></div>
+              <div className="divider" />
+              <div><span>累計</span><strong>8,450<small>枚</small></strong></div>
+              <div className="divider" />
+              <div><span>目標</span><strong>20,000<small>枚</small></strong></div>
+            </div>
+            <div className="demo-sns-bar"><span style={{ width: '42%', background: '#F97316' }} /></div>
+          </div>
         </div>
+      </div>
+
+      <div className="rich-sns-channels">
+        <span className="rich-ch-pill x">𝕏 ポスト</span>
+        <span className="rich-ch-pill line">LINE 陣営共有</span>
+        <span className="rich-ch-pill ig">Instagram</span>
       </div>
     </div>
   );
 }
 
 /* ==========================================================================
-   4. チームリアルタイム同期（3エリア担当ゾーン＋立体アバターピン＋ライブ通知）
+   実務UI 個別デモC：LINEで専用URL共有モック（PoliDash スタイル完全再現）
    ========================================================================== */
-export function TeamSyncDemo() {
-  const streamEvents = [
-    { id: 's1', x: 26, y: 31, color: '#2563EB', initial: '田', who: 'スタッフ田中', area: '北エリア', text: '留守・チラシ投函を記録' },
-    { id: 's2', x: 58, y: 45, color: '#EA580C', initial: '佐', who: 'スタッフ佐藤', area: '中央駅前', text: '対話メモをリアルタイム共有' },
-    { id: 's3', x: 76, y: 60, color: '#4F46E5', initial: '本', who: '候補者 本人', area: '南住宅街', text: 'マンション12戸をまとめて記録' },
-  ];
-
-  const [step, setStep] = useState(1);
+function LineSharePanelDemo() {
+  const [opened, setOpened] = useState(false);
 
   useEffect(() => {
-    const loop = setInterval(() => {
-      setStep((prev) => (prev >= streamEvents.length ? 1 : prev + 1));
-    }, 1750);
-    return () => clearInterval(loop);
+    setOpened(false);
+    const t1 = setTimeout(() => setOpened(true), 1700);
+    const t2 = setTimeout(() => setOpened(false), 4500);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
   }, []);
 
-  const visibleStreamPins = streamEvents.slice(0, step);
-  const liveFeed = streamEvents[step - 1];
-
   return (
-    <div className="rich-stage stage-emerald">
-      <div className="rich-stage-glow emerald" />
-      <div
-        className="rich-device-shell team-shell"
-        onClick={() => setStep((prev) => (prev >= streamEvents.length ? 1 : prev + 1))}
-        role="region"
-        aria-label="チームリアルタイム同期デモ"
-      >
-        <DeformedVectorMap showZones showRoute={false} />
+    <div className="pd-line-shell">
+      {/* LINE トーク風ヘッダー */}
+      <div className="pd-line-header">
+        <div className="pd-line-title">
+          <span className="pd-line-group-dot" />
+          <strong>地域活動チーム（6）</strong>
+        </div>
+        <span className="pd-line-tag">登録・アプリ不要</span>
+      </div>
 
-        {/* 上部ライブステータス */}
-        <div className="rich-map-topbar">
-          <span className="demo-live-sync-pill">
-            <span className="demo-live-dot" /> LIVE 3名同期中
-          </span>
-          <span className="demo-zero-dup-pill">
-            <Users size={12} /> 重複 0件
-          </span>
+      {/* トークエリア */}
+      <div className="pd-line-chat">
+        {/* 管理者（右側グリーン吹き出し） */}
+        <div className="pd-line-row right">
+          <div className="pd-line-bubble mine">
+            <p>本日の活動マップURLです！<br />ログイン不要でそのままピン留めできます👇</p>
+            <button
+              type="button"
+              onClick={() => setOpened((v) => !v)}
+              className="pd-line-link-card"
+            >
+              <img src="/polistep_logo_new.jpg?v=4" alt="" />
+              <div>
+                <strong>PoliStep 専用活動マップ</strong>
+                <span>polistep.jp/m/team-2027</span>
+              </div>
+              <Send size={13} />
+            </button>
+          </div>
         </div>
 
-        {/* リアルタイム出現アバターピン */}
-        {visibleStreamPins.map((ev) => (
-          <div key={ev.id} className="rich-avatar-pin is-pop" style={{ left: `${ev.x}%`, top: `${ev.y}%` }}>
-            <span className="demo-sync-ping" style={{ borderColor: ev.color }} />
-            <div className="rich-avatar-pill" style={{ borderColor: ev.color }}>
-              <span className="rich-avatar-circle" style={{ background: ev.color }}>
-                {ev.initial}
-              </span>
-              <span className="rich-avatar-name">{ev.area}</span>
+        {/* スタッフ返信（左側白吹き出し） */}
+        <div className={`pd-line-row left ${opened ? 'is-visible' : ''}`}>
+          <span className="pd-line-avatar">佐</span>
+          <div className="pd-line-bubble other">
+            <div className="pd-line-opened-chip">
+              <Smartphone size={12} /> 3秒でマップ参加完了！
             </div>
+            <p>開けました！今すぐ北エリアから回ります🏃‍♂️</p>
           </div>
-        ))}
+        </div>
+      </div>
 
-        {/* 下部ライブ通知カード */}
-        {liveFeed && (
-          <div className="demo-sync-feed">
-            <div className="demo-sync-feed-inner" key={`${liveFeed.id}-${step}`}>
-              <span className="rich-feed-avatar" style={{ background: liveFeed.color }}>
-                {liveFeed.initial}
-              </span>
-              <div className="demo-sync-text">
-                <strong>{liveFeed.who} · {liveFeed.area}</strong>
-                <span>{liveFeed.text}</span>
-              </div>
-              <span className="demo-sync-time">同期済</span>
-            </div>
+      {/* 下部メリットバー */}
+      <div className="pd-line-footer">
+        <span>✓ スタッフの会員登録ゼロ</span>
+        <span>✓ ブラウザだけで即稼働</span>
+      </div>
+    </div>
+  );
+}
+
+/* ==========================================================================
+   統一タブ切替②：管理・発信の実務UI 3選（PC2カラム / スマホ1画面収容）
+   ========================================================================== */
+const FEATURE_DURATION = 5400;
+
+const FEATURE_TABS = [
+  {
+    idx: 0,
+    tabLabel: '① ペース逆算',
+    badge: 'POINT 01 · 迷わない目標設計',
+    badgeStyle: { background: '#FFF7ED', color: '#C2410C', borderColor: '#FED7AA' },
+    title: '決戦日から「1日の目安」を自動逆算',
+    desc: '目標日と件数を入れるだけで、今日あと何件動くべきか進捗ゲージと週間グラフでひと目でわかります。',
+  },
+  {
+    idx: 1,
+    tabLabel: '② 30秒SNS日報',
+    badge: 'POINT 02 · 発信の自動化',
+    badgeStyle: { background: '#FAF5FF', color: '#6D28D9', borderColor: '#E9D5FF' },
+    title: '活動ログを1タップでSNSレポート画像に',
+    desc: '実績の縦型画像を自動合成。現場写真の背景合成もワンタップで、毎晩のXやLINE報告が30秒で終わります。',
+  },
+  {
+    idx: 2,
+    tabLabel: '③ LINE共有',
+    badge: 'POINT 03 · アプリ不要',
+    badgeStyle: { background: '#ECFDF5', color: '#047857', borderColor: '#A7F3D0' },
+    title: 'LINEで専用URLを送るだけでチーム稼働',
+    desc: 'ボランティアのアカウント作成やアプリDLは不要。URLをタップした瞬間から同じ地図に記録できます。',
+  },
+];
+
+export function TabbedFeatureShowcase() {
+  const [activeTab, setActiveTab] = useState(0);
+  const [autoPlay, setAutoPlay] = useState(true);
+
+  useEffect(() => {
+    if (!autoPlay) return;
+    const t = setTimeout(() => {
+      setActiveTab((prev) => (prev + 1) % 3);
+    }, FEATURE_DURATION);
+    return () => clearTimeout(t);
+  }, [activeTab, autoPlay]);
+
+  const current = FEATURE_TABS[activeTab];
+
+  const tabsBar = (
+    <div className="pd-tab-bar" role="tablist" aria-label="実務UIデモ切替">
+      {FEATURE_TABS.map((tab) => {
+        const active = activeTab === tab.idx;
+        return (
+          <button
+            key={tab.idx}
+            type="button"
+            role="tab"
+            aria-selected={active}
+            onClick={() => {
+              setAutoPlay(false);
+              setActiveTab(tab.idx);
+            }}
+            className={`pd-tab-btn ${active ? 'active' : ''}`}
+          >
+            <span>{tab.tabLabel}</span>
+            {active && autoPlay && (
+              <span
+                key={`feat-prog-${activeTab}`}
+                className="pd-tab-prog"
+                style={{ animationDuration: `${FEATURE_DURATION}ms` }}
+              />
+            )}
+          </button>
+        );
+      })}
+    </div>
+  );
+
+  return (
+    <div className="pd-showcase-grid">
+      {/* スマホ専用：上部タブ */}
+      <div className="pd-mobile-only pd-tab-wrap-mobile">{tabsBar}</div>
+
+      {/* 左カラム（PC）：切り替わる実務UI画面 */}
+      <div className="pd-col-visual">
+        <div className="pd-panel-stage">
+          <div key={`panel-${activeTab}`} className="is-fade-in" style={{ width: '100%' }}>
+            {activeTab === 0 && <PaceBoardDemo />}
+            {activeTab === 1 && <SnsReportPanelDemo />}
+            {activeTab === 2 && <LineSharePanelDemo />}
           </div>
-        )}
+        </div>
+      </div>
+
+      {/* 右カラム（PC：タブ＋解説 / スマホ：直下に解説） */}
+      <div className="pd-col-info">
+        <div className="pd-desktop-only">{tabsBar}</div>
+        <div key={`feat-cap-${activeTab}`} className="pd-caption-card is-fade-in">
+          <span className="pd-caption-badge" style={current.badgeStyle}>
+            {current.badge}
+          </span>
+          <h3 className="pd-caption-title">{current.title}</h3>
+          <p className="pd-caption-desc">{current.desc}</p>
+        </div>
+        <div className="pd-hint-row">
+          <span className="pd-hint-dot orange" />
+          <span>タブで画面と説明を切り替えできます</span>
+          {!autoPlay && (
+            <button type="button" onClick={() => setAutoPlay(true)} className="pd-replay-btn">
+              <RotateCcw size={11} /> 自動再生
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );

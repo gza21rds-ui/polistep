@@ -1,15 +1,30 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, ChevronDown, BarChart2, Share2, MapPin, Calculator, BookOpen, Users } from 'lucide-react';
+import {
+  ArrowRight,
+  ChevronDown,
+  BarChart2,
+  Share2,
+  MapPin,
+  Calculator,
+  BookOpen,
+  Users,
+  Play,
+  Volume2,
+  Sparkles,
+  X,
+} from 'lucide-react';
 import polistepGuides from '../data/polistepGuides.json';
 import { buildPoliStepUtmUrl } from '../lib/analytics';
-import { MapTapDemo, QuotaCalcDemo, SnsReportDemo, TeamSyncDemo } from './FeatureDemos';
+import { MapLivePhoneShowcase, TabbedFeatureShowcase } from './FeatureDemos';
+
+const YOUTUBE_VIDEO_ID = '1LqbyVq2ByY';
 
 export default function LandingPage() {
   const navigate = useNavigate();
   const [showFloatingCta, setShowFloatingCta] = useState(false);
   const [lineGuideModal, setLineGuideModal] = useState(false);
-  const [playHeroVideo, setPlayHeroVideo] = useState(false);
+  const [showVideoModal, setShowVideoModal] = useState(false);
 
   useEffect(() => {
     const isLine = /Line\//i.test(navigator.userAgent);
@@ -26,18 +41,45 @@ export default function LandingPage() {
 
     window.scrollTo(0, 0);
     const handleScroll = () => {
-      setShowFloatingCta(window.scrollY > 400);
+      setShowFloatingCta(window.scrollY > 420);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, [navigate]);
 
   return (
-    <div className="page-container" style={{ userSelect: 'none', WebkitUserSelect: 'none', WebkitTouchCallout: 'none', paddingBottom: showFloatingCta ? '72px' : '0' }}>
+    <div
+      className="page-container"
+      style={{
+        userSelect: 'none',
+        WebkitUserSelect: 'none',
+        WebkitTouchCallout: 'none',
+        paddingBottom: showFloatingCta ? '72px' : '0',
+      }}
+    >
       {/* ===== Header ===== */}
-      <header className="glass-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.75rem 1rem' }}>
-        <Link to="/" style={{ textDecoration: 'none', color: 'inherit', display: 'flex', alignItems: 'center', gap: '0.45rem', fontSize: '1.15rem', fontWeight: 900 }} className="logo-text">
-          <img src="/polistep_logo_new.jpg?v=4" alt="PoliStep Logo" style={{ width: '28px', height: '28px', borderRadius: '8px', boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }} />
+      <header
+        className="glass-header"
+        style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.75rem 1rem' }}
+      >
+        <Link
+          to="/"
+          style={{
+            textDecoration: 'none',
+            color: 'inherit',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.45rem',
+            fontSize: '1.15rem',
+            fontWeight: 900,
+          }}
+          className="logo-text"
+        >
+          <img
+            src="/polistep_logo_new.jpg?v=4"
+            alt="PoliStep Logo"
+            style={{ width: '28px', height: '28px', borderRadius: '8px', boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }}
+          />
           PoliStep
         </Link>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
@@ -47,149 +89,217 @@ export default function LandingPage() {
           <a href="/guides/" data-cta-location="header_guides" className="desktop-only header-nav-link">
             ブログ
           </a>
-          <Link to="/auth?mode=login" className="btn-outline tap-scale" style={{ padding: '0.42rem 0.72rem', fontSize: '0.8rem', borderRadius: '9999px', whiteSpace: 'nowrap' }}>
+          <Link
+            to="/auth?mode=login"
+            className="btn-outline tap-scale"
+            style={{ padding: '0.42rem 0.72rem', fontSize: '0.8rem', borderRadius: '9999px', whiteSpace: 'nowrap' }}
+          >
             ログイン
           </Link>
-          <Link to="/auth?mode=register" data-cta-location="header_signup" className="btn-primary header-signup-btn tap-scale" style={{ padding: '0.46rem 0.88rem', fontSize: '0.8rem', borderRadius: '9999px', whiteSpace: 'nowrap' }}>
+          <Link
+            to="/auth?mode=register"
+            data-cta-location="header_signup"
+            className="btn-primary header-signup-btn tap-scale"
+            style={{ padding: '0.46rem 0.88rem', fontSize: '0.8rem', borderRadius: '9999px', whiteSpace: 'nowrap' }}
+          >
             無料で始める <ArrowRight size={13} className="desktop-only" />
           </Link>
         </div>
       </header>
 
-      {/* ===== Hero（動くデフォルメスマホが主役の超シンプルファーストビュー） ===== */}
-      <div className="hero-wrapper">
-        <section className="hero-section hero-section-clean">
-          <div className="hero-content">
-            <div className="hero-badge-pill">
-              <span className="badge-pulse-dot"></span>
-              <span className="badge-text">2027 統一地方選 応援</span>
-              <span className="badge-highlight">完全0円</span>
-            </div>
-            <h1 className="hero-title">
-              孤独なドブ板は、<br/><span className="text-gradient-animated">可視化</span>で終わる。
-            </h1>
-            <p className="hero-subtitle hero-subtitle-tight">
-              地図タップ3秒で記録。ペース管理もSNS日報も自動。
-            </p>
-            <div className="hero-cta-group">
-              <Link to="/auth?mode=register" data-cta-location="home_hero_signup" className="btn-primary hero-btn-glow tap-scale">
-                無料で始める <ArrowRight size={18} />
-              </Link>
-              <a href="/simulator" data-cta-location="home_hero_simulator" className="hero-sim-btn tap-scale">
-                <Calculator size={17} /> 10秒で活動量＆費用を試算
-              </a>
-            </div>
-          </div>
-
-          <div className="hero-visual-container">
-            <div className="ambient-glow"></div>
-            <div className="cinema-video-frame">
-              <div className="frame-header-minimal">
-                <div className="window-dots">
-                  <span className="window-dot dot-red"></span>
-                  <span className="window-dot dot-yellow"></span>
-                  <span className="window-dot dot-green"></span>
-                </div>
-              </div>
-              <div className="video-aspect-box">
-                {playHeroVideo ? (
-                  <iframe
-                    className="hero-iframe"
-                    src="https://www.youtube-nocookie.com/embed/1LqbyVq2ByY?autoplay=1&rel=0&playsinline=1&cc_load_policy=3&iv_load_policy=3"
-                    title="PoliStep 紹介動画"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  ></iframe>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setPlayHeroVideo(true)}
-                    aria-label="PoliStep 紹介動画を再生"
-                    style={{ position: 'relative', width: '100%', height: '100%', padding: 0, border: 'none', background: '#0F172A', cursor: 'pointer', display: 'block', overflow: 'hidden' }}
-                  >
-                    <img
-                      src="https://i.ytimg.com/vi/1LqbyVq2ByY/hqdefault.jpg"
-                      onError={(e) => {
-                        e.currentTarget.onerror = null;
-                        e.currentTarget.src = '/polistep_ogp_banner.jpg';
-                      }}
-                      alt="PoliStep 紹介動画サムネイル"
-                      width="480"
-                      height="360"
-                      fetchPriority="high"
-                      style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.92, display: 'block' }}
-                    />
-                    <span style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '8px', background: 'rgba(15,23,42,0.26)' }}>
-                      <span style={{ width: '60px', height: '60px', borderRadius: '50%', background: 'rgba(2,132,199,0.95)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 24px rgba(2,132,199,0.45)', fontSize: '1.45rem', paddingLeft: '4px' }}>▶</span>
-                      <span style={{ background: 'rgba(15,23,42,0.82)', color: '#fff', fontSize: '0.78rem', fontWeight: 800, padding: '4px 12px', borderRadius: '999px' }}>1分でわかる紹介動画を再生</span>
-                    </span>
-                  </button>
-                )}
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      {/* ===== 見てわかる 4つの機能（動くデフォルメ実画面ショーケース） ===== */}
-      <section className="section lp-showcase-section">
-        <div className="section-inner" style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 2rem auto' }}>
-          <div className="section-label" style={{ margin: '0 auto 0.6rem' }}>Features</div>
-          <h2 className="section-title" style={{ marginBottom: 0 }}>動かしてわかる PoliStep</h2>
+      {/* ============================================
+          1. 白ベース・シネマティック動画 Hero（PoliDash スタイル完全統一）
+          - PC：背景に大きく動画が流れ、明るい白グラデーション境界に Top メッセージ
+          - スマホ：16:9 見切れなし表示 ＋ 上下白フェードで明るくシームレスに融合
+         ============================================ */}
+      <section className="pd-video-hero">
+        {/* 【PC専用】背景全面 YouTube 動画 ＋ 白フェード */}
+        <div className="pd-hero-bg-desktop" aria-hidden="true">
+          <iframe
+            className="pd-hero-iframe-desktop"
+            src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${YOUTUBE_VIDEO_ID}&controls=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3&cc_load_policy=3&disablekb=1`}
+            title="PoliStep 背景紹介動画（PC）"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+          <div className="pd-hero-fade-top" />
+          <div className="pd-hero-fade-bottom" />
         </div>
 
-        <div className="bento-grid lp-demo-grid">
-          <div className="bento-card bento-span-6 lp-demo-card">
-            <div className="lp-demo-card-head">
-              <span className="bento-pill-tag" style={{ background: '#F0F9FF', color: '#0284C7', border: '1px solid #BAE6FD', marginBottom: 0 }}>
-                01 活動マップ
-              </span>
-              <h3 className="lp-demo-card-title">地図タップで <span>3秒記録</span></h3>
-            </div>
-            <div className="bento-card-visual bento-demo-wrap">
-              <MapTapDemo />
-            </div>
-          </div>
+        {/* 【PC専用】右上：音声ありボタン */}
+        <div className="pd-hero-sound-desktop">
+          <button
+            type="button"
+            onClick={() => setShowVideoModal(true)}
+            className="pd-sound-pill tap-scale"
+          >
+            <Volume2 size={14} color="#0284C7" />
+            <span>音声ありで見る</span>
+          </button>
+        </div>
 
-          <div className="bento-card bento-span-6 lp-demo-card">
-            <div className="lp-demo-card-head">
-              <span className="bento-pill-tag" style={{ background: '#FFF7ED', color: '#EA580C', border: '1px solid #FED7AA', marginBottom: 0 }}>
-                02 ペース管理
-              </span>
-              <h3 className="lp-demo-card-title">1日の目安が <span>ひと目でわかる</span></h3>
-            </div>
-            <div className="bento-card-visual bento-demo-wrap">
-              <QuotaCalcDemo />
-            </div>
+        {/* 【スマホ専用】ドアップにならない 16:9 全体表示 ＋ 上下白フェード */}
+        <div className="pd-hero-video-mobile">
+          <div className="pd-hero-mobile-aspect">
+            <iframe
+              className="pd-hero-iframe-mobile"
+              src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${YOUTUBE_VIDEO_ID}&controls=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3&cc_load_policy=3&disablekb=1`}
+              title="PoliStep 背景紹介動画（モバイル）"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+            <div className="pd-hero-mobile-fade-top" />
+            <div className="pd-hero-mobile-fade-bottom" />
+            <button
+              type="button"
+              onClick={() => setShowVideoModal(true)}
+              className="pd-sound-pill mobile tap-scale"
+            >
+              <Volume2 size={13} color="#0284C7" />
+              <span>音声ありで見る</span>
+            </button>
           </div>
+        </div>
 
-          <div className="bento-card bento-span-6 lp-demo-card">
-            <div className="lp-demo-card-head">
-              <span className="bento-pill-tag" style={{ background: '#FAF5FF', color: '#7C3AED', border: '1px solid #E9D5FF', marginBottom: 0 }}>
-                03 SNS日報
-              </span>
-              <h3 className="lp-demo-card-title">活動実績を <span>1タップ画像化</span></h3>
+        {/* 下部：動画の下端にわずかに重なる白ベースの Top メッセージ＆CTA */}
+        <div className="pd-hero-content">
+          <div className="pd-hero-content-inner">
+            <div className="hero-badge-pill" style={{ marginBottom: '0.9rem' }}>
+              <span className="badge-pulse-dot"></span>
+              <span className="badge-text">2027 統一地方選 応援キャンペーン</span>
+              <span className="badge-highlight">完全0円</span>
             </div>
-            <div className="bento-card-visual bento-demo-wrap">
-              <SnsReportDemo />
-            </div>
-          </div>
 
-          <div className="bento-card bento-span-6 lp-demo-card">
-            <div className="lp-demo-card-head">
-              <span className="bento-pill-tag" style={{ background: '#F0FDF4', color: '#16A34A', border: '1px solid #BBF7D0', marginBottom: 0 }}>
-                04 チーム共有
-              </span>
-              <h3 className="lp-demo-card-title">URLだけで <span>重複訪問ゼロ</span></h3>
-            </div>
-            <div className="bento-card-visual bento-demo-wrap">
-              <TeamSyncDemo />
+            <h1 className="pd-hero-h1">
+              孤独なドブ板は、
+              <br />
+              <span className="text-gradient-animated">可視化</span>で終わる。
+            </h1>
+
+            <div className="pd-hero-cta-row">
+              <Link
+                to="/auth?mode=register"
+                data-cta-location="home_hero_signup"
+                className="pd-cta-primary tap-scale"
+              >
+                <span>無料で使ってみる</span>
+                <ArrowRight size={19} />
+              </Link>
+              <a
+                href="/simulator"
+                data-cta-location="home_hero_simulator"
+                className="pd-cta-secondary tap-scale"
+              >
+                <Calculator size={16} color="#0284C7" />
+                <span>10秒で活動量＆費用を試算</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => setShowVideoModal(true)}
+                className="pd-cta-video-btn tap-scale"
+              >
+                <Play size={14} fill="#0284C7" color="#0284C7" />
+                <span>1分動画を音声ありで見る</span>
+              </button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ===== 無料シミュレーター（スマホでも数字が一目で入るコンパクト版） ===== */}
+      {/* 音声あり YouTube 再生モーダル */}
+      {showVideoModal && (
+        <div
+          onClick={() => setShowVideoModal(false)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 99999,
+            background: 'rgba(2, 6, 23, 0.85)',
+            backdropFilter: 'blur(8px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '16px',
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              position: 'relative',
+              width: '100%',
+              maxWidth: '880px',
+              background: '#000',
+              borderRadius: '18px',
+              overflow: 'hidden',
+              boxShadow: '0 25px 60px rgba(0,0,0,0.55)',
+              border: '1px solid rgba(255,255,255,0.16)',
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => setShowVideoModal(false)}
+              aria-label="動画を閉じる"
+              style={{
+                position: 'absolute',
+                top: '12px',
+                right: '12px',
+                zIndex: 10,
+                width: '36px',
+                height: '36px',
+                borderRadius: '50%',
+                background: 'rgba(0,0,0,0.72)',
+                color: '#fff',
+                border: '1px solid rgba(255,255,255,0.22)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                cursor: 'pointer',
+              }}
+            >
+              <X size={18} />
+            </button>
+            <div style={{ position: 'relative', width: '100%', aspectRatio: '16 / 9' }}>
+              <iframe
+                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 'none' }}
+                src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&rel=0&playsinline=1&cc_load_policy=3&iv_load_policy=3`}
+                title="PoliStep 1分紹介動画"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ============================================
+          2. 統一タブ切替①：地図上で動く3ステップ（PC左デモ右説明 / スマホ1画面収容）
+         ============================================ */}
+      <section id="how-to-use" className="pd-section pd-bg-warm">
+        <div className="pd-section-inner">
+          <div className="pd-section-head">
+            <span className="pd-eyebrow sky">LIVE MAP DEMO</span>
+            <h2>地図画面の動きを体験。</h2>
+          </div>
+          <MapLivePhoneShowcase />
+        </div>
+      </section>
+
+      {/* ============================================
+          3. 統一タブ切替②：管理・発信の実務UI 3選（PC左デモ右説明 / スマホ1画面収容）
+         ============================================ */}
+      <section id="features" className="pd-section pd-bg-white">
+        <div className="pd-section-inner">
+          <div className="pd-section-head">
+            <span className="pd-eyebrow orange">WHY POLISTEP</span>
+            <h2>毎日の活動から発信まで、迷わない仕組み。</h2>
+          </div>
+          <TabbedFeatureShowcase />
+        </div>
+      </section>
+
+      {/* ============================================
+          4. 無料シミュレーター（スマホでも数字が一目で入るコンパクト版）
+         ============================================ */}
       <section className="simulator-compact-section" aria-label="地方選挙 活動ノルマ＆費用シミュレーター">
         <div className="simulator-compact-card">
           <div className="simulator-compact-head">
@@ -216,17 +326,26 @@ export default function LandingPage() {
             </div>
           </a>
 
-          <a href="/simulator" data-cta-location="home_simulator_spotlight" className="simulator-spotlight-cta tap-scale" style={{ width: '100%', maxWidth: '380px' }}>
+          <a
+            href="/simulator"
+            data-cta-location="home_simulator_spotlight"
+            className="simulator-spotlight-cta tap-scale"
+            style={{ width: '100%', maxWidth: '380px' }}
+          >
             無料でシミュレーションする <ArrowRight size={17} />
           </a>
         </div>
       </section>
 
-      {/* ===== Pricing Section（超シンプル ¥0 カード） ===== */}
-      <section className="section" style={{ background: 'var(--bg-main)', textAlign: 'center', padding: '3.5rem 1.25rem' }}>
-        <div className="section-inner" style={{ maxWidth: '900px', margin: '0 auto' }}>
-          <div className="section-label" style={{ margin: '0 auto 0.6rem' }}>Pricing</div>
-          <h2 className="section-title" style={{ marginBottom: '1.5rem' }}>全機能、完全0円</h2>
+      {/* ============================================
+          5. 料金プラン（超シンプル ¥0 カード）
+         ============================================ */}
+      <section id="pricing" className="pd-section pd-bg-warm" style={{ textAlign: 'center' }}>
+        <div style={{ maxWidth: '900px', margin: '0 auto' }}>
+          <div className="pd-section-head" style={{ marginBottom: '1.5rem' }}>
+            <span className="pd-eyebrow sky">PRICING</span>
+            <h2>今なら全機能、完全0円。</h2>
+          </div>
 
           <div className="pricing-visual-card" style={{ marginTop: 0 }}>
             <div className="pricing-visual-media">
@@ -238,13 +357,30 @@ export default function LandingPage() {
             </div>
 
             <div className="pricing-visual-body">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', borderBottom: '1px solid var(--border-light)', paddingBottom: '1rem', marginBottom: '1rem', gap: '0.75rem' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'baseline',
+                  borderBottom: '1px solid var(--border-light)',
+                  paddingBottom: '1rem',
+                  marginBottom: '1rem',
+                  gap: '0.75rem',
+                }}
+              >
                 <div>
-                  <h3 style={{ fontSize: '1.15rem', fontWeight: 900, color: 'var(--text-main)', margin: '0 0 0.15rem 0' }}>フルアクセス</h3>
-                  <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', margin: 0, textDecoration: 'line-through' }}>通常 月額 980円</p>
+                  <h3 style={{ fontSize: '1.15rem', fontWeight: 900, color: 'var(--text-main)', margin: '0 0 0.15rem 0' }}>
+                    フルアクセス
+                  </h3>
+                  <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', margin: 0, textDecoration: 'line-through' }}>
+                    通常 月額 980円
+                  </p>
                 </div>
                 <div style={{ fontSize: '2.65rem', fontWeight: 900, color: '#0284C7', lineHeight: 1 }}>
-                  ¥0<span style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-light)', marginLeft: '0.2rem' }}>/ 月</span>
+                  ¥0
+                  <span style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-light)', marginLeft: '0.2rem' }}>
+                    / 月
+                  </span>
                 </div>
               </div>
 
@@ -255,7 +391,19 @@ export default function LandingPage() {
                 <div className="pricing-chip-item"><Share2 size={14} color="#7C3AED" /> 30秒SNS日報</div>
               </div>
 
-              <Link to="/auth?mode=register" data-cta-location="home_pricing_signup" className="btn-primary tap-scale" style={{ width: '100%', padding: '0.9rem', fontSize: '0.96rem', fontWeight: 800, justifyContent: 'center', borderRadius: 'var(--radius-md)' }}>
+              <Link
+                to="/auth?mode=register"
+                data-cta-location="home_pricing_signup"
+                className="btn-primary tap-scale"
+                style={{
+                  width: '100%',
+                  padding: '0.9rem',
+                  fontSize: '0.96rem',
+                  fontWeight: 800,
+                  justifyContent: 'center',
+                  borderRadius: 'var(--radius-md)',
+                }}
+              >
                 今すぐ無料で始める <ArrowRight size={17} />
               </Link>
             </div>
@@ -263,12 +411,14 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ===== Ecosystem（姉妹サービス・極短1行コピー） ===== */}
-      <section style={{ background: '#FFFFFF', padding: '3.5rem 1.25rem', borderTop: '1px solid var(--border-light)' }}>
+      {/* ============================================
+          6. 姉妹サービス（PoliDash / PoliSide）＋ スリムDXブログ導線
+         ============================================ */}
+      <section className="pd-section pd-bg-white">
         <div style={{ maxWidth: '960px', margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: '1.75rem' }}>
-            <div className="section-label" style={{ margin: '0 auto 0.6rem' }}>Ecosystem</div>
-            <h2 className="section-title" style={{ marginBottom: 0 }}>姉妹ツール・伴走支援</h2>
+          <div className="pd-section-head">
+            <span className="pd-eyebrow sky">ECOSYSTEM</span>
+            <h2>姉妹ツール・伴走支援</h2>
           </div>
 
           <div className="ecosystem-visual-grid">
@@ -280,7 +430,14 @@ export default function LandingPage() {
               <div className="ecosystem-visual-body">
                 <h3>PoliDash</h3>
                 <p>掲示板マッピング＆最短ルートで初日完了。</p>
-                <a href={buildPoliStepUtmUrl('https://polidash.jp/', 'home_ecosystem_polidash', 'homepage')} data-cta-location="home_ecosystem_polidash" target="_blank" rel="noopener noreferrer" className="btn-outline tap-scale" style={{ textAlign: 'center', textDecoration: 'none', fontWeight: 800, padding: '0.68rem', fontSize: '0.88rem' }}>
+                <a
+                  href={buildPoliStepUtmUrl('https://polidash.jp/', 'home_ecosystem_polidash', 'homepage')}
+                  data-cta-location="home_ecosystem_polidash"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-outline tap-scale"
+                  style={{ textAlign: 'center', textDecoration: 'none', fontWeight: 800, padding: '0.68rem', fontSize: '0.88rem' }}
+                >
                   PoliDash を見る →
                 </a>
               </div>
@@ -294,8 +451,24 @@ export default function LandingPage() {
               <div className="ecosystem-visual-body">
                 <h3>PoliSide</h3>
                 <p>候補者HP制作＆月1回の壁打ち伴走（月額5,000円〜※）。</p>
-                <div style={{ fontSize: '0.68rem', color: '#64748B', marginBottom: '0.85rem' }}>※継続サポート＋ポスター印刷委託条件あり</div>
-                <a href={buildPoliStepUtmUrl('https://poliside.net/', 'home_ecosystem_poliside', 'homepage')} data-cta-location="home_ecosystem_poliside" target="_blank" rel="noopener noreferrer" className="btn-primary tap-scale" style={{ textAlign: 'center', textDecoration: 'none', fontWeight: 800, padding: '0.68rem', fontSize: '0.88rem', background: '#0284C7' }}>
+                <div style={{ fontSize: '0.68rem', color: '#64748B', marginBottom: '0.85rem' }}>
+                  ※継続サポート＋ポスター印刷委託条件あり
+                </div>
+                <a
+                  href={buildPoliStepUtmUrl('https://poliside.net/', 'home_ecosystem_poliside', 'homepage')}
+                  data-cta-location="home_ecosystem_poliside"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary tap-scale"
+                  style={{
+                    textAlign: 'center',
+                    textDecoration: 'none',
+                    fontWeight: 800,
+                    padding: '0.68rem',
+                    fontSize: '0.88rem',
+                    background: '#0284C7',
+                  }}
+                >
                   PoliSide を見る →
                 </a>
               </div>
@@ -304,46 +477,76 @@ export default function LandingPage() {
 
           <div className="blog-callout-bar" style={{ marginTop: '1.75rem', padding: '1rem 1.25rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flex: '1 1 220px' }}>
-              <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: '#F0F9FF', color: '#0284C7', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <div
+                style={{
+                  width: '36px',
+                  height: '36px',
+                  borderRadius: '10px',
+                  background: '#F0F9FF',
+                  color: '#0284C7',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0,
+                }}
+              >
                 <BookOpen size={18} />
               </div>
               <div style={{ fontSize: '0.9rem', fontWeight: 900, color: '#0F172A' }}>
                 政治活動DXブログ（全{polistepGuides.length}記事）
               </div>
             </div>
-            <a href="/guides/" data-cta-location="home_guides_all" className="btn-outline tap-scale" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.5rem 1rem', fontSize: '0.82rem', fontWeight: 800, color: '#0369A1', borderColor: '#BAE6FD', background: '#FFFFFF', whiteSpace: 'nowrap' }}>
+            <a
+              href="/guides/"
+              data-cta-location="home_guides_all"
+              className="btn-outline tap-scale"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.35rem',
+                padding: '0.5rem 1rem',
+                fontSize: '0.82rem',
+                fontWeight: 800,
+                color: '#0369A1',
+                borderColor: '#BAE6FD',
+                background: '#FFFFFF',
+                whiteSpace: 'nowrap',
+              }}
+            >
               読む <ArrowRight size={14} />
             </a>
           </div>
         </div>
       </section>
 
-      {/* ===== FAQ Section（コンパクト・アコーディオン） ===== */}
-      <section className="section" style={{ background: 'var(--bg-main)', padding: '3rem 1.25rem', borderTop: '1px solid var(--border-light)' }}>
+      {/* ============================================
+          7. コンパクト FAQ（アコーディオン）
+         ============================================ */}
+      <section className="pd-section pd-bg-warm" style={{ paddingTop: '3rem', paddingBottom: '3rem' }}>
         <div style={{ maxWidth: '760px', margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
-            <div className="section-label" style={{ margin: '0 auto 0.5rem' }}>FAQ</div>
-            <h2 className="section-title" style={{ marginBottom: 0 }}>よくある質問</h2>
+          <div className="pd-section-head" style={{ marginBottom: '1.5rem' }}>
+            <span className="pd-eyebrow sky">FAQ</span>
+            <h2>よくある質問</h2>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
             {[
               {
                 q: 'スタッフも登録やアプリが必要？',
-                a: '不要です。専用URLをLINE等で送るだけで、スマホブラウザからすぐ地図に参加できます。'
+                a: '不要です。専用URLをLINE等で送るだけで、スマホブラウザからすぐ地図に参加できます。',
               },
               {
                 q: '本当に完全無料ですか？',
-                a: 'はい。2027年統一地方選挙応援キャンペーン中は、マップ共有・ペース管理・SNS日報まで全機能無料です。'
+                a: 'はい。2027年統一地方選挙応援キャンペーン中は、マップ共有・ペース管理・SNS日報まで全機能無料です。',
               },
               {
                 q: '紙地図やGoogleマップとの違いは？',
-                a: '重複訪問のリアルタイム防止、3秒ピン記録、残り日数からのペース算出、SNS日報生成が1つにまとまっています。'
+                a: '重複訪問のリアルタイム防止、3秒ピン記録、マンション一括管理、ペース算出、SNS日報生成が1つにまとまっています。',
               },
               {
                 q: '歩きながら片手で使えますか？',
-                a: 'はい。スマホ片手操作前提で設計されており、GPS連動で現在地から3秒で記録できます。'
-              }
+                a: 'はい。スマホ片手操作前提で設計されており、GPS連動で現在地から3秒で記録できます。',
+              },
             ].map((item, idx) => (
               <details key={idx} className="faq-accordion">
                 <summary className="faq-accordion-summary">
@@ -353,12 +556,32 @@ export default function LandingPage() {
                   </span>
                   <ChevronDown size={17} className="faq-chevron" />
                 </summary>
-                <div className="faq-accordion-body">
-                  {item.a}
-                </div>
+                <div className="faq-accordion-body">{item.a}</div>
               </details>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ============================================
+          8. クロージング CTA（PoliDash 統一フィナーレ）
+         ============================================ */}
+      <section className="pd-closing-cta">
+        <div className="pd-closing-inner">
+          <span className="pd-closing-pill">
+            <Sparkles size={13} color="#F97316" />
+            <span>30秒で登録完了・クレジットカード不要</span>
+          </span>
+          <h2>今日の歩みから、可視化しよう。</h2>
+          <p>日々の活動記録とペース管理は PoliStep におまかせください。</p>
+          <Link
+            to="/auth?mode=register"
+            data-cta-location="home_bottom_signup"
+            className="pd-cta-primary tap-scale"
+          >
+            <span>無料でアカウント作成</span>
+            <ArrowRight size={19} />
+          </Link>
         </div>
       </section>
 
@@ -370,7 +593,17 @@ export default function LandingPage() {
             当サービスは平時の政治活動（地域対話・後援会活動等）の効率化ツールです。公職選挙法の選挙運動を直接目的とするものではありません。現在キャンペーン無料提供中（β版）のためデータ消失等の完全保証は致しかねます。
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1.25rem', borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '1.5rem' }}>
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '1.25rem',
+              borderTop: '1px solid rgba(255,255,255,0.08)',
+              paddingTop: '1.5rem',
+            }}
+          >
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.15rem', fontWeight: 900, color: 'white' }}>
               <img src="/polistep_logo_new.jpg?v=4" alt="Logo" style={{ width: '26px', height: '26px', borderRadius: '7px' }} />
               PoliStep
@@ -396,7 +629,7 @@ export default function LandingPage() {
 
       {/* ===== Mobile Floating CTA Bar ===== */}
       {showFloatingCta && (
-        <div className="mobile-floating-cta" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', padding: '0.65rem 1rem' }}>
+        <div className="mobile-floating-cta pd-mobile-float-bar">
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.05rem', whiteSpace: 'nowrap' }}>
             <span style={{ fontSize: '0.7rem', color: '#0C4A6E', fontWeight: 800 }}>統一地方選 応援</span>
             <span style={{ fontSize: '0.88rem', color: '#EA580C', fontWeight: 900 }}>全機能 0円で開放中</span>
@@ -407,23 +640,82 @@ export default function LandingPage() {
         </div>
       )}
 
-      {/* ===== LINE OA Guidance Modal (If opened without teamId) ===== */}
+      {/* ===== LINE OA Guidance Modal ===== */}
       {lineGuideModal && (
-        <div style={{ position: 'fixed', inset: 0, zIndex: 99999, background: 'rgba(15, 23, 42, 0.75)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
-          <div style={{ background: '#ffffff', borderRadius: '24px', padding: '28px 24px', maxWidth: '380px', width: '100%', textAlign: 'center', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)', border: '1px solid rgba(226, 232, 240, 0.8)' }}>
-            <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: '#F0F9FF', color: '#0284C7', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', boxShadow: '0 4px 12px rgba(14,165,233,0.15)' }}>
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 99999,
+            background: 'rgba(15, 23, 42, 0.75)',
+            backdropFilter: 'blur(4px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '24px',
+          }}
+        >
+          <div
+            style={{
+              background: '#ffffff',
+              borderRadius: '24px',
+              padding: '28px 24px',
+              maxWidth: '380px',
+              width: '100%',
+              textAlign: 'center',
+              boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
+              border: '1px solid rgba(226, 232, 240, 0.8)',
+            }}
+          >
+            <div
+              style={{
+                width: '56px',
+                height: '56px',
+                borderRadius: '50%',
+                background: '#F0F9FF',
+                color: '#0284C7',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                margin: '0 auto 16px',
+                boxShadow: '0 4px 12px rgba(14,165,233,0.15)',
+              }}
+            >
               <MapPin size={28} />
             </div>
             <h3 style={{ fontSize: '1.2rem', fontWeight: 900, color: '#0F172A', marginBottom: '8px' }}>
               チーム専用URLが必要です
             </h3>
-            <p style={{ fontSize: '0.88rem', color: '#64748B', lineHeight: 1.6, marginBottom: '22px', textAlign: 'left', background: '#F8FAFC', padding: '12px 14px', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
+            <p
+              style={{
+                fontSize: '0.88rem',
+                color: '#64748B',
+                lineHeight: 1.6,
+                marginBottom: '22px',
+                textAlign: 'left',
+                background: '#F8FAFC',
+                padding: '12px 14px',
+                borderRadius: '12px',
+                border: '1px solid #E2E8F0',
+              }}
+            >
               管理者から共有された<strong>「マップ専用URL」</strong>を一度タップしてください。次回からは自動的に陣営マップが開きます。
             </p>
             <button
               onClick={() => setLineGuideModal(false)}
               className="tap-scale"
-              style={{ width: '100%', padding: '13px', background: '#0284C7', color: '#ffffff', border: 'none', borderRadius: '9999px', fontWeight: 800, fontSize: '0.92rem', boxShadow: '0 4px 12px rgba(14,165,233,0.25)', cursor: 'pointer' }}
+              style={{
+                width: '100%',
+                padding: '13px',
+                background: '#0284C7',
+                color: '#ffffff',
+                border: 'none',
+                borderRadius: '9999px',
+                fontWeight: 800,
+                fontSize: '0.92rem',
+                boxShadow: '0 4px 12px rgba(14,165,233,0.25)',
+                cursor: 'pointer',
+              }}
             >
               閉じる
             </button>
