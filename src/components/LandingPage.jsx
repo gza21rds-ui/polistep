@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import polistepGuides from '../data/polistepGuides.json';
 import { buildPoliStepUtmUrl } from '../lib/analytics';
-import { MapLivePhoneShowcase, TabbedFeatureShowcase } from './FeatureDemos';
+import { GoalReverseCalcShowcase, DailyActivityPhoneShowcase } from './FeatureDemos';
 
 const YOUTUBE_VIDEO_ID = '1LqbyVq2ByY';
 
@@ -272,28 +272,28 @@ export default function LandingPage() {
       )}
 
       {/* ============================================
-          2. 統一タブ切替①：地図上で動く3ステップ（PC左デモ右説明 / スマホ1画面収容）
+          2. 統一タブ切替①：目標からの逆算 3ステップ（PC左デモ右説明 / スマホ1画面収容）
          ============================================ */}
       <section id="how-to-use" className="pd-section pd-bg-warm">
         <div className="pd-section-inner">
           <div className="pd-section-head">
-            <span className="pd-eyebrow sky">LIVE MAP DEMO</span>
-            <h2>地図画面の動きを体験。</h2>
+            <span className="pd-eyebrow sky">STEP BY STEP · GOAL PLANNING</span>
+            <h2>目標から逆算。今日やるべき行動がわかる。</h2>
           </div>
-          <MapLivePhoneShowcase />
+          <GoalReverseCalcShowcase />
         </div>
       </section>
 
       {/* ============================================
-          3. 統一タブ切替②：管理・発信の実務UI 3選（PC左デモ右説明 / スマホ1画面収容）
+          3. 統一タブ切替②：日々の活動登録・共有・発信（iPhone Pro ライブデモ）
          ============================================ */}
       <section id="features" className="pd-section pd-bg-white">
         <div className="pd-section-inner">
           <div className="pd-section-head">
-            <span className="pd-eyebrow orange">WHY POLISTEP</span>
-            <h2>毎日の活動から発信まで、迷わない仕組み。</h2>
+            <span className="pd-eyebrow orange">DAILY ACTIVITY LOG</span>
+            <h2>駅頭も、地域回りも。日々の活動を地図とメモに。</h2>
           </div>
-          <TabbedFeatureShowcase />
+          <DailyActivityPhoneShowcase />
         </div>
       </section>
 
