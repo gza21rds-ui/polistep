@@ -5187,7 +5187,7 @@ body, html {
     margin-top: -12px;
   }
   .pd-hero-h1 {
-    font-size: 1.95rem;
+    font-size: clamp(1.62rem, 6.8vw, 1.95rem);
     margin-bottom: 1.15rem;
   }
   .pd-hero-cta-row {

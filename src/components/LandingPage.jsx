@@ -165,9 +165,9 @@ export default function LandingPage() {
         <div className="pd-hero-content">
           <div className="pd-hero-content-inner">
             <h1 className="pd-hero-h1">
-              孤独なドブ板は、
+              地域活動の記録と計画を、
               <br />
-              <span className="text-gradient-animated">可視化</span>で終わる。
+              <span className="text-gradient-animated">スマホひとつで</span>。
             </h1>
 
             <div className="pd-hero-cta-row">
