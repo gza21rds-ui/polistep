@@ -19,7 +19,7 @@ export default defineConfig([
     },
     rules: {
       'no-unused-vars': 'off',
-      'no-undef': 'off',
+      'no-undef': 'error',
       'react-hooks/exhaustive-deps': 'off',
       'react-hooks/rules-of-hooks': 'off'
     }

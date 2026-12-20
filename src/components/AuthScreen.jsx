@@ -64,17 +64,39 @@ export default function AuthScreen() {
   const [error, setError] = useState(null);
   const [notice, setNotice] = useState(null);
   const [resetMode, setResetMode] = useState(false);
+  const [recoveryMode, setRecoveryMode] = useState(false);
+  const [newPassword, setNewPassword] = useState('');
+  const [newPasswordConfirm, setNewPasswordConfirm] = useState('');
+
+  useEffect(() => {
+    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    if (hashParams.get('type') === 'recovery' || searchParams.get('recovery') === '1') {
+      setRecoveryMode(true);
+      setResetMode(false);
+    }
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        setRecoveryMode(true);
+        setResetMode(false);
+        setError(null);
+        setNotice(null);
+      }
+    });
+    return () => subscription.unsubscribe();
+  }, [searchParams]);
 
   const handleToggleMode = (loginMode) => {
     setError(null);
     setNotice(null);
     setResetMode(false);
+    setRecoveryMode(false);
     setSearchParams({ mode: loginMode ? 'login' : 'register' });
   };
 
   const handlePasswordReset = async (e) => {
     e.preventDefault();
-    if (!email) {
+    const normalizedEmail = email.trim().toLowerCase();
+    if (!normalizedEmail) {
       setError('再設定メールを送るメールアドレスを入力してください。');
       return;
     }
@@ -82,13 +104,41 @@ export default function AuthScreen() {
     setError(null);
     setNotice(null);
     try {
-      const { error: resetErr } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: `${window.location.origin}/auth?mode=login`,
+      const { error: resetErr } = await supabase.auth.resetPasswordForEmail(normalizedEmail, {
+        redirectTo: `${window.location.origin}/auth?mode=login&recovery=1`,
       });
       if (resetErr) throw resetErr;
       setNotice('パスワード再設定用のメールを送信しました。受信トレイ（迷惑メール含む）をご確認ください。');
     } catch (err) {
       setError(err?.message || '再設定メールの送信に失敗しました。時間をおいて再度お試しください。');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleUpdatePassword = async (e) => {
+    e.preventDefault();
+    if (newPassword.length < 6) {
+      setError('新しいパスワードは6文字以上で入力してください。');
+      return;
+    }
+    if (newPassword !== newPasswordConfirm) {
+      setError('確認用パスワードが一致しません。');
+      return;
+    }
+    setLoading(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const { error: updateErr } = await supabase.auth.updateUser({ password: newPassword });
+      if (updateErr) throw updateErr;
+      setRecoveryMode(false);
+      setNewPassword('');
+      setNewPasswordConfirm('');
+      setNotice('パスワードを更新しました。新しいパスワードでログインできます。');
+      setSearchParams({ mode: 'login' });
+    } catch (err) {
+      setError(err?.message || 'パスワードの更新に失敗しました。再設定リンクをもう一度発行してください。');
     } finally {
       setLoading(false);
     }
@@ -102,29 +152,51 @@ export default function AuthScreen() {
     try {
       if (isLogin) {
         // --- ログイン処理 ---
+        const normalizedEmail = email.trim().toLowerCase();
         const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
-          email,
+          email: normalizedEmail,
           password,
         });
 
         if (authError) throw authError;
 
-        // ユーザーの権限を取得
-        const { data: userData, error: userError } = await supabase
+        // ユーザーの権限・初期設定状態を取得（未登録行の場合は自動補完）
+        let { data: userData, error: userError } = await supabase
           .from('users')
-          .select('role')
+          .select('role, election_date, target_visits')
           .eq('id', authData.user.id)
-          .single();
+          .maybeSingle();
 
         if (userError) throw userError;
 
+        if (!userData) {
+          const fallbackPayload = {
+            id: authData.user.id,
+            role: 'admin',
+            display_name: authData.user.user_metadata?.display_name || '管理者',
+            team_id: authData.user.id,
+            referral_source: authData.user.user_metadata?.referral_source || null,
+          };
+          let { error: ensureErr } = await supabase.from('users').insert(fallbackPayload);
+          if (ensureErr && (ensureErr.message?.includes('referral_source') || ensureErr.code === 'PGRST204')) {
+            delete fallbackPayload.referral_source;
+            const retry = await supabase.from('users').insert(fallbackPayload);
+            ensureErr = retry.error;
+          }
+          if (ensureErr) throw ensureErr;
+          userData = { role: 'admin', election_date: null, target_visits: null };
+        }
+
         if (userData.role === 'staff') {
           navigate('/staff');
+        } else if (!userData.election_date && !userData.target_visits) {
+          navigate('/onboarding');
         } else {
           navigate('/admin');
         }
       } else {
         // --- 新規登録処理（管理者のみ） ---
+        const normalizedEmail = email.trim().toLowerCase();
         trackEvent('sign_up_attempt', {
           event_category: 'conversion',
           method: 'email',
@@ -145,7 +217,7 @@ export default function AuthScreen() {
         }
 
         const { data: authData, error: authError } = await supabase.auth.signUp({
-          email,
+          email: normalizedEmail,
           password,
           options: {
             data: {
@@ -158,25 +230,27 @@ export default function AuthScreen() {
         if (authError) throw authError;
 
         if (authData.user) {
-          // usersテーブルに情報を登録（team_id = 自分のID）
-          const userPayload = {
-            id: authData.user.id,
-            role: 'admin',
-            display_name: displayName || '管理者',
-            team_id: authData.user.id,
-            referral_source: referralSourceText || null,
-          };
+          // メール確認が有効で session 未発行の場合は初回ログイン時に users 行を作成する
+          if (authData.session) {
+            const userPayload = {
+              id: authData.user.id,
+              role: 'admin',
+              display_name: displayName || '管理者',
+              team_id: authData.user.id,
+              referral_source: referralSourceText || null,
+            };
 
-          let { error: insertError } = await supabase.from('users').insert(userPayload);
+            let { error: insertError } = await supabase.from('users').insert(userPayload);
 
-          // referral_sourceカラムがDBに未追加の場合のフォールバック
-          if (insertError && (insertError.message?.includes('referral_source') || insertError.code === 'PGRST204')) {
-            delete userPayload.referral_source;
-            const retry = await supabase.from('users').insert(userPayload);
-            insertError = retry.error;
+            // referral_sourceカラムがDBに未追加の場合のフォールバック
+            if (insertError && (insertError.message?.includes('referral_source') || insertError.code === 'PGRST204')) {
+              delete userPayload.referral_source;
+              const retry = await supabase.from('users').insert(userPayload);
+              insertError = retry.error;
+            }
+
+            if (insertError) throw insertError;
           }
-
-          if (insertError) throw insertError;
 
           // GA Event Trigger (Conversion + Attribution)
           const utm = getStoredUtmParams();
@@ -196,13 +270,17 @@ export default function AuthScreen() {
               headers: { 'Content-Type': 'application/json' },
               keepalive: true,
               body: JSON.stringify({
-                email: email,
+                email: normalizedEmail,
                 displayName: displayName || '管理者',
                 role: 'admin',
                 referralSource: referralSourceText || '未回答',
                 referral_source: referralSourceText || '未回答',
               }),
-            }).catch((err) => console.error('Slack API notify error:', err));
+            })
+              .then((res) => {
+                if (!res.ok) console.error('Slack API notify failed:', res.status);
+              })
+              .catch((err) => console.error('Slack API notify error:', err));
           } catch (e) {
             console.error('notifySlack error:', e);
           }
@@ -331,7 +409,51 @@ export default function AuthScreen() {
             </div>
           )}
 
-          {resetMode ? (
+          {recoveryMode ? (
+            <form onSubmit={handleUpdatePassword} style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              <p style={{ fontSize: '0.85rem', color: '#475569', margin: '0 0 0.25rem', lineHeight: 1.6 }}>
+                新しいパスワード（6文字以上）を入力してください。
+              </p>
+              <div className="auth-input-container">
+                <span className="auth-input-icon"><Lock size={18} /></span>
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  aria-label="新しいパスワード"
+                  placeholder="新しいパスワード（6文字以上）"
+                  className="input-premium has-icon"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  autoComplete="new-password"
+                  minLength={6}
+                  required
+                />
+              </div>
+              <div className="auth-input-container">
+                <span className="auth-input-icon"><Lock size={18} /></span>
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  aria-label="新しいパスワード（確認）"
+                  placeholder="新しいパスワード（確認）"
+                  className="input-premium has-icon"
+                  value={newPasswordConfirm}
+                  onChange={(e) => setNewPasswordConfirm(e.target.value)}
+                  autoComplete="new-password"
+                  minLength={6}
+                  required
+                />
+              </div>
+              <button type="submit" className="btn-premium tap-scale" disabled={loading}>
+                {loading ? '更新中...' : '新しいパスワードを保存する'}
+              </button>
+              <button
+                type="button"
+                onClick={() => { setRecoveryMode(false); setError(null); setNotice(null); setSearchParams({ mode: 'login' }); }}
+                style={{ background: 'none', border: 'none', color: '#0284C7', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer', padding: '0.4rem' }}
+              >
+                ← ログイン画面に戻る
+              </button>
+            </form>
+          ) : resetMode ? (
             <form onSubmit={handlePasswordReset} style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               <p style={{ fontSize: '0.85rem', color: '#475569', margin: '0 0 0.25rem', lineHeight: 1.6 }}>
                 登録済みのメールアドレスを入力してください。パスワード再設定用のリンクをお送りします。

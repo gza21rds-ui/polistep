@@ -58,9 +58,10 @@ export default function Onboarding() {
           });
       } else {
         setInitialLoading(false);
+        navigate('/auth?mode=login', { replace: true });
       }
     });
-  }, []);
+  }, [navigate]);
 
   const handleVotesChange = (e) => {
     const votes = e.target.value;
@@ -183,6 +184,7 @@ export default function Onboarding() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <input 
                     type="number" 
+                    min="1"
                     placeholder="例: 2000" 
                     className="input-premium" 
                     style={{ flex: 1, borderColor: '#BAE6FD', fontSize: '1.25rem', fontWeight: 'bold' }}
@@ -204,6 +206,7 @@ export default function Onboarding() {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                     <input 
                       type="number" 
+                      min="1"
                       className="input-premium" 
                       style={{ flex: 1 }}
                       value={targetVisits}
@@ -222,6 +225,7 @@ export default function Onboarding() {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                     <input 
                       type="number" 
+                      min="1"
                       className="input-premium" 
                       style={{ flex: 1 }}
                       value={targetFlyers}

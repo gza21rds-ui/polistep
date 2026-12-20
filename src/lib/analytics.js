@@ -57,9 +57,9 @@ export function buildPoliStepUtmUrl(baseUrl, contentLocation, campaign = 'site_n
 
 const ROUTE_SEO = {
   '/': {
-    title: 'PoliStep - 政治活動DXアプリ | 孤独なドブ板は、可視化で終わる。',
+    title: 'PoliStep（ポリステップ）｜政治活動マップ・目標逆算・SNS日報の無料DXアプリ',
     description:
-      'PoliStep(ポリステップ)は、日々の政治活動（地域訪問・対話記録・ポスター貼付・街頭演説・ビラ配り等）をスマホの地図上でリアルタイムに可視化・共有できる政治活動DXアプリです。',
+      'PoliStep（ポリステップ）は、日々の政治活動（地域訪問・対話記録・駅頭・ビラ配り・2連ポスター管理）をスマホ地図上でワンタップ記録・リアルタイム共有できる無料DXアプリ。目標日からの自動逆算と30秒SNS日報で活動を可視化します。',
     canonical: 'https://polistep.jp/',
   },
   '/terms': {

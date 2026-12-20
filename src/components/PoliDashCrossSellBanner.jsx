@@ -1,18 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { buildPoliStepUtmUrl, trackEvent } from '../lib/analytics';
 
-export default function PoliDashCrossSellBanner({ onClose }) {
-  const [show, setShow] = useState(false);
-
-  useEffect(() => {
-    // Show banner after 2 seconds to not overwhelm user immediately
-    const timer = setTimeout(() => {
-      setShow(true);
-    }, 2000);
-    return () => clearTimeout(timer);
-  }, []);
-
-  if (!show) return null;
+export default function PoliDashCrossSellBanner({ visible = false, onClose }) {
+  if (!visible) return null;
 
   return (
     <div style={{
@@ -40,7 +30,7 @@ export default function PoliDashCrossSellBanner({ onClose }) {
             本番用ポスター地図作成・経路最適化アプリ「PoliDash」で、ポスター貼りを劇的に効率化。
           </p>
         </div>
-        <button onClick={() => { setShow(false); onClose(); }} style={{ background: 'transparent', border: 'none', cursor: 'pointer', fontSize: '1.2rem', lineHeight: 1 }}>&times;</button>
+        <button onClick={() => onClose && onClose()} aria-label="閉じる" style={{ background: 'transparent', border: 'none', cursor: 'pointer', fontSize: '1.2rem', lineHeight: 1 }}>&times;</button>
       </div>
       <button 
         style={{
@@ -61,8 +51,7 @@ export default function PoliDashCrossSellBanner({ onClose }) {
             link_url: url,
           });
           window.open(url, '_blank', 'noopener,noreferrer');
-          setShow(false);
-          onClose();
+          if (onClose) onClose();
         }}
       >
         PoliDash を確認する

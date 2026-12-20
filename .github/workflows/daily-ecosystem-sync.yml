@@ -15,20 +15,24 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Sync latest ecosystem articles from PoliSide
-        run: python3 scripts/sync_ecosystem_articles.py
+      - name: Sync latest ecosystem articles from PoliSide and rebuild guides index
+        run: |
+          python3 scripts/sync_ecosystem_articles.py
+          python3 scripts/build_guides.py
 
       - name: Commit and push if updated
         run: |
           git config user.name "PoliStep Auto Sync"
           git config user.email "actions@github.com"
-          git add src/data/ecosystemArticles.json public/llms.txt public/sitemap.xml
+          git add src/data/ecosystemArticles.json public/guides/index.html public/llms.txt public/sitemap.xml index.html
           if ! git diff --staged --quiet; then
             git commit -m "feat(seo-aeo): auto-sync latest ecosystem article feed via GitHub Actions"
             git pull --rebase origin main

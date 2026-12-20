@@ -15,7 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import polistepGuides from '../data/polistepGuides.json';
-import { buildPoliStepUtmUrl } from '../lib/analytics';
+import { buildPoliStepUtmUrl, trackEvent } from '../lib/analytics';
 import { GoalReverseCalcShowcase, DailyActivityPhoneShowcase } from './FeatureDemos';
 
 const YOUTUBE_VIDEO_ID = '1LqbyVq2ByY';
@@ -25,6 +25,34 @@ export default function LandingPage() {
   const [showFloatingCta, setShowFloatingCta] = useState(false);
   const [lineGuideModal, setLineGuideModal] = useState(false);
   const [showVideoModal, setShowVideoModal] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 768px)').matches : true
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)');
+    const onChange = (e) => setIsDesktop(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    if (!showVideoModal) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setShowVideoModal(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showVideoModal]);
+
+  const openVideoModal = (location) => {
+    trackEvent('video_modal_open', {
+      event_category: 'Engagement',
+      cta_location: location,
+      page_path: window.location.pathname,
+    });
+    setShowVideoModal(true);
+  };
 
   useEffect(() => {
     const isLine = /Line\//i.test(navigator.userAgent);
@@ -51,10 +79,7 @@ export default function LandingPage() {
     <div
       className="page-container"
       style={{
-        userSelect: 'none',
-        WebkitUserSelect: 'none',
-        WebkitTouchCallout: 'none',
-        paddingBottom: showFloatingCta ? '72px' : '0',
+        paddingBottom: showFloatingCta && !isDesktop ? '72px' : '0',
       }}
     >
       {/* ===== Header ===== */}
@@ -113,24 +138,27 @@ export default function LandingPage() {
           - スマホ：16:9 見切れなし表示 ＋ 上下白フェードで明るくシームレスに融合
          ============================================ */}
       <section className="pd-video-hero">
-        {/* 【PC専用】背景全面 YouTube 動画 ＋ 白フェード */}
-        <div className="pd-hero-bg-desktop" aria-hidden="true">
-          <iframe
-            className="pd-hero-iframe-desktop"
-            src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${YOUTUBE_VIDEO_ID}&controls=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3&cc_load_policy=3&disablekb=1`}
-            title="PoliStep 背景紹介動画（PC）"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            referrerPolicy="strict-origin-when-cross-origin"
-          />
-          <div className="pd-hero-fade-top" />
-          <div className="pd-hero-fade-bottom" />
-        </div>
+        {/* 【PC専用】背景全面 YouTube 動画 ＋ 白フェード（PC幅のみDOMマウントで二重ロード防止） */}
+        {isDesktop && (
+          <div className="pd-hero-bg-desktop" aria-hidden="true">
+            <iframe
+              className="pd-hero-iframe-desktop"
+              tabIndex={-1}
+              src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${YOUTUBE_VIDEO_ID}&controls=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3&cc_load_policy=3&disablekb=1`}
+              title="PoliStep 背景紹介動画（PC）"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+            <div className="pd-hero-fade-top" />
+            <div className="pd-hero-fade-bottom" />
+          </div>
+        )}
 
         {/* 【PC専用】右上：音声ありボタン */}
         <div className="pd-hero-sound-desktop">
           <button
             type="button"
-            onClick={() => setShowVideoModal(true)}
+            onClick={() => openVideoModal('hero_desktop_sound')}
             className="pd-sound-pill tap-scale"
           >
             <Volume2 size={14} color="#0284C7" />
@@ -138,28 +166,32 @@ export default function LandingPage() {
           </button>
         </div>
 
-        {/* 【スマホ専用】ドアップにならない 16:9 全体表示 ＋ 上下白フェード */}
-        <div className="pd-hero-video-mobile">
-          <div className="pd-hero-mobile-aspect">
-            <iframe
-              className="pd-hero-iframe-mobile"
-              src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${YOUTUBE_VIDEO_ID}&controls=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3&cc_load_policy=3&disablekb=1`}
-              title="PoliStep 背景紹介動画（モバイル）"
-              allow="autoplay; encrypted-media; picture-in-picture"
-              referrerPolicy="strict-origin-when-cross-origin"
-            />
-            <div className="pd-hero-mobile-fade-top" />
-            <div className="pd-hero-mobile-fade-bottom" />
-            <button
-              type="button"
-              onClick={() => setShowVideoModal(true)}
-              className="pd-sound-pill mobile tap-scale"
-            >
-              <Volume2 size={13} color="#0284C7" />
-              <span>音声ありで見る</span>
-            </button>
+        {/* 【スマホ専用】ドアップにならない 16:9 全体表示 ＋ 上下白フェード（モバイル幅のみDOMマウント） */}
+        {!isDesktop && (
+          <div className="pd-hero-video-mobile">
+            <div className="pd-hero-mobile-aspect">
+              <iframe
+                className="pd-hero-iframe-mobile"
+                tabIndex={-1}
+                aria-hidden="true"
+                src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${YOUTUBE_VIDEO_ID}&controls=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3&cc_load_policy=3&disablekb=1`}
+                title="PoliStep 背景紹介動画（モバイル）"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+              <div className="pd-hero-mobile-fade-top" />
+              <div className="pd-hero-mobile-fade-bottom" />
+              <button
+                type="button"
+                onClick={() => openVideoModal('hero_mobile_sound')}
+                className="pd-sound-pill mobile tap-scale"
+              >
+                <Volume2 size={13} color="#0284C7" />
+                <span>音声ありで見る</span>
+              </button>
+            </div>
           </div>
-        </div>
+        )}
 
         {/* 下部：動画の下端にわずかに重なる白ベースの Top メッセージ＆CTA */}
         <div className="pd-hero-content">
@@ -189,7 +221,7 @@ export default function LandingPage() {
               </a>
               <button
                 type="button"
-                onClick={() => setShowVideoModal(true)}
+                onClick={() => openVideoModal('hero_cta_video')}
                 className="pd-cta-video-btn tap-scale"
               >
                 <Play size={14} fill="#0284C7" color="#0284C7" />
@@ -203,6 +235,9 @@ export default function LandingPage() {
       {/* 音声あり YouTube 再生モーダル */}
       {showVideoModal && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="PoliStep 1分紹介動画"
           onClick={() => setShowVideoModal(false)}
           style={{
             position: 'fixed',
@@ -599,19 +634,20 @@ export default function LandingPage() {
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.15rem', fontWeight: 900, color: 'white' }}>
-              <img src="/polistep_logo_new.jpg?v=4" alt="Logo" style={{ width: '26px', height: '26px', borderRadius: '7px' }} />
+              <img src="/polistep_logo_new.jpg?v=4" alt="PoliStep" style={{ width: '26px', height: '26px', borderRadius: '7px' }} />
               PoliStep
             </div>
 
             <div style={{ display: 'flex', gap: '1.15rem', flexWrap: 'wrap', fontSize: '0.82rem' }}>
+              <Link to="/auth?mode=register" data-cta-location="footer_signup" style={{ color: '#38BDF8', fontWeight: 700, textDecoration: 'none' }}>無料で始める</Link>
               <a href="/simulator" data-cta-location="footer_simulator" style={{ color: '#94A3B8', textDecoration: 'none' }}>無料シミュレーター</a>
               <a href="/guides/" data-cta-location="footer_guides" style={{ color: '#94A3B8', textDecoration: 'none' }}>DXブログ</a>
-              <a href={buildPoliStepUtmUrl('https://poliside.net/', 'footer_poliside', 'footer')} data-cta-location="footer_poliside" target="_blank" rel="noopener noreferrer" style={{ color: '#94A3B8', textDecoration: 'none' }}>PoliSide</a>
+              <a href={buildPoliStepUtmUrl('https://poliside.net/insight/', 'footer_poliside_insight', 'footer')} data-cta-location="footer_poliside_insight" target="_blank" rel="noopener noreferrer" style={{ color: '#94A3B8', textDecoration: 'none' }}>PoliSide記事</a>
               <a href={buildPoliStepUtmUrl('https://polidash.jp/', 'footer_polidash', 'footer')} data-cta-location="footer_polidash" target="_blank" rel="noopener noreferrer" style={{ color: '#94A3B8', textDecoration: 'none' }}>PoliDash</a>
               <Link to="/terms" style={{ color: '#94A3B8', textDecoration: 'none' }}>利用規約</Link>
               <Link to="/privacy" style={{ color: '#94A3B8', textDecoration: 'none' }}>プライバシーポリシー</Link>
               <Link to="/legal" style={{ color: '#94A3B8', textDecoration: 'none' }}>特商法表記</Link>
-              <Link to="/auth" style={{ color: '#94A3B8', textDecoration: 'none' }}>ログイン</Link>
+              <Link to="/auth?mode=login" style={{ color: '#94A3B8', textDecoration: 'none' }}>ログイン</Link>
             </div>
 
             <div style={{ fontSize: '0.76rem', color: '#64748B' }}>

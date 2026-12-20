@@ -72,6 +72,16 @@ function RouteAnalyticsSync() {
         return;
       }
 
+      if (href.startsWith('/simulator')) {
+        trackEvent('cta_simulator_click', {
+          event_category: 'CTA',
+          cta_location: ctaLocation,
+          page_path: currentPath,
+          event_label: text || href,
+        });
+        return;
+      }
+
       if (href.startsWith('/guides')) {
         trackEvent('guide_navigation_click', {
           event_category: 'Navigation',
