@@ -12,10 +12,11 @@ jobs:
       - name: Ping Supabase REST API
         run: |
           if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
-            echo "ERROR: SUPABASE_URL or SUPABASE_ANON_KEY secret is not set."
+            echo "::error::SUPABASE_URL (or VITE_SUPABASE_URL) and SUPABASE_ANON_KEY (or VITE_SUPABASE_ANON_KEY) secrets are not set."
             exit 1
           fi
-          HTTP_CODE=$(curl -sS -o /dev/null -w "%{http_code}" -X GET "${SUPABASE_URL}/rest/v1/" \
+          CLEAN_URL="${SUPABASE_URL%/}"
+          HTTP_CODE=$(curl -sS -o /dev/null -w "%{http_code}" -X GET "${CLEAN_URL}/rest/v1/pins?select=id&limit=1" \
             -H "apikey: ${SUPABASE_ANON_KEY}" \
             -H "Authorization: Bearer ${SUPABASE_ANON_KEY}")
           echo "Supabase ping HTTP status: ${HTTP_CODE}"
@@ -23,5 +24,5 @@ jobs:
             exit 1
           fi
         env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL || secrets.VITE_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY || secrets.VITE_SUPABASE_ANON_KEY }}
