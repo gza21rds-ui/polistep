@@ -1,5 +1,15 @@
 [
   {
+    "slug": "candidate-official-line-rich-menu-and-welcome-message",
+    "title": "候補者・地方議員の公式LINE設計ガイド｜初回あいさつ・リッチメニュー・ブロックされない配信頻度の鉄則",
+    "category": "発信",
+    "published_at": "2026-12-22",
+    "date_jp": "2026年12月22日",
+    "url": "https://poliside.net/insight/posts/candidate-official-line-rich-menu-and-welcome-message?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_candidate-official-line-rich-menu-and-welcome-message",
+    "primary_product": "PoliSide",
+    "digest": "地域回りで出会った方へ名刺やチラシから公式LINE登録をご案内し、活動量はPoliStepで可視化しましょう。"
+  },
+  {
     "slug": "municipality-poster-board-count-and-time-simulation",
     "title": "公営掲示板100箇所・200箇所を何人で何時間かかる？選挙ポスター貼りの人員・所要時間シミュレーション",
     "category": "選挙",
@@ -48,15 +58,5 @@
     "url": "https://poliside.net/insight/posts/door-to-door-residential-map-vs-polistep-dx?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_door-to-door-residential-map-vs-polistep-dx",
     "primary_product": "PoliStep",
     "digest": "紙の住宅地図と蛍光ペンの限界を解消し、地域訪問や対話ログ・行動ノルマをスマホ地図で一元管理する手順を紹介。"
-  },
-  {
-    "slug": "election-poster-size-tack-seal-and-weatherproof-tips",
-    "title": "選挙ポスターのサイズ規定・裏面両面テープ（タック紙）・雨天対策まで｜告示日当日の失敗を防ぐ準備完全ガイド",
-    "category": "選挙",
-    "published_at": "2026-12-11",
-    "date_jp": "2026年12月11日",
-    "url": "https://poliside.net/insight/posts/election-poster-size-tack-seal-and-weatherproof-tips?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_election-poster-size-tack-seal-and-weatherproof-tips",
-    "primary_product": "PoliDash",
-    "digest": "告示前の政治活動（PoliStepでの日常記録）から選挙期間のポスター準備まで、法令を区別して段取りを整える実務ガイド。"
   }
 ]
