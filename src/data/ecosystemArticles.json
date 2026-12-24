@@ -1,5 +1,15 @@
 [
   {
+    "slug": "election-poster-board-number-lottery-and-day1-workflow",
+    "title": "告示日朝の「届出順抽選・掲示板番号確定」から一斉貼り出し開始までの最短オペレーション手順",
+    "category": "選挙",
+    "published_at": "2026-12-24",
+    "date_jp": "2026年12月24日",
+    "url": "https://poliside.net/insight/posts/election-poster-board-number-lottery-and-day1-workflow?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_election-poster-board-number-lottery-and-day1-workflow",
+    "primary_product": "PoliDash",
+    "digest": "告示日までの事前活動ログはPoliStepで整理し、告示日当日のチーム編成に活かしましょう。"
+  },
+  {
     "slug": "election-daily-activity-kpi-and-reverse-calculation",
     "title": "地方選挙で当選ラインから逆算する「日々の活動KPI」設計法｜駅頭・チラシ・対話件数の目標を毎日可視化する",
     "category": "考え方",
@@ -48,15 +58,5 @@
     "url": "https://poliside.net/insight/posts/poster-volunteer-recruitment-and-line-briefing-template?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_poster-volunteer-recruitment-and-line-briefing-template",
     "primary_product": "PoliDash",
     "digest": "【少人数陣営向け】日々の地域対話から当日のポスター貼り協力者へつなぐ段取りとLINEテンプレ。"
-  },
-  {
-    "slug": "political-activity-poster-negotiation-and-tracking",
-    "title": "政治活動用ポスター（2連ポスター）の掲示交渉のコツと貼付箇所管理｜剥がれ・期限切れを防ぐマップ運用術",
-    "category": "選挙",
-    "published_at": "2026-12-13",
-    "date_jp": "2026年12月13日",
-    "url": "https://poliside.net/insight/posts/political-activity-poster-negotiation-and-tracking?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_political-activity-poster-negotiation-and-tracking",
-    "primary_product": "PoliStep",
-    "digest": "2連ポスターの掲示交渉のコツから、貼付場所の写真付き記録・剥がれ点検・目標ノルマ管理までPoliStepで一元化する手順を紹介。"
   }
 ]
