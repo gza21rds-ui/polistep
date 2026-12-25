@@ -1,5 +1,15 @@
 [
   {
+    "slug": "election-bulletin-senkyo-koho-copywriting-guide",
+    "title": "有権者が投票直前に必ず見る「選挙公報」の作り方｜限られた枠で記憶に残るレイアウトとキャッチコピー設計",
+    "category": "発信",
+    "published_at": "2026-12-25",
+    "date_jp": "2026年12月25日",
+    "url": "https://poliside.net/insight/posts/election-bulletin-senkyo-koho-copywriting-guide?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_election-bulletin-senkyo-koho-copywriting-guide",
+    "primary_product": "PoliSide",
+    "digest": "選挙公報に書くべき「地域のリアルな課題」は、日々のPoliStep対話ログから拾い上げると説得力が段違いです。"
+  },
+  {
     "slug": "election-poster-board-number-lottery-and-day1-workflow",
     "title": "告示日朝の「届出順抽選・掲示板番号確定」から一斉貼り出し開始までの最短オペレーション手順",
     "category": "選挙",
@@ -48,15 +58,5 @@
     "url": "https://poliside.net/insight/posts/local-election-posting-flyer-efficiency-and-legal-rules?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_local-election-posting-flyer-efficiency-and-legal-rules",
     "primary_product": "PoliStep",
     "digest": "ポスティング済みエリアの塗り分け・1日の配布ノルマ逆算・重複防止をスマホ地図で完結できるのがPoliStep（無料）です。"
-  },
-  {
-    "slug": "poster-volunteer-recruitment-and-line-briefing-template",
-    "title": "選挙ポスター貼りボランティア募集と前日LINE連絡テンプレ｜少人数でも貼り切る段取り",
-    "category": "選挙",
-    "published_at": "2026-12-14",
-    "date_jp": "2026年12月14日",
-    "url": "https://poliside.net/insight/posts/poster-volunteer-recruitment-and-line-briefing-template?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_poster-volunteer-recruitment-and-line-briefing-template",
-    "primary_product": "PoliDash",
-    "digest": "【少人数陣営向け】日々の地域対話から当日のポスター貼り協力者へつなぐ段取りとLINEテンプレ。"
   }
 ]
