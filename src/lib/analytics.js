@@ -134,8 +134,9 @@ export function syncRouteSeoAndPageView(pathname, search = '') {
     }
   }
 
-  // PoliReport (/report*) 遷移時にファビコン・OGP・theme-color を動的切替
+  // PoliReport (/report*)・PoliStart (/start*) 遷移時にファビコン・OGP・theme-color を動的切替
   const isReportRoute = pathname.startsWith('/report');
+  const isStartRoute = pathname.startsWith('/start');
   const setAttr = (selector, attr, val) => {
     const el = document.querySelector(selector);
     if (el) el.setAttribute(attr, val);
@@ -146,10 +147,22 @@ export function syncRouteSeoAndPageView(pathname, search = '') {
     setAttr('link[rel="icon"][sizes="32x32"]', 'href', '/brand/polireport/favicon-32x32.png?v=20261226b');
     setAttr('link[rel="icon"][sizes="16x16"]', 'href', '/brand/polireport/favicon-16x16.png?v=20261226b');
     setAttr('link[rel="apple-touch-icon"]', 'href', '/brand/polireport/apple-touch-icon.png?v=20261226b');
+    setAttr('link[rel="manifest"]', 'href', '/brand/polireport/site.webmanifest?v=20261226b');
     setAttr('meta[name="theme-color"]', 'content', '#109B6B');
     setAttr('meta[property="og:image"]', 'content', 'https://polistep.jp/brand/polireport/ogp.png');
     setAttr('meta[property="og:site_name"]', 'content', 'PoliReport');
     setAttr('meta[name="twitter:image"]', 'content', 'https://polistep.jp/brand/polireport/ogp.png');
+  } else if (isStartRoute) {
+    setAttr('link[rel="icon"][type="image/svg+xml"]', 'href', '/brand/polistart/favicon.svg?v=20261226c');
+    setAttr('link[rel="icon"][type="image/x-icon"]', 'href', '/brand/polistart/favicon.ico?v=20261226c');
+    setAttr('link[rel="icon"][sizes="32x32"]', 'href', '/brand/polistart/favicon-32x32.png?v=20261226c');
+    setAttr('link[rel="icon"][sizes="16x16"]', 'href', '/brand/polistart/favicon-16x16.png?v=20261226c');
+    setAttr('link[rel="apple-touch-icon"]', 'href', '/brand/polistart/apple-touch-icon.png?v=20261226c');
+    setAttr('link[rel="manifest"]', 'href', '/brand/polistart/site.webmanifest?v=20261226c');
+    setAttr('meta[name="theme-color"]', 'content', '#5B4AE6');
+    setAttr('meta[property="og:image"]', 'content', 'https://polistep.jp/brand/polistart/ogp.png?v=20261226c');
+    setAttr('meta[property="og:site_name"]', 'content', 'PoliStart');
+    setAttr('meta[name="twitter:image"]', 'content', 'https://polistep.jp/brand/polistart/ogp.png?v=20261226c');
   } else {
     setAttr('link[rel="icon"][type="image/svg+xml"]', 'href', '/favicon.svg?v=4');
     setAttr('link[rel="icon"][type="image/x-icon"]', 'href', '/favicon.ico?v=4');

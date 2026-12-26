@@ -106,7 +106,7 @@ export default function StartHeader({ user = null, onBeforeRegister }) {
       <div className="ps-container ps-header-inner">
         {/* 左：独立サービスロゴ */}
         <Link to="/start" className="ps-header-brand" aria-label="PoliStart ホーム">
-          <img src="/brand/polistart-logo-light.svg?v=20261226" alt="PoliStart" className="ps-header-logo" />
+          <img src="/brand/polistart-logo-light.svg?v=20261226c" alt="PoliStart" className="ps-header-logo" />
         </Link>
 
         {/* 中央：デスクトップナビ */}

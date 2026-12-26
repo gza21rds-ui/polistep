@@ -82,7 +82,7 @@ export default function SuiteAppBar({ activeApp = 'polistep', user = null }) {
             onClick={() => handleSwitchTrack('polistart')}
             className={`suite-app-tab is-start ${activeApp === 'polistart' ? 'is-active' : ''}`}
           >
-            <img src="/brand/polistart-mark.svg?v=20261226" alt="" className="suite-tab-mark" />
+            <img src="/brand/polistart-mark.svg?v=20261226c" alt="" className="suite-tab-mark" />
             <span>PoliStart</span>
             <span className="suite-app-tab__sub">出馬手続き</span>
           </Link>

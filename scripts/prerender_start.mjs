@@ -59,10 +59,11 @@ const JSON_LD = [
       name: '完全無料（登録不要で試算・アカウント連携でクラウド保存）',
     },
     description: START_META.description,
+    image: 'https://polistep.jp/brand/polistart/ogp.png',
     publisher: {
       '@type': 'Organization',
-      name: 'PoliStep',
-      url: 'https://polistep.jp/',
+      name: 'PoliStart',
+      url: 'https://polistep.jp/start',
     },
   },
   {
@@ -193,23 +194,39 @@ function main() {
   );
   html = html.replace(
     /<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/,
-    `<meta property="og:image" content="https://polistep.jp/start/ogp.png?v=20261226" />`
+    `<meta property="og:image" content="https://polistep.jp/brand/polistart/ogp.png?v=20261226c" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:site_name"\s+content="[^"]*"\s*\/>/,
+    `<meta property="og:site_name" content="PoliStart" />`
   );
   html = html.replace(
     /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/,
-    `<meta name="twitter:image" content="https://polistep.jp/start/ogp.png?v=20261226" />`
+    `<meta name="twitter:image" content="https://polistep.jp/brand/polistart/ogp.png?v=20261226c" />`
   );
   html = html.replace(
     /<link\s+rel="icon"\s+type="image\/svg\+xml"\s+href="[^"]*"\s*\/>/,
-    `<link rel="icon" type="image/svg+xml" href="/start/favicon.svg?v=20261226" />`
+    `<link rel="icon" type="image/svg+xml" href="/brand/polistart/favicon.svg?v=20261226c" />`
   );
   html = html.replace(
     /<link\s+rel="icon"\s+type="image\/x-icon"\s+href="[^"]*"\s*\/>/,
-    `<link rel="icon" type="image/x-icon" href="/start/favicon.ico?v=20261226" />`
+    `<link rel="icon" type="image/x-icon" href="/brand/polistart/favicon.ico?v=20261226c" />`
+  );
+  html = html.replace(
+    /<link\s+rel="icon"\s+type="image\/png"\s+sizes="32x32"\s+href="[^"]*"\s*\/>/,
+    `<link rel="icon" type="image/png" sizes="32x32" href="/brand/polistart/favicon-32x32.png?v=20261226c" />`
+  );
+  html = html.replace(
+    /<link\s+rel="icon"\s+type="image\/png"\s+sizes="16x16"\s+href="[^"]*"\s*\/>/,
+    `<link rel="icon" type="image/png" sizes="16x16" href="/brand/polistart/favicon-16x16.png?v=20261226c" />`
   );
   html = html.replace(
     /<link\s+rel="apple-touch-icon"\s+sizes="180x180"\s+href="[^"]*"\s*\/>/,
-    `<link rel="apple-touch-icon" sizes="180x180" href="/start/apple-touch-icon.png?v=20261226" />`
+    `<link rel="apple-touch-icon" sizes="180x180" href="/brand/polistart/apple-touch-icon.png?v=20261226c" />`
+  );
+  html = html.replace(
+    /<link\s+rel="manifest"\s+href="[^"]*"\s*\/>/,
+    `<link rel="manifest" href="/brand/polistart/site.webmanifest?v=20261226c" />`
   );
   html = html.replace(
     /<meta\s+name="theme-color"\s+content="[^"]*"\s*\/>/,
