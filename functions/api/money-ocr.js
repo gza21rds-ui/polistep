@@ -249,7 +249,7 @@ export async function onRequestPost(context) {
       usage_month: quotaData.usage_month,
     };
 
-    // 5. Gemini 2.5 Flash 呼び出し（構造化 JSON 抽出）
+    // 5. Gemini 呼び出し（構造化 JSON 抽出）
     const systemPrompt = [
       'あなたは日本の政治資金収支報告書（総務省様式）の領収書OCR・費目仕分けアシスタントです。',
       '添付された領収書画像から以下の情報を抽出し、必ず指定キーのJSONオブジェクトのみで回答してください。',
@@ -268,43 +268,55 @@ export async function onRequestPost(context) {
       '- ai_reason: その費目に仕分けた簡潔な1行理由（日本語40文字程度）',
     ].join('\n');
 
-    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiApiKey)}`;
-    let geminiRes;
-    try {
-      geminiRes = await fetch(geminiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [
+    const primaryModel = String(env?.GEMINI_OCR_MODEL || 'gemini-3.5-flash-lite').trim();
+    const candidateModels =
+      primaryModel === 'gemini-flash-latest' ? [primaryModel] : [primaryModel, 'gemini-flash-latest'];
+    const requestPayload = JSON.stringify({
+      contents: [
+        {
+          role: 'user',
+          parts: [
+            { text: systemPrompt },
             {
-              role: 'user',
-              parts: [
-                { text: systemPrompt },
-                {
-                  inlineData: {
-                    mimeType,
-                    data: imageBase64,
-                  },
-                },
-              ],
+              inlineData: {
+                mimeType,
+                data: imageBase64,
+              },
             },
           ],
-          generationConfig: {
-            temperature: 0.1,
-            responseMimeType: 'application/json',
-          },
-        }),
-      });
+        },
+      ],
+      generationConfig: {
+        temperature: 0.1,
+        responseMimeType: 'application/json',
+      },
+    });
+
+    let geminiRes = null;
+    try {
+      for (let i = 0; i < candidateModels.length; i++) {
+        const model = candidateModels[i];
+        const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(geminiApiKey)}`;
+        geminiRes = await fetch(geminiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: requestPayload,
+        });
+        if (geminiRes.status !== 404 || i === candidateModels.length - 1) {
+          break;
+        }
+        console.warn(`Gemini model ${model} returned 404; retrying with fallback model.`);
+      }
     } catch (fetchErr) {
       await callRefundRpc(supabaseUrl, supabaseAnonKey, token, usageId);
       console.error('Gemini fetch error:', fetchErr?.message || fetchErr);
       return jsonResponse({ error: 'AI読み取りサーバーへの接続に失敗しました。無料枠は消費されていません。' }, 502);
     }
 
-    if (!geminiRes.ok) {
+    if (!geminiRes || !geminiRes.ok) {
       await callRefundRpc(supabaseUrl, supabaseAnonKey, token, usageId);
-      const errText = await geminiRes.text().catch(() => '');
-      console.error(`Gemini OCR error: status=${geminiRes.status}`, errText.slice(0, 300));
+      const errText = geminiRes ? await geminiRes.text().catch(() => '') : '';
+      console.error(`Gemini OCR error: status=${geminiRes?.status || 'none'}`, errText.slice(0, 300));
       return jsonResponse(
         { error: 'AI読み取り処理に失敗しました。無料枠は消費されていません。手動入力をご利用ください。' },
         502
@@ -312,7 +324,8 @@ export async function onRequestPost(context) {
     }
 
     const geminiJson = await geminiRes.json().catch(() => null);
-    const rawText = geminiJson?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    const parts = geminiJson?.candidates?.[0]?.content?.parts || [];
+    const rawText = parts.find((p) => typeof p?.text === 'string' && !p.thought)?.text || parts[0]?.text || '';
     if (!rawText) {
       await callRefundRpc(supabaseUrl, supabaseAnonKey, token, usageId);
       return jsonResponse({ error: '領収書から文字を読み取れませんでした。無料枠は消費されていません。' }, 422);
