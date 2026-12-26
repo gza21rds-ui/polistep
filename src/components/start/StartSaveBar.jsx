@@ -21,7 +21,7 @@ export default function StartSaveBar({ checkedCount, totalCount, electionType, o
             </span>
           </div>
           <div className="ps-save-bar__sub">
-            PoliStep無料アカウント（0円・30秒）でスマホ・PC同期＆選管確定日メモが残せます
+            無料アカウント（0円・30秒）でスマホ・PC同期＆選管確定日メモが残せます
           </div>
         </div>
 

@@ -31,7 +31,7 @@ const STEPS = [
     id: 'calendar',
     badge: 'STEP 3',
     title: 'Googleカレンダー登録＆無料保存',
-    desc: '告示日・投票日・収支報告の法定日を1タップ登録。PoliStepと同じアカウントで同期できます。',
+    desc: '告示日・投票日・収支報告の法定日を1タップ登録。無料アカウントでスマホ・PC同期できます。',
     icon: Calendar,
   },
 ];
@@ -188,7 +188,7 @@ export default function StartFeatureShowcase() {
 
                 <div className="ps-demo-sync-bar">
                   <CloudCheck size={16} />
-                  <span>PoliStepクラウド同期中 ✓</span>
+                  <span>クラウド同期中 ✓</span>
                 </div>
               </div>
             )}

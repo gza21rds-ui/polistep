@@ -12,7 +12,19 @@ test.describe('PoliStart (/start) 1本道やることリスト＆安心サポー
     await expect(page.locator('.ps-float-card')).toHaveCount(2);
     await expect(page.locator('.ps-pain-strip')).toBeVisible();
     await expect(page.locator('h1')).toContainText('はじめての立候補を');
-    await expect(page.getByRole('navigation', { name: 'PoliStepスイート アプリ切替' })).toBeVisible();
+
+    // 独立サービスヘッダー：PoliStartロゴ＋自サービスナビ、上部の切替バーは無し
+    await expect(page.getByRole('navigation', { name: 'PoliStepスイート アプリ切替' })).toHaveCount(0);
+    const header = page.locator('header.ps-header');
+    await expect(header.locator('img[alt="PoliStart"]')).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'PoliStart ナビゲーション' })).toBeVisible();
+    await header.getByRole('button', { name: '連携ツール' }).click();
+    const suiteMenu = header.locator('.ps-suite-dropdown');
+    await expect(suiteMenu).toBeVisible();
+    await expect(suiteMenu).toContainText('PoliReport');
+    await expect(suiteMenu).toContainText('PoliSide');
+    await page.keyboard.press('Escape');
+    await expect(suiteMenu).toHaveCount(0);
 
     // iPhone ライブデモ（StartFeatureShowcase）3タブ切替確認
     const showcase = page.locator('.ps-showcase-grid');
@@ -23,10 +35,14 @@ test.describe('PoliStart (/start) 1本道やることリスト＆安心サポー
     await showcase.getByRole('tab', { name: /STEP 3/ }).click();
     await expect(showcase.locator('.ps-iphone-screen')).toContainText('法定日を1タップ登録');
 
-    // ビジュアル料金カード・スイート連携3カード・クロージングCTA確認
+    // ビジュアル料金カード・スイート連携3カード・クロージングCTA・独自フッター確認
     await expect(page.locator('.ps-pricing-card')).toBeVisible();
     await expect(page.locator('.ps-eco-grid .ps-eco-card')).toHaveCount(3);
     await expect(page.locator('.ps-final-cta')).toBeVisible();
+    const footer = page.locator('footer.ps-footer');
+    await expect(footer).toBeVisible();
+    await expect(footer.locator('img[alt="PoliStart"]')).toBeVisible();
+    await expect(footer).not.toContainText('PoliStepについて');
 
     // タブなし1本道＆常時保存バー確認
     await expect(page.locator('.ps-nav-card-grid')).toHaveCount(0);

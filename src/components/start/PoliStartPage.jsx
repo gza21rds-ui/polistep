@@ -25,8 +25,8 @@ import {
 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { trackEvent, buildPoliStepUtmUrl } from '../../lib/analytics';
-import SuiteAppBar from '../common/SuiteAppBar';
-import { SeoFooter } from '../common/SeoPageLayout';
+import StartHeader from './StartHeader';
+import StartFooter from './StartFooter';
 import StartFeatureShowcase from './StartFeatureShowcase';
 import StartSchedulePanel from './StartSchedulePanel';
 import StartSaveBar from './StartSaveBar';
@@ -127,7 +127,7 @@ export default function PoliStartPage() {
             setSyncBanner({
               message: syncResult.synced
                 ? '未ログイン時のチェック進捗と設定をアカウントへ保存しました！'
-                : 'PoliStepアカウントと連携済みです。チェック進捗は自動で保存されます。',
+                : 'アカウントと連携済みです。チェック進捗は自動で保存されます。',
               needsOnboarding: !fetched.userRow?.election_date,
             });
             if (searchParams.get('synced')) {
@@ -330,7 +330,7 @@ export default function PoliStartPage() {
   return (
     <div className="ps-page">
       {/* 共通アプリ切替バー */}
-      <SuiteAppBar activeApp="polistart" user={userRow} />
+      <StartHeader user={authUser ? userRow || { display_name: 'ログイン中' } : null} onBeforeRegister={handleSaveBeforeAuth} />
 
       <main>
         {/* ===== 1. ビジュアルスプリット・ヒーロー（PoliStep / PoliMoney 統一） ===== */}
@@ -377,7 +377,7 @@ export default function PoliStartPage() {
                     }
                   }}
                 >
-                  <span>{authUser ? 'PoliStep活動マップへ' : '無料で進捗を保存する'}</span>
+                  <span>{authUser ? 'マイページを開く' : '無料で進捗を保存する'}</span>
                   <ArrowRight size={18} />
                 </Link>
                 <a href="#start-nav-tool" className="ps-btn-lg ps-btn-outline-lg">
@@ -408,7 +408,7 @@ export default function PoliStartPage() {
               <div className="ps-hero-checks">
                 <span><CheckCircle2 size={15} /> 全国8選挙区分に対応</span>
                 <span><CheckCircle2 size={15} /> Googleカレンダー1タップ登録</span>
-                <span><Lock size={14} /> PoliStepと1アカウント共通</span>
+                <span><Lock size={14} /> 無料アカウントでスマホ・PC同期</span>
               </div>
             </div>
 
@@ -463,7 +463,7 @@ export default function PoliStartPage() {
                   >
                     {syncBanner.needsOnboarding
                       ? '活動マップ目標も設定する →'
-                      : 'PoliStepダッシュボードへ →'}
+                      : 'マイページへ →'}
                   </Link>
                   <button
                     type="button"
@@ -499,7 +499,7 @@ export default function PoliStartPage() {
               <div className="ps-pain-icon"><Calendar size={20} /></div>
               <div>
                 <strong>Googleカレンダー＆無料保存</strong>
-                <span>法定日を1タップ登録。PoliStepと同じ無料アカウントで同期。</span>
+                <span>法定日を1タップ登録。無料アカウントでスマホ・PC同期。</span>
               </div>
             </div>
           </div>
@@ -833,7 +833,7 @@ export default function PoliStartPage() {
                     if (!authUser) handleSaveBeforeAuth();
                   }}
                 >
-                  {authUser ? 'PoliStep活動マップへ' : '無料で進捗をクラウド保存'} <ArrowRight size={17} />
+                  {authUser ? 'マイページを開く' : '無料で進捗をクラウド保存'} <ArrowRight size={17} />
                 </Link>
                 <div className="ps-pricing-foot-note">
                   ※ チェックリストの閲覧・試算・カレンダー登録はアカウント登録なしでもそのままご利用いただけます。
@@ -976,7 +976,7 @@ export default function PoliStartPage() {
         </section>
 
         {/* ===== 7. 深い階層：全8区分比較表 ＆ よくある質問 ===== */}
-        <section className="ps-section ps-section-warm">
+        <section id="faq" className="ps-section ps-section-warm">
           <div className="ps-container">
             <div className="ps-section-header">
               <span className="ps-eyebrow">FAQ &amp; COMPARISON</span>
@@ -1073,7 +1073,7 @@ export default function PoliStartPage() {
                   if (!authUser) handleSaveBeforeAuth();
                 }}
               >
-                {authUser ? 'PoliStep活動マップへ' : '無料で進捗を保存する'} <ArrowRight size={18} />
+                {authUser ? 'マイページを開く' : '無料で進捗を保存する'} <ArrowRight size={18} />
               </Link>
               <a href="#start-nav-tool" className="ps-btn-lg ps-btn-ghost-white">
                 <Rocket size={16} /> やることリストに戻る
@@ -1093,8 +1093,8 @@ export default function PoliStartPage() {
         </div>
       </main>
 
-      {/* サイト全体統一 4カラム SeoFooter */}
-      <SeoFooter />
+      {/* PoliStart 独自フッター */}
+      <StartFooter />
 
       {/* 未ログイン時に常時表示されるスリム保存バー（閉じるボタン付き） */}
       {!authUser && !loading && (
