@@ -19,7 +19,6 @@ import {
   CalendarClock,
   ReceiptText,
 } from 'lucide-react';
-import SuiteAppBar from '../common/SuiteAppBar';
 import { SeoFooter } from '../common/SeoPageLayout';
 import MoneySubNav from './MoneySubNav';
 import { supabase } from '../../lib/supabase';
@@ -356,13 +355,12 @@ export default function PoliMoneyDemo() {
     return Number(tx.amount || 0) >= orgMeta.receiptThreshold;
   });
 
-  const primaryCtaTo = userRow ? '/money/app' : '/auth?mode=register&from=money';
+  const primaryCtaTo = userRow ? '/report/app' : '/auth?mode=register&from=report';
   const primaryCtaLabel = userRow ? '自分の団体でアプリを開く' : '3ヶ月無料で自分の団体を作る';
 
   return (
     <div className="pm-page">
-      <SuiteAppBar activeApp="polimoney" user={userRow} />
-      <MoneySubNav activePath="/money/demo" user={userRow} />
+      <MoneySubNav activePath="/report/demo" user={userRow} />
 
       <main className="pm-container pm-app-main">
         {/* デモ案内バナー */}
@@ -372,7 +370,7 @@ export default function PoliMoneyDemo() {
               <Sparkles size={13} /> 登録不要・インタラクティブ体験デモ（APIトークン消費ゼロ）
             </span>
             <h1 style={{ fontSize: 'clamp(1.35rem, 2.5vw, 1.8rem)', fontWeight: 900, margin: '0 0 0.3rem' }}>
-              PoliMoney の操作感を、そのままお試しください。
+              PoliReport の操作感を、そのままお試しください。
             </h1>
             <p style={{ fontSize: '0.88rem', color: '#475569', margin: 0, lineHeight: 1.6 }}>
               架空の地方議員データ（7件）で、レシートAI仕分け・団体3区分切替・法令アラート・総務省様式CSV出力まで体験できます。データはブラウザ内のみの一時表示です。
@@ -692,7 +690,7 @@ export default function PoliMoneyDemo() {
             <Link to={primaryCtaTo} className="pm-btn pm-btn-white">
               {primaryCtaLabel} <ArrowRight size={16} />
             </Link>
-            <Link to="/money/guide" className="pm-btn pm-btn-ghost-white">
+            <Link to="/report/guide" className="pm-btn pm-btn-ghost-white">
               機能・法改正・料金詳細を見る
             </Link>
           </div>

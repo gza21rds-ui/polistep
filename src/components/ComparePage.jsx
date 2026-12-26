@@ -55,7 +55,7 @@ const COMPARISON_ROWS = [
   },
   {
     item: '出馬手続き・収支報告書',
-    polistep: { badge: 'ok', text: '無料連携', sub: 'PoliStart / PoliMoney' },
+    polistep: { badge: 'ok', text: '無料連携', sub: 'PoliStart / PoliReport' },
     paid: { badge: 'warn', text: '別ソフト契約', sub: '追加費用あり' },
     gmap: { badge: 'ng', text: '非対応', sub: '—' },
     paper: { badge: 'ng', text: '手作業管理', sub: '—' },

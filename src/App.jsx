@@ -1,5 +1,5 @@
 import React, { useEffect, lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
 import LandingPage from './components/LandingPage';
 import useNoIndex from './hooks/useNoIndex';
 import {
@@ -101,8 +101,8 @@ function RouteAnalyticsSync() {
         return;
       }
 
-      if (href.startsWith('/money')) {
-        trackEvent('cta_polimoney_click', {
+      if (href.startsWith('/report') || href.startsWith('/money')) {
+        trackEvent('cta_polireport_click', {
           event_category: 'CTA',
           cta_location: ctaLocation,
           page_path: currentPath,
@@ -157,10 +157,14 @@ export default function App() {
           <Route path="/" element={<LandingPage />} />
           <Route path="/auth" element={<AuthScreen />} />
           <Route path="/start" element={<PoliStartPage />} />
-          <Route path="/money" element={<PoliMoneyLanding />} />
-          <Route path="/money/demo" element={<PoliMoneyDemo />} />
-          <Route path="/money/guide" element={<PoliMoneyGuide />} />
-          <Route path="/money/app" element={<PoliMoneyApp />} />
+          <Route path="/report" element={<PoliMoneyLanding />} />
+          <Route path="/report/demo" element={<PoliMoneyDemo />} />
+          <Route path="/report/guide" element={<PoliMoneyGuide />} />
+          <Route path="/report/app" element={<PoliMoneyApp />} />
+          <Route path="/money" element={<Navigate to="/report" replace />} />
+          <Route path="/money/demo" element={<Navigate to="/report/demo" replace />} />
+          <Route path="/money/guide" element={<Navigate to="/report/guide" replace />} />
+          <Route path="/money/app" element={<Navigate to="/report/app" replace />} />
           <Route path="/compare" element={<ComparePage />} />
           <Route path="/touitsu-2027" element={<Touitsu2027Page />} />
           <Route path="/security" element={<SecurityPage />} />

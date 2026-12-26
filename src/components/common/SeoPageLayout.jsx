@@ -28,7 +28,7 @@ export function SeoFooter() {
             <ul className="footer-seo-list">
               <li><Link to="/start" data-cta-location="footer_polistart" className="footer-seo-warm">PoliStart（出馬手続き）</Link></li>
               <li><a href="/simulator" data-cta-location="footer_simulator">活動量＆費用試算ツール</a></li>
-              <li><Link to="/money" data-cta-location="footer_polimoney">PoliMoney（収支報告書）</Link></li>
+              <li><Link to="/report" data-cta-location="footer_polireport">PoliReport（収支報告書）</Link></li>
               <li><a href={buildPoliStepUtmUrl('https://polidash.jp/', 'footer_polidash', 'footer')} data-cta-location="footer_polidash" target="_blank" rel="noopener noreferrer">PoliDash（ポスター管理）</a></li>
             </ul>
           </div>

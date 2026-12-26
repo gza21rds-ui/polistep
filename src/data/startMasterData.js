@@ -380,10 +380,10 @@ export const START_PHASES = [
     color: '#059669',
     bg: '#ECFDF5',
     supportBox: {
-      badge: 'PoliMoney（完全0円）でサポート',
+      badge: 'PoliReport（初回3ヶ月無料）でサポート',
       title: '領収書整理・収支報告書づくりもスマホ撮影でラクラク',
       text: 'レシート撮影で法定13費目へAI自動仕分け（月10枚無料）。CSV・A4領収書台紙出力まで同じPoliStepアカウントで使えます。',
-      primaryLink: { label: 'PoliMoney（収支報告書サポート）を開く', href: '/money', loggedInHref: '/money/app' },
+      primaryLink: { label: 'PoliReport（収支報告書サポート）を開く', href: '/report', loggedInHref: '/report/app' },
     },
   },
 ];
@@ -744,7 +744,7 @@ export const START_TASKS = [
     requirementType: 'required',
     requirementLabel: '法的必須',
     category: 'after',
-    suiteBadge: { app: 'PoliMoney', label: 'PoliMoneyで領収書をAI仕分け →', href: '/money' },
+    suiteBadge: { app: 'PoliReport', label: 'PoliReportで領収書をAI仕分け →', href: '/report' },
   },
   {
     key: 'subsidy_claim_completion',
@@ -927,7 +927,7 @@ export const START_FAQS = [
   },
   {
     q: 'PoliStepの活動マップやPoliDash（ポスター管理）とどう連携しますか？',
-    a: 'PoliStepと同じアカウント・データベース（1アカウント・1DB）で動作するため、PoliStartで設定した告示予定日はPoliStepの目標日と連動できます。また、掲示板リスト準備タスクからは姉妹アプリのPoliDash（ポスター貼りルート最適化）へ、選挙後の収支報告タスクからはPoliMoney（領収書AI仕分け・収支報告書サポート）へスムーズに接続できます。',
+    a: 'PoliStepと同じアカウント・データベース（1アカウント・1DB）で動作するため、PoliStartで設定した告示予定日はPoliStepの目標日と連動できます。また、掲示板リスト準備タスクからは姉妹アプリのPoliDash（ポスター貼りルート最適化）へ、選挙後の収支報告タスクからはPoliReport（領収書AI仕分け・収支報告書サポート）へスムーズに接続できます。',
   },
 ];
 

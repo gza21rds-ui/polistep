@@ -1,14 +1,14 @@
-/* PoliMoney（ポリマネー）スタイルシート
- * テーマカラー: エメラルドグリーン (#059669)
+/* PoliReport（ポリレポート）スタイルシート
+ * ブランドカラー: Emerald Green (#109B6B) / Deep Navy (#161E2E)
  */
 
 .pm-page {
-  --pm-primary: #059669;
-  --pm-primary-dark: #047857;
+  --pm-primary: #109B6B;
+  --pm-primary-dark: #0D8259;
   --pm-primary-deep: #065F46;
   --pm-primary-soft: #ECFDF5;
   --pm-primary-border: #A7F3D0;
-  --pm-text: #0F172A;
+  --pm-text: #161E2E;
   --pm-muted: #475569;
   --pm-subtle: #64748B;
   --pm-border: #E2E8F0;
@@ -762,70 +762,250 @@
   padding: 0.25rem 0.5rem;
 }
 
-/* ===== PoliMoney 共通サブナビ ===== */
-.pm-subnav {
-  background: #FFFFFF;
+/* ===== PoliReport 独立サービス専用グローバルヘッダー ===== */
+.pm-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid #E2E8F0;
-  position: relative;
-  z-index: 40;
 }
 
-.pm-subnav-inner {
+.pm-header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding-top: 0.55rem;
-  padding-bottom: 0.55rem;
+  gap: 1rem;
+  height: 64px;
 }
 
-.pm-subnav-links {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.pm-subnav-links::-webkit-scrollbar {
-  display: none;
-}
-
-.pm-subnav-brand {
+.pm-header-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  font-size: 0.92rem;
-  font-weight: 900;
-  color: #0F172A;
   text-decoration: none;
-  margin-right: 0.65rem;
-  white-space: nowrap;
+  flex-shrink: 0;
 }
 
-.pm-subnav-link {
+.pm-header-logo {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+.pm-header-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.pm-header-link {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.35rem 0.75rem;
+  padding: 0.45rem 0.78rem;
   border-radius: 9999px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #334155;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+  font-family: inherit;
+}
+
+.pm-header-link:hover {
+  background: #F1F5F9;
+  color: #161E2E;
+}
+
+.pm-header-link.is-active {
+  background: #ECFDF5;
+  color: #0D8259;
+  font-weight: 800;
+}
+
+.pm-suite-wrap {
+  position: relative;
+}
+
+.pm-suite-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 280px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 18px;
+  padding: 0.65rem;
+  box-shadow: 0 24px 48px -14px rgba(15, 23, 42, 0.2);
+  z-index: 200;
+}
+
+.pm-suite-dd-title {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #64748B;
+  padding: 0.25rem 0.6rem 0.45rem;
+  border-bottom: 1px solid #F1F5F9;
+  margin-bottom: 0.35rem;
+}
+
+.pm-suite-dd-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.58rem 0.65rem;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #161E2E;
+  transition: background 0.14s ease;
+}
+
+.pm-suite-dd-item:hover {
+  background: #F8FAFC;
+}
+
+.pm-suite-dd-item img {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  flex-shrink: 0;
+}
+
+.pm-suite-dd-item strong {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.pm-suite-dd-item span {
+  display: block;
+  font-size: 0.71rem;
+  color: #64748B;
+}
+
+.pm-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.pm-user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.42rem 0.78rem;
+  border-radius: 9999px;
+  border: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  color: #161E2E;
   font-size: 0.8rem;
   font-weight: 700;
-  color: #475569;
   text-decoration: none;
   white-space: nowrap;
-  transition: background 0.14s ease, color 0.14s ease;
 }
 
-.pm-subnav-link:hover {
-  background: #F1F5F9;
-  color: #0F172A;
+.pm-user-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #109B6B;
 }
 
-.pm-subnav-link.is-active {
-  background: #ECFDF5;
-  color: #047857;
+.pm-mobile-menu-btn {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid #E2E8F0;
+  background: #FFFFFF;
+  color: #161E2E;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.pm-mobile-drawer {
+  border-top: 1px solid #E2E8F0;
+  background: #FFFFFF;
+  padding: 0.85rem 0 1.15rem;
+  box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.14);
+}
+
+.pm-mobile-drawer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.pm-mobile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.5rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #161E2E;
+  text-decoration: none;
+}
+
+.pm-mobile-link:hover {
+  background: #F8FAFC;
+}
+
+.pm-mobile-divider {
+  font-size: 0.72rem;
   font-weight: 800;
+  color: #64748B;
+  margin-top: 0.55rem;
+  padding: 0.5rem 0.5rem 0.25rem;
+  border-top: 1px solid #E2E8F0;
+}
+
+.pm-mobile-suite-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.45rem;
+}
+
+.pm-mobile-suite-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 10px;
+  border: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  text-decoration: none;
+  color: #161E2E;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.pm-mobile-suite-item img {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+}
+
+@media (max-width: 900px) {
+  .pm-header-nav,
+  .pm-hide-sm {
+    display: none;
+  }
+  .pm-mobile-menu-btn {
+    display: inline-flex;
+  }
+  .pm-header-logo {
+    height: 30px;
+  }
 }
 
 /* ===== デモページ ===== */

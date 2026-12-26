@@ -26,7 +26,7 @@ export default function SuiteAppBar({ activeApp = 'polistep', user = null }) {
   };
 
   const poliStepHref = user ? '/admin' : '/';
-  const poliMoneyHref = user ? '/money/app' : '/money';
+  const poliReportHref = user ? '/report/app' : '/report';
   const poliDashUrl = buildPoliStepUtmUrl('https://polidash.jp/', `suite_bar_${activeApp}`, 'suite_switcher');
   const poliSideUrl = buildPoliStepUtmUrl('https://poliside.net/', `suite_bar_${activeApp}`, 'suite_switcher');
 
@@ -68,8 +68,8 @@ export default function SuiteAppBar({ activeApp = 'polistep', user = null }) {
   const loginHref =
     activeApp === 'polistart'
       ? '/auth?mode=login&from=start'
-      : activeApp === 'polimoney'
-        ? '/auth?mode=login&from=money'
+      : activeApp === 'polireport' || activeApp === 'polimoney'
+        ? '/auth?mode=login&from=report'
         : '/auth?mode=login';
 
   return (
@@ -98,16 +98,16 @@ export default function SuiteAppBar({ activeApp = 'polistep', user = null }) {
             <span className="suite-app-tab__sub">活動マップ</span>
           </Link>
 
-          {/* 3. PoliMoney（政治資金収支報告書サポート） */}
+          {/* 3. PoliReport（政治資金収支報告書サポート） */}
           <Link
-            to={poliMoneyHref}
-            onClick={() => handleSwitchTrack('polimoney')}
-            className={`suite-app-tab is-money ${activeApp === 'polimoney' ? 'is-active' : ''}`}
+            to={poliReportHref}
+            onClick={() => handleSwitchTrack('polireport')}
+            className={`suite-app-tab is-money ${activeApp === 'polireport' || activeApp === 'polimoney' ? 'is-active' : ''}`}
           >
-            <img src="/brand/polimoney-mark.svg?v=20261226" alt="" className="suite-tab-mark" />
-            <span>PoliMoney</span>
+            <img src="/brand/polireport-mark.svg?v=20261226" alt="" className="suite-tab-mark" />
+            <span>PoliReport</span>
             <span className="suite-app-tab__sub">収支管理</span>
-            {activeApp !== 'polimoney' && <span className="suite-badge-new is-money">NEW</span>}
+            {activeApp !== 'polireport' && activeApp !== 'polimoney' && <span className="suite-badge-new is-money">NEW</span>}
           </Link>
 
           {/* 4. PoliDash（ポスター管理：SSO連携） */}

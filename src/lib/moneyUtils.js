@@ -223,12 +223,12 @@ export function exportTransactionsToCsv({ org, fiscalYear, transactions = [] }) 
   const blob = new Blob([bom + csvBody], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
 
-  const safeName = String(org?.name || 'polimoney')
+  const safeName = String(org?.name || 'polireport')
     .replace(/[\\/:*?"<>|\s]+/g, '_')
     .slice(0, 40);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `polimoney_${safeName}_${fiscalYear}.csv`;
+  a.download = `polireport_${safeName}_${fiscalYear}.csv`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
@@ -250,7 +250,7 @@ function downloadUtf8BomCsv(filename, rows) {
 }
 
 function safeOrgFilename(orgName) {
-  return String(orgName || 'polimoney')
+  return String(orgName || 'polireport')
     .replace(/[\\/:*?"<>|\s]+/g, '_')
     .slice(0, 40);
 }

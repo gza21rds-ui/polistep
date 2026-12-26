@@ -115,7 +115,7 @@ export default function LandingPage() {
           <Link to="/start" data-cta-location="header_polistart" className="desktop-only header-sim-link tap-scale">
             <Rocket size={15} /> 出馬手続きナビ
           </Link>
-          <Link to="/money" data-cta-location="header_polimoney" className="desktop-only header-nav-link">
+          <Link to="/report" data-cta-location="header_polireport" className="desktop-only header-nav-link">
             収支管理
           </Link>
           <a href="/simulator" data-cta-location="header_simulator" className="desktop-only header-nav-link">
@@ -472,7 +472,7 @@ export default function LandingPage() {
               >
                 <span>
                   <strong style={{ color: '#C2410C' }}>PoliSide（月額5,000円・税別）ご契約者特典：</strong>
-                  候補者HP保守＋月1回相談に加え、PoliStart・PoliStep・PoliDash・PoliMoneyの全有料機能が追加料金なしで使えます。
+                  候補者HP保守＋月1回相談に加え、PoliStart・PoliStep・PoliDash・PoliReportの全有料機能が追加料金なしで使えます。
                 </span>
                 <span style={{ whiteSpace: 'nowrap', fontWeight: 800, color: '#EA580C' }}>詳細 →</span>
               </a>
@@ -608,7 +608,7 @@ export default function LandingPage() {
               </div>
               <div>
                 <div style={{ fontSize: '0.92rem', fontWeight: 900, color: '#0F172A' }}>
-                  【NEW】PoliMoney｜政治資金収支報告書サポート・領収書AI自動仕分け
+                  【NEW】PoliReport｜政治資金収支報告書サポート・領収書AI自動仕分け
                 </div>
                 <div style={{ fontSize: '0.76rem', color: '#475569', fontWeight: 600 }}>
                   レシート撮影で法定13費目へ自動仕分け（月10枚無料）・CSV＆A4領収書台紙出力
@@ -616,8 +616,8 @@ export default function LandingPage() {
               </div>
             </div>
             <Link
-              to="/money"
-              data-cta-location="home_ecosystem_polimoney"
+              to="/report"
+              data-cta-location="home_ecosystem_polireport"
               className="btn-primary tap-scale"
               style={{
                 display: 'inline-flex',

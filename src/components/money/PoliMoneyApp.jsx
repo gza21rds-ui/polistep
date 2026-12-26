@@ -22,7 +22,7 @@ import {
   CheckCircle2,
   X,
 } from 'lucide-react';
-import SuiteAppBar from '../common/SuiteAppBar';
+import MoneySubNav from './MoneySubNav';
 import useNoIndex from '../../hooks/useNoIndex';
 import { supabase } from '../../lib/supabase';
 import { trackEvent } from '../../lib/analytics';
@@ -404,7 +404,7 @@ export default function PoliMoneyApp() {
   if (authLoading) {
     return (
       <div className="pm-page">
-        <SuiteAppBar activeApp="polimoney" user={null} />
+        <MoneySubNav activePath="/report/app" user={null} />
         <div className="pm-container" style={{ padding: '4rem 1rem', textAlign: 'center', color: '#64748B', fontWeight: 700 }}>
           <Loader2 size={24} className="animate-spin" style={{ marginBottom: '0.5rem' }} />
           <div>アカウントを確認中...</div>
@@ -417,11 +417,11 @@ export default function PoliMoneyApp() {
   if (!sessionUser) {
     return (
       <div className="pm-page">
-        <SuiteAppBar activeApp="polimoney" user={null} />
+        <MoneySubNav activePath="/report/app" user={null} />
         <main className="pm-container">
           <div className="pm-auth-guard">
             <div className="pm-hero-badge" style={{ marginBottom: '0.75rem' }}>
-              <ReceiptText size={14} /> PoliMoney 収支管理アプリ
+              <ReceiptText size={14} /> PoliReport 収支管理アプリ
             </div>
             <h1 style={{ fontSize: '1.5rem', fontWeight: 900, margin: '0 0 0.65rem' }}>
               ログインして政治資金の記帳を始めましょう
@@ -430,14 +430,14 @@ export default function PoliMoneyApp() {
               領収書AI自動仕分け・法令アラート・CSV出力・A4領収書印刷は、PoliStep・PoliStart と共通の無料アカウントでご利用いただけます（本人限定RLSで厳格保護）。
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-              <Link to="/auth?mode=register&from=money" className="pm-btn pm-btn-primary">
+              <Link to="/auth?mode=register&from=report" className="pm-btn pm-btn-primary">
                 <UserPlus size={16} /> 無料アカウントを作成して始める
               </Link>
-              <Link to="/auth?mode=login&from=money" className="pm-btn pm-btn-outline">
+              <Link to="/auth?mode=login&from=report" className="pm-btn pm-btn-outline">
                 <LogIn size={16} /> 既存アカウントでログイン
               </Link>
-              <Link to="/money" style={{ marginTop: '0.5rem', fontSize: '0.84rem', color: '#047857', fontWeight: 700, textDecoration: 'none' }}>
-                ← PoliMoney サービス紹介・無料費目診断へ戻る
+              <Link to="/report" style={{ marginTop: '0.5rem', fontSize: '0.84rem', color: '#0D8259', fontWeight: 700, textDecoration: 'none' }}>
+                ← PoliReport サービス紹介・無料費目診断へ戻る
               </Link>
             </div>
           </div>
@@ -449,14 +449,14 @@ export default function PoliMoneyApp() {
   // 3. ログイン後メイン画面
   return (
     <div className="pm-page">
-      <SuiteAppBar activeApp="polimoney" user={userRow} />
+      <MoneySubNav activePath="/report/app" user={userRow} />
 
       <main className="pm-container pm-app-main">
         {/* 団体ヘッダー */}
         <header className="pm-app-header pm-no-print">
           <div>
             <div className="pm-app-title-row">
-              <h1>{org?.name || 'PoliMoney（初期設定待ち）'}</h1>
+              <h1>{org?.name || 'PoliReport（初期設定待ち）'}</h1>
               {org && <span className="pm-org-badge">{orgMeta.shortLabel}</span>}
               <span className="pm-deadline-pill">
                 <CalendarClock size={12} /> {deadlineInfo.label}提出（{deadlineInfo.daysLeft >= 0 ? `あと${deadlineInfo.daysLeft}日` : '期限超過'}）
@@ -489,7 +489,7 @@ export default function PoliMoneyApp() {
               <Settings size={15} /> 団体設定
             </button>
             <Link
-              to="/money"
+              to="/report"
               className="pm-btn pm-btn-outline pm-btn-sm"
             >
               LP・無料費目診断

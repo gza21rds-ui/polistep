@@ -22,11 +22,10 @@ import {
   PlayCircle,
   BookOpen,
 } from 'lucide-react';
-import SuiteAppBar from '../common/SuiteAppBar';
-import { SeoFooter } from '../common/SeoPageLayout';
 import MoneySubNav from './MoneySubNav';
 import MoneyFeatureShowcase from './MoneyFeatureShowcase';
 import { supabase } from '../../lib/supabase';
+import { SeoFooter } from '../common/SeoPageLayout';
 import { buildPoliStepUtmUrl, trackEvent } from '../../lib/analytics';
 import {
   MONEY_DISCLAIMER_TEXT,
@@ -119,13 +118,12 @@ export default function PoliMoneyLanding() {
     runQuickCheck(expenseText, expenseAmount, orgType, 'manual_submit');
   };
 
-  const primaryCtaTo = userRow ? '/money/app' : '/auth?mode=register&from=money';
-  const primaryCtaLabel = userRow ? 'PoliMoney アプリを開く' : '完全無料で始める（30秒）';
+  const primaryCtaTo = userRow ? '/report/app' : '/auth?mode=register&from=report';
+  const primaryCtaLabel = userRow ? 'PoliReport アプリを開く' : '完全無料で始める（30秒）';
 
   return (
     <div className="pm-page pm-lp-page">
-      <SuiteAppBar activeApp="polimoney" user={userRow} />
-      <MoneySubNav activePath="/money" user={userRow} />
+      <MoneySubNav activePath="/report" user={userRow} />
 
       <main>
         {/* 1. ビジュアルスプリット ヒーロー */}
@@ -148,8 +146,8 @@ export default function PoliMoneyLanding() {
                 <Link to={primaryCtaTo} className="pm-btn pm-btn-primary pm-btn-lg">
                   {primaryCtaLabel} <ArrowRight size={18} />
                 </Link>
-                <Link to="/money/demo" className="pm-btn pm-btn-outline pm-btn-lg">
-                  <PlayCircle size={17} color="#059669" /> 登録不要で操作デモ
+                <Link to="/report/demo" className="pm-btn pm-btn-outline pm-btn-lg">
+                  <PlayCircle size={17} color="#109B6B" /> 登録不要で操作デモ
                 </Link>
               </div>
               <div style={{ marginBottom: '1rem', fontSize: '0.84rem' }}>
@@ -203,7 +201,7 @@ export default function PoliMoneyLanding() {
         </section>
 
         {/* 2. 課題解決ポイント 3枚ストリップ */}
-        <section className="pm-pain-strip" aria-label="PoliMoneyが選ばれる理由">
+        <section className="pm-pain-strip" aria-label="PoliReportが選ばれる理由">
           <div className="pm-container pm-pain-grid">
             <div className="pm-pain-item">
               <div className="pm-pain-icon"><Camera size={20} /></div>
@@ -466,10 +464,10 @@ export default function PoliMoneyLanding() {
                   地方議員に多い「資金管理団体（5万円以上明細）」と「後援会（総額計上）」をワンタップ切替。過去の支払先・住所の自動補完、3月31日提出期限カウントダウン、和暦（R8等）入りの様式第7号CSV出力で、年末の帳簿地獄をゼロにします。
                 </p>
                 <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', marginTop: '1rem' }}>
-                  <Link to="/money/demo" className="pm-btn pm-btn-primary pm-btn-sm">
+                  <Link to="/report/demo" className="pm-btn pm-btn-primary pm-btn-sm">
                     <PlayCircle size={15} /> 操作デモを試す
                   </Link>
-                  <Link to="/money/guide" className="pm-btn pm-btn-outline pm-btn-sm">
+                  <Link to="/report/guide" className="pm-btn pm-btn-outline pm-btn-sm">
                     <BookOpen size={15} /> 法改正・費目・比較表を見る
                   </Link>
                 </div>
@@ -515,7 +513,7 @@ export default function PoliMoneyLanding() {
               </Link>
 
               <a
-                href={buildPoliStepUtmUrl('https://polidash.jp/', 'money_lp_eco_polidash', 'polimoney_lp')}
+                href={buildPoliStepUtmUrl('https://polidash.jp/', 'report_lp_eco_polidash', 'polireport_lp')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="pm-eco-card"
@@ -532,7 +530,7 @@ export default function PoliMoneyLanding() {
               </a>
 
               <a
-                href={buildPoliStepUtmUrl('https://poliside.net/', 'money_lp_eco_poliside', 'polimoney_lp')}
+                href={buildPoliStepUtmUrl('https://poliside.net/', 'report_lp_eco_poliside', 'polireport_lp')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="pm-eco-card dark"
@@ -570,7 +568,7 @@ export default function PoliMoneyLanding() {
               ))}
             </div>
             <div style={{ textAlign: 'center', marginTop: '1.5rem' }}>
-              <Link to="/money/guide" className="pm-btn pm-btn-outline">
+              <Link to="/report/guide" className="pm-btn pm-btn-outline">
                 <BookOpen size={16} /> すべてのFAQ・法定13費目・2027年法改正・比較表を見る <ArrowRight size={15} />
               </Link>
             </div>

@@ -39,7 +39,7 @@ export default function Legal() {
                   各サービスの購入ページにて表示する価格<br />
                   ・<strong>PoliStart</strong>：完全無料（0円）<br />
                   ・<strong>PoliStep</strong>：通常 月額980円（税込）<span style={{ color: '#2563EB', fontWeight: 700 }}> ※2027年統一地方選 応援キャンペーンにて現在0円</span><br />
-                  ・<strong>PoliMoney</strong>：フリープラン 0円 ／ スタンダードプラン 通常 月額1,980円（税込）<span style={{ color: '#109B6B', fontWeight: 700 }}> ※初回3ヶ月無料キャンペーン実施中</span><br />
+                  ・<strong>PoliReport</strong>：フリープラン 0円 ／ スタンダードプラン 通常 月額1,980円（税込）<span style={{ color: '#109B6B', fontWeight: 700 }}> ※初回3ヶ月無料キャンペーン実施中</span><br />
                   <strong style={{ color: '#EA580C' }}>※「PoliSide（月額5,000円・税別）」をご契約の方は、上記全サービスおよびPoliDash Plusの有料機能を追加料金なしでご利用いただけます。</strong>
                 </td>
               </tr>

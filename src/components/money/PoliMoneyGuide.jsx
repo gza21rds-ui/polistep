@@ -11,7 +11,6 @@ import {
   ShieldAlert,
   Sparkles,
 } from 'lucide-react';
-import SuiteAppBar from '../common/SuiteAppBar';
 import { SeoFooter } from '../common/SeoPageLayout';
 import MoneySubNav from './MoneySubNav';
 import { supabase } from '../../lib/supabase';
@@ -62,15 +61,14 @@ export default function PoliMoneyGuide() {
     };
   }, []);
 
-  const primaryCtaTo = userRow ? '/money/app' : '/auth?mode=register&from=money';
+  const primaryCtaTo = userRow ? '/report/app' : '/auth?mode=register&from=report';
   const primaryCtaLabel = userRow ? 'アプリを開く' : '3ヶ月無料で始める';
   const ordinaryCats = EXPENSE_CATEGORIES.filter((c) => c.groupCode === 'ordinary');
   const politicalCats = EXPENSE_CATEGORIES.filter((c) => c.groupCode === 'political');
 
   return (
     <div className="pm-page">
-      <SuiteAppBar activeApp="polimoney" user={userRow} />
-      <MoneySubNav activePath="/money/guide" user={userRow} />
+      <MoneySubNav activePath="/report/guide" user={userRow} />
 
       <main>
         {/* ガイド見出し */}
@@ -78,7 +76,7 @@ export default function PoliMoneyGuide() {
           <div className="pm-container">
             <span className="pm-eyebrow">DETAILS &amp; GUIDE</span>
             <h1 style={{ fontSize: 'clamp(1.65rem, 3vw, 2.25rem)', fontWeight: 900, margin: '0.2rem 0 0.65rem', lineHeight: 1.3 }}>
-              PoliMoney 機能・2027年法改正・総務省出力・料金詳細
+              PoliReport 機能・2027年法改正・総務省出力・料金詳細
             </h1>
             <p style={{ fontSize: '0.94rem', color: '#475569', maxWidth: '760px', lineHeight: 1.75, margin: '0 0 1.25rem' }}>
               地方自治体議員・無所属新人・後援会の方が迷わず政治資金収支報告書を準備できるよう、法定費目マスタ・3区分ルール・2027年1月法改正・総務省ソフトへの転記手順を1ページにまとめました。
@@ -184,7 +182,7 @@ export default function PoliMoneyGuide() {
               <div className="pm-feature-card">
                 <div className="pm-feature-icon"><Scale size={20} /></div>
                 <h3>パーティー公開基準「5万円超」</h3>
-                <p>2027年1月1日以降の政治資金パーティー対価は、1回1人5万円超（従来20万円超）で公開対象になります。PoliMoneyは5万円超入力時に自動で警告表示します。</p>
+                <p>2027年1月1日以降の政治資金パーティー対価は、1回1人5万円超（従来20万円超）で公開対象になります。PoliReportは5万円超入力時に自動で警告表示します。</p>
               </div>
               <div className="pm-feature-card">
                 <div className="pm-feature-icon"><ShieldAlert size={20} /></div>
@@ -207,7 +205,7 @@ export default function PoliMoneyGuide() {
               <span className="pm-eyebrow">EXPORT</span>
               <h2>総務省「収支報告書等作成ソフト」・選管様式への出力手順</h2>
               <p style={{ fontSize: '0.9rem', color: '#475569', marginTop: '0.4rem', lineHeight: 1.7 }}>
-                総務省の公式デスクトップアプリは外部CSVの直接一括インポート仕様を非公開としているため、PoliMoneyでは<strong>様式第7号の項目順・和暦（R8等）・整理番号</strong>を揃えたBOM付きUTF-8 CSVを出力し、転記時間を大幅に削減します。
+                総務省の公式デスクトップアプリは外部CSVの直接一括インポート仕様を非公開としているため、PoliReportでは<strong>様式第7号の項目順・和暦（R8等）・整理番号</strong>を揃えたBOM付きUTF-8 CSVを出力し、転記時間を大幅に削減します。
               </p>
             </div>
 
@@ -236,7 +234,7 @@ export default function PoliMoneyGuide() {
             </div>
 
             <div style={{ marginTop: '1.25rem', display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-              <Link to="/money/demo" className="pm-btn pm-btn-outline">
+              <Link to="/report/demo" className="pm-btn pm-btn-outline">
                 <PlayCircle size={16} /> 操作デモでサンプルCSVを試す
               </Link>
               <Link to={primaryCtaTo} className="pm-btn pm-btn-primary">
@@ -296,7 +294,7 @@ export default function PoliMoneyGuide() {
                 <thead>
                   <tr>
                     <th>比較項目</th>
-                    <th className="is-highlight">★ PoliMoney</th>
+                    <th className="is-highlight">★ PoliReport</th>
                     <th>政治資金向け民間SaaS</th>
                     <th>汎用クラウド会計</th>
                     <th>総務省公式ソフト</th>
@@ -341,7 +339,7 @@ export default function PoliMoneyGuide() {
               <Link to={primaryCtaTo} className="pm-btn pm-btn-primary">
                 {primaryCtaLabel} <ArrowRight size={17} />
               </Link>
-              <Link to="/money/demo" className="pm-btn pm-btn-outline">
+              <Link to="/report/demo" className="pm-btn pm-btn-outline">
                 登録不要の操作デモを試す
               </Link>
             </div>

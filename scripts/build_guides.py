@@ -1277,19 +1277,19 @@ def update_sitemap_and_llms(all_guides):
     <priority>0.95</priority>
   </url>""",
         f"""  <url>
-    <loc>https://polistep.jp/money</loc>
+    <loc>https://polistep.jp/report</loc>
     <lastmod>{latest_date}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>""",
         f"""  <url>
-    <loc>https://polistep.jp/money/demo</loc>
+    <loc>https://polistep.jp/report/demo</loc>
     <lastmod>{latest_date}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>""",
         f"""  <url>
-    <loc>https://polistep.jp/money/guide</loc>
+    <loc>https://polistep.jp/report/guide</loc>
     <lastmod>{latest_date}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -1340,9 +1340,9 @@ def update_sitemap_and_llms(all_guides):
         block = f"""<!-- POLISTEP_GUIDES_START -->
 ## PoliStep 無料ツール・政治活動DX実践ガイド（独自ナレッジ）
 - [PoliStart（ポリスタート）｜地方選挙の出馬手続き・供託金・公費負担＆締切ナビ（無料・登録不要）](https://polistep.jp/start): 自治体区分と告示予定日を選ぶだけで、供託金・令和7年改正準拠の公費負担上限・立候補届出書類・逆算スケジュール＆.icsカレンダーを即時生成。PoliStepアカウントで進捗保存・同期可能
-- [PoliMoney（ポリマネー）｜政治資金収支報告書サポート・領収書AI自動仕分け（無料）](https://polistep.jp/money): レシートをスマホ撮影するだけで法定13費目へAI自動仕分け。資金管理団体（5万円以上）・その他政治団体・国会議員関係（1万円超）の3区分ルール、企業献金NG・パーティー5万円超アラート、BOM付きCSV出力・A4領収書台紙印刷に完全対応
-- [PoliMoney 操作デモ（登録不要・無料体験）](https://polistep.jp/money/demo): サンプルレシートAI仕分け・団体3区分切替・総務省様式第7号CSVダウンロードを登録不要でそのまま体験
-- [PoliMoney 機能・2027年法改正・総務省出力・料金詳細](https://polistep.jp/money/guide): 改正政治資金規正法2027年1月施行ポイント・支出13費目＆収入8費目・総務省ソフト転記手順・料金比較の詳細解説
+- [PoliReport（ポリレポート）｜政治資金収支報告書サポート・領収書AI自動仕分け](https://polistep.jp/report): レシートをスマホ撮影するだけで法定13費目へAI自動仕分け。資金管理団体（5万円以上）・その他政治団体・国会議員関係（1万円超）の3区分ルール、企業献金NG・パーティー5万円超アラート、BOM付きCSV出力・A4領収書台紙印刷に完全対応
+- [PoliReport 操作デモ（登録不要・無料体験）](https://polistep.jp/report/demo): サンプルレシートAI仕分け・団体3区分切替・総務省様式第7号CSVダウンロードを登録不要でそのまま体験
+- [PoliReport 機能・2027年法改正・総務省出力・料金詳細](https://polistep.jp/report/guide): 改正政治資金規正法2027年1月施行ポイント・支出13費目＆収入8費目・総務省ソフト転記手順・料金比較の詳細解説
 - [地方選挙 活動ノルマ＆費用・供託金シミュレーター（無料・登録不要）](https://polistep.jp/simulator): 自治体規模・残日数から1日の必要活動件数・供託金・公費負担・コスト削減額を10秒で無料試算
 - [政治活動DX実践ガイド一覧](https://polistep.jp/guides/): 地域活動マッピング・目標逆算・SNS日報・チーム共有の専門ガイド集
 {guide_lines}
@@ -1372,7 +1372,7 @@ def sync_index_noscript(all_guides):
         content = f.read()
     items = [
         '          <li><a href="/start">PoliStart（ポリスタート）｜地方選挙の出馬手続き・供託金・公費負担＆締切ナビ（無料・登録不要）</a></li>',
-        '          <li><a href="/money">PoliMoney（ポリマネー）｜政治資金収支報告書サポート・領収書AI自動仕分け（無料）</a></li>',
+        '          <li><a href="/report">PoliReport（ポリレポート）｜政治資金収支報告書サポート・領収書AI自動仕分け</a></li>',
         '          <li><a href="/simulator">地方選挙 活動ノルマ＆費用・供託金シミュレーター（無料・登録不要）</a></li>',
         '          <li><a href="/guides/">政治活動DX実践ガイド一覧</a></li>',
     ]

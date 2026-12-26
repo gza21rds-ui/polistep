@@ -42,14 +42,14 @@ export default function MoneyFeatureShowcase() {
   return (
     <div className="pm-showcase-grid">
       {/* 左：iPhone Pro 風インタラクティブ画面 */}
-      <div className="pm-phone-stage" aria-label="PoliMoney 操作イメージデモ">
+      <div className="pm-phone-stage" aria-label="PoliReport 操作イメージデモ">
         <div className="pm-phone-glow" aria-hidden="true" />
         <div className="pm-iphone-frame">
           <div className="pm-iphone-island" aria-hidden="true" />
           <div className="pm-iphone-screen">
             <div className="pm-iphone-statusbar">
               <span>9:41</span>
-              <span className="pm-iphone-app-tag">PoliMoney</span>
+              <span className="pm-iphone-app-tag">PoliReport</span>
               <span className="pm-iphone-dots">•••</span>
             </div>
 

@@ -89,13 +89,13 @@ const FREE_TOOLS = [
   },
   {
     num: '04',
-    name: 'PoliMoney（ポリマネー）',
+    name: 'PoliReport（ポリレポート）',
     sub: '領収書AI自動仕分け・収支報告書サポート',
     desc: 'レシートをスマホで撮るだけで法定13費目に自動仕分け。CSV出力やA4領収書台紙印刷にも対応。',
     icon: Receipt,
-    href: '/money',
+    href: '/report',
     internal: true,
-    cta: 'PoliMoneyを見る',
+    cta: 'PoliReportを見る',
   },
   {
     num: '05',

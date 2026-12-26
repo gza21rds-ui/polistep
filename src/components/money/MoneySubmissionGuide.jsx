@@ -178,7 +178,7 @@ export default function MoneySubmissionGuide({
           総務省ソフト・選管様式向け エクスポートセンター
         </h2>
         <p style={{ fontSize: '0.82rem', color: '#475569', margin: '0 0 1rem', lineHeight: 1.65 }}>
-          総務省の公式デスクトップアプリ「会計帳簿・収支報告書等作成ソフト」は外部CSVの直接一括インポート仕様を非公開としているため、PoliMoney では<strong>和暦日付・整理番号・様式第7号項目順</strong>に整形した転記用CSV（Excel文字化けゼロのBOM付きUTF-8）を出力します。
+          総務省の公式デスクトップアプリ「会計帳簿・収支報告書等作成ソフト」は外部CSVの直接一括インポート仕様を非公開としているため、PoliReport では<strong>和暦日付・整理番号・様式第7号項目順</strong>に整形した転記用CSV（Excel文字化けゼロのBOM付きUTF-8）を出力します。
         </p>
 
         <div className="pm-export-grid">

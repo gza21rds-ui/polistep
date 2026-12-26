@@ -867,15 +867,15 @@ export default function PoliStartPage() {
                 </div>
               </Link>
 
-              <Link to={authUser ? '/money/app' : '/money'} className="ps-eco-card">
+              <Link to={authUser ? '/report/app' : '/report'} className="ps-eco-card">
                 <div className="ps-eco-thumb">
-                  <img src="/money_hero_visual.jpg" alt="PoliMoney 政治資金収支報告書サポート" loading="lazy" decoding="async" />
-                  <span className="ps-eco-badge emerald">完全0円 · 収支報告書</span>
+                  <img src="/money_hero_visual.jpg" alt="PoliReport 政治資金収支報告書サポート" loading="lazy" decoding="async" />
+                  <span className="ps-eco-badge emerald">3ヶ月無料 · 収支報告書</span>
                 </div>
                 <div className="ps-eco-body">
-                  <h3><ReceiptText size={16} color="#059669" /> PoliMoney</h3>
-                  <p>レシート撮影で法定13費目へAI自動仕分け（月10枚無料）＆CSV出力。</p>
-                  <span className="ps-eco-link emerald">PoliMoney を開く →</span>
+                  <h3><ReceiptText size={16} color="#109B6B" /> PoliReport</h3>
+                  <p>レシート撮影で法定13費目へAI自動仕分け（月10枚無料）＆総務省様式CSV出力。</p>
+                  <span className="ps-eco-link emerald">PoliReport を開く →</span>
                 </div>
               </Link>
 
@@ -930,7 +930,7 @@ export default function PoliStartPage() {
                   </li>
                   <li>
                     <CheckCircle2 size={16} />
-                    <span><strong>PoliStart・PoliStep・PoliDash・PoliMoneyの全有料機能がすべて込み</strong>（追加料金なし）</span>
+                    <span><strong>PoliStart・PoliStep・PoliDash・PoliReportの全有料機能がすべて込み</strong>（追加料金なし）</span>
                   </li>
                 </ul>
                 <p className="ps-poliside-banner__note">
