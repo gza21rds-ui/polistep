@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('PoliMoney (/money, /money/app) E2E 検証', () => {
-  test('公開LP・クイック診断・団体区分切替・登録導線・未ログインガードまで動作する', async ({ page }) => {
+test.describe('PoliMoney (/money, /money/demo, /money/guide, /money/app) E2E 検証', () => {
+  test('公開LP・クイック診断・操作デモ・詳細ページ・未ログインガードまで一連で動作する', async ({ page }) => {
     const errors = [];
     page.on('pageerror', (err) => errors.push(err.message));
 
@@ -9,6 +9,7 @@ test.describe('PoliMoney (/money, /money/app) E2E 検証', () => {
     await page.goto('/money');
     await expect(page.locator('h1')).toContainText('政治資金の記帳・仕分け');
     await expect(page.getByRole('navigation', { name: 'PoliStepスイート アプリ切替' })).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'PoliMoney ページ切替' })).toBeVisible();
 
     // 初期診断結果（資金管理団体・2連ポスター 68,000円 -> 宣伝事業費 & 添付必須）
     const diagResult = page.locator('.pm-diag-result');
@@ -42,11 +43,23 @@ test.describe('PoliMoney (/money, /money/app) E2E 検証', () => {
     await expect(page).toHaveURL(/\/auth\?mode=register&from=money/);
     await expect(page.locator('text=PoliMoney（政治資金収支管理）へ進みます')).toBeVisible();
 
-    // 7. SuiteAppBar から /money へ戻れること（未ログイン時）
-    await page.goto('/money');
-    await expect(page.locator('.suite-app-tab.is-active.is-money')).toContainText('PoliMoney');
+    // 7. /money/demo 操作デモ体験（サンプルレシートAI仕分け＆団体区分切替）
+    await page.goto('/money/demo');
+    await expect(page.locator('h1')).toContainText('PoliMoney の操作感を');
+    await page.getByRole('button', { name: /2連ポスター印刷 ¥68,000/ }).click();
+    await expect(page.locator('.pm-demo-extract-card')).toContainText('宣伝事業費');
+    await page.getByRole('button', { name: /この仕分けを下の帳簿に追加する/ }).click();
+    await expect(page.locator('.pm-tx-list')).toContainText('政治活動用2連ポスター印刷代');
+    await page.getByRole('radio', { name: /その他政治団体/ }).click();
+    await expect(page.locator('.pm-summary-grid')).toContainText('1件');
 
-    // 8. /money/app 未ログインガード表示
+    // 8. /money/guide 機能・法改正・料金詳細ページ
+    await page.goto('/money/guide');
+    await expect(page.locator('h1')).toContainText('2027年法改正');
+    await expect(page.locator('#categories')).toContainText('機関紙誌の発行事業費');
+    await expect(page.locator('#pricing-detail')).toContainText('1,980');
+
+    // 9. /money/app 未ログインガード表示
     await page.goto('/money/app');
     await expect(page.locator('.pm-auth-guard')).toBeVisible();
     await expect(page.locator('.pm-auth-guard a[href="/auth?mode=register&from=money"]')).toBeVisible();

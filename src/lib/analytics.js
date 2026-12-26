@@ -107,10 +107,22 @@ const ROUTE_SEO = {
     canonical: 'https://polistep.jp/start',
   },
   '/money': {
-    title: 'PoliMoney（ポリマネー）｜政治資金収支報告書サポート・領収書AI自動仕分け【無料】 | PoliStep',
+    title: 'PoliMoney（ポリマネー）｜地方議員向け 政治資金収支報告書サポート・領収書AI自動仕分け | PoliStep',
     description:
-      'レシートをスマホで撮影するだけでAIが法定13費目に自動仕分け。資金管理団体（5万円以上）・その他政治団体・国会議員関係（1万円超）の3区分ルール、企業献金NGアラート、CSV出力・A4領収書台紙印刷に完全対応。',
+      '2027年1月改正政治資金規正法対応。初回3ヶ月無料キャンペーン実施中（通常月額1,980円税込・ずっと無料のフリープランあり）。地方議員・後援会・国会議員関係の3区分ルール、レシートAI自動仕分け、総務省様式第7号エクスポート＆A4領収書台紙印刷に対応。',
     canonical: 'https://polistep.jp/money',
+  },
+  '/money/demo': {
+    title: 'PoliMoney 操作デモ（登録不要・無料体験）｜領収書AI仕分け・3区分アラート・総務省CSV | PoliStep',
+    description:
+      '登録不要・ブラウザ完結でPoliMoneyを無料体験。サンプルレシートのAI自動仕分け、団体3区分切替、提出前エラーチェック、総務省様式第7号CSVのダウンロードをお試しいただけます。',
+    canonical: 'https://polistep.jp/money/demo',
+  },
+  '/money/guide': {
+    title: 'PoliMoney 機能・2027年法改正・法定13費目・総務省出力・料金詳細 | PoliStep',
+    description:
+      '政治資金規正法の2027年1月改正ポイント（パーティー5万円超公開・オンライン提出）、地方議員の団体3区分ルール、総務省様式第7号の支出13費目・収入8費目、転記用CSV出力手順、料金比較を詳しく解説します。',
+    canonical: 'https://polistep.jp/money/guide',
   },
   '/money/app': {
     title: 'PoliMoney 収支管理ダッシュボード | PoliStep',

@@ -136,59 +136,141 @@ function buildFallbackRootHtml() {
       </main>`;
 }
 
+function renderSubPage({ baseHtml, outDir, meta, jsonLd, fallbackHtml }) {
+  let html = baseHtml;
+  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(meta.title)}</title>`);
+  html = html.replace(
+    /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
+    `<meta name="description" content="${escapeHtml(meta.description)}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="keywords"\s+content="[^"]*"\s*\/>/,
+    `<meta name="keywords" content="${escapeHtml(meta.keywords)}" />`
+  );
+  html = html.replace(
+    /<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/,
+    `<link rel="canonical" href="${meta.canonical}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/,
+    `<meta property="og:title" content="${escapeHtml(meta.ogTitle)}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/,
+    `<meta property="og:description" content="${escapeHtml(meta.ogDescription)}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/,
+    `<meta property="og:url" content="${meta.canonical}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/,
+    `<meta name="twitter:title" content="${escapeHtml(meta.ogTitle)}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/,
+    `<meta name="twitter:description" content="${escapeHtml(meta.ogDescription)}" />`
+  );
+  html = html.replace(
+    /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/,
+    `<script type="application/ld+json">\n${JSON.stringify(jsonLd, null, 2).replace(/</g, '\\u003c')}\n    </script>`
+  );
+  html = html.replace(
+    /<div id="root">[\s\S]*?<\/div>\s*(?=<script)/,
+    `<div id="root">\n      ${fallbackHtml}\n    </div>\n    `
+  );
+  fs.mkdirSync(outDir, { recursive: true });
+  const outPath = path.join(outDir, 'index.html');
+  fs.writeFileSync(outPath, html, 'utf8');
+  console.log(`[prerender_money] Generated ${outPath}`);
+}
+
+const DEMO_META = {
+  title: 'PoliMoney 操作デモ（登録不要・無料体験）｜領収書AI仕分け・3区分アラート・総務省CSV | PoliStep',
+  description:
+    '登録不要・ブラウザ完結でPoliMoneyを無料体験。サンプルレシートのAI自動仕分け、資金管理団体・後援会・国会議員関係の3区分切替、提出前エラーチェック、総務省様式第7号CSVのダウンロードをお試しいただけます。',
+  keywords: 'PoliMoney デモ, 政治資金収支報告書 デモ, 領収書 AI 体験, 総務省 様式第7号 CSV サンプル',
+  canonical: 'https://polistep.jp/money/demo',
+  ogTitle: 'PoliMoney 操作デモ（登録不要）｜レシートAI仕分け＆総務省CSV体験',
+  ogDescription: '登録不要でそのまま触れる地方議員向け収支管理デモ。サンプルCSVの実ダウンロードにも対応。',
+};
+
+const GUIDE_META = {
+  title: 'PoliMoney 機能・2027年法改正・法定13費目・総務省出力・料金詳細 | PoliStep',
+  description:
+    '政治資金規正法の2027年1月改正ポイント（パーティー5万円超公開・オンライン提出義務化）、地方議員の3区分ルール、総務省様式第7号の支出13費目・収入8費目、CSV出力手順、料金比較を詳しく解説します。',
+  keywords: '政治資金規正法 2027, 政治資金 法定費目 一覧, 資金管理団体 5万円, 総務省 収支報告書 CSV, PoliMoney 料金',
+  canonical: 'https://polistep.jp/money/guide',
+  ogTitle: 'PoliMoney 機能・2027年法改正・総務省出力・料金詳細',
+  ogDescription: '法定13費目・団体3区分ルール・2027年1月法改正・総務省ソフト転記手順を網羅。',
+};
+
 function main() {
   if (!fs.existsSync(INDEX_HTML_PATH)) {
     console.error(`[prerender_money] dist/index.html が見つかりません: ${INDEX_HTML_PATH}`);
     process.exit(1);
   }
 
-  let html = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
+  const baseHtml = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
 
-  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(MONEY_META.title)}</title>`);
-  html = html.replace(
-    /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
-    `<meta name="description" content="${escapeHtml(MONEY_META.description)}" />`
-  );
-  html = html.replace(
-    /<meta\s+name="keywords"\s+content="[^"]*"\s*\/>/,
-    `<meta name="keywords" content="${escapeHtml(MONEY_META.keywords)}" />`
-  );
-  html = html.replace(
-    /<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/,
-    `<link rel="canonical" href="${MONEY_META.canonical}" />`
-  );
-  html = html.replace(
-    /<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/,
-    `<meta property="og:title" content="${escapeHtml(MONEY_META.ogTitle)}" />`
-  );
-  html = html.replace(
-    /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/,
-    `<meta property="og:description" content="${escapeHtml(MONEY_META.ogDescription)}" />`
-  );
-  html = html.replace(
-    /<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/,
-    `<meta property="og:url" content="${MONEY_META.canonical}" />`
-  );
-  html = html.replace(
-    /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/,
-    `<meta name="twitter:title" content="${escapeHtml(MONEY_META.ogTitle)}" />`
-  );
-  html = html.replace(
-    /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/,
-    `<meta name="twitter:description" content="${escapeHtml(MONEY_META.ogDescription)}" />`
-  );
-  html = html.replace(
-    /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/,
-    `<script type="application/ld+json">\n${JSON.stringify(JSON_LD, null, 2).replace(/</g, '\\u003c')}\n    </script>`
-  );
-  html = html.replace(
-    /<div id="root">[\s\S]*?<\/div>\s*(?=<script)/,
-    `<div id="root">\n      ${buildFallbackRootHtml()}\n    </div>\n    `
-  );
+  renderSubPage({
+    baseHtml,
+    outDir: OUT_DIR,
+    meta: MONEY_META,
+    jsonLd: JSON_LD,
+    fallbackHtml: buildFallbackRootHtml(),
+  });
 
-  fs.mkdirSync(OUT_DIR, { recursive: true });
-  fs.writeFileSync(OUT_HTML_PATH, html, 'utf8');
-  console.log(`[prerender_money] Generated ${OUT_HTML_PATH}`);
+  renderSubPage({
+    baseHtml,
+    outDir: path.join(OUT_DIR, 'demo'),
+    meta: DEMO_META,
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: 'PoliMoney 操作デモ',
+        url: DEMO_META.canonical,
+        applicationCategory: 'FinanceApplication',
+        operatingSystem: 'Web',
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' },
+        description: DEMO_META.description,
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'PoliStep TOP', item: 'https://polistep.jp/' },
+          { '@type': 'ListItem', position: 2, name: 'PoliMoney', item: MONEY_META.canonical },
+          { '@type': 'ListItem', position: 3, name: '操作デモ', item: DEMO_META.canonical },
+        ],
+      },
+    ],
+    fallbackHtml: `<main style="max-width:860px;margin:40px auto;padding:0 20px;font-family:sans-serif;line-height:1.8;color:#0F172A;">
+        <h1>PoliMoney 操作デモ（登録不要・無料体験）</h1>
+        <p>${escapeHtml(DEMO_META.description)}</p>
+        <p><a href="/money">PoliMoney トップへ</a> / <a href="/money/guide">機能・法改正・料金詳細</a> / <a href="/auth?mode=register&from=money">無料アカウント作成</a></p>
+      </main>`,
+  });
+
+  renderSubPage({
+    baseHtml,
+    outDir: path.join(OUT_DIR, 'guide'),
+    meta: GUIDE_META,
+    jsonLd: [
+      JSON_LD[1],
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'PoliStep TOP', item: 'https://polistep.jp/' },
+          { '@type': 'ListItem', position: 2, name: 'PoliMoney', item: MONEY_META.canonical },
+          { '@type': 'ListItem', position: 3, name: '機能・法改正・料金詳細', item: GUIDE_META.canonical },
+        ],
+      },
+    ],
+    fallbackHtml: buildFallbackRootHtml(),
+  });
 }
 
 main();

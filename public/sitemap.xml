@@ -31,13 +31,19 @@
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://polistep.jp/start</loc>
+    <loc>https://polistep.jp/money/demo</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://polistep.jp/money</loc>
+    <loc>https://polistep.jp/money/guide</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://polistep.jp/start</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>

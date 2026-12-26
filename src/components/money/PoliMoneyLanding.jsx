@@ -19,14 +19,16 @@ import {
   Pin,
   HeartHandshake,
   Zap,
+  PlayCircle,
+  BookOpen,
 } from 'lucide-react';
 import SuiteAppBar from '../common/SuiteAppBar';
 import { SeoFooter } from '../common/SeoPageLayout';
+import MoneySubNav from './MoneySubNav';
 import MoneyFeatureShowcase from './MoneyFeatureShowcase';
 import { supabase } from '../../lib/supabase';
 import { buildPoliStepUtmUrl, trackEvent } from '../../lib/analytics';
 import {
-  MONEY_COMPARISON_ROWS,
   MONEY_DISCLAIMER_TEXT,
   MONEY_FAQS,
   ORG_TYPES,
@@ -123,6 +125,7 @@ export default function PoliMoneyLanding() {
   return (
     <div className="pm-page pm-lp-page">
       <SuiteAppBar activeApp="polimoney" user={userRow} />
+      <MoneySubNav activePath="/money" user={userRow} />
 
       <main>
         {/* 1. ビジュアルスプリット ヒーロー */}
@@ -145,8 +148,13 @@ export default function PoliMoneyLanding() {
                 <Link to={primaryCtaTo} className="pm-btn pm-btn-primary pm-btn-lg">
                   {primaryCtaLabel} <ArrowRight size={18} />
                 </Link>
-                <a href="#quick-check" className="pm-btn pm-btn-outline pm-btn-lg">
-                  <Zap size={16} color="#059669" /> 登録不要で3秒診断
+                <Link to="/money/demo" className="pm-btn pm-btn-outline pm-btn-lg">
+                  <PlayCircle size={17} color="#059669" /> 登録不要で操作デモ
+                </Link>
+              </div>
+              <div style={{ marginBottom: '1rem', fontSize: '0.84rem' }}>
+                <a href="#quick-check" style={{ color: '#047857', fontWeight: 800, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                  <Zap size={14} /> 「これ何費目？領収書いる？」3秒クイック診断を試す ↓
                 </a>
               </div>
 
@@ -424,32 +432,15 @@ export default function PoliMoneyLanding() {
                 <p>
                   地方議員に多い「資金管理団体（5万円以上明細）」と「後援会（総額計上）」をワンタップ切替。過去の支払先・住所の自動補完、3月31日提出期限カウントダウン、和暦（R8等）入りの様式第7号CSV出力で、年末の帳簿地獄をゼロにします。
                 </p>
+                <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', marginTop: '1rem' }}>
+                  <Link to="/money/demo" className="pm-btn pm-btn-primary pm-btn-sm">
+                    <PlayCircle size={15} /> 操作デモを試す
+                  </Link>
+                  <Link to="/money/guide" className="pm-btn pm-btn-outline pm-btn-sm">
+                    <BookOpen size={15} /> 法改正・費目・比較表を見る
+                  </Link>
+                </div>
               </div>
-            </div>
-
-            <div className="pm-table-wrap" style={{ marginTop: '2.25rem' }}>
-              <table className="pm-compare-table">
-                <thead>
-                  <tr>
-                    <th>比較項目</th>
-                    <th className="is-highlight">★ PoliMoney</th>
-                    <th>政治資金向け民間SaaS</th>
-                    <th>汎用クラウド会計</th>
-                    <th>総務省公式ソフト</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {MONEY_COMPARISON_ROWS.map((row) => (
-                    <tr key={row.feature}>
-                      <th scope="row">{row.feature}</th>
-                      <td className="is-highlight">{row.polimoney}</td>
-                      <td>{row.polisuke}</td>
-                      <td>{row.generic}</td>
-                      <td>{row.mic}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
             </div>
           </div>
         </section>
@@ -535,7 +526,7 @@ export default function PoliMoneyLanding() {
               <h2 className="pm-section-title">よくある質問</h2>
             </div>
             <div className="pm-faq-list">
-              {MONEY_FAQS.map((item) => (
+              {MONEY_FAQS.slice(0, 3).map((item) => (
                 <details key={item.q} className="pm-faq-item">
                   <summary>
                     <span>{item.q}</span>
@@ -544,6 +535,11 @@ export default function PoliMoneyLanding() {
                   <p>{item.a}</p>
                 </details>
               ))}
+            </div>
+            <div style={{ textAlign: 'center', marginTop: '1.5rem' }}>
+              <Link to="/money/guide" className="pm-btn pm-btn-outline">
+                <BookOpen size={16} /> すべてのFAQ・法定13費目・2027年法改正・比較表を見る <ArrowRight size={15} />
+              </Link>
             </div>
           </div>
         </section>

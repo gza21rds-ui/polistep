@@ -24,6 +24,8 @@ const Legal = lazy(() => import('./components/Legal'));
 const StaffDashboard = lazy(() => import('./components/StaffDashboard'));
 const PoliStartPage = lazy(() => import('./components/start/PoliStartPage'));
 const PoliMoneyLanding = lazy(() => import('./components/money/PoliMoneyLanding'));
+const PoliMoneyDemo = lazy(() => import('./components/money/PoliMoneyDemo'));
+const PoliMoneyGuide = lazy(() => import('./components/money/PoliMoneyGuide'));
 const PoliMoneyApp = lazy(() => import('./components/money/PoliMoneyApp'));
 const ComparePage = lazy(() => import('./components/ComparePage'));
 const Touitsu2027Page = lazy(() => import('./components/Touitsu2027Page'));
@@ -156,6 +158,8 @@ export default function App() {
           <Route path="/auth" element={<AuthScreen />} />
           <Route path="/start" element={<PoliStartPage />} />
           <Route path="/money" element={<PoliMoneyLanding />} />
+          <Route path="/money/demo" element={<PoliMoneyDemo />} />
+          <Route path="/money/guide" element={<PoliMoneyGuide />} />
           <Route path="/money/app" element={<PoliMoneyApp />} />
           <Route path="/compare" element={<ComparePage />} />
           <Route path="/touitsu-2027" element={<Touitsu2027Page />} />
