@@ -112,7 +112,7 @@ export default function PoliMoneyLanding() {
           <div className="pm-container pm-hero-grid">
             <div>
               <div className="pm-hero-badge">
-                <Sparkles size={14} /> 2027年統一地方選 応援キャンペーン完全0円
+                <Sparkles size={14} /> 基本機能0円・AI自動仕分けも月10枚まで無料
               </div>
               <h1 className="pm-hero-title">
                 レシート撮影だけで、<br />
@@ -143,7 +143,7 @@ export default function PoliMoneyLanding() {
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
                   <ReceiptText size={16} /> 3ステップで収支整理が完了
                 </span>
-                <span className="pm-badge pm-badge-income">キャンペーン0円</span>
+                <span className="pm-badge pm-badge-income">月10枚AI無料</span>
               </div>
               <div className="pm-mini-steps">
                 <div className="pm-mini-step">
@@ -298,7 +298,7 @@ export default function PoliMoneyLanding() {
               <div className="pm-feature-card">
                 <div className="pm-feature-icon"><Camera size={21} /></div>
                 <h3>レシートAI自動仕分け</h3>
-                <p>スマホで撮影した領収書から、日付・金額・支払先・住所・法定13費目・目的をAIが自動抽出して確認画面へ入力します。</p>
+                <p>スマホで撮影した領収書から日付・金額・支払先・住所・法定13費目をAIが自動抽出（月10枚まで無料・超過時は手動＆ローカル無料サジェスト対応）。</p>
               </div>
               <div className="pm-feature-card">
                 <div className="pm-feature-icon"><ShieldAlert size={21} /></div>

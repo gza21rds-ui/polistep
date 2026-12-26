@@ -7,6 +7,10 @@ const ALLOWED_ORIGINS = [
 
 const ALLOWED_MIME_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const MAX_IMAGE_BYTES = 3 * 1024 * 1024; // 3MB
+const MAX_BODY_BYTES = 4.5 * 1024 * 1024; // base64オーバーヘッド込み4.5MB
+const MONTHLY_FREE_LIMIT = 10;
+const MINUTE_BURST_LIMIT = 3;
+const IP_DAILY_LIMIT = 30;
 
 const VALID_EXPENSE_CODES = new Set([
   'personnel',
@@ -35,12 +39,13 @@ function isAllowedOrigin(request) {
   return false;
 }
 
-function jsonResponse(payload, status = 200) {
+function jsonResponse(payload, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(payload), {
     status,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': 'no-store',
+      ...extraHeaders,
     },
   });
 }
@@ -74,12 +79,49 @@ function sanitizeText(val, maxLen = 120) {
     .slice(0, maxLen);
 }
 
+async function computeIpHash(request, salt) {
+  const rawIp =
+    request.headers.get('CF-Connecting-IP') ||
+    (request.headers.get('X-Forwarded-For') || '').split(',')[0].trim() ||
+    '';
+  if (!rawIp) return '';
+  const data = new TextEncoder().encode(`${salt}:${rawIp}`);
+  const digest = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('')
+    .slice(0, 32);
+}
+
+async function callRefundRpc(baseUrl, anonKey, token, usageId) {
+  if (!usageId) return;
+  try {
+    await fetch(`${baseUrl}/rest/v1/rpc/refund_money_ocr_quota`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+        apikey: anonKey,
+      },
+      body: JSON.stringify({ p_usage_id: usageId }),
+    });
+  } catch (err) {
+    console.error('refund_money_ocr_quota error:', err?.message || err);
+  }
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context;
 
   try {
     if (!isAllowedOrigin(request)) {
       return jsonResponse({ error: 'Forbidden origin' }, 403);
+    }
+
+    // 0. Content-Length 事前チェック（巨大ボディによるメモリ圧迫・DoS予防）
+    const contentLengthHeader = Number(request.headers.get('Content-Length') || '0');
+    if (Number.isFinite(contentLengthHeader) && contentLengthHeader > MAX_BODY_BYTES) {
+      return jsonResponse({ error: '画像サイズが大きすぎます（3MB以下にしてください）。' }, 413);
     }
 
     // 1. Supabase JWT 検証（未ログインによる無制限 OCR 悪用を防止）
@@ -92,14 +134,14 @@ export async function onRequestPost(context) {
       return jsonResponse({ error: '認証トークンが空です。' }, 401);
     }
 
-    const supabaseUrl = env?.SUPABASE_URL || env?.VITE_SUPABASE_URL;
-    const supabaseAnonKey = env?.SUPABASE_ANON_KEY || env?.VITE_SUPABASE_ANON_KEY;
+    const supabaseUrl = (env?.SUPABASE_URL || env?.VITE_SUPABASE_URL || '').replace(/\/$/, '');
+    const supabaseAnonKey = env?.SUPABASE_ANON_KEY || env?.VITE_SUPABASE_ANON_KEY || '';
     if (!supabaseUrl || !supabaseAnonKey) {
       console.error('Supabase env vars are missing in money-ocr function.');
       return jsonResponse({ error: 'サーバー認証設定が未完了です。', code: 'AUTH_CONFIG_MISSING' }, 503);
     }
 
-    const authCheck = await fetch(`${supabaseUrl.replace(/\/$/, '')}/auth/v1/user`, {
+    const authCheck = await fetch(`${supabaseUrl}/auth/v1/user`, {
       method: 'GET',
       headers: {
         Authorization: `Bearer ${token}`,
@@ -115,7 +157,7 @@ export async function onRequestPost(context) {
     if (!geminiApiKey) {
       return jsonResponse(
         {
-          error: '現在 AI-OCR 機能が未設定です。お手数ですが手動入力をご利用ください。',
+          error: '現在 AI-OCR 機能が未設定です。お手数ですが手動入力・ローカル費目サジェストをご利用ください。',
           code: 'AI_NOT_CONFIGURED',
         },
         503
@@ -143,7 +185,71 @@ export async function onRequestPost(context) {
       return jsonResponse({ error: '画像サイズは3MB以下にしてください。' }, 413);
     }
 
-    // 4. Gemini 2.5 Flash 呼び出し（構造化 JSON 抽出）
+    // 4. 多層レート制限 ＆ 月間10枚無料枠チェック（Advisory Lock で並列突破防止）
+    const ipHash = await computeIpHash(request, env?.OCR_IP_SALT || supabaseUrl);
+    const quotaRes = await fetch(`${supabaseUrl}/rest/v1/rpc/consume_money_ocr_quota`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+        apikey: supabaseAnonKey,
+      },
+      body: JSON.stringify({
+        p_ip_hash: ipHash,
+        p_monthly_limit: MONTHLY_FREE_LIMIT,
+        p_minute_limit: MINUTE_BURST_LIMIT,
+        p_ip_daily_limit: IP_DAILY_LIMIT,
+      }),
+    });
+
+    if (!quotaRes.ok) {
+      console.error('consume_money_ocr_quota failed:', quotaRes.status);
+      return jsonResponse({ error: '利用枠の確認に失敗しました。時間をおいて再度お試しください。' }, 503);
+    }
+
+    const quotaData = await quotaRes.json().catch(() => null);
+    if (!quotaData || !quotaData.allowed) {
+      const reason = quotaData?.reason || 'unknown';
+      if (reason === 'monthly_limit_exceeded') {
+        return jsonResponse(
+          {
+            error: `今月のAI自動仕分け無料枠（${MONTHLY_FREE_LIMIT}枚）に達しました。11枚目以降は有料プラン（準備中）でのご提供となります。領収書画像の添付・手動入力・ローカル費目サジェストは引き続き無料で無制限にご利用いただけます。`,
+            code: 'QUOTA_EXCEEDED',
+            quota: {
+              used: quotaData?.used ?? MONTHLY_FREE_LIMIT,
+              limit: quotaData?.limit ?? MONTHLY_FREE_LIMIT,
+              remaining: 0,
+              usage_month: quotaData?.usage_month || '',
+            },
+          },
+          402
+        );
+      }
+      if (reason === 'rate_limited_minute' || reason === 'rate_limited_ip') {
+        return jsonResponse(
+          {
+            error:
+              reason === 'rate_limited_minute'
+                ? '短時間に連続して読み取りが行われました。1分ほど待ってから再度お試しください。'
+                : '本日の利用回数上限（同一ネットワーク）に達しました。明日以降または手動入力をご利用ください。',
+            code: 'RATE_LIMITED',
+          },
+          429,
+          { 'Retry-After': '60' }
+        );
+      }
+      return jsonResponse({ error: '認証を確認できませんでした。再ログインしてください。' }, 401);
+    }
+
+    const usageId = quotaData.usage_id;
+    const quotaSummary = {
+      used: quotaData.used,
+      limit: quotaData.limit,
+      remaining: quotaData.remaining,
+      usage_month: quotaData.usage_month,
+    };
+
+    // 5. Gemini 2.5 Flash 呼び出し（構造化 JSON 抽出）
     const systemPrompt = [
       'あなたは日本の政治資金収支報告書（総務省様式）の領収書OCR・費目仕分けアシスタントです。',
       '添付された領収書画像から以下の情報を抽出し、必ず指定キーのJSONオブジェクトのみで回答してください。',
@@ -163,49 +269,66 @@ export async function onRequestPost(context) {
     ].join('\n');
 
     const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiApiKey)}`;
-    const geminiRes = await fetch(geminiUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [
-          {
-            role: 'user',
-            parts: [
-              { text: systemPrompt },
-              {
-                inlineData: {
-                  mimeType,
-                  data: imageBase64,
+    let geminiRes;
+    try {
+      geminiRes = await fetch(geminiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [
+            {
+              role: 'user',
+              parts: [
+                { text: systemPrompt },
+                {
+                  inlineData: {
+                    mimeType,
+                    data: imageBase64,
+                  },
                 },
-              },
-            ],
+              ],
+            },
+          ],
+          generationConfig: {
+            temperature: 0.1,
+            responseMimeType: 'application/json',
           },
-        ],
-        generationConfig: {
-          temperature: 0.1,
-          responseMimeType: 'application/json',
-        },
-      }),
-    });
-
-    if (!geminiRes.ok) {
-      const errText = await geminiRes.text().catch(() => '');
-      console.error(`Gemini OCR error: status=${geminiRes.status}`, errText.slice(0, 300));
-      return jsonResponse({ error: 'AI読み取り処理に失敗しました。手動入力をご利用ください。' }, 502);
+        }),
+      });
+    } catch (fetchErr) {
+      await callRefundRpc(supabaseUrl, supabaseAnonKey, token, usageId);
+      console.error('Gemini fetch error:', fetchErr?.message || fetchErr);
+      return jsonResponse({ error: 'AI読み取りサーバーへの接続に失敗しました。無料枠は消費されていません。' }, 502);
     }
 
-    const geminiJson = await geminiRes.json();
+    if (!geminiRes.ok) {
+      await callRefundRpc(supabaseUrl, supabaseAnonKey, token, usageId);
+      const errText = await geminiRes.text().catch(() => '');
+      console.error(`Gemini OCR error: status=${geminiRes.status}`, errText.slice(0, 300));
+      return jsonResponse(
+        { error: 'AI読み取り処理に失敗しました。無料枠は消費されていません。手動入力をご利用ください。' },
+        502
+      );
+    }
+
+    const geminiJson = await geminiRes.json().catch(() => null);
     const rawText = geminiJson?.candidates?.[0]?.content?.parts?.[0]?.text || '';
     if (!rawText) {
-      return jsonResponse({ error: '領収書から文字を読み取れませんでした。' }, 422);
+      await callRefundRpc(supabaseUrl, supabaseAnonKey, token, usageId);
+      return jsonResponse({ error: '領収書から文字を読み取れませんでした。無料枠は消費されていません。' }, 422);
     }
 
     let parsed;
     try {
       parsed = JSON.parse(rawText);
     } catch {
-      const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
-      parsed = JSON.parse(cleaned);
+      try {
+        const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
+        parsed = JSON.parse(cleaned);
+      } catch {
+        await callRefundRpc(supabaseUrl, supabaseAnonKey, token, usageId);
+        return jsonResponse({ error: 'AI読み取り結果の解析に失敗しました。無料枠は消費されていません。' }, 502);
+      }
     }
 
     const rawCategory = String(parsed?.category_code || '').trim();
@@ -222,6 +345,7 @@ export async function onRequestPost(context) {
       purpose: sanitizeText(parsed?.purpose, 100),
       confidence,
       ai_reason: sanitizeText(parsed?.ai_reason, 120),
+      quota: quotaSummary,
     });
   } catch (error) {
     console.error('money-ocr handler error:', error?.message || error);

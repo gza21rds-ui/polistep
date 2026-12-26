@@ -14,6 +14,7 @@ import { trackEvent } from '../../lib/analytics';
 import {
   EXPENSE_CATEGORIES,
   INCOME_CATEGORIES,
+  diagnoseExpenseQuick,
   evaluateTransactionAlerts,
 } from '../../data/moneyMasterData';
 import { compressReceiptImage, getTodayIso } from '../../lib/moneyUtils';
@@ -48,8 +49,29 @@ export default function MoneyTransactionModal({
   const [aiReason, setAiReason] = useState('');
   const [aiStatusMsg, setAiStatusMsg] = useState('');
   const [ocrLoading, setOcrLoading] = useState(false);
+  const [ocrQuota, setOcrQuota] = useState(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (!isOpen || !userId) return;
+    let active = true;
+    supabase
+      .rpc('get_money_ocr_quota')
+      .then(({ data, error: qErr }) => {
+        if (!active || qErr || !data) return;
+        setOcrQuota({
+          used: Number(data.used ?? 0),
+          limit: Number(data.limit ?? 10),
+          remaining: Number(data.remaining ?? 10),
+          usage_month: data.usage_month || '',
+        });
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [isOpen, userId]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -144,6 +166,22 @@ export default function MoneyTransactionModal({
     initialTx?.id,
   ]);
 
+  const localSuggestion = useMemo(() => {
+    if (txType !== 'expense') return null;
+    const trimmed = purpose.trim();
+    if (trimmed.length < 2) return null;
+    const res = diagnoseExpenseQuick({
+      text: trimmed,
+      amount: Number(amount || 0),
+      orgType: org?.org_type,
+    });
+    if (!res?.category || res.category.code === 'other_expense') return null;
+    if (res.category.code === categoryCode) return null;
+    return res.category;
+  }, [txType, purpose, amount, org?.org_type, categoryCode]);
+
+  const isQuotaExhausted = ocrQuota !== null && ocrQuota.remaining <= 0;
+
   if (!isOpen) return null;
 
   const categories = txType === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
@@ -176,6 +214,14 @@ export default function MoneyTransactionModal({
         return;
       }
 
+      if (isQuotaExhausted) {
+        setOcrLoading(false);
+        setAiStatusMsg(
+          '画像を添付しました。今月のAI自動仕分け無料枠（10枚）に達しているため、手動入力またはローカル費目サジェストをご利用ください。'
+        );
+        return;
+      }
+
       const { data: sessionData } = await supabase.auth.getSession();
       const accessToken = sessionData?.session?.access_token;
       if (!accessToken) {
@@ -197,12 +243,28 @@ export default function MoneyTransactionModal({
       });
 
       const payload = await res.json().catch(() => ({}));
+      if (payload?.quota) {
+        setOcrQuota({
+          used: Number(payload.quota.used ?? 0),
+          limit: Number(payload.quota.limit ?? 10),
+          remaining: Number(payload.quota.remaining ?? 0),
+          usage_month: payload.quota.usage_month || '',
+        });
+      }
       if (!res.ok) {
         trackEvent('money_ocr_scan', {
           event_category: 'ai_ocr',
-          status: 'fallback_manual',
+          status: payload?.code === 'QUOTA_EXCEEDED' ? 'quota_exceeded' : payload?.code === 'RATE_LIMITED' ? 'rate_limited' : 'fallback_manual',
           error_code: payload?.code || String(res.status),
         });
+        if (payload?.code === 'QUOTA_EXCEEDED') {
+          setOcrQuota((prev) => ({
+            used: payload?.quota?.used ?? prev?.limit ?? 10,
+            limit: payload?.quota?.limit ?? prev?.limit ?? 10,
+            remaining: 0,
+            usage_month: payload?.quota?.usage_month || prev?.usage_month || '',
+          }));
+        }
         setAiStatusMsg(
           payload?.error || 'AI読み取りが利用できないため、画像を添付して手動入力モードへ切り替えました。'
         );
@@ -370,16 +432,38 @@ export default function MoneyTransactionModal({
                 </>
               ) : (
                 <>
-                  <Camera size={15} /> {previewUrl ? '領収書を撮り直す' : 'レシートを撮影 / 画像選択'}
+                  <Camera size={15} /> {previewUrl ? '領収書を撮り直す' : isQuotaExhausted ? '領収書画像を添付（手動入力）' : 'レシートを撮影 / 画像選択'}
                 </>
               )}
             </button>
             {txType === 'expense' && (
-              <span style={{ fontSize: '0.76rem', color: '#065F46', alignSelf: 'center', fontWeight: 700 }}>
-                <Sparkles size={13} style={{ verticalAlign: '-2px' }} /> AIが費目・金額を自動入力
+              <span style={{ fontSize: '0.76rem', color: isQuotaExhausted ? '#92400E' : '#065F46', alignSelf: 'center', fontWeight: 700 }}>
+                <Sparkles size={13} style={{ verticalAlign: '-2px' }} />{' '}
+                {ocrQuota
+                  ? `今月のAI自動仕分け無料枠：残り ${ocrQuota.remaining} / ${ocrQuota.limit}枚`
+                  : 'AIが費目・金額を自動入力（月10枚まで無料）'}
               </span>
             )}
           </div>
+
+          {txType === 'expense' && isQuotaExhausted && (
+            <div className="pm-inline-alert is-warning" style={{ marginTop: '0.65rem', textAlign: 'left' }}>
+              <AlertTriangle size={15} style={{ flexShrink: 0, marginTop: '2px' }} />
+              <div>
+                今月のAI自動仕分け無料枠（10枚）に達しました。11枚目以降は有料プラン（準備中・先行案内受付中）でのご提供となります。領収書画像の添付・手動登録・ローカル費目サジェストは引き続き無料で無制限にご利用いただけます。
+                <div style={{ marginTop: '0.3rem' }}>
+                  <a
+                    href="https://lin.ee/yF63fbf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: '#92400E', fontWeight: 900, textDecoration: 'underline' }}
+                  >
+                    公式LINEで有料プランの先行案内を受け取る ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          )}
 
           {aiStatusMsg && (
             <div style={{ fontSize: '0.78rem', color: '#065F46', marginTop: '0.55rem', fontWeight: 700 }}>
@@ -475,6 +559,21 @@ export default function MoneyTransactionModal({
               onChange={(e) => setPurpose(e.target.value)}
               placeholder={txType === 'income' ? '例：2026年分後援会会費' : '例：2連ポスター印刷代'}
             />
+            {localSuggestion && (
+              <div style={{ marginTop: '0.35rem', display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <span style={{ fontSize: '0.75rem', color: '#065F46', fontWeight: 700 }}>
+                  ローカル費目サジェスト（無料）：
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setCategoryCode(localSuggestion.code)}
+                  className="pm-preset-btn"
+                  style={{ padding: '0.2rem 0.65rem', fontSize: '0.75rem', borderColor: '#6EE7B7', background: '#ECFDF5', color: '#065F46' }}
+                >
+                  「{localSuggestion.label}」を適用
+                </button>
+              </div>
+            )}
           </div>
 
           <div className="pm-form-row-2">

@@ -598,14 +598,14 @@ export function evaluateTransactionAlerts(tx, orgType, allTransactions = []) {
 export const MONEY_COMPARISON_ROWS = [
   {
     feature: '月額料金',
-    polimoney: '完全0円（キャンペーン中）',
+    polimoney: '基本0円（AI仕分け月10枚無料）',
     polisuke: '4,400〜9,800円（税抜）',
     generic: '1,000〜3,000円前後',
     mic: '無料',
   },
   {
     feature: 'スマホでレシート撮影→AI仕分け',
-    polimoney: '◎ 対応（Gemini AI）',
+    polimoney: '◎ 月10枚無料（11枚目〜有料予定）',
     polisuke: '◎ 対応',
     generic: '△ 汎用費目のみ',
     mic: '× PC専用',
@@ -643,7 +643,7 @@ export const MONEY_COMPARISON_ROWS = [
 export const MONEY_FAQS = [
   {
     q: '本当に無料で使えますか？クレジットカード登録は必要ですか？',
-    a: 'はい、2027年統一地方選挙応援キャンペーンとして完全0円でご利用いただけます。クレジットカード登録も不要で、PoliStep・PoliStartと同じ無料アカウントでそのまま開始できます。',
+    a: 'はい。記帳・領収書画像の保管・法令アラート・ローカル費目サジェスト・BOM付きCSV出力・A4領収書台紙印刷は完全0円・無制限でご利用いただけます。レシートAI自動仕分けは毎月10枚まで無料で、11枚目以降は有料プラン（準備中）でのご提供を予定しています。',
   },
   {
     q: '総務省の収支報告書作成ソフトや選管への正式提出の代わりになりますか？',

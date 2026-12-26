@@ -143,3 +143,193 @@ CREATE POLICY "Owner delete money receipts" ON storage.objects
     bucket_id = 'money-receipts'
     AND (storage.foldername(name))[1] = (select auth.uid())::text
   );
+
+-- 7. money_ocr_usage テーブル（AI-OCR 回数制限・攻撃予防ログ）
+CREATE TABLE IF NOT EXISTS public.money_ocr_usage (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE NOT NULL,
+  usage_month TEXT NOT NULL, -- JST YYYY-MM
+  ip_hash TEXT NOT NULL DEFAULT '',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_money_ocr_usage_user_month
+  ON public.money_ocr_usage (user_id, usage_month, created_at DESC);
+
+CREATE INDEX IF NOT EXISTS idx_money_ocr_usage_ip_created
+  ON public.money_ocr_usage (ip_hash, created_at DESC);
+
+-- RLS: 本人SELECTのみ許可（INSERT/UPDATE/DELETEはRPC経由のみ・直接改ざん禁止）
+ALTER TABLE public.money_ocr_usage ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Owner select money_ocr_usage" ON public.money_ocr_usage;
+CREATE POLICY "Owner select money_ocr_usage" ON public.money_ocr_usage
+  FOR SELECT
+  TO authenticated
+  USING ((select auth.uid()) = user_id);
+
+-- 8. AI-OCR 利用枠照会 RPC
+CREATE OR REPLACE FUNCTION public.get_money_ocr_quota()
+RETURNS JSONB
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+  v_user_id UUID := auth.uid();
+  v_month TEXT := to_char(now() AT TIME ZONE 'Asia/Tokyo', 'YYYY-MM');
+  v_limit INTEGER := 10;
+  v_used INTEGER := 0;
+BEGIN
+  IF v_user_id IS NULL THEN
+    RETURN jsonb_build_object(
+      'authenticated', false,
+      'used', 0,
+      'limit', v_limit,
+      'remaining', 0,
+      'usage_month', v_month
+    );
+  END IF;
+
+  SELECT COUNT(*)::INTEGER
+    INTO v_used
+    FROM public.money_ocr_usage
+   WHERE user_id = v_user_id
+     AND usage_month = v_month;
+
+  RETURN jsonb_build_object(
+    'authenticated', true,
+    'used', v_used,
+    'limit', v_limit,
+    'remaining', GREATEST(0, v_limit - v_used),
+    'usage_month', v_month
+  );
+END;
+$$;
+
+-- 9. AI-OCR 利用枠消費・多層レート制限 RPC
+CREATE OR REPLACE FUNCTION public.consume_money_ocr_quota(
+  p_ip_hash TEXT DEFAULT '',
+  p_monthly_limit INTEGER DEFAULT 10,
+  p_minute_limit INTEGER DEFAULT 3,
+  p_ip_daily_limit INTEGER DEFAULT 30
+)
+RETURNS JSONB
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+  v_user_id UUID := auth.uid();
+  v_month TEXT := to_char(now() AT TIME ZONE 'Asia/Tokyo', 'YYYY-MM');
+  v_used INTEGER := 0;
+  v_recent_user_count INTEGER := 0;
+  v_recent_ip_count INTEGER := 0;
+  v_usage_id UUID;
+  v_ip_hash TEXT := COALESCE(NULLIF(trim(p_ip_hash), ''), '');
+BEGIN
+  IF v_user_id IS NULL THEN
+    RETURN jsonb_build_object('allowed', false, 'reason', 'unauthenticated');
+  END IF;
+
+  -- 並列リクエストによる無料枠突破を防ぐユーザー単位トランザクションロック
+  PERFORM pg_advisory_xact_lock(hashtext('money_ocr:' || v_user_id::text));
+
+  -- 1分間バースト制限（連打・スクリプト攻撃予防）
+  SELECT COUNT(*)::INTEGER
+    INTO v_recent_user_count
+    FROM public.money_ocr_usage
+   WHERE user_id = v_user_id
+     AND created_at >= now() - interval '1 minute';
+
+  IF v_recent_user_count >= p_minute_limit THEN
+    RETURN jsonb_build_object(
+      'allowed', false,
+      'reason', 'rate_limited_minute',
+      'usage_month', v_month
+    );
+  END IF;
+
+  -- 同一IP 24時間制限（複数捨てアカウントによる攻撃予防）
+  IF v_ip_hash <> '' THEN
+    SELECT COUNT(*)::INTEGER
+      INTO v_recent_ip_count
+      FROM public.money_ocr_usage
+     WHERE ip_hash = v_ip_hash
+       AND created_at >= now() - interval '24 hours';
+
+    IF v_recent_ip_count >= p_ip_daily_limit THEN
+      RETURN jsonb_build_object(
+        'allowed', false,
+        'reason', 'rate_limited_ip',
+        'usage_month', v_month
+      );
+    END IF;
+  END IF;
+
+  -- 月間無料枠チェック（JST YYYY-MM）
+  SELECT COUNT(*)::INTEGER
+    INTO v_used
+    FROM public.money_ocr_usage
+   WHERE user_id = v_user_id
+     AND usage_month = v_month;
+
+  IF v_used >= p_monthly_limit THEN
+    RETURN jsonb_build_object(
+      'allowed', false,
+      'reason', 'monthly_limit_exceeded',
+      'used', v_used,
+      'limit', p_monthly_limit,
+      'remaining', 0,
+      'usage_month', v_month
+    );
+  END IF;
+
+  INSERT INTO public.money_ocr_usage (user_id, usage_month, ip_hash)
+  VALUES (v_user_id, v_month, v_ip_hash)
+  RETURNING id INTO v_usage_id;
+
+  v_used := v_used + 1;
+
+  RETURN jsonb_build_object(
+    'allowed', true,
+    'usage_id', v_usage_id,
+    'used', v_used,
+    'limit', p_monthly_limit,
+    'remaining', GREATEST(0, p_monthly_limit - v_used),
+    'usage_month', v_month
+  );
+END;
+$$;
+
+-- 10. AI-OCR 失敗時の無料枠返還 RPC
+CREATE OR REPLACE FUNCTION public.refund_money_ocr_quota(p_usage_id UUID)
+RETURNS BOOLEAN
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+  v_user_id UUID := auth.uid();
+  v_deleted INTEGER := 0;
+BEGIN
+  IF v_user_id IS NULL OR p_usage_id IS NULL THEN
+    RETURN false;
+  END IF;
+
+  DELETE FROM public.money_ocr_usage
+   WHERE id = p_usage_id
+     AND user_id = v_user_id;
+
+  GET DIAGNOSTICS v_deleted = ROW_COUNT;
+  RETURN v_deleted > 0;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.get_money_ocr_quota() FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.consume_money_ocr_quota(TEXT, INTEGER, INTEGER, INTEGER) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.refund_money_ocr_quota(UUID) FROM PUBLIC;
+
+GRANT EXECUTE ON FUNCTION public.get_money_ocr_quota() TO authenticated;
+GRANT EXECUTE ON FUNCTION public.consume_money_ocr_quota(TEXT, INTEGER, INTEGER, INTEGER) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.refund_money_ocr_quota(UUID) TO authenticated;
