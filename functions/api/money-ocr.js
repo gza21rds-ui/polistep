@@ -98,7 +98,7 @@ async function computeIpHash(request, salt) {
     .slice(0, 32);
 }
 
-async function callRefundRpc(baseUrl, anonKey, token, usageId, serviceRoleKey) {
+async function callRefundRpc(baseUrl, anonKey, token, usageId, serviceRoleKey, userId) {
   if (!usageId) return;
   const authKey = serviceRoleKey || anonKey;
   const bearer = serviceRoleKey || token;
@@ -110,7 +110,9 @@ async function callRefundRpc(baseUrl, anonKey, token, usageId, serviceRoleKey) {
         Authorization: `Bearer ${bearer}`,
         apikey: authKey,
       },
-      body: JSON.stringify({ p_usage_id: usageId }),
+      body: JSON.stringify(
+        userId ? { p_usage_id: usageId, p_user_id: userId } : { p_usage_id: usageId }
+      ),
     });
   } catch (err) {
     console.error('refund_money_ocr_quota error:', err?.message || err);
@@ -158,6 +160,8 @@ export async function onRequestPost(context) {
     if (!authCheck.ok) {
       return jsonResponse({ error: 'セッションが無効か期限切れです。再ログインしてください。' }, 401);
     }
+    const authUser = await authCheck.json().catch(() => null);
+    const verifiedUserId = typeof authUser?.id === 'string' ? authUser.id : null;
 
     // 2. Gemini API キー確認
     const geminiApiKey = env?.GEMINI_API_KEY;
@@ -316,13 +320,13 @@ export async function onRequestPost(context) {
         console.warn(`Gemini model ${model} returned 404; retrying with fallback model.`);
       }
     } catch (fetchErr) {
-      await callRefundRpc(supabaseUrl, supabaseAnonKey, token, usageId, env?.SUPABASE_SERVICE_ROLE_KEY);
+      await callRefundRpc(supabaseUrl, supabaseAnonKey, token, usageId, env?.SUPABASE_SERVICE_ROLE_KEY, verifiedUserId);
       console.error('Gemini fetch error:', fetchErr?.message || fetchErr);
       return jsonResponse({ error: 'AI読み取りサーバーへの接続に失敗しました。無料枠は消費されていません。' }, 502);
     }
 
     if (!geminiRes || !geminiRes.ok) {
-      await callRefundRpc(supabaseUrl, supabaseAnonKey, token, usageId, env?.SUPABASE_SERVICE_ROLE_KEY);
+      await callRefundRpc(supabaseUrl, supabaseAnonKey, token, usageId, env?.SUPABASE_SERVICE_ROLE_KEY, verifiedUserId);
       const errText = geminiRes ? await geminiRes.text().catch(() => '') : '';
       console.error(`Gemini OCR error: status=${geminiRes?.status || 'none'}`, errText.slice(0, 300));
       return jsonResponse(
@@ -335,7 +339,7 @@ export async function onRequestPost(context) {
     const parts = geminiJson?.candidates?.[0]?.content?.parts || [];
     const rawText = parts.find((p) => typeof p?.text === 'string' && !p.thought)?.text || parts[0]?.text || '';
     if (!rawText) {
-      await callRefundRpc(supabaseUrl, supabaseAnonKey, token, usageId, env?.SUPABASE_SERVICE_ROLE_KEY);
+      await callRefundRpc(supabaseUrl, supabaseAnonKey, token, usageId, env?.SUPABASE_SERVICE_ROLE_KEY, verifiedUserId);
       return jsonResponse({ error: '領収書から文字を読み取れませんでした。無料枠は消費されていません。' }, 422);
     }
 
@@ -347,7 +351,7 @@ export async function onRequestPost(context) {
         const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
         parsed = JSON.parse(cleaned);
       } catch {
-        await callRefundRpc(supabaseUrl, supabaseAnonKey, token, usageId, env?.SUPABASE_SERVICE_ROLE_KEY);
+        await callRefundRpc(supabaseUrl, supabaseAnonKey, token, usageId, env?.SUPABASE_SERVICE_ROLE_KEY, verifiedUserId);
         return jsonResponse({ error: 'AI読み取り結果の解析に失敗しました。無料枠は消費されていません。' }, 502);
       }
     }

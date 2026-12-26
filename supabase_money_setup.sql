@@ -302,24 +302,34 @@ BEGIN
 END;
 $$;
 
--- 10. AI-OCR 失敗時の無料枠返還 RPC
-CREATE OR REPLACE FUNCTION public.refund_money_ocr_quota(p_usage_id UUID)
+-- 10. AI-OCR 失敗時の無料枠返還 RPC（service_role 専用）
+DROP FUNCTION IF EXISTS public.refund_money_ocr_quota(UUID);
+
+CREATE OR REPLACE FUNCTION public.refund_money_ocr_quota(
+  p_usage_id UUID,
+  p_user_id UUID DEFAULT NULL
+)
 RETURNS BOOLEAN
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = ''
 AS $$
 DECLARE
-  v_user_id UUID := auth.uid();
+  v_user_id UUID := COALESCE(p_user_id, auth.uid());
   v_deleted INTEGER := 0;
 BEGIN
-  IF v_user_id IS NULL OR p_usage_id IS NULL THEN
+  IF p_usage_id IS NULL THEN
     RETURN false;
   END IF;
 
-  DELETE FROM public.money_ocr_usage
-   WHERE id = p_usage_id
-     AND user_id = v_user_id;
+  IF v_user_id IS NOT NULL THEN
+    DELETE FROM public.money_ocr_usage
+     WHERE id = p_usage_id
+       AND user_id = v_user_id;
+  ELSE
+    DELETE FROM public.money_ocr_usage
+     WHERE id = p_usage_id;
+  END IF;
 
   GET DIAGNOSTICS v_deleted = ROW_COUNT;
   RETURN v_deleted > 0;
@@ -328,8 +338,8 @@ $$;
 
 REVOKE ALL ON FUNCTION public.get_money_ocr_quota() FROM PUBLIC;
 REVOKE ALL ON FUNCTION public.consume_money_ocr_quota(TEXT, INTEGER, INTEGER, INTEGER) FROM PUBLIC;
-REVOKE ALL ON FUNCTION public.refund_money_ocr_quota(UUID) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.refund_money_ocr_quota(UUID, UUID) FROM PUBLIC, anon, authenticated;
 
 GRANT EXECUTE ON FUNCTION public.get_money_ocr_quota() TO authenticated;
 GRANT EXECUTE ON FUNCTION public.consume_money_ocr_quota(TEXT, INTEGER, INTEGER, INTEGER) TO authenticated;
-GRANT EXECUTE ON FUNCTION public.refund_money_ocr_quota(UUID) TO service_role;
+GRANT EXECUTE ON FUNCTION public.refund_money_ocr_quota(UUID, UUID) TO service_role;
