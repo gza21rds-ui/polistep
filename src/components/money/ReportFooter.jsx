@@ -11,27 +11,27 @@ export default function ReportFooter({ isApp = false }) {
   const poliSideUrl = buildPoliStepUtmUrl('https://poliside.net/', 'polireport_footer', 'polireport');
 
   return (
-    <footer className="ps-footer pm-no-print">
-      <div className="ps-container ps-footer-inner">
-        <div className="ps-footer-grid">
-          <div className="ps-footer-col">
-            <h3 className="ps-footer-heading">PoliReport</h3>
-            <ul className="ps-footer-list">
+    <footer className="pm-footer pm-no-print">
+      <div className="pm-container pm-footer-inner">
+        <div className="pm-footer-grid">
+          <div className="pm-footer-col">
+            <h3 className="pm-footer-heading">PoliReport</h3>
+            <ul className="pm-footer-list">
               <li><a href={`${anchorPrefix}#demo`}>操作デモ</a></li>
               <li><a href={`${anchorPrefix}#soumu`}>総務省様式対応</a></li>
               <li><a href={`${anchorPrefix}#pricing`}>料金・比較</a></li>
               <li><a href={`${anchorPrefix}#faq`}>よくある質問</a></li>
               <li>
-                <Link to="/auth?mode=register&from=report" className="ps-footer-accent">
+                <Link to="/auth?mode=register&from=report" className="pm-footer-accent">
                   3ヶ月無料で始める
                 </Link>
               </li>
             </ul>
           </div>
 
-          <div className="ps-footer-col">
-            <h3 className="ps-footer-heading">収支報告お役立ちガイド</h3>
-            <ul className="ps-footer-list">
+          <div className="pm-footer-col">
+            <h3 className="pm-footer-heading">収支報告お役立ちガイド</h3>
+            <ul className="pm-footer-list">
               <li><a href="/guides/political-group-registration-steps-for-beginners">政治団体設立届の出し方</a></li>
               <li><a href="/guides/local-election-deposit-and-forfeiture-line-guide">供託金・公費負担ガイド</a></li>
               <li><a href="/guides/public-subsidy-election-car-poster-flyer-limits">公費負担の上限と手順</a></li>
@@ -40,9 +40,9 @@ export default function ReportFooter({ isApp = false }) {
             </ul>
           </div>
 
-          <div className="ps-footer-col">
-            <h3 className="ps-footer-heading">連携ツール</h3>
-            <ul className="ps-footer-list">
+          <div className="pm-footer-col">
+            <h3 className="pm-footer-heading">連携ツール</h3>
+            <ul className="pm-footer-list">
               <li><Link to="/start">PoliStart（出馬手続き）</Link></li>
               <li><Link to="/">PoliStep（活動マップ）</Link></li>
               <li>
@@ -58,9 +58,9 @@ export default function ReportFooter({ isApp = false }) {
             </ul>
           </div>
 
-          <div className="ps-footer-col">
-            <h3 className="ps-footer-heading">運営・法務</h3>
-            <ul className="ps-footer-list">
+          <div className="pm-footer-col">
+            <h3 className="pm-footer-heading">運営・法務</h3>
+            <ul className="pm-footer-list">
               <li><Link to="/terms">利用規約</Link></li>
               <li><Link to="/privacy">プライバシーポリシー</Link></li>
               <li><Link to="/legal">特定商取引法に基づく表記</Link></li>
@@ -69,15 +69,15 @@ export default function ReportFooter({ isApp = false }) {
           </div>
         </div>
 
-        <div className="ps-footer-bottom">
-          <Link to="/report" aria-label="PoliReport ホーム" className="ps-footer-brand">
+        <div className="pm-footer-bottom">
+          <Link to="/report" aria-label="PoliReport ホーム" className="pm-footer-brand">
             <img
               src="/brand/polireport-logo-dark.svg?v=20261226d"
               alt="PoliReport"
-              className="ps-footer-logo"
+              className="pm-footer-logo"
             />
           </Link>
-          <div className="ps-footer-copy">
+          <div className="pm-footer-copy">
             &copy; {new Date().getFullYear()} PoliReport. All rights reserved.
           </div>
         </div>

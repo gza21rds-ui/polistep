@@ -3682,6 +3682,114 @@
   }
 }
 
+/* ==========================================================================
+   PoliReport 独立サービス 専用フッター（StartFooter 準拠）
+   ========================================================================== */
+.pm-footer {
+  background: #0F172A;
+  color: #CBD5E1;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  padding: 3rem 1.25rem 2.25rem;
+}
+
+.pm-footer-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.pm-footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+  margin-bottom: 2.25rem;
+}
+
+.pm-footer-heading {
+  margin: 0 0 0.9rem;
+  font-size: 0.86rem;
+  font-weight: 900;
+  color: #FFFFFF;
+  letter-spacing: 0.02em;
+}
+
+.pm-footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.pm-footer-list a {
+  color: #CBD5E1;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+
+.pm-footer-list a:hover {
+  color: #FFFFFF;
+}
+
+.pm-footer-list a.pm-footer-accent {
+  color: #34D399;
+  font-weight: 800;
+}
+
+.pm-footer-list a.pm-footer-accent:hover {
+  color: #6EE7B7;
+}
+
+.pm-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.pm-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.pm-footer-logo {
+  height: 30px;
+  width: auto;
+  display: block;
+}
+
+.pm-footer-copy {
+  font-size: 0.76rem;
+  color: #64748B;
+}
+
+@media (max-width: 900px) {
+  .pm-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.25rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .pm-footer {
+    padding: 2.25rem 1.1rem 5.5rem;
+  }
+  .pm-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media print {
+  .pm-footer { display: none !important; }
+}
+
 /* 印刷専用スタイル（A4縦・領収書台紙整列） */
 @media print {
   @page {

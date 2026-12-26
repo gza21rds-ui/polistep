@@ -88,6 +88,16 @@ test.describe('PoliReport (/report, /report/app) E2E 検証', () => {
     const faqItems = page.locator('#faq .pm-faq-item');
     await expect(faqItems).toHaveCount(6);
 
+    // 7.5 フッタースタイル＆ロゴ読み込み確認
+    const footer = page.locator('footer.pm-footer');
+    await expect(footer).toBeVisible();
+    await expect(footer).toHaveCSS('background-color', 'rgb(15, 23, 42)');
+    await expect(footer.locator('.pm-footer-grid')).toHaveCSS('display', 'grid');
+    const logoLoaded = await footer.locator('img.pm-footer-logo').evaluate(
+      (img) => img.complete && img.naturalWidth > 0
+    );
+    expect(logoLoaded).toBe(true);
+
     // 8. 登録CTA遷移
     await page.locator('.pm-hero-actions a[href="/auth?mode=register&from=report"]').click();
     await expect(page).toHaveURL(/\/auth\?mode=register&from=report/);
