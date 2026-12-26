@@ -46,23 +46,26 @@ export default function Legal() {
               <tr>
                 <th style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0', backgroundColor: '#F8FAFC', textAlign: 'left', fontWeight: 'bold', color: '#1E293B' }}>商品代金以外の必要料金</th>
                 <td style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0' }}>
-                  インターネット接続料金その他の電気通信回線の通信に関する費用はお客様にてご負担ください。
+                  銀行振込手数料（振込でお支払いの場合）、およびインターネット接続料金その他の電気通信回線の通信に関する費用はお客様にてご負担ください。
                 </td>
               </tr>
               <tr>
                 <th style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0', backgroundColor: '#F8FAFC', textAlign: 'left', fontWeight: 'bold', color: '#1E293B' }}>支払方法</th>
-                <td style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0' }}>クレジットカード決済、その他当事務局が定める決済方法</td>
+                <td style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0' }}>
+                  銀行振込<br />
+                  <span style={{ fontSize: '0.85rem', color: '#64748B' }}>（※現在キャンペーン期間中はお支払いは発生しません。振込先口座情報はキャンペーン終了後・有料プラン移行時にメール等にてご案内いたします。今後オンライン決済を導入する場合は別途お知らせします。）</span>
+                </td>
               </tr>
               <tr>
                 <th style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0', backgroundColor: '#F8FAFC', textAlign: 'left', fontWeight: 'bold', color: '#1E293B' }}>支払時期</th>
                 <td style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0' }}>
-                  各カード会社等の引き落とし日<br />
-                  <span style={{ fontSize: '0.85rem', color: '#64748B' }}>（※月額制サービスの場合、毎月指定日に課金されます）</span>
+                  現在キャンペーン期間中のためお支払い不要です。<br />
+                  <span style={{ fontSize: '0.85rem', color: '#64748B' }}>（※有料プラン移行時は、当事務局よりご案内する期日までに銀行振込にてお支払いいただきます。事前の同意なく自動課金されることはありません。）</span>
                 </td>
               </tr>
               <tr>
                 <th style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0', backgroundColor: '#F8FAFC', textAlign: 'left', fontWeight: 'bold', color: '#1E293B' }}>サービスの提供時期</th>
-                <td style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0' }}>購入・登録手続き完了後、直ちにご利用いただけます。</td>
+                <td style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0' }}>アカウント登録手続き完了後、直ちにご利用いただけます（有料プラン移行時はご入金確認後に反映）。</td>
               </tr>
               <tr>
                 <th style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0', backgroundColor: '#F8FAFC', textAlign: 'left', fontWeight: 'bold', color: '#1E293B', borderRadius: '0 0 0 8px' }}>返品・キャンセルについて</th>

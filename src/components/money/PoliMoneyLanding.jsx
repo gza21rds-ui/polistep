@@ -771,7 +771,7 @@ export default function PoliMoneyLanding() {
                   {userRow ? 'アプリを開いて使う' : '3ヶ月無料で始めてみる'} <ArrowRight size={17} />
                 </Link>
                 <div className="pm-pricing-foot-note">
-                  ※ 現在は先行公開中のため、アカウント登録後そのまま機能をお試しいただけます（課金開始前に必ずご案内します）。
+                  ※ 現在は無料キャンペーン中のためお支払いは発生しません。有料プラン移行時のお支払い方法は銀行振込となり、振込先・お手続きは無料期間終了前にメール等でご案内します（自動課金はありません）。
                 </div>
               </div>
             </div>

@@ -35,6 +35,7 @@ export default function Terms() {
         <li style={{ marginBottom: '0.35rem' }}><strong>PoliReport</strong>：フリープラン 0円 ／ スタンダードプラン 通常 月額980円（税込） ※初回3ヶ月無料キャンペーン実施中</li>
         <li style={{ marginBottom: '0.35rem' }}><strong>PoliSide（月額5,000円・税別）ご契約者特典</strong>：上記全サービスおよびPoliDash Plusの有料機能を追加料金なしでご利用いただけます。</li>
       </ul>
+      <p style={{ marginBottom: '1rem' }}>3. 有料プラン移行時のお支払い方法は<strong>銀行振込</strong>とし、振込先口座およびお支払期日はキャンペーン終了前・有料化のご案内時にご登録メールアドレス等へ個別にご案内します（事前の同意なく自動課金されることはありません）。振込手数料はユーザー負担とします。今後オンライン決済を導入する場合は別途ご案内いたします。</p>
 
       <h2 style={{ fontSize: '1.5rem', marginTop: '2rem', marginBottom: '1rem', borderLeft: '4px solid #3b82f6', paddingLeft: '0.5rem' }}>第3条（禁止事項）</h2>
       <p style={{ marginBottom: '1rem' }}>ユーザーは、本サービスの利用にあたり、以下の行為をしてはなりません。</p>
