@@ -65,9 +65,9 @@ export default function StaffDashboard() {
   return (
     <div className="page-container" style={{ padding: 0 }}>
       <header className="glass-header">
-        <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }} title="トップ画面へ戻る">
-          <img src="/brand/polistep-mark.svg?v=20261226" alt="PoliStep" style={{ width: '28px', height: '28px', display: 'block' }} />
-          <h2 className="logo-text" style={{ fontSize: '1.25rem', margin: 0, color: '#161E2E' }}>Poli<span style={{ color: '#2563EB' }}>Step</span> Staff</h2>
+        <Link to="/" aria-label="PoliStep ホーム" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.5rem', lineHeight: 1, cursor: 'pointer', flexShrink: 0 }} title="トップ画面へ戻る">
+          <img src="/brand/polistep-logo-light.svg?v=20261226d" alt="PoliStep" className="brand-header-logo" />
+          <span style={{ fontSize: '0.72rem', fontWeight: 800, padding: '0.18rem 0.5rem', borderRadius: '9999px', background: '#EFF6FF', color: '#2563EB', border: '1px solid #BFDBFE' }}>Staff</span>
         </Link>
         <button onClick={handleLogout} className="btn-outline" style={{ padding: '0.4rem 0.8rem', borderRadius: '9999px', display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.85rem' }}>
           <LogOut size={16} /> ログアウト

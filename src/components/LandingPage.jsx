@@ -93,23 +93,14 @@ export default function LandingPage() {
       >
         <Link
           to="/"
-          style={{
-            textDecoration: 'none',
-            color: 'inherit',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.45rem',
-            fontSize: '1.15rem',
-            fontWeight: 900,
-          }}
-          className="logo-text"
+          aria-label="PoliStep ホーム"
+          style={{ display: 'inline-flex', alignItems: 'center', lineHeight: 1, flexShrink: 0 }}
         >
           <img
-            src="/brand/polistep-mark.svg?v=20261226"
+            src="/brand/polistep-logo-light.svg?v=20261226d"
             alt="PoliStep"
-            style={{ width: '30px', height: '30px', display: 'block' }}
+            className="brand-header-logo"
           />
-          <span>Poli<span style={{ color: '#2563EB' }}>Step</span></span>
         </Link>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
           <Link to="/start" data-cta-location="header_polistart" className="desktop-only header-sim-link tap-scale">

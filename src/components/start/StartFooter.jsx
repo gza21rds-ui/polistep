@@ -73,7 +73,7 @@ export default function StartFooter() {
         <div className="ps-footer-bottom">
           <Link to="/start" aria-label="PoliStart ホーム" className="ps-footer-brand">
             <img
-              src="/brand/polistart-logo-dark.svg?v=20261226c"
+              src="/brand/polistart-logo-dark.svg?v=20261226d"
               alt="PoliStart"
               className="ps-footer-logo"
             />

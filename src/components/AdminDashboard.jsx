@@ -272,9 +272,8 @@ ${url}`;
 
       <header className="glass-header admin-glass-header" style={{ position: 'relative', top: 'auto', zIndex: 90 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }} title="トップ画面へ戻る">
-            <img src="/brand/polistep-mark.svg?v=20261226" alt="PoliStep" style={{ width: '28px', height: '28px', display: 'block' }} />
-            <h2 className="logo-text" style={{ fontSize: '1.25rem', margin: 0, color: '#161E2E' }}>Poli<span style={{ color: '#2563EB' }}>Step</span></h2>
+          <Link to="/" aria-label="PoliStep ホーム" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', lineHeight: 1, cursor: 'pointer', flexShrink: 0 }} title="トップ画面へ戻る">
+            <img src="/brand/polistep-logo-light.svg?v=20261226d" alt="PoliStep" className="brand-header-logo" />
           </Link>
           <button
             onClick={() => setTourRun(true)}

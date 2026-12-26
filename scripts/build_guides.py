@@ -655,8 +655,9 @@ def render_guide_html(guide, all_guides):
     a {{ color: var(--primary); }}
     .header {{ position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }}
     .header__inner {{ max-width: 960px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }}
-    .logo {{ display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #161E2E; font-family: 'Fredoka', 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', ui-rounded, sans-serif; font-weight: 700; font-size: 1.24rem; }}
-    .logo img {{ width: 28px; height: 28px; border-radius: 7px; box-shadow: 0 2px 6px rgba(14,165,233,0.18); }}
+    .logo {{ display: inline-flex; align-items: center; line-height: 1; text-decoration: none; flex-shrink: 0; }}
+    .logo img {{ height: 36px; width: auto; display: block; }}
+    @media (max-width: 768px) {{ .logo img {{ height: 30px; }} }}
     .nav {{ display: flex; align-items: center; gap: 14px; font-size: 0.9rem; font-weight: 700; }}
     .nav a {{ text-decoration: none; color: var(--muted); }}
     .btn-primary {{ display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--primary); color: #fff !important; text-decoration: none; font-weight: 800; padding: 10px 20px; border-radius: 999px; font-size: 0.9rem; white-space: nowrap; transition: background 0.15s; }}
@@ -722,7 +723,7 @@ def render_guide_html(guide, all_guides):
 <body>
   <header class="header">
     <div class="header__inner">
-      <a href="/" class="logo"><img src="/brand/polistep-mark.svg?v=20261226" alt="PoliStep" />Poli<span style="color:#2563EB;">Step</span></a>
+      <a href="/" class="logo" aria-label="PoliStep ホーム"><img src="/brand/polistep-logo-light.svg?v=20261226d" alt="PoliStep" /></a>
       <nav class="nav">
         <a href="/simulator" data-cta-location="guide_header_simulator">無料シミュレーター</a>
         <a href="/guides/">ブログ一覧</a>
@@ -1010,8 +1011,9 @@ def render_index_html(all_guides, ecosystem_articles=None):
     body {{ margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }}
     .header {{ position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }}
     .header__inner {{ max-width: 1080px; margin: 0 auto; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }}
-    .logo {{ display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #161E2E; font-family: 'Fredoka', 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', ui-rounded, sans-serif; font-weight: 700; font-size: 1.22rem; }}
-    .logo img {{ width: 28px; height: 28px; border-radius: 7px; box-shadow: 0 2px 6px rgba(14,165,233,0.18); }}
+    .logo {{ display: inline-flex; align-items: center; line-height: 1; text-decoration: none; flex-shrink: 0; }}
+    .logo img {{ height: 36px; width: auto; display: block; }}
+    @media (max-width: 768px) {{ .logo img {{ height: 30px; }} }}
     .nav {{ display: flex; align-items: center; gap: 14px; }}
     .nav a {{ text-decoration: none; font-size: 0.86rem; font-weight: 700; color: var(--muted); white-space: nowrap; }}
     .nav a:hover {{ color: var(--primary); }}
@@ -1103,7 +1105,7 @@ def render_index_html(all_guides, ecosystem_articles=None):
 <body>
   <header class="header">
     <div class="header__inner">
-      <a href="/" class="logo"><img src="/brand/polistep-mark.svg?v=20261226" alt="PoliStep" />Poli<span style="color:#2563EB;">Step</span></a>
+      <a href="/" class="logo" aria-label="PoliStep ホーム"><img src="/brand/polistep-logo-light.svg?v=20261226d" alt="PoliStep" /></a>
       <nav class="nav">
         <a href="/" class="hide-sm">TOP</a>
         <a href="/simulator" data-cta-location="guides_header_simulator" class="nav-sim">無料シミュレーター</a>
