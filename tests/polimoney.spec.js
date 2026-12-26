@@ -8,7 +8,7 @@ test.describe('PoliMoney (/money, /money/demo, /money/guide, /money/app) E2E 検
     // 1. /money 公開LP表示
     await page.goto('/money');
     await expect(page.locator('h1')).toContainText('政治資金の記帳・仕分け');
-    await expect(page.getByRole('navigation', { name: 'PoliStepスイート アプリ切替' })).toBeVisible();
+    await expect(page.getByRole('navigation', { name: '連携ツール切替' })).toBeVisible();
     await expect(page.getByRole('navigation', { name: 'PoliMoney ページ切替' })).toBeVisible();
 
     // 初期診断結果（資金管理団体・2連ポスター 68,000円 -> 宣伝事業費 & 添付必須）

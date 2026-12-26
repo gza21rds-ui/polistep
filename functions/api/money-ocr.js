@@ -58,7 +58,10 @@ function estimateBase64Bytes(base64Str) {
 
 function sanitizeDate(val) {
   const s = String(val || '').trim();
-  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+    const year = Number(s.slice(0, 4));
+    if (year >= 2020 && year <= 2100) return s;
+  }
   const now = new Date();
   const y = now.getFullYear();
   const m = String(now.getMonth() + 1).padStart(2, '0');

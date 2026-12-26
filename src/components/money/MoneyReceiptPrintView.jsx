@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Printer, AlertTriangle, ImageOff } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { trackEvent } from '../../lib/analytics';
@@ -16,22 +16,30 @@ export default function MoneyReceiptPrintView({ org, fiscalYear, transactions = 
   const orgMeta = getOrgTypeMeta(org?.org_type);
 
   // 基準額以上の支出、または「その他の政治団体」なら画像がある全支出を対象
-  const targetReceipts = transactions
-    .filter((tx) => {
-      if (tx.tx_type !== 'expense') return false;
-      if (orgMeta.receiptThreshold === null) {
-        return Boolean(tx.receipt_path);
-      }
-      return isReceiptDetailRequired(tx, org?.org_type);
-    })
-    .sort((a, b) => String(a.tx_date || '').localeCompare(String(b.tx_date || '')));
+  const targetReceipts = useMemo(
+    () =>
+      transactions
+        .filter((tx) => {
+          if (tx.tx_type !== 'expense') return false;
+          if (orgMeta.receiptThreshold === null) {
+            return Boolean(tx.receipt_path);
+          }
+          return isReceiptDetailRequired(tx, org?.org_type);
+        })
+        .sort((a, b) => String(a.tx_date || '').localeCompare(String(b.tx_date || ''))),
+    [transactions, orgMeta.receiptThreshold, org?.org_type]
+  );
+
+  const receiptPathsKey = useMemo(
+    () => targetReceipts.map((t) => t.receipt_path || '').filter(Boolean).join('|'),
+    [targetReceipts]
+  );
 
   useEffect(() => {
     let active = true;
-    const paths = targetReceipts.map((t) => t.receipt_path).filter(Boolean);
+    const paths = receiptPathsKey ? receiptPathsKey.split('|') : [];
     if (paths.length === 0) {
-      setSignedUrls({});
-      return;
+      return undefined;
     }
 
     (async () => {
@@ -59,7 +67,7 @@ export default function MoneyReceiptPrintView({ org, fiscalYear, transactions = 
     return () => {
       active = false;
     };
-  }, [targetReceipts.map((t) => t.receipt_path || '').join('|')]);
+  }, [receiptPathsKey]);
 
   const handlePrint = () => {
     trackEvent('money_print_receipts', {

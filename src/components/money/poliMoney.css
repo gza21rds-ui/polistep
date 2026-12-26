@@ -2345,6 +2345,43 @@
   gap: 0.55rem;
 }
 
+/* トースト通知＆クリック可能カード */
+.pm-toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: 14px;
+  background: #ECFDF5;
+  border: 1.5px solid #6EE7B7;
+  color: #065F46;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.pm-toast-close {
+  border: none;
+  background: transparent;
+  color: #047857;
+  cursor: pointer;
+  padding: 0.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pm-summary-card.is-clickable {
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.pm-summary-card.is-clickable:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -14px rgba(15, 23, 42, 0.25);
+}
+
 /* サマリー4枚 */
 .pm-summary-grid {
   display: grid;

@@ -19,6 +19,8 @@ import {
   Loader2,
   ShieldCheck,
   CalendarClock,
+  CheckCircle2,
+  X,
 } from 'lucide-react';
 import SuiteAppBar from '../common/SuiteAppBar';
 import useNoIndex from '../../hooks/useNoIndex';
@@ -39,7 +41,7 @@ import MoneyReceiptPrintView from './MoneyReceiptPrintView';
 import MoneySubmissionGuide from './MoneySubmissionGuide';
 import './poliMoney.css';
 
-const YEAR_OPTIONS = [2025, 2026, 2027, 2028];
+const DEFAULT_YEARS = [2025, 2026, 2027, 2028];
 
 export default function PoliMoneyApp() {
   useNoIndex();
@@ -51,9 +53,11 @@ export default function PoliMoneyApp() {
   const [org, setOrg] = useState(null);
   const [orgLoading, setOrgLoading] = useState(false);
   const [fiscalYear, setFiscalYear] = useState(2026);
+  const [yearCounts, setYearCounts] = useState({});
   const [transactions, setTransactions] = useState([]);
   const [txLoading, setTxLoading] = useState(false);
   const [dbError, setDbError] = useState('');
+  const [toastMsg, setToastMsg] = useState('');
 
   const [activeTab, setActiveTab] = useState('list'); // 'list' | 'summary' | 'print'
   const [filterType, setFilterType] = useState('all'); // 'all' | 'expense' | 'income' | 'alert'
@@ -64,8 +68,17 @@ export default function PoliMoneyApp() {
     open: false,
     mode: 'expense',
     tx: null,
-    autoOpenCamera: false,
   });
+
+  const showToast = useCallback((msg) => {
+    setToastMsg(msg);
+  }, []);
+
+  useEffect(() => {
+    if (!toastMsg) return;
+    const timer = setTimeout(() => setToastMsg(''), 4500);
+    return () => clearTimeout(timer);
+  }, [toastMsg]);
 
   useEffect(() => {
     let active = true;
@@ -93,7 +106,14 @@ export default function PoliMoneyApp() {
     })();
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setSessionUser(session?.user || null);
+      const nextUser = session?.user || null;
+      setSessionUser(nextUser);
+      if (!nextUser) {
+        setUserRow(null);
+        setOrg(null);
+        setTransactions([]);
+        setYearCounts({});
+      }
     });
     return () => {
       active = false;
@@ -132,9 +152,32 @@ export default function PoliMoneyApp() {
     }
   }, []);
 
+  const loadYearCounts = useCallback(async (uid, orgId) => {
+    if (!uid || !orgId) return;
+    try {
+      const { data, error } = await supabase
+        .from('money_transactions')
+        .select('fiscal_year')
+        .eq('user_id', uid)
+        .eq('org_id', orgId);
+      if (error || !Array.isArray(data)) return;
+      const counts = {};
+      data.forEach((row) => {
+        const y = Number(row.fiscal_year);
+        if (Number.isFinite(y)) {
+          counts[y] = (counts[y] || 0) + 1;
+        }
+      });
+      setYearCounts(counts);
+    } catch {
+      // ignore count fetch error
+    }
+  }, []);
+
   const loadTransactions = useCallback(async (uid, orgId, year) => {
     if (!uid || !orgId) return;
     setTxLoading(true);
+    setDbError('');
     try {
       const { data, error } = await supabase
         .from('money_transactions')
@@ -162,8 +205,9 @@ export default function PoliMoneyApp() {
   useEffect(() => {
     if (sessionUser?.id && org?.id) {
       loadTransactions(sessionUser.id, org.id, fiscalYear);
+      loadYearCounts(sessionUser.id, org.id);
     }
-  }, [sessionUser?.id, org?.id, fiscalYear, loadTransactions]);
+  }, [sessionUser?.id, org?.id, fiscalYear, loadTransactions, loadYearCounts]);
 
   const handleSaveOrg = async (payload) => {
     if (!sessionUser?.id) return;
@@ -193,7 +237,7 @@ export default function PoliMoneyApp() {
 
   const handleSaveTx = async (payload) => {
     if (!sessionUser?.id || !org?.id) return;
-    const { id, ...fields } = payload;
+    const { id, _previousReceiptPath, ...fields } = payload;
     if (id) {
       const { error } = await supabase
         .from('money_transactions')
@@ -201,14 +245,28 @@ export default function PoliMoneyApp() {
         .eq('id', id)
         .eq('user_id', sessionUser.id);
       if (error) throw error;
+      if (_previousReceiptPath && _previousReceiptPath !== fields.receipt_path) {
+        supabase.storage.from('money-receipts').remove([_previousReceiptPath]).catch(() => {});
+      }
     } else {
       const { error } = await supabase
         .from('money_transactions')
         .insert({ ...fields, user_id: sessionUser.id });
       if (error) throw error;
     }
-    setTxModalState({ open: false, mode: 'expense', tx: null, autoOpenCamera: false });
-    await loadTransactions(sessionUser.id, org.id, fiscalYear);
+
+    const savedYear = Number(fields.fiscal_year) || fiscalYear;
+    setTxModalState({ open: false, mode: 'expense', tx: null });
+    await loadYearCounts(sessionUser.id, org.id);
+
+    if (savedYear !== fiscalYear) {
+      setFiscalYear(savedYear);
+      await loadTransactions(sessionUser.id, org.id, savedYear);
+      showToast(`${savedYear}年分に登録し、表示年度を「${savedYear}年分」に自動切替しました`);
+    } else {
+      await loadTransactions(sessionUser.id, org.id, fiscalYear);
+      showToast(id ? '収支明細を更新しました' : `${savedYear}年分に収支明細を登録しました`);
+    }
   };
 
   const handleDeleteTx = async (tx) => {
@@ -222,8 +280,12 @@ export default function PoliMoneyApp() {
     if (tx.receipt_path) {
       await supabase.storage.from('money-receipts').remove([tx.receipt_path]).catch(() => {});
     }
-    setTxModalState({ open: false, mode: 'expense', tx: null, autoOpenCamera: false });
-    await loadTransactions(sessionUser.id, org.id, fiscalYear);
+    setTxModalState({ open: false, mode: 'expense', tx: null });
+    await Promise.all([
+      loadTransactions(sessionUser.id, org.id, fiscalYear),
+      loadYearCounts(sessionUser.id, org.id),
+    ]);
+    showToast('収支明細を削除しました');
   };
 
   const annotatedTransactions = useMemo(() => {
@@ -319,6 +381,22 @@ export default function PoliMoneyApp() {
     });
   };
 
+  const availableYears = useMemo(() => {
+    const set = new Set([...DEFAULT_YEARS, Number(fiscalYear)]);
+    Object.keys(yearCounts).forEach((y) => {
+      const num = Number(y);
+      if (Number.isFinite(num)) set.add(num);
+    });
+    return Array.from(set).sort((a, b) => a - b);
+  }, [yearCounts, fiscalYear]);
+
+  const otherYearsWithData = useMemo(() => {
+    return Object.entries(yearCounts)
+      .map(([y, c]) => ({ year: Number(y), count: Number(c) }))
+      .filter((item) => item.year !== Number(fiscalYear) && item.count > 0)
+      .sort((a, b) => b.year - a.year);
+  }, [yearCounts, fiscalYear]);
+
   const orgMeta = getOrgTypeMeta(org?.org_type);
   const deadlineInfo = getSubmissionDeadlineInfo(fiscalYear, org?.org_type);
 
@@ -397,8 +475,10 @@ export default function PoliMoneyApp() {
               value={fiscalYear}
               onChange={(e) => setFiscalYear(Number(e.target.value))}
             >
-              {YEAR_OPTIONS.map((y) => (
-                <option key={y} value={y}>{y}年分</option>
+              {availableYears.map((y) => (
+                <option key={y} value={y}>
+                  {y}年分{yearCounts[y] ? ` (${yearCounts[y]}件)` : ''}
+                </option>
               ))}
             </select>
             <button
@@ -416,6 +496,18 @@ export default function PoliMoneyApp() {
             </Link>
           </div>
         </header>
+
+        {toastMsg && (
+          <div className="pm-toast pm-no-print" role="status" aria-live="polite">
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
+              <CheckCircle2 size={16} color="#059669" />
+              {toastMsg}
+            </span>
+            <button type="button" onClick={() => setToastMsg('')} aria-label="通知を閉じる" className="pm-toast-close">
+              <X size={15} />
+            </button>
+          </div>
+        )}
 
         {dbError && (
           <div className="pm-inline-alert is-error pm-no-print" style={{ marginBottom: '1rem' }} role="alert">
@@ -447,13 +539,28 @@ export default function PoliMoneyApp() {
             </div>
             <div className="pm-summary-sub">繰越＋収入−支出</div>
           </div>
-          <div className={`pm-summary-card ${stats.alertCount > 0 ? 'is-alert' : ''}`}>
+          <div
+            className={`pm-summary-card is-clickable ${stats.alertCount > 0 ? 'is-alert' : ''}`}
+            role="button"
+            tabIndex={0}
+            onClick={() => {
+              setActiveTab('list');
+              setFilterType(stats.alertCount > 0 ? 'alert' : 'all');
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setActiveTab('list');
+                setFilterType(stats.alertCount > 0 ? 'alert' : 'all');
+              }
+            }}
+          >
             <div className="pm-summary-label">要確認アラート件数</div>
             <div className="pm-summary-value" style={{ color: stats.errorCount > 0 ? '#991B1B' : stats.alertCount > 0 ? '#92400E' : '#065F46' }}>
               {stats.alertCount}件
             </div>
             <div className="pm-summary-sub">
-              {stats.alertCount > 0 ? '添付漏れ・公開基準を確認' : '現在のアラートはありません'}
+              {stats.alertCount > 0 ? 'タップして対象明細を表示 →' : '現在のアラートはありません'}
             </div>
           </div>
         </section>
@@ -508,7 +615,7 @@ export default function PoliMoneyApp() {
               className="pm-btn pm-btn-primary pm-btn-sm"
               disabled={!org}
               onClick={() =>
-                setTxModalState({ open: true, mode: 'expense', tx: null, autoOpenCamera: true })
+                setTxModalState({ open: true, mode: 'expense', tx: null })
               }
             >
               <Camera size={15} /> レシート撮影登録
@@ -518,7 +625,7 @@ export default function PoliMoneyApp() {
               className="pm-btn pm-btn-outline pm-btn-sm"
               disabled={!org}
               onClick={() =>
-                setTxModalState({ open: true, mode: 'expense', tx: null, autoOpenCamera: false })
+                setTxModalState({ open: true, mode: 'expense', tx: null })
               }
             >
               <Plus size={15} /> 手動登録
@@ -586,16 +693,31 @@ export default function PoliMoneyApp() {
             {filteredTransactions.length === 0 ? (
               <div className="pm-empty-state">
                 <ReceiptText size={36} color="#94A3B8" />
-                <h3>表示できる収支明細がありません</h3>
+                <h3>{fiscalYear}年分に表示できる収支明細がありません</h3>
                 <p style={{ fontSize: '0.86rem', margin: '0 0 1rem' }}>
                   「レシート撮影登録」または「手動登録」から日々の支出・収入を記録できます。
                 </p>
+                {otherYearsWithData.length > 0 && transactions.length === 0 && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', justifyContent: 'center', marginBottom: '1rem' }}>
+                    {otherYearsWithData.map((item) => (
+                      <button
+                        key={item.year}
+                        type="button"
+                        className="pm-btn pm-btn-outline pm-btn-sm"
+                        style={{ borderColor: '#059669', color: '#047857', background: '#ECFDF5' }}
+                        onClick={() => setFiscalYear(item.year)}
+                      >
+                        {item.year}年分に {item.count}件 のデータがあります → 表示する
+                      </button>
+                    ))}
+                  </div>
+                )}
                 {org && (
                   <button
                     type="button"
                     className="pm-btn pm-btn-primary pm-btn-sm"
                     onClick={() =>
-                      setTxModalState({ open: true, mode: 'expense', tx: null, autoOpenCamera: false })
+                      setTxModalState({ open: true, mode: 'expense', tx: null })
                     }
                   >
                     <Plus size={15} /> 最初の収支を登録する
@@ -654,7 +776,7 @@ export default function PoliMoneyApp() {
                           type="button"
                           className="pm-btn pm-btn-outline pm-btn-sm"
                           onClick={() =>
-                            setTxModalState({ open: true, mode: tx.tx_type, tx, autoOpenCamera: false })
+                            setTxModalState({ open: true, mode: tx.tx_type, tx })
                           }
                         >
                           <Edit3 size={14} /> 編集
@@ -744,7 +866,7 @@ export default function PoliMoneyApp() {
             fiscalYear={fiscalYear}
             transactions={transactions}
             onEditTransaction={(tx) =>
-              setTxModalState({ open: true, mode: tx.tx_type, tx, autoOpenCamera: false })
+              setTxModalState({ open: true, mode: tx.tx_type, tx })
             }
             onGoPrintView={() => setActiveTab('print')}
           />
@@ -779,11 +901,10 @@ export default function PoliMoneyApp() {
         fiscalYear={fiscalYear}
         userId={sessionUser?.id}
         allTransactions={transactions}
-        autoOpenCamera={txModalState.autoOpenCamera}
         onSave={handleSaveTx}
         onDelete={handleDeleteTx}
         onClose={() =>
-          setTxModalState({ open: false, mode: 'expense', tx: null, autoOpenCamera: false })
+          setTxModalState({ open: false, mode: 'expense', tx: null })
         }
       />
     </div>

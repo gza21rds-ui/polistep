@@ -27,12 +27,12 @@ export default function MoneyTransactionModal({
   fiscalYear,
   userId,
   allTransactions = [],
-  autoOpenCamera = false,
   onSave,
   onDelete,
   onClose,
 }) {
-  const fileInputRef = useRef(null);
+  const cameraInputRef = useRef(null);
+  const albumInputRef = useRef(null);
   const [txType, setTxType] = useState(mode);
   const [txDate, setTxDate] = useState(getTodayIso());
   const [amount, setAmount] = useState('');
@@ -118,13 +118,7 @@ export default function MoneyTransactionModal({
         })
         .catch(() => {});
     }
-
-    if (!initialTx && autoOpenCamera && mode === 'expense') {
-      setTimeout(() => {
-        fileInputRef.current?.click();
-      }, 150);
-    }
-  }, [isOpen, initialTx, mode, autoOpenCamera]);
+  }, [isOpen, initialTx, mode]);
 
   useEffect(() => {
     return () => {
@@ -322,11 +316,17 @@ export default function MoneyTransactionModal({
       setError('日付を入力してください。');
       return;
     }
+    const parsedYear = Number(txDate.slice(0, 4));
+    if (!Number.isFinite(parsedYear) || parsedYear < 2020 || parsedYear > 2100) {
+      setError('日付の年は 2020年〜2100年 の範囲で入力してください。');
+      return;
+    }
 
     setSaving(true);
     setError('');
     try {
       let nextReceiptPath = receiptPath;
+      let previousReceiptPath = null;
       if (pendingBlob && userId) {
         const fileUuid =
           typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
@@ -342,10 +342,13 @@ export default function MoneyTransactionModal({
         if (uploadErr) {
           throw new Error(`領収書画像のアップロードに失敗しました: ${uploadErr.message}`);
         }
+        if (receiptPath && receiptPath !== uploadPath) {
+          previousReceiptPath = receiptPath;
+        }
         nextReceiptPath = uploadPath;
       }
 
-      const txYear = Number(txDate.slice(0, 4)) || fiscalYear;
+      const txYear = parsedYear || fiscalYear;
       await onSave({
         id: initialTx?.id || undefined,
         org_id: org.id,
@@ -361,6 +364,7 @@ export default function MoneyTransactionModal({
         receipt_path: nextReceiptPath,
         ai_classified: aiClassified,
         memo: memo.trim(),
+        _previousReceiptPath: previousReceiptPath,
       });
 
       trackEvent('money_tx_save', {
@@ -429,10 +433,17 @@ export default function MoneyTransactionModal({
         {/* レシート撮影 / 画像選択 */}
         <div className="pm-ocr-box" style={{ marginBottom: '1rem' }}>
           <input
-            ref={fileInputRef}
+            ref={cameraInputRef}
             type="file"
             accept="image/*"
             capture="environment"
+            style={{ display: 'none' }}
+            onChange={handleFileChange}
+          />
+          <input
+            ref={albumInputRef}
+            type="file"
+            accept="image/*"
             style={{ display: 'none' }}
             onChange={handleFileChange}
           />
@@ -440,7 +451,7 @@ export default function MoneyTransactionModal({
             <button
               type="button"
               className="pm-btn pm-btn-primary pm-btn-sm"
-              onClick={() => fileInputRef.current?.click()}
+              onClick={() => cameraInputRef.current?.click()}
               disabled={ocrLoading}
             >
               {ocrLoading ? (
@@ -449,19 +460,27 @@ export default function MoneyTransactionModal({
                 </>
               ) : (
                 <>
-                  <Camera size={15} /> {previewUrl ? '領収書を撮り直す' : isQuotaExhausted ? '領収書画像を添付（手動入力）' : 'レシートを撮影 / 画像選択'}
+                  <Camera size={15} /> {previewUrl ? 'カメラで撮り直す' : 'カメラで撮影'}
                 </>
               )}
             </button>
-            {txType === 'expense' && (
-              <span style={{ fontSize: '0.76rem', color: isQuotaExhausted ? '#92400E' : '#065F46', alignSelf: 'center', fontWeight: 700 }}>
-                <Sparkles size={13} style={{ verticalAlign: '-2px' }} />{' '}
-                {ocrQuota
-                  ? `今月のAI自動仕分け無料枠：残り ${ocrQuota.remaining} / ${ocrQuota.limit}枚`
-                  : 'AIが費目・金額を自動入力（月10枚まで無料）'}
-              </span>
-            )}
+            <button
+              type="button"
+              className="pm-btn pm-btn-outline pm-btn-sm"
+              onClick={() => albumInputRef.current?.click()}
+              disabled={ocrLoading}
+            >
+              <ImageIcon size={15} /> 画像を選ぶ
+            </button>
           </div>
+          {txType === 'expense' && (
+            <div style={{ fontSize: '0.76rem', color: isQuotaExhausted ? '#92400E' : '#065F46', marginTop: '0.45rem', fontWeight: 700 }}>
+              <Sparkles size={13} style={{ verticalAlign: '-2px' }} />{' '}
+              {ocrQuota
+                ? `今月のAI自動仕分け無料枠：残り ${ocrQuota.remaining} / ${ocrQuota.limit}枚`
+                : 'AIが費目・金額を自動入力（月10枚まで無料）'}
+            </div>
+          )}
 
           {txType === 'expense' && isQuotaExhausted && (
             <div className="pm-inline-alert is-warning" style={{ marginTop: '0.65rem', textAlign: 'left' }}>
@@ -624,7 +643,7 @@ export default function MoneyTransactionModal({
                 </div>
               )}
             </div>
-            {txType === 'income' && categoryCode === 'donation_individual' ? (
+            {txType === 'income' && categoryCode === 'donation_individual' && (
               <div className="pm-field">
                 <label htmlFor="pm-tx-occ">職業（年5万円超で必須）</label>
                 <input
@@ -636,19 +655,28 @@ export default function MoneyTransactionModal({
                   placeholder="例：会社員"
                 />
               </div>
-            ) : (
-              <div className="pm-field">
-                <label htmlFor="pm-tx-memo">メモ（任意）</label>
-                <input
-                  id="pm-tx-memo"
-                  type="text"
-                  className="pm-input"
-                  value={memo}
-                  onChange={(e) => setMemo(e.target.value)}
-                  placeholder="打合せ相手・按分根拠など"
-                />
-              </div>
             )}
+          </div>
+
+          {txDate && Number(txDate.slice(0, 4)) !== Number(fiscalYear) && (
+            <div className="pm-inline-alert is-warning">
+              <AlertTriangle size={14} style={{ flexShrink: 0, marginTop: '1px' }} />
+              <span>
+                この日付は <strong>{txDate.slice(0, 4)}年分</strong> として登録されます（保存後に表示年度を自動切替します）。
+              </span>
+            </div>
+          )}
+
+          <div className="pm-field">
+            <label htmlFor="pm-tx-memo">メモ（任意）</label>
+            <input
+              id="pm-tx-memo"
+              type="text"
+              className="pm-input"
+              value={memo}
+              onChange={(e) => setMemo(e.target.value)}
+              placeholder="打合せ相手・按分根拠など"
+            />
           </div>
 
           <div className="pm-field">
