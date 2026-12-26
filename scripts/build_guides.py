@@ -1261,6 +1261,12 @@ def update_sitemap_and_llms(all_guides):
     # 1. Update public/sitemap.xml
     guide_urls_xml = [
         f"""  <url>
+    <loc>https://polistep.jp/start</loc>
+    <lastmod>{latest_date}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>""",
+        f"""  <url>
     <loc>https://polistep.jp/simulator</loc>
     <lastmod>{latest_date}</lastmod>
     <changefreq>weekly</changefreq>
@@ -1305,6 +1311,7 @@ def update_sitemap_and_llms(all_guides):
         )
         block = f"""<!-- POLISTEP_GUIDES_START -->
 ## PoliStep 無料ツール・政治活動DX実践ガイド（独自ナレッジ）
+- [PoliStart（ポリスタート）｜地方選挙の出馬手続き・供託金・公費負担＆締切ナビ（無料・登録不要）](https://polistep.jp/start): 自治体区分と告示予定日を選ぶだけで、供託金・令和7年改正準拠の公費負担上限・立候補届出書類・逆算スケジュール＆.icsカレンダーを即時生成。PoliStepアカウントで進捗保存・同期可能
 - [地方選挙 活動ノルマ＆費用・供託金シミュレーター（無料・登録不要）](https://polistep.jp/simulator): 自治体規模・残日数から1日の必要活動件数・供託金・公費負担・コスト削減額を10秒で無料試算
 - [政治活動DX実践ガイド一覧](https://polistep.jp/guides/): 地域活動マッピング・目標逆算・SNS日報・チーム共有の専門ガイド集
 {guide_lines}
@@ -1333,6 +1340,7 @@ def sync_index_noscript(all_guides):
     with open(INDEX_HTML_PATH, "r", encoding="utf-8") as f:
         content = f.read()
     items = [
+        '          <li><a href="/start">PoliStart（ポリスタート）｜地方選挙の出馬手続き・供託金・公費負担＆締切ナビ（無料・登録不要）</a></li>',
         '          <li><a href="/simulator">地方選挙 活動ノルマ＆費用・供託金シミュレーター（無料・登録不要）</a></li>',
         '          <li><a href="/guides/">政治活動DX実践ガイド一覧</a></li>',
     ]

@@ -2,14 +2,23 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { 
   Share2, Map, Activity, Target, LogOut, Copy, Check, Search, HelpCircle, Download,
-  Users, FileText, Mail, Pin, CheckCircle2, Megaphone, UserCheck, Calendar, Flame, ShieldCheck
+  Users, FileText, Mail, Pin, CheckCircle2, Megaphone, UserCheck, Calendar, Flame, ShieldCheck, Rocket, ArrowRight
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import SnsShareGenerator from './SnsShareGenerator';
 import DashboardMapPreview from './DashboardMapPreview';
 import DashboardTour from './DashboardTour';
 import CircularProgress from './CircularProgress';
+import SuiteAppBar from './common/SuiteAppBar';
 import useNoIndex from '../hooks/useNoIndex';
+import { fetchUserStartData } from '../lib/startStorage';
+import {
+  START_TASKS,
+  computeTaskDueDate,
+  formatFuzzyScheduleLabel,
+  formatShortJapaneseDate,
+  getElectionType,
+} from '../data/startMasterData';
 
 export default function AdminDashboard() {
   useNoIndex();
@@ -24,6 +33,7 @@ export default function AdminDashboard() {
   const [tourRun, setTourRun] = useState(false);
   const [selectedImageForModal, setSelectedImageForModal] = useState(null);
   const [isOwner, setIsOwner] = useState(false);
+  const [startSummary, setStartSummary] = useState(null);
 
   const fetchAndAggregatePins = async (teamId) => {
     const { data: pinsData } = await supabase.from('pins').select('*').eq('team_id', teamId);
@@ -106,6 +116,29 @@ export default function AdminDashboard() {
           supabase.rpc('owner_is_me').then(({ data: ownerOk }) => {
             if (ownerOk === true) setIsOwner(true);
           });
+          fetchUserStartData(data.id)
+            .then(({ profile: sp, taskStates: st }) => {
+              const activeTasks = START_TASKS.filter((t) => st[t.key]?.status !== 'not_applicable');
+              const doneCount = activeTasks.filter((t) => st[t.key]?.status === 'done').length;
+              const noticeDate = sp?.notice_date || data.election_date || '';
+              const votingDate = sp?.voting_date || '';
+              const electionType = sp?.election_type || 'city_assembly';
+              const nextTask = activeTasks.find((t) => st[t.key]?.status !== 'done') || null;
+              const nextDueLabel = nextTask
+                ? st[nextTask.key]?.custom_due_date
+                  ? `確定 ${formatShortJapaneseDate(st[nextTask.key].custom_due_date)}`
+                  : formatFuzzyScheduleLabel(nextTask, noticeDate, votingDate, electionType)
+                : '';
+              setStartSummary({
+                hasProfile: Boolean(sp),
+                electionLabel: getElectionType(electionType).shortLabel,
+                doneCount,
+                totalCount: activeTasks.length,
+                nextTaskTitle: nextTask?.title || '',
+                nextDueLabel,
+              });
+            })
+            .catch(() => {});
         });
     });
   }, [navigate]);
@@ -231,10 +264,13 @@ ${url}`;
 
   return (
     <div className="page-container" style={{ padding: 0 }}>
+      {/* スイート共通アプリ切替バー */}
+      <SuiteAppBar activeApp="polistep" user={user} />
+
       {/* チュートリアルツアー */}
       <DashboardTour run={tourRun} onFinish={() => setTourRun(false)} />
 
-      <header className="glass-header admin-glass-header">
+      <header className="glass-header admin-glass-header" style={{ position: 'relative', top: 'auto', zIndex: 90 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
           <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }} title="トップ画面へ戻る">
             <img src="/polistep_logo_new.jpg?v=4" alt="PoliStep Logo" style={{ width: '28px', height: '28px', borderRadius: '8px', boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }} />
@@ -432,6 +468,84 @@ ${url}`;
             </div>
           </section>
         </div>
+
+        {/* 1.5 PoliStart（出馬手続き・締切ナビ）連携カード */}
+        <section
+          style={{
+            background: 'linear-gradient(135deg, #F0F9FF 0%, #FFFFFF 55%, #FFF7ED 100%)',
+            border: '1.5px solid #BAE6FD',
+            borderRadius: 'var(--radius-lg)',
+            padding: '1.1rem 1.35rem',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '1rem',
+            boxShadow: 'var(--shadow-sm)',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flex: '1 1 300px' }}>
+            <div
+              style={{
+                width: '42px',
+                height: '42px',
+                borderRadius: '12px',
+                background: '#0284C7',
+                color: '#FFFFFF',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+              }}
+            >
+              <Rocket size={20} />
+            </div>
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <strong style={{ fontSize: '0.98rem', color: '#0F172A' }}>
+                  PoliStart（出馬手続き・締切ナビ）
+                </strong>
+                {startSummary && (
+                  <span
+                    style={{
+                      fontSize: '0.72rem',
+                      fontWeight: 800,
+                      padding: '0.15rem 0.55rem',
+                      borderRadius: '9999px',
+                      background: '#E0F2FE',
+                      color: '#0369A1',
+                    }}
+                  >
+                    {startSummary.doneCount} / {startSummary.totalCount} 完了
+                  </span>
+                )}
+              </div>
+              <div style={{ fontSize: '0.82rem', color: '#475569', marginTop: '0.2rem', fontWeight: 600 }}>
+                {startSummary?.nextTaskTitle ? (
+                  <>
+                    次の手続き：{startSummary.nextTaskTitle}
+                    {startSummary.nextDueLabel ? `（${startSummary.nextDueLabel}）` : ''}
+                  </>
+                ) : (
+                  '供託金・公費負担上限・必要書類＆告示日からの逆算スケジュールを同じアカウントで管理できます。'
+                )}
+              </div>
+            </div>
+          </div>
+
+          <Link
+            to="/start"
+            className="btn-primary tap-scale"
+            style={{
+              padding: '0.6rem 1.15rem',
+              fontSize: '0.84rem',
+              borderRadius: '9999px',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            PoliStart を開く <ArrowRight size={15} />
+          </Link>
+        </section>
 
         {/* 2. マッププレビュー ＆ スタッフ共有ハブ（第2階層） */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '1.75rem', alignItems: 'stretch' }}>

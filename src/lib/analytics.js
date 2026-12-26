@@ -82,6 +82,12 @@ const ROUTE_SEO = {
     description: 'PoliStepの無料アカウント登録・ログイン画面です。',
     canonical: 'https://polistep.jp/auth',
   },
+  '/start': {
+    title: 'PoliStart（ポリスタート）｜地方選挙の出馬手続き・供託金・公費負担・提出書類＆締切ナビ【無料・登録不要】 | PoliStep',
+    description:
+      '自治体区分と告示予定日を選ぶだけで、地方選挙の供託金・公費負担上限（令和7年改正対応）・立候補届出書類・逆算スケジュールを無料チェック。そのままPoliStepアカウントで進捗管理＆Googleカレンダー1タップ登録・.ics出力できます。',
+    canonical: 'https://polistep.jp/start',
+  },
 };
 
 export function syncRouteSeoAndPageView(pathname, search = '') {

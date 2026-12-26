@@ -1,0 +1,106 @@
+import { test, expect } from '@playwright/test';
+
+test.describe('PoliStart (/start) 1本道やることリスト＆安心サポート E2E 検証', () => {
+  test('基礎解説・任意スキップ＆復元・ステップサポート誘導・インラインツール・登録引き継ぎまで一連で動作する', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', (err) => errors.push(err.message));
+
+    await page.goto('/start');
+
+    // ヒーロー＆共通アプリ切替バー確認
+    await expect(page.locator('h1')).toContainText('はじめての立候補を');
+    await expect(page.getByRole('navigation', { name: 'PoliStepスイート アプリ切替' })).toBeVisible();
+
+    // タブなし1本道＆常時保存バー確認
+    await expect(page.locator('.ps-nav-card-grid')).toHaveCount(0);
+    await expect(page.locator('.ps-stepper-bar')).toBeVisible();
+    await expect(page.locator('.ps-save-bar')).toBeVisible();
+
+    // 「Googleカレンダーに登録」モーダル＆1タップURL確認
+    await page.getByRole('button', { name: 'Googleカレンダーに登録' }).click();
+    const calModal = page.getByRole('dialog');
+    await expect(calModal).toBeVisible();
+    await expect(calModal).toContainText('告示日');
+    await expect(calModal).toContainText('投票日');
+    await expect(calModal).toContainText('収支報告書');
+    const gcalLinks = calModal.locator('a[href^="https://calendar.google.com/calendar/render"]');
+    await expect(gcalLinks).toHaveCount(3);
+    await expect(calModal.locator('details.ps-cal-ics-details')).toBeVisible();
+    await calModal.getByRole('button', { name: '閉じる' }).click();
+    await expect(calModal).toHaveCount(0);
+
+    // 「そもそも供託金・公費負担とは？（30秒でわかる）」を開閉確認
+    await page.locator('.ps-basics-btn').click();
+    await expect(page.locator('.ps-basics-drawer')).toBeVisible();
+    await expect(page.locator('.ps-basics-drawer')).toContainText('選挙カー・選挙ポスター・法定ビラ');
+    await expect(page.locator('.ps-basics-drawer a[href="/guides/public-subsidy-election-car-poster-flyer-limits"]')).toBeVisible();
+    await page.locator('.ps-basics-btn').click();
+    await expect(page.locator('.ps-basics-drawer')).toHaveCount(0);
+
+    // Q1：町村議会議員を選択 → サマリーバーの供託金が15万円に更新
+    await page.locator('.ps-choice-card', { hasText: '町村議会議員' }).click();
+    await expect(page.locator('.ps-summary-strip')).toContainText('15万円');
+
+    // STEP 1 のサポートカード（無料DX案内のみ・PoliSide重複なし）＆大型PoliSide誘導バナー1箇所統一を確認
+    await expect(page.locator('.ps-step-support-card')).toContainText('PoliStep（完全0円）でサポート');
+    await expect(page.locator('.ps-step-support-card')).not.toContainText('PoliSide');
+    await expect(page.locator('.ps-support-strip')).toHaveCount(0);
+    await expect(page.locator('.ps-poliside-banner')).toHaveCount(1);
+    await expect(page.locator('.ps-poliside-banner a[href^="https://poliside.net/"]')).toBeVisible();
+    await expect(page.locator('.ps-poliside-banner a[href^="https://lin.ee/"]')).toBeVisible();
+
+    // STEP 1 の任意タスク「就業規則」を「やらない」→ 5件から4件へ減り、復元エリアへ移動 → 元に戻すで5件に復帰
+    await expect(page.locator('.ps-task-card')).toHaveCount(5);
+    await page.locator('.ps-task-card', { hasText: '就業規則' }).locator('.ps-skip-btn').click();
+    await expect(page.locator('.ps-task-card')).toHaveCount(4);
+    await expect(page.locator('.ps-skipped-box summary')).toContainText('1件');
+    await page.locator('.ps-skipped-box summary').click();
+    await page.locator('.ps-skipped-box .ps-restore-btn').click();
+    await expect(page.locator('.ps-task-card')).toHaveCount(5);
+
+    // STEP 2：質問メモ＆公費負担シミュレーターをインライン展開
+    await page.locator('.ps-step-pill', { hasText: 'STEP 2' }).click();
+    await page.locator('.ps-task-card', { hasText: '立候補予定者説明会' }).locator('.ps-task-summary-btn').click();
+    await expect(page.locator('text=選管に電話・訪問するときにそのまま使える質問メモ')).toBeVisible();
+
+    await page.locator('.ps-task-card', { hasText: '出納責任者を決める（選挙事務所は任意・自宅指定も可）' }).locator('.ps-task-summary-btn').click();
+    await expect(page.locator('.ps-task-detail')).toContainText('自宅を事務所として指定');
+
+    await page.locator('.ps-task-card', { hasText: '公費負担対応確認' }).locator('.ps-task-summary-btn').click();
+    await expect(page.locator('text=公費負担（選挙公営）上限シミュレーター')).toBeVisible();
+    await expect(page.locator('text=仕組みを読む →')).toBeVisible();
+    await page.locator('.ps-contract-btn', { hasText: '個別契約方式' }).click();
+    await expect(page.locator('text=自動車借入れ（レンタカー等）')).toBeVisible();
+
+    // STEP 3：供託金返還ライン試算＆必須4点セット個別チェック＆PoliDashサポートカード確認
+    await page.locator('.ps-step-pill', { hasText: 'STEP 3' }).click();
+    await expect(page.locator('.ps-step-support-card')).toContainText('PoliDash（完全0円）でサポート');
+
+    await page.locator('.ps-task-card', { hasText: '法務局で供託金を納付' }).locator('.ps-task-summary-btn').click();
+    await expect(page.locator('text=供託金が戻ってくるライン（没収点）試算')).toBeVisible();
+    await expect(page.locator('text=返還まで読む →')).toBeVisible();
+
+    await page.locator('.ps-task-card', { hasText: '必須4点セット' }).locator('.ps-task-summary-btn').click();
+    await expect(page.locator('text=立候補届出「必須4点セット」チェック')).toBeVisible();
+    await page.locator('.ps-inline-doc-list .ps-check-btn').first().click();
+    await expect(page.locator('.ps-save-bar')).toContainText('1 /');
+
+    // STEP 4：法定日に個別Googleカレンダー追加ボタンが出ることを確認
+    await page.locator('.ps-step-pill', { hasText: 'STEP 4' }).click();
+    await page.locator('.ps-task-card', { hasText: '出納責任者選任届（必須）' }).locator('.ps-task-summary-btn').click();
+    await expect(page.locator('a[href^="https://calendar.google.com/calendar/render"]', { hasText: 'この予定をGoogleカレンダーに追加' })).toBeVisible();
+
+    // 下部スティッキー保存バーから無料登録へ遷移 → PoliStart引き継ぎバナー確認
+    await page.locator('.ps-save-bar__cta').click();
+    await expect(page).toHaveURL(/\/auth\?mode=register&from=start/);
+    await expect(page.locator('text=PoliStart の出馬手続き設定を引き継ぎます')).toBeVisible();
+    await expect(page.locator('text=町村議選')).toBeVisible();
+
+    // 事前運動違反チェックリスト配下ページが404にならずHTTP 200で表示されることを確認
+    const guideRes = await page.goto('/guides/pre-election-activity-legal-checklist');
+    expect(guideRes?.status()).toBe(200);
+    await expect(page.locator('body')).toContainText('政治活動の事前運動違反ライン完全チェックリスト');
+
+    expect(errors).toEqual([]);
+  });
+});

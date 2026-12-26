@@ -4,6 +4,8 @@ import { ArrowLeft, Mail, Lock, User, Eye, EyeOff, Loader2, Sparkles, CheckCircl
 import { supabase } from '../lib/supabase';
 import useNoIndex from '../hooks/useNoIndex';
 import { captureUtmParams, getStoredUtmParams, trackEvent } from '../lib/analytics';
+import { loadLocalStartDraft, syncLocalStartDraftToSupabase } from '../lib/startStorage';
+import { getElectionType } from '../data/startMasterData';
 
 const REFERRAL_OPTIONS = [
   { value: '', label: 'どこでPoliStepを知りましたか？（任意）' },
@@ -22,6 +24,7 @@ export default function AuthScreen() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const mode = searchParams.get('mode');
+  const fromSource = searchParams.get('from') || '';
   const isLogin = mode !== 'register';
 
   const [email, setEmail] = useState('');
@@ -30,6 +33,7 @@ export default function AuthScreen() {
   const [referralCategory, setReferralCategory] = useState('');
   const [referralDetail, setReferralDetail] = useState('');
   const [simPreset, setSimPreset] = useState(null);
+  const [startPreset, setStartPreset] = useState(null);
 
   useEffect(() => {
     const utm = captureUtmParams();
@@ -54,6 +58,15 @@ export default function AuthScreen() {
             setSimPreset(parsed);
           }
         }
+      }
+      const startDraft = loadLocalStartDraft();
+      if (startDraft?.profile && Date.now() - (startDraft.savedAt || 0) < 7 * 24 * 60 * 60 * 1000) {
+        const checkedCount = Object.values(startDraft.taskStates || {}).filter((t) => t?.status === 'done').length;
+        setStartPreset({
+          label: getElectionType(startDraft.profile.election_type).shortLabel,
+          noticeDate: startDraft.profile.notice_date || '',
+          checkedCount,
+        });
       }
     } catch {
       // ignore storage errors
@@ -90,7 +103,9 @@ export default function AuthScreen() {
     setNotice(null);
     setResetMode(false);
     setRecoveryMode(false);
-    setSearchParams({ mode: loginMode ? 'login' : 'register' });
+    const nextParams = { mode: loginMode ? 'login' : 'register' };
+    if (fromSource) nextParams.from = fromSource;
+    setSearchParams(nextParams);
   };
 
   const handlePasswordReset = async (e) => {
@@ -187,7 +202,14 @@ export default function AuthScreen() {
           userData = { role: 'admin', election_date: null, target_visits: null };
         }
 
-        if (userData.role === 'staff') {
+        // PoliStart の未ログイン下書きがあればログイン直後に自動同期
+        await syncLocalStartDraftToSupabase(authData.user.id).catch((e) =>
+          console.error('PoliStart sync on login failed:', e)
+        );
+
+        if (fromSource === 'start') {
+          navigate('/start?synced=1');
+        } else if (userData.role === 'staff') {
           navigate('/staff');
         } else if (!userData.election_date && !userData.target_visits) {
           navigate('/onboarding');
@@ -290,7 +312,17 @@ export default function AuthScreen() {
             return;
           }
 
-          navigate('/onboarding');
+          // PoliStart からの登録・または下書き保持時は即座にDBへ自動同期
+          const syncRes = await syncLocalStartDraftToSupabase(authData.user.id).catch((e) => {
+            console.error('PoliStart sync on signup failed:', e);
+            return { synced: false };
+          });
+
+          if (fromSource === 'start') {
+            navigate(syncRes?.synced ? '/start?synced=1' : '/start');
+          } else {
+            navigate('/onboarding');
+          }
         }
       }
     } catch (err) {
@@ -613,7 +645,18 @@ export default function AuthScreen() {
               </>
             )}
             
-            {!isLogin && simPreset && (
+            {!isLogin && startPreset && (
+              <div style={{ fontSize: '0.8rem', color: '#065F46', background: 'linear-gradient(135deg, #ECFDF5, #F0F9FF)', border: '1.5px solid #6EE7B7', borderRadius: '12px', padding: '0.7rem 0.85rem', marginBottom: '0.75rem', lineHeight: 1.5, fontWeight: 700 }}>
+                🚀 PoliStart の出馬手続き設定を引き継ぎます<br />
+                <span style={{ fontSize: '0.76rem', fontWeight: 600, color: '#047857' }}>
+                  {startPreset.label}
+                  {startPreset.noticeDate ? `（告示予定 ${startPreset.noticeDate}）` : ''}
+                  {startPreset.checkedCount > 0 ? `・チェック済み ${startPreset.checkedCount}件` : ''}を登録後に自動保存
+                </span>
+              </div>
+            )}
+
+            {!isLogin && simPreset && !startPreset && (
               <div style={{ fontSize: '0.8rem', color: '#1E40AF', background: 'linear-gradient(135deg, #F0F9FF, #E0F2FE)', border: '1.5px solid #7DD3FC', borderRadius: '12px', padding: '0.7rem 0.85rem', marginBottom: '0.75rem', lineHeight: 1.5, fontWeight: 700 }}>
                 🎯 シミュレーターの目標を引き継ぎます<br />
                 <span style={{ fontSize: '0.76rem', fontWeight: 600, color: '#0C4A6E' }}>

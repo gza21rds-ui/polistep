@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender_start.mjs",
     "lint": "echo 'Linting skipped'",
     "preview": "vite preview",
     "test:e2e": "playwright test"

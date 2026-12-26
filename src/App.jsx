@@ -22,6 +22,7 @@ const Terms = lazy(() => import('./components/Terms'));
 const Privacy = lazy(() => import('./components/Privacy'));
 const Legal = lazy(() => import('./components/Legal'));
 const StaffDashboard = lazy(() => import('./components/StaffDashboard'));
+const PoliStartPage = lazy(() => import('./components/start/PoliStartPage'));
 
 function RouteAnalyticsSync() {
   const location = useLocation();
@@ -83,6 +84,16 @@ function RouteAnalyticsSync() {
         return;
       }
 
+      if (href.startsWith('/start')) {
+        trackEvent('cta_polistart_click', {
+          event_category: 'CTA',
+          cta_location: ctaLocation,
+          page_path: currentPath,
+          event_label: text || href,
+        });
+        return;
+      }
+
       if (href.startsWith('/guides')) {
         trackEvent('guide_navigation_click', {
           event_category: 'Navigation',
@@ -128,6 +139,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/auth" element={<AuthScreen />} />
+          <Route path="/start" element={<PoliStartPage />} />
           <Route path="/onboarding" element={<Onboarding />} />
           <Route path="/admin" element={<AdminDashboard />} />
           <Route path="/owner" element={<OwnerDashboard />} />

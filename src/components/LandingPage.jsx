@@ -12,6 +12,7 @@ import {
   Play,
   Volume2,
   Sparkles,
+  Rocket,
   X,
 } from 'lucide-react';
 import polistepGuides from '../data/polistepGuides.json';
@@ -108,8 +109,11 @@ export default function LandingPage() {
           PoliStep
         </Link>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-          <a href="/simulator" data-cta-location="header_simulator" className="desktop-only header-sim-link tap-scale">
-            <Calculator size={15} /> 無料シミュレーター
+          <Link to="/start" data-cta-location="header_polistart" className="desktop-only header-sim-link tap-scale">
+            <Rocket size={15} /> 出馬手続きナビ
+          </Link>
+          <a href="/simulator" data-cta-location="header_simulator" className="desktop-only header-nav-link">
+            試算ツール
           </a>
           <a href="/guides/" data-cta-location="header_guides" className="desktop-only header-nav-link">
             ブログ
@@ -504,7 +508,51 @@ export default function LandingPage() {
             </div>
           </div>
 
-          <div className="blog-callout-bar" style={{ marginTop: '1.75rem', padding: '1rem 1.25rem' }}>
+          <div className="blog-callout-bar" style={{ marginTop: '1.25rem', padding: '1rem 1.25rem', background: 'linear-gradient(135deg, #F0F9FF 0%, #FFF7ED 100%)', borderColor: '#7DD3FC' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flex: '1 1 260px' }}>
+              <div
+                style={{
+                  width: '38px',
+                  height: '38px',
+                  borderRadius: '10px',
+                  background: '#0284C7',
+                  color: '#FFFFFF',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0,
+                }}
+              >
+                <Rocket size={19} />
+              </div>
+              <div>
+                <div style={{ fontSize: '0.92rem', fontWeight: 900, color: '#0F172A' }}>
+                  【NEW】PoliStart｜出馬手続き・供託金・公費負担＆締切ナビ
+                </div>
+                <div style={{ fontSize: '0.76rem', color: '#475569', fontWeight: 600 }}>
+                  登録不要で供託金・公費負担上限・必要書類＆逆算スケジュールを一括確認
+                </div>
+              </div>
+            </div>
+            <Link
+              to="/start"
+              data-cta-location="home_ecosystem_polistart"
+              className="btn-primary tap-scale"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.35rem',
+                padding: '0.55rem 1.05rem',
+                fontSize: '0.82rem',
+                fontWeight: 800,
+                whiteSpace: 'nowrap',
+              }}
+            >
+              無料で開く <ArrowRight size={14} />
+            </Link>
+          </div>
+
+          <div className="blog-callout-bar" style={{ marginTop: '0.85rem', padding: '1rem 1.25rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flex: '1 1 220px' }}>
               <div
                 style={{
@@ -640,6 +688,7 @@ export default function LandingPage() {
 
             <div style={{ display: 'flex', gap: '1.15rem', flexWrap: 'wrap', fontSize: '0.82rem' }}>
               <Link to="/auth?mode=register" data-cta-location="footer_signup" style={{ color: '#38BDF8', fontWeight: 700, textDecoration: 'none' }}>無料で始める</Link>
+              <Link to="/start" data-cta-location="footer_polistart" style={{ color: '#FDBA74', fontWeight: 700, textDecoration: 'none' }}>PoliStart（出馬手続き）</Link>
               <a href="/simulator" data-cta-location="footer_simulator" style={{ color: '#94A3B8', textDecoration: 'none' }}>無料シミュレーター</a>
               <a href="/guides/" data-cta-location="footer_guides" style={{ color: '#94A3B8', textDecoration: 'none' }}>DXブログ</a>
               <a href={buildPoliStepUtmUrl('https://poliside.net/insight/', 'footer_poliside_insight', 'footer')} data-cta-location="footer_poliside_insight" target="_blank" rel="noopener noreferrer" style={{ color: '#94A3B8', textDecoration: 'none' }}>PoliSide記事</a>

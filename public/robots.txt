@@ -10,6 +10,7 @@ Disallow: /map
 # Explicitly allow AI/LLM crawlers for AEO/GEO optimization
 User-agent: GPTBot
 Allow: /
+Allow: /start
 Allow: /simulator
 Allow: /guides/
 Allow: /llms.txt
@@ -22,6 +23,7 @@ Disallow: /map
 
 User-agent: ChatGPT-User
 Allow: /
+Allow: /start
 Allow: /simulator
 Allow: /guides/
 Allow: /llms.txt
@@ -34,6 +36,7 @@ Disallow: /map
 
 User-agent: Google-Extended
 Allow: /
+Allow: /start
 Allow: /simulator
 Allow: /guides/
 Allow: /llms.txt
@@ -46,6 +49,7 @@ Disallow: /map
 
 User-agent: ClaudeBot
 Allow: /
+Allow: /start
 Allow: /simulator
 Allow: /guides/
 Allow: /llms.txt
@@ -58,6 +62,7 @@ Disallow: /map
 
 User-agent: Anthropic-ai
 Allow: /
+Allow: /start
 Allow: /simulator
 Allow: /guides/
 Allow: /llms.txt
@@ -70,6 +75,7 @@ Disallow: /map
 
 User-agent: PerplexityBot
 Allow: /
+Allow: /start
 Allow: /simulator
 Allow: /guides/
 Allow: /llms.txt

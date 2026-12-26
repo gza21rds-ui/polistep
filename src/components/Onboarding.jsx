@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Target, Calendar, ArrowRight, ArrowLeft, UserPlus, FileText, CheckCircle2, Smartphone, ExternalLink } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import useNoIndex from '../hooks/useNoIndex';
+import { loadLocalStartDraft } from '../lib/startStorage';
 
 export default function Onboarding() {
   useNoIndex();
@@ -48,6 +49,11 @@ export default function Onboarding() {
                     setTargetVisits(String(preset.goal));
                     setTargetFlyers(String(estVotes * 15));
                     setAppliedSimPreset(preset);
+                  }
+                } else if (!data?.election_date) {
+                  const startDraft = loadLocalStartDraft();
+                  if (startDraft?.profile?.notice_date) {
+                    setElectionDate(startDraft.profile.notice_date);
                   }
                 }
               } catch {
