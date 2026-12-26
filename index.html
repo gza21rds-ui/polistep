@@ -16,6 +16,55 @@
     <link rel="canonical" href="https://polistep.jp/" />
     
     <!-- Google tag (gtag.js) -->
+    <script>
+      document.documentElement.classList.add('js-boot');
+      window.setTimeout(function () {
+        if (document.querySelector('#root .boot-splash')) {
+          document.documentElement.classList.remove('js-boot');
+        }
+      }, 4000);
+    </script>
+    <style>
+      .boot-splash { display: none; }
+      .js-boot .seo-fallback-content { display: none; }
+      .js-boot .boot-splash {
+        display: flex;
+        min-height: 100svh;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 12px;
+        background: #FFFFFF;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      .boot-splash-logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        box-shadow: 0 6px 18px rgba(2, 132, 199, 0.16);
+      }
+      .boot-splash-bar {
+        width: 96px;
+        height: 3px;
+        border-radius: 999px;
+        background: #E0F2FE;
+        overflow: hidden;
+        position: relative;
+      }
+      .boot-splash-bar::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        width: 45%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #0EA5E9, #0284C7);
+        animation: psBootSlide 0.9s ease-in-out infinite;
+      }
+      @keyframes psBootSlide {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(240%); }
+      }
+    </style>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-6WMVBF786R"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -176,7 +225,11 @@
       });
     </script>
     <div id="root">
-      <main style="max-width:860px;margin:40px auto;padding:0 20px;font-family:sans-serif;line-height:1.8;color:#0F172A;">
+      <div class="boot-splash" aria-hidden="true">
+        <img src="/polistep_logo_new.jpg?v=4" alt="" class="boot-splash-logo" />
+        <div class="boot-splash-bar"></div>
+      </div>
+      <main class="seo-fallback-content" style="max-width:860px;margin:40px auto;padding:0 20px;font-family:sans-serif;line-height:1.8;color:#0F172A;">
         <h1>PoliStep（ポリステップ）｜地域活動の記録と計画を、スマホひとつで。</h1>
         <p>PoliStepは、日々の政治活動（地域訪問・対話記録・ポスター貼付・街頭演説・ビラ配り等）をスマホ地図上でワンタップ記録・リアルタイム共有できる政治活動DXアプリです。2027年統一地方選挙応援キャンペーンにつき全機能完全0円でご利用いただけます。</p>
         <h2>主な機能（完全0円・スタッフ登録不要）</h2>
