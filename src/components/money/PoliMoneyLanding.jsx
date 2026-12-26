@@ -405,8 +405,8 @@ export default function PoliMoneyLanding() {
                   <tr>
                     <th>比較項目</th>
                     <th className="is-highlight">★ PoliMoney</th>
-                    <th>ポリスケ（民間SaaS）</th>
-                    <th>汎用会計（freee等）</th>
+                    <th>政治資金向け民間SaaS</th>
+                    <th>汎用クラウド会計</th>
                     <th>総務省公式ソフト</th>
                   </tr>
                 </thead>

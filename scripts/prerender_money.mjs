@@ -124,7 +124,7 @@ function buildFallbackRootHtml() {
         </ul>
         <h2>競合・代替手段との比較</h2>
         <table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;">
-          <thead><tr><th>比較項目</th><th>PoliMoney</th><th>ポリスケ</th><th>汎用会計</th><th>総務省ソフト</th></tr></thead>
+          <thead><tr><th>比較項目</th><th>PoliMoney</th><th>政治資金向け民間SaaS</th><th>汎用クラウド会計</th><th>総務省ソフト</th></tr></thead>
           <tbody>
           ${compareRows}
           </tbody>
