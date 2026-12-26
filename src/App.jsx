@@ -25,6 +25,9 @@ const StaffDashboard = lazy(() => import('./components/StaffDashboard'));
 const PoliStartPage = lazy(() => import('./components/start/PoliStartPage'));
 const PoliMoneyLanding = lazy(() => import('./components/money/PoliMoneyLanding'));
 const PoliMoneyApp = lazy(() => import('./components/money/PoliMoneyApp'));
+const ComparePage = lazy(() => import('./components/ComparePage'));
+const Touitsu2027Page = lazy(() => import('./components/Touitsu2027Page'));
+const SecurityPage = lazy(() => import('./components/SecurityPage'));
 
 function RouteAnalyticsSync() {
   const location = useLocation();
@@ -154,6 +157,9 @@ export default function App() {
           <Route path="/start" element={<PoliStartPage />} />
           <Route path="/money" element={<PoliMoneyLanding />} />
           <Route path="/money/app" element={<PoliMoneyApp />} />
+          <Route path="/compare" element={<ComparePage />} />
+          <Route path="/touitsu-2027" element={<Touitsu2027Page />} />
+          <Route path="/security" element={<SecurityPage />} />
           <Route path="/onboarding" element={<Onboarding />} />
           <Route path="/admin" element={<AdminDashboard />} />
           <Route path="/owner" element={<OwnerDashboard />} />

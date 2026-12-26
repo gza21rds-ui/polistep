@@ -57,10 +57,28 @@ export function buildPoliStepUtmUrl(baseUrl, contentLocation, campaign = 'site_n
 
 const ROUTE_SEO = {
   '/': {
-    title: 'PoliStep（ポリステップ）｜政治活動マップ・目標逆算・SNS日報の無料DXアプリ',
+    title: '選挙・政治活動の地図記録・目標逆算アプリ【無料】｜PoliStep（ポリステップ）',
     description:
-      'PoliStep（ポリステップ）は、日々の政治活動（地域訪問・対話記録・駅頭・ビラ配り・2連ポスター管理）をスマホ地図上でワンタップ記録・リアルタイム共有できる無料DXアプリ。目標日からの自動逆算と30秒SNS日報で活動を可視化します。',
+      '選挙準備・日々の政治活動（駅頭・ビラ配り・地域訪問・対話メモ・ポスター管理）をスマホ地図でワンタップ記録・チーム共有できる無料アプリ。目標票数からの1日目安の自動逆算や30秒SNS日報、2027年統一地方選挙の準備まで完全0円でサポートします。',
     canonical: 'https://polistep.jp/',
+  },
+  '/compare': {
+    title: '政治活動・選挙アプリ比較｜紙地図・Googleマイマップ・有料ソフトとの違い | PoliStep',
+    description:
+      'PoliStep（完全無料）と紙の住宅地図・Googleマイマップ・有料の後援会管理ソフトを機能・料金・導入スピード・重複防止・目標逆算・SNS日報で徹底比較。',
+    canonical: 'https://polistep.jp/compare',
+  },
+  '/touitsu-2027': {
+    title: '2027年統一地方選挙の準備ガイド＆無料ツールまとめ | PoliStep',
+    description:
+      '2027年4月の統一地方選挙に向けた逆算スケジュールと無料ツール（活動マップ・目標シミュレーター・出馬手続きナビPoliStart・収支報告書PoliMoney・ポスター管理PoliDash）を一挙にまとめました。',
+    canonical: 'https://polistep.jp/touitsu-2027',
+  },
+  '/security': {
+    title: 'セキュリティ・個人情報保護と公選法への配慮 | PoliStep',
+    description:
+      '陣営ごとのデータ完全分離（RLS）・スタッフへの限定公開・SSL暗号化・CSVデータ出力など、PoliStepの安全設計と公職選挙法への配慮をご案内します。',
+    canonical: 'https://polistep.jp/security',
   },
   '/terms': {
     title: '利用規約 | PoliStep',

@@ -13,11 +13,13 @@ import {
   Volume2,
   Sparkles,
   Rocket,
+  ShieldCheck,
   X,
 } from 'lucide-react';
 import polistepGuides from '../data/polistepGuides.json';
 import { buildPoliStepUtmUrl, trackEvent } from '../lib/analytics';
 import { GoalReverseCalcShowcase, DailyActivityPhoneShowcase } from './FeatureDemos';
+import { SeoFooter } from './common/SeoPageLayout';
 
 const YOUTUBE_VIDEO_ID = '1LqbyVq2ByY';
 
@@ -115,6 +117,9 @@ export default function LandingPage() {
           <a href="/simulator" data-cta-location="header_simulator" className="desktop-only header-nav-link">
             試算ツール
           </a>
+          <Link to="/compare" data-cta-location="header_compare" className="desktop-only header-nav-link">
+            比較
+          </Link>
           <a href="/guides/" data-cta-location="header_guides" className="desktop-only header-nav-link">
             ブログ
           </a>
@@ -597,6 +602,51 @@ export default function LandingPage() {
       </section>
 
       {/* ============================================
+          6.5 現場の声・選ばれる理由（コンパクト3カード）
+         ============================================ */}
+      <section className="pd-section pd-bg-white" style={{ paddingTop: '3.25rem', paddingBottom: '3.25rem' }}>
+        <div className="pd-section-inner">
+          <div className="pd-section-head" style={{ marginBottom: '1.75rem' }}>
+            <span className="pd-eyebrow orange">VOICES &amp; REASONS</span>
+            <h2>現場の悩みは、こう変わります。</h2>
+          </div>
+
+          <div className="pd-voices-grid">
+            <div className="pd-voice-card">
+              <span className="pd-voice-tag sky">市議選準備中 · 会社員両立</span>
+              <p className="pd-voice-quote">
+                「今日あと何件動くべきか」を数字で逆算できるので、<strong>平日朝の駅頭と土日の地域回りで迷わなくなりました</strong>。
+              </p>
+            </div>
+            <div className="pd-voice-card">
+              <span className="pd-voice-tag orange">無所属新人 · 少人数陣営</span>
+              <p className="pd-voice-quote">
+                紙の住宅地図だと集計が追いつかなかったのが、<strong>LINEでURLを配るだけで同じ家への重複訪問がゼロ</strong>に。
+              </p>
+            </div>
+            <div className="pd-voice-card">
+              <span className="pd-voice-tag indigo">現職 · 地域活動継続</span>
+              <p className="pd-voice-quote">
+                その日のビラ枚数と対話メモからそのまま日報画像が作れるので、<strong>毎晩のSNS発信が30秒で終わる</strong>ようになりました。
+              </p>
+            </div>
+          </div>
+
+          <div className="pd-voices-links">
+            <p className="pd-voices-note">※ 実際の現場課題・利用シーンをもとに整理した導入イメージです。</p>
+            <div className="pd-voices-cta-links">
+              <Link to="/compare" data-cta-location="home_voices_compare" className="pd-text-link">
+                紙地図・Googleマイマップ・有料ソフトと比較する <ArrowRight size={14} />
+              </Link>
+              <Link to="/security" data-cta-location="home_voices_security" className="pd-text-link">
+                <ShieldCheck size={14} /> セキュリティ・安全設計を見る
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================
           7. コンパクト FAQ（アコーディオン）
          ============================================ */}
       <section className="pd-section pd-bg-warm" style={{ paddingTop: '3rem', paddingBottom: '3rem' }}>
@@ -662,49 +712,8 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ===== Footer ===== */}
-      <footer className="footer-clean">
-        <div className="footer-inner-clean">
-          <div className="footer-disclaimer-box" style={{ fontSize: '0.76rem', padding: '1rem 1.15rem', marginBottom: '2rem' }}>
-            <strong>【ご利用について】</strong>
-            当サービスは平時の政治活動（地域対話・後援会活動等）の効率化ツールです。公職選挙法の選挙運動を直接目的とするものではありません。現在キャンペーン無料提供中（β版）のためデータ消失等の完全保証は致しかねます。
-          </div>
-
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              flexWrap: 'wrap',
-              gap: '1.25rem',
-              borderTop: '1px solid rgba(255,255,255,0.08)',
-              paddingTop: '1.5rem',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.15rem', fontWeight: 900, color: 'white' }}>
-              <img src="/polistep_logo_new.jpg?v=4" alt="PoliStep" style={{ width: '26px', height: '26px', borderRadius: '7px' }} />
-              PoliStep
-            </div>
-
-            <div style={{ display: 'flex', gap: '1.15rem', flexWrap: 'wrap', fontSize: '0.82rem' }}>
-              <Link to="/auth?mode=register" data-cta-location="footer_signup" style={{ color: '#38BDF8', fontWeight: 700, textDecoration: 'none' }}>無料で始める</Link>
-              <Link to="/start" data-cta-location="footer_polistart" style={{ color: '#FDBA74', fontWeight: 700, textDecoration: 'none' }}>PoliStart（出馬手続き）</Link>
-              <a href="/simulator" data-cta-location="footer_simulator" style={{ color: '#94A3B8', textDecoration: 'none' }}>無料シミュレーター</a>
-              <a href="/guides/" data-cta-location="footer_guides" style={{ color: '#94A3B8', textDecoration: 'none' }}>DXブログ</a>
-              <a href={buildPoliStepUtmUrl('https://poliside.net/insight/', 'footer_poliside_insight', 'footer')} data-cta-location="footer_poliside_insight" target="_blank" rel="noopener noreferrer" style={{ color: '#94A3B8', textDecoration: 'none' }}>PoliSide記事</a>
-              <a href={buildPoliStepUtmUrl('https://polidash.jp/', 'footer_polidash', 'footer')} data-cta-location="footer_polidash" target="_blank" rel="noopener noreferrer" style={{ color: '#94A3B8', textDecoration: 'none' }}>PoliDash</a>
-              <Link to="/terms" style={{ color: '#94A3B8', textDecoration: 'none' }}>利用規約</Link>
-              <Link to="/privacy" style={{ color: '#94A3B8', textDecoration: 'none' }}>プライバシーポリシー</Link>
-              <Link to="/legal" style={{ color: '#94A3B8', textDecoration: 'none' }}>特商法表記</Link>
-              <Link to="/auth?mode=login" style={{ color: '#94A3B8', textDecoration: 'none' }}>ログイン</Link>
-            </div>
-
-            <div style={{ fontSize: '0.76rem', color: '#64748B' }}>
-              &copy; {new Date().getFullYear()} PoliStep. All rights reserved.
-            </div>
-          </div>
-        </div>
-      </footer>
+      {/* ===== Footer（SEO強化 4カラム構造） ===== */}
+      <SeoFooter />
 
       {/* ===== Mobile Floating CTA Bar ===== */}
       {showFloatingCta && (
