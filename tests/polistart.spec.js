@@ -7,9 +7,26 @@ test.describe('PoliStart (/start) 1本道やることリスト＆安心サポー
 
     await page.goto('/start');
 
-    // ヒーロー＆共通アプリ切替バー確認
+    // ヒーロー（LP v2）＆共通アプリ切替バー＆課題解決ストリップ確認
+    await expect(page.locator('.ps-hero-v2')).toBeVisible();
+    await expect(page.locator('.ps-float-card')).toHaveCount(2);
+    await expect(page.locator('.ps-pain-strip')).toBeVisible();
     await expect(page.locator('h1')).toContainText('はじめての立候補を');
     await expect(page.getByRole('navigation', { name: 'PoliStepスイート アプリ切替' })).toBeVisible();
+
+    // iPhone ライブデモ（StartFeatureShowcase）3タブ切替確認
+    const showcase = page.locator('.ps-showcase-grid');
+    await expect(showcase).toBeVisible();
+    await expect(showcase.locator('.ps-iphone-screen')).toContainText('2タップで自動試算');
+    await showcase.getByRole('tab', { name: /STEP 2/ }).click();
+    await expect(showcase.locator('.ps-iphone-screen')).toContainText('法務局で供託金を納付');
+    await showcase.getByRole('tab', { name: /STEP 3/ }).click();
+    await expect(showcase.locator('.ps-iphone-screen')).toContainText('法定日を1タップ登録');
+
+    // ビジュアル料金カード・スイート連携3カード・クロージングCTA確認
+    await expect(page.locator('.ps-pricing-card')).toBeVisible();
+    await expect(page.locator('.ps-eco-grid .ps-eco-card')).toHaveCount(3);
+    await expect(page.locator('.ps-final-cta')).toBeVisible();
 
     // タブなし1本道＆常時保存バー確認
     await expect(page.locator('.ps-nav-card-grid')).toHaveCount(0);
