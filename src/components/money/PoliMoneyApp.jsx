@@ -427,7 +427,7 @@ export default function PoliMoneyApp() {
               ログインして政治資金の記帳を始めましょう
             </h1>
             <p style={{ fontSize: '0.92rem', color: '#475569', lineHeight: 1.7, margin: '0 0 1.5rem' }}>
-              領収書AI自動仕分け・法令アラート・CSV出力・A4領収書印刷は、PoliStep・PoliStart と共通の無料アカウントでご利用いただけます（本人限定RLSで厳格保護）。
+              領収書AI自動仕分け・法令アラート・CSV出力・A4領収書印刷は、PoliStep・PoliStart と共通の無料アカウントでご利用いただけます。データは本人アカウント以外からは一切閲覧できません。
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
               <Link to="/auth?mode=register&from=report" className="pm-btn pm-btn-primary">

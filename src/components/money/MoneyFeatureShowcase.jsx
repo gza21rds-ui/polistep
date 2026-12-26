@@ -127,7 +127,7 @@ export default function MoneyFeatureShowcase() {
                 </div>
 
                 <div className="pm-demo-save-btn">
-                  <ShieldCheck size={15} /> 本人限定RLSで安全に保存
+                  <ShieldCheck size={15} /> 本人専用で安全に保存
                 </div>
               </div>
             )}

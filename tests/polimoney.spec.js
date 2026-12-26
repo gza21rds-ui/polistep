@@ -49,15 +49,18 @@ test.describe('PoliReport (/report, /report/demo, /report/guide, /report/app) E2
     await expect(page).toHaveURL(/\/auth\?mode=register&from=report/);
     await expect(page.locator('text=PoliReport（政治資金収支管理）へ進みます')).toBeVisible();
 
-    // 3. /report/demo 操作デモ体験
+    // 3. /report/demo 自動再生ビジュアルデモ
     await page.goto('/report/demo');
-    await expect(page.locator('h1')).toContainText('PoliReport の操作感を');
-    await page.getByRole('button', { name: /2連ポスター印刷 ¥68,000/ }).click();
-    await expect(page.locator('.pm-demo-extract-card')).toContainText('宣伝事業費');
-    await page.getByRole('button', { name: /この仕分けを下の帳簿に追加する/ }).click();
-    await expect(page.locator('.pm-tx-list')).toContainText('政治活動用2連ポスター印刷代');
-    await page.getByRole('radio', { name: /その他政治団体/ }).click();
-    await expect(page.locator('.pm-summary-grid')).toContainText('1件');
+    await expect(page.locator('h1')).toContainText('自動で流れます');
+    await expect(page.locator('body')).not.toContainText('APIトークン');
+    await expect(page.locator('body')).not.toContainText('RLS');
+    await page.getByRole('button', { name: /活動車ガソリン代 ¥6,200/ }).click();
+    await page.getByRole('button', { name: /STEP 2/ }).click();
+    await expect(page.locator('.pm-iphone-screen')).toContainText('備品・消耗品費');
+    await page.getByRole('button', { name: /STEP 3/ }).click();
+    await expect(page.locator('.pm-iphone-screen')).toContainText('チェック完了・問題なし');
+    await page.getByRole('button', { name: /STEP 4/ }).click();
+    await expect(page.locator('.pm-iphone-screen')).toContainText('総務省 様式第7号 CSV');
 
     // 4. /report/guide 機能・法改正・料金詳細ページ
     await page.goto('/report/guide');

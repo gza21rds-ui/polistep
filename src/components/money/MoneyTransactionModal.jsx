@@ -228,7 +228,7 @@ export default function MoneyTransactionModal({
       if (isQuotaExhausted) {
         setOcrLoading(false);
         setAiStatusMsg(
-          '画像を添付しました。今月のAI自動仕分け無料枠（10枚）に達しているため、手動入力またはローカル費目サジェストをご利用ください。'
+          '画像を添付しました。今月のAI自動仕分け無料枠（10枚）に達しているため、手動入力または費目の自動候補をご利用ください。'
         );
         return;
       }
@@ -486,7 +486,7 @@ export default function MoneyTransactionModal({
             <div className="pm-inline-alert is-warning" style={{ marginTop: '0.65rem', textAlign: 'left' }}>
               <AlertTriangle size={15} style={{ flexShrink: 0, marginTop: '2px' }} />
               <div>
-                今月のAI自動仕分け無料枠（10枚）に達しました。11枚目以降は<strong>スタンダードプラン（月額1,980円税込・初回3ヶ月無料キャンペーン／月100枚までAI自動仕分け）</strong>でのご提供を予定しています。領収書画像の添付・手動登録・ローカル費目サジェストは引き続き無料で無制限にご利用いただけます。
+                今月のAI自動仕分け無料枠（10枚）に達しました。11枚目以降は<strong>スタンダードプラン（月額1,980円税込・初回3ヶ月無料キャンペーン／月100枚までAI自動仕分け）</strong>でのご提供を予定しています。領収書画像の添付・手動登録・費目の自動候補は引き続き無料で無制限にご利用いただけます。
                 <div style={{ marginTop: '0.3rem' }}>
                   <a
                     href="https://lin.ee/yF63fbf"
@@ -518,7 +518,7 @@ export default function MoneyTransactionModal({
               <img src={previewUrl} alt="領収書プレビュー" className="pm-ocr-preview" />
               <div style={{ fontSize: '0.72rem', color: '#64748B', marginTop: '0.35rem' }}>
                 <ImageIcon size={12} style={{ verticalAlign: '-2px', marginRight: '3px' }} />
-                保存時に非公開バケット（本人限定RLS）へ安全に保管されます
+                本人アカウントのみ閲覧できる安全な非公開領域に保管されます
               </div>
             </div>
           )}
@@ -598,7 +598,7 @@ export default function MoneyTransactionModal({
             {localSuggestion && (
               <div style={{ marginTop: '0.35rem', display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
                 <span style={{ fontSize: '0.75rem', color: '#065F46', fontWeight: 700 }}>
-                  ローカル費目サジェスト（無料）：
+                  おすすめの費目候補：
                 </span>
                 <button
                   type="button"

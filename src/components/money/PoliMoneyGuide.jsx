@@ -259,7 +259,7 @@ export default function PoliMoneyGuide() {
                 <ul className="pm-plan-list">
                   <li><CheckCircle2 size={15} color="#059669" /> 記帳・領収書保管・法令アラート無制限</li>
                   <li><CheckCircle2 size={15} color="#059669" /> レシートAI自動仕分け <strong>月10枚まで無料</strong></li>
-                  <li><CheckCircle2 size={15} color="#059669" /> ローカル費目サジェスト・支払先補完無制限</li>
+                  <li><CheckCircle2 size={15} color="#059669" /> 費目の自動候補・支払先補完無制限</li>
                 </ul>
               </div>
               <div className="pm-plan-card is-featured">

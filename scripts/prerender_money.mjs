@@ -218,13 +218,13 @@ function renderSubPage({ baseHtml, outDir, meta, jsonLd, fallbackHtml }) {
 }
 
 const DEMO_META = {
-  title: 'PoliReport 操作デモ（登録不要・無料体験）｜領収書AI仕分け・3区分アラート・総務省CSV',
+  title: 'PoliReport 操作デモ（登録不要・15秒でわかる）｜領収書AI仕分けの流れ',
   description:
-    '登録不要・ブラウザ完結でPoliReportを無料体験。サンプルレシートのAI自動仕分け、資金管理団体・後援会・国会議員関係の3区分切替、提出前エラーチェック、総務省様式第7号CSVのダウンロードをお試しいただけます。',
-  keywords: 'PoliReport デモ, 政治資金収支報告書 デモ, 領収書 AI 体験, 総務省 様式第7号 CSV サンプル',
+    '登録不要・開くだけで自動再生されるPoliReportの操作イメージデモ。レシート撮影からAI自動仕分け、法令ミスチェック、総務省様式CSV＆A4領収書台紙出力までの流れをひと目で確認できます。',
+  keywords: 'PoliReport デモ, 政治資金収支報告書 デモ, 領収書 AI 体験, 収支報告書 アプリ イメージ',
   canonical: 'https://polistep.jp/report/demo',
-  ogTitle: 'PoliReport 操作デモ（登録不要）｜レシートAI仕分け＆総務省CSV体験',
-  ogDescription: '登録不要でそのまま触れる地方議員向け収支管理デモ。サンプルCSVの実ダウンロードにも対応。',
+  ogTitle: 'PoliReport 操作デモ（15秒でわかる自動再生）',
+  ogDescription: '登録不要でレシート撮影〜提出準備までの操作イメージをご覧いただけます。',
 };
 
 const GUIDE_META = {
