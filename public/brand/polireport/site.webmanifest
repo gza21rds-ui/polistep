@@ -1,6 +1,8 @@
 {
   "name": "PoliReport",
   "short_name": "PoliReport",
+  "start_url": "/report",
+  "scope": "/",
   "icons": [
     {
       "src": "/brand/polireport/android-chrome-192x192.png",

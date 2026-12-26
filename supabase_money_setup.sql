@@ -332,4 +332,4 @@ REVOKE ALL ON FUNCTION public.refund_money_ocr_quota(UUID) FROM PUBLIC;
 
 GRANT EXECUTE ON FUNCTION public.get_money_ocr_quota() TO authenticated;
 GRANT EXECUTE ON FUNCTION public.consume_money_ocr_quota(TEXT, INTEGER, INTEGER, INTEGER) TO authenticated;
-GRANT EXECUTE ON FUNCTION public.refund_money_ocr_quota(UUID) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.refund_money_ocr_quota(UUID) TO service_role;

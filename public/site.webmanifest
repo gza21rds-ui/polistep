@@ -1,6 +1,8 @@
 {
   "name": "PoliStep",
   "short_name": "PoliStep",
+  "start_url": "/",
+  "scope": "/",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",

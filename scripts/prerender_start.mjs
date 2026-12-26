@@ -238,7 +238,7 @@ function main() {
   );
   html = html.replace(
     /<div id="root">[\s\S]*?<\/div>\s*(?=<script)/,
-    `<div id="root">\n      ${buildFallbackRootHtml()}\n    </div>\n    `
+    `<div id="root">\n      <div class="boot-splash" aria-hidden="true"><img src="/brand/polistart-mark.svg?v=20261226d" alt="" class="boot-splash-logo" /><div class="boot-splash-bar"></div></div>\n      <div class="seo-fallback-content">${buildFallbackRootHtml()}</div>\n    </div>\n    `
   );
 
   fs.mkdirSync(OUT_DIR, { recursive: true });

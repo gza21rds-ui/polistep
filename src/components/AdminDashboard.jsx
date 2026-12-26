@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { 
-  Share2, Map, Activity, Target, LogOut, Copy, Check, Search, HelpCircle, Download,
+  Share2, Map, Activity, LogOut, Copy, Check, Search, HelpCircle, Download,
   Users, FileText, Mail, Pin, CheckCircle2, Megaphone, UserCheck, Calendar, Flame, ShieldCheck, Rocket, ArrowRight
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
@@ -14,7 +14,6 @@ import useNoIndex from '../hooks/useNoIndex';
 import { fetchUserStartData } from '../lib/startStorage';
 import {
   START_TASKS,
-  computeTaskDueDate,
   formatFuzzyScheduleLabel,
   formatShortJapaneseDate,
   getElectionType,

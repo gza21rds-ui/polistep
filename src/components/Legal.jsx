@@ -24,13 +24,25 @@ export default function Legal() {
             <tbody>
               <tr>
                 <th style={{ width: '32%', padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0', backgroundColor: '#F8FAFC', textAlign: 'left', fontWeight: 'bold', color: '#1E293B', borderRadius: '8px 0 0 0' }}>販売事業者</th>
-                <td style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0' }}>PoliStep運営事務局</td>
+                <td style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0' }}>高野洋介（屋号：PoliStep運営事務局）</td>
+              </tr>
+              <tr>
+                <th style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0', backgroundColor: '#F8FAFC', textAlign: 'left', fontWeight: 'bold', color: '#1E293B' }}>運営責任者</th>
+                <td style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0' }}>高野洋介</td>
+              </tr>
+              <tr>
+                <th style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0', backgroundColor: '#F8FAFC', textAlign: 'left', fontWeight: 'bold', color: '#1E293B' }}>所在地</th>
+                <td style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0' }}>個人事業主のため省略しております。ご請求いただきましたら、遅滞なく開示いたします。</td>
+              </tr>
+              <tr>
+                <th style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0', backgroundColor: '#F8FAFC', textAlign: 'left', fontWeight: 'bold', color: '#1E293B' }}>電話番号</th>
+                <td style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0' }}>個人事業主のため省略しております。ご請求いただきましたら、遅滞なく開示いたします。</td>
               </tr>
               <tr>
                 <th style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0', backgroundColor: '#F8FAFC', textAlign: 'left', fontWeight: 'bold', color: '#1E293B' }}>お問い合わせ窓口</th>
                 <td style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0' }}>
                   Eメール：poliside.info@gmail.com<br />
-                  <span style={{ fontSize: '0.85rem', color: '#64748B' }}>（※電話でのお問い合わせは受け付けておりません。メールにてお問い合わせください。）</span>
+                  <span style={{ fontSize: '0.85rem', color: '#64748B' }}>（※原則メールにてお問い合わせください。）</span>
                 </td>
               </tr>
               <tr>

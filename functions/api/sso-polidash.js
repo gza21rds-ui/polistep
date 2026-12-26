@@ -1,15 +1,17 @@
 const ALLOWED_ORIGINS = [
   'https://polistep.jp',
   'https://www.polistep.jp',
-  'http://localhost:5173',
-  'http://127.0.0.1:5173',
 ];
 
-function isAllowedOrigin(request) {
+function isAllowedOrigin(request, env) {
   const origin = request.headers.get('Origin') || '';
   const referer = request.headers.get('Referer') || '';
+  const allowLocal = env?.ALLOW_LOCAL_ORIGINS === 'true';
+  const origins = allowLocal
+    ? [...ALLOWED_ORIGINS, 'http://localhost:5173', 'http://127.0.0.1:5173']
+    : ALLOWED_ORIGINS;
   const check = (val) =>
-    ALLOWED_ORIGINS.some((o) => val === o || val.startsWith(`${o}/`)) ||
+    origins.some((o) => val === o || val.startsWith(`${o}/`)) ||
     /^https:\/\/[a-z0-9-]+\.polistep\.pages\.dev(\/|$)/i.test(val);
   if (origin) return check(origin);
   if (referer) return check(referer);
@@ -51,7 +53,7 @@ export async function onRequestPost(context) {
   const { request, env } = context;
 
   try {
-    if (!isAllowedOrigin(request)) {
+    if (!isAllowedOrigin(request, env)) {
       return jsonResponse({ error: 'Forbidden origin' }, 403);
     }
 

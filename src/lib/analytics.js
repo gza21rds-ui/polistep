@@ -101,9 +101,9 @@ const ROUTE_SEO = {
     canonical: 'https://polistep.jp/auth',
   },
   '/start': {
-    title: 'PoliStart（ポリスタート）｜地方選挙の出馬手続き・供託金・公費負担・提出書類＆締切ナビ【無料・登録不要】 | PoliStep',
+    title: 'PoliStart（ポリスタート）｜地方選挙の出馬手続き・供託金・公費負担・提出書類＆締切ナビ【完全無料】',
     description:
-      '自治体区分と告示予定日を選ぶだけで、地方選挙の供託金・公費負担上限（令和7年改正対応）・立候補届出書類・逆算スケジュールを無料チェック。そのままPoliStepアカウントで進捗管理＆Googleカレンダー1タップ登録・.ics出力できます。',
+      '自治体区分と告示予定日を選ぶだけで、地方選挙の供託金・公費負担上限（令和7年改正対応）・立候補届出書類・逆算スケジュールを無料チェック。試算は登録不要、進捗保存＆同期はPoliStepの無料アカウント連携で行えます。',
     canonical: 'https://polistep.jp/start',
   },
   '/report': {
@@ -164,15 +164,16 @@ export function syncRouteSeoAndPageView(pathname, search = '') {
     setAttr('meta[property="og:site_name"]', 'content', 'PoliStart');
     setAttr('meta[name="twitter:image"]', 'content', 'https://polistep.jp/brand/polistart/ogp.png?v=20261226c');
   } else {
-    setAttr('link[rel="icon"][type="image/svg+xml"]', 'href', '/favicon.svg?v=4');
-    setAttr('link[rel="icon"][type="image/x-icon"]', 'href', '/favicon.ico?v=4');
-    setAttr('link[rel="icon"][sizes="32x32"]', 'href', '/favicon-32x32.png?v=4');
-    setAttr('link[rel="icon"][sizes="16x16"]', 'href', '/favicon-16x16.png?v=4');
-    setAttr('link[rel="apple-touch-icon"]', 'href', '/apple-touch-icon.png?v=4');
-    setAttr('meta[name="theme-color"]', 'content', '#0EA5E9');
-    setAttr('meta[property="og:image"]', 'content', 'https://polistep.jp/polistep_ogp_banner.jpg');
+    setAttr('link[rel="icon"][type="image/svg+xml"]', 'href', '/favicon.svg?v=20261226');
+    setAttr('link[rel="icon"][type="image/x-icon"]', 'href', '/favicon.ico?v=20261226');
+    setAttr('link[rel="icon"][sizes="32x32"]', 'href', '/favicon-32x32.png?v=20261226');
+    setAttr('link[rel="icon"][sizes="16x16"]', 'href', '/favicon-16x16.png?v=20261226');
+    setAttr('link[rel="apple-touch-icon"]', 'href', '/apple-touch-icon.png?v=20261226');
+    setAttr('link[rel="manifest"]', 'href', '/site.webmanifest');
+    setAttr('meta[name="theme-color"]', 'content', '#2563EB');
+    setAttr('meta[property="og:image"]', 'content', 'https://polistep.jp/ogp.png?v=20261226');
     setAttr('meta[property="og:site_name"]', 'content', 'PoliStep');
-    setAttr('meta[name="twitter:image"]', 'content', 'https://polistep.jp/polistep_ogp_banner.jpg');
+    setAttr('meta[name="twitter:image"]', 'content', 'https://polistep.jp/ogp.png?v=20261226');
   }
 
   trackEvent('page_view', {

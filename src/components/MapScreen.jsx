@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { MapContainer, TileLayer, Marker, useMapEvents, useMap } from 'react-leaflet';
-import { Navigation, Crosshair } from 'lucide-react';
+import { Navigation } from 'lucide-react';
 import L from 'leaflet';
 
 // Create custom icons based on action type

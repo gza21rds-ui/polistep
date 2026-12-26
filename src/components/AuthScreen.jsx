@@ -701,9 +701,9 @@ export default function AuthScreen() {
             {!isLogin && (
               <p style={{ fontSize: '0.78rem', color: '#64748B', textAlign: 'center', marginTop: '0.85rem', lineHeight: 1.5 }}>
                 アカウント作成により、
-                <Link to="/terms" target="_blank" style={{ color: 'var(--primary)', textDecoration: 'underline' }}>利用規約</Link>
+                <Link to="/terms" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--primary)', textDecoration: 'underline' }}>利用規約</Link>
                 および
-                <Link to="/privacy" target="_blank" style={{ color: 'var(--primary)', textDecoration: 'underline' }}>プライバシーポリシー</Link>
+                <Link to="/privacy" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--primary)', textDecoration: 'underline' }}>プライバシーポリシー</Link>
                 に同意したものとみなされます。
               </p>
             )}

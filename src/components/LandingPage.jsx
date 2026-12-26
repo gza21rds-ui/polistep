@@ -13,6 +13,7 @@ import {
   Volume2,
   Sparkles,
   ShieldCheck,
+  Menu,
   X,
 } from 'lucide-react';
 import polistepGuides from '../data/polistepGuides.json';
@@ -29,6 +30,7 @@ export default function LandingPage() {
   const [showFloatingCta, setShowFloatingCta] = useState(false);
   const [lineGuideModal, setLineGuideModal] = useState(false);
   const [showVideoModal, setShowVideoModal] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isDesktop, setIsDesktop] = useState(() =>
     typeof window !== 'undefined' ? window.matchMedia('(min-width: 768px)').matches : true
   );
@@ -128,8 +130,69 @@ export default function LandingPage() {
           >
             無料で始める <ArrowRight size={13} className="desktop-only" />
           </Link>
+          <button
+            type="button"
+            className="mobile-only-btn"
+            aria-label={mobileMenuOpen ? 'メニューを閉じる' : 'メニューを開く'}
+            aria-expanded={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            style={{
+              display: isDesktop ? 'none' : 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: '36px',
+              height: '36px',
+              borderRadius: '10px',
+              border: '1px solid #E2E8F0',
+              background: '#FFFFFF',
+              color: '#0F172A',
+              cursor: 'pointer',
+              padding: 0,
+            }}
+          >
+            {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
         </div>
       </header>
+
+      {mobileMenuOpen && !isDesktop && (
+        <div
+          style={{
+            position: 'fixed',
+            top: '58px',
+            left: 0,
+            right: 0,
+            zIndex: 190,
+            background: '#FFFFFF',
+            borderBottom: '1px solid #E2E8F0',
+            boxShadow: '0 18px 40px rgba(15, 23, 42, 0.14)',
+            padding: '0.9rem 1rem 1.25rem',
+            maxHeight: 'calc(100vh - 58px)',
+            overflowY: 'auto',
+          }}
+        >
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
+            <a href="/simulator" onClick={() => setMobileMenuOpen(false)} style={{ padding: '0.7rem 0.5rem', fontWeight: 700, color: '#0F172A', textDecoration: 'none', borderBottom: '1px solid #F1F5F9' }}>試算ツール</a>
+            <Link to="/compare" onClick={() => setMobileMenuOpen(false)} style={{ padding: '0.7rem 0.5rem', fontWeight: 700, color: '#0F172A', textDecoration: 'none', borderBottom: '1px solid #F1F5F9' }}>他社・紙地図と比較</Link>
+            <a href="/guides/" onClick={() => setMobileMenuOpen(false)} style={{ padding: '0.7rem 0.5rem', fontWeight: 700, color: '#0F172A', textDecoration: 'none', borderBottom: '1px solid #F1F5F9' }}>政治活動DXブログ</a>
+            <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#64748B', padding: '0.75rem 0.5rem 0.35rem' }}>連携ツール（同じ無料アカウント）</div>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
+              <Link to="/start" onClick={() => setMobileMenuOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', padding: '0.55rem 0.65rem', borderRadius: '10px', background: '#F8FAFC', textDecoration: 'none', fontSize: '0.82rem', fontWeight: 800, color: '#0F172A' }}>
+                <img src="/brand/polistart-mark.svg?v=20261226d" alt="" style={{ width: '18px', height: '18px' }} /> PoliStart
+              </Link>
+              <Link to="/report" onClick={() => setMobileMenuOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', padding: '0.55rem 0.65rem', borderRadius: '10px', background: '#F8FAFC', textDecoration: 'none', fontSize: '0.82rem', fontWeight: 800, color: '#0F172A' }}>
+                <img src="/brand/polireport-mark.svg?v=20261226d" alt="" style={{ width: '18px', height: '18px' }} /> PoliReport
+              </Link>
+              <a href={buildPoliStepUtmUrl('https://polidash.jp/', 'mobile_nav_polidash', 'homepage')} target="_blank" rel="noopener noreferrer" onClick={() => setMobileMenuOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', padding: '0.55rem 0.65rem', borderRadius: '10px', background: '#F8FAFC', textDecoration: 'none', fontSize: '0.82rem', fontWeight: 800, color: '#0F172A' }}>
+                <img src="/brand/polidash-mark.svg?v=20261226d" alt="" style={{ width: '18px', height: '18px' }} /> PoliDash ↗
+              </a>
+              <a href={buildPoliStepUtmUrl('https://poliside.net/', 'mobile_nav_poliside', 'homepage')} target="_blank" rel="noopener noreferrer" onClick={() => setMobileMenuOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', padding: '0.55rem 0.65rem', borderRadius: '10px', background: '#F8FAFC', textDecoration: 'none', fontSize: '0.82rem', fontWeight: 800, color: '#0F172A' }}>
+                <img src="/brand/poliside-mark.svg?v=20261226d" alt="" style={{ width: '18px', height: '18px' }} /> PoliSide ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* ============================================
           1. 白ベース・シネマティック動画 Hero（PoliDash スタイル完全統一）

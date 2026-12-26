@@ -226,7 +226,7 @@ function renderSubPage({ baseHtml, outDir, meta, jsonLd, fallbackHtml }) {
   );
   html = html.replace(
     /<div id="root">[\s\S]*?<\/div>\s*(?=<script)/,
-    `<div id="root">\n      ${fallbackHtml}\n    </div>\n    `
+    `<div id="root">\n      <div class="boot-splash" aria-hidden="true"><img src="/brand/polireport-mark.svg?v=20261226d" alt="" class="boot-splash-logo" /><div class="boot-splash-bar"></div></div>\n      <div class="seo-fallback-content">${fallbackHtml}</div>\n    </div>\n    `
   );
   fs.mkdirSync(outDir, { recursive: true });
   const outPath = path.join(outDir, 'index.html');

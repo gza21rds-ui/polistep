@@ -1,8 +1,6 @@
 const ALLOWED_ORIGINS = [
   'https://polistep.jp',
   'https://www.polistep.jp',
-  'http://localhost:5173',
-  'http://127.0.0.1:5173',
 ];
 
 const ALLOWED_MIME_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
@@ -28,11 +26,15 @@ const VALID_EXPENSE_CODES = new Set([
   'other_expense',
 ]);
 
-function isAllowedOrigin(request) {
+function isAllowedOrigin(request, env) {
   const origin = request.headers.get('Origin') || '';
   const referer = request.headers.get('Referer') || '';
+  const allowLocal = env?.ALLOW_LOCAL_ORIGINS === 'true';
+  const origins = allowLocal
+    ? [...ALLOWED_ORIGINS, 'http://localhost:5173', 'http://127.0.0.1:5173']
+    : ALLOWED_ORIGINS;
   const check = (val) =>
-    ALLOWED_ORIGINS.some((o) => val === o || val.startsWith(`${o}/`)) ||
+    origins.some((o) => val === o || val.startsWith(`${o}/`)) ||
     /^https:\/\/[a-z0-9-]+\.polistep\.pages\.dev(\/|$)/i.test(val);
   if (origin) return check(origin);
   if (referer) return check(referer);
@@ -96,15 +98,17 @@ async function computeIpHash(request, salt) {
     .slice(0, 32);
 }
 
-async function callRefundRpc(baseUrl, anonKey, token, usageId) {
+async function callRefundRpc(baseUrl, anonKey, token, usageId, serviceRoleKey) {
   if (!usageId) return;
+  const authKey = serviceRoleKey || anonKey;
+  const bearer = serviceRoleKey || token;
   try {
     await fetch(`${baseUrl}/rest/v1/rpc/refund_money_ocr_quota`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
-        apikey: anonKey,
+        Authorization: `Bearer ${bearer}`,
+        apikey: authKey,
       },
       body: JSON.stringify({ p_usage_id: usageId }),
     });
@@ -117,7 +121,7 @@ export async function onRequestPost(context) {
   const { request, env } = context;
 
   try {
-    if (!isAllowedOrigin(request)) {
+    if (!isAllowedOrigin(request, env)) {
       return jsonResponse({ error: 'Forbidden origin' }, 403);
     }
 
@@ -312,13 +316,13 @@ export async function onRequestPost(context) {
         console.warn(`Gemini model ${model} returned 404; retrying with fallback model.`);
       }
     } catch (fetchErr) {
-      await callRefundRpc(supabaseUrl, supabaseAnonKey, token, usageId);
+      await callRefundRpc(supabaseUrl, supabaseAnonKey, token, usageId, env?.SUPABASE_SERVICE_ROLE_KEY);
       console.error('Gemini fetch error:', fetchErr?.message || fetchErr);
       return jsonResponse({ error: 'AI読み取りサーバーへの接続に失敗しました。無料枠は消費されていません。' }, 502);
     }
 
     if (!geminiRes || !geminiRes.ok) {
-      await callRefundRpc(supabaseUrl, supabaseAnonKey, token, usageId);
+      await callRefundRpc(supabaseUrl, supabaseAnonKey, token, usageId, env?.SUPABASE_SERVICE_ROLE_KEY);
       const errText = geminiRes ? await geminiRes.text().catch(() => '') : '';
       console.error(`Gemini OCR error: status=${geminiRes?.status || 'none'}`, errText.slice(0, 300));
       return jsonResponse(
@@ -331,7 +335,7 @@ export async function onRequestPost(context) {
     const parts = geminiJson?.candidates?.[0]?.content?.parts || [];
     const rawText = parts.find((p) => typeof p?.text === 'string' && !p.thought)?.text || parts[0]?.text || '';
     if (!rawText) {
-      await callRefundRpc(supabaseUrl, supabaseAnonKey, token, usageId);
+      await callRefundRpc(supabaseUrl, supabaseAnonKey, token, usageId, env?.SUPABASE_SERVICE_ROLE_KEY);
       return jsonResponse({ error: '領収書から文字を読み取れませんでした。無料枠は消費されていません。' }, 422);
     }
 
@@ -343,7 +347,7 @@ export async function onRequestPost(context) {
         const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
         parsed = JSON.parse(cleaned);
       } catch {
-        await callRefundRpc(supabaseUrl, supabaseAnonKey, token, usageId);
+        await callRefundRpc(supabaseUrl, supabaseAnonKey, token, usageId, env?.SUPABASE_SERVICE_ROLE_KEY);
         return jsonResponse({ error: 'AI読み取り結果の解析に失敗しました。無料枠は消費されていません。' }, 502);
       }
     }

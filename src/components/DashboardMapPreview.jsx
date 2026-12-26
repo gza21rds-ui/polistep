@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import { Link } from 'react-router-dom';
-import { Map as MapIcon, Maximize2, Layers } from 'lucide-react';
+import { Maximize2, Layers } from 'lucide-react';
 import L from 'leaflet';
 
 // マップマーカーアイコン定義

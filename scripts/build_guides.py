@@ -1313,6 +1313,24 @@ def update_sitemap_and_llms(all_guides):
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>https://polistep.jp/compare</loc>
+    <lastmod>{latest_date}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://polistep.jp/touitsu-2027</loc>
+    <lastmod>{latest_date}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://polistep.jp/security</loc>
+    <lastmod>{latest_date}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 {chr(10).join(guide_urls_xml)}
 </urlset>
 """
@@ -1329,7 +1347,7 @@ def update_sitemap_and_llms(all_guides):
         )
         block = f"""<!-- POLISTEP_GUIDES_START -->
 ## PoliStep 無料ツール・政治活動DX実践ガイド（独自ナレッジ）
-- [PoliStart（ポリスタート）｜地方選挙の出馬手続き・供託金・公費負担＆締切ナビ（無料・登録不要）](https://polistep.jp/start): 自治体区分と告示予定日を選ぶだけで、供託金・令和7年改正準拠の公費負担上限・立候補届出書類・逆算スケジュール＆.icsカレンダーを即時生成。PoliStepアカウントで進捗保存・同期可能
+- [PoliStart（ポリスタート）｜地方選挙の出馬手続き・供託金・公費負担＆締切ナビ（完全無料）](https://polistep.jp/start): 自治体区分と告示予定日を選ぶだけで、供託金・令和7年改正準拠の公費負担上限・立候補届出書類・逆算スケジュール＆.icsカレンダーを即時生成。試算は登録不要、進捗保存・同期はPoliStep無料アカウントで可能
 - [PoliReport（ポリレポート）｜政治資金収支報告書サポート・領収書AI自動仕分け](https://polistep.jp/report): レシートをスマホ撮影するだけで法定13費目へAI自動仕分け・領収書不備チェック。資金管理団体（5万円以上）・その他政治団体・国会議員関係（1万円超）の3区分ルール、企業献金NG・資金混在ガイド、総務省様式第7号（和暦CSV）出力・A4領収書台紙印刷・3年保存用JSONバックアップに対応
 - [地方選挙 活動ノルマ＆費用・供託金シミュレーター（無料・登録不要）](https://polistep.jp/simulator): 自治体規模・残日数から1日の必要活動件数・供託金・公費負担・コスト削減額を10秒で無料試算
 - [政治活動DX実践ガイド一覧](https://polistep.jp/guides/): 地域活動マッピング・目標逆算・SNS日報・チーム共有の専門ガイド集
@@ -1359,7 +1377,7 @@ def sync_index_noscript(all_guides):
     with open(INDEX_HTML_PATH, "r", encoding="utf-8") as f:
         content = f.read()
     items = [
-        '          <li><a href="/start">PoliStart（ポリスタート）｜地方選挙の出馬手続き・供託金・公費負担＆締切ナビ（無料・登録不要）</a></li>',
+        '          <li><a href="/start">PoliStart（ポリスタート）｜地方選挙の出馬手続き・供託金・公費負担＆締切ナビ（完全無料）</a></li>',
         '          <li><a href="/report">PoliReport（ポリレポート）｜政治資金収支報告書サポート・領収書AI自動仕分け</a></li>',
         '          <li><a href="/simulator">地方選挙 活動ノルマ＆費用・供託金シミュレーター（無料・登録不要）</a></li>',
         '          <li><a href="/guides/">政治活動DX実践ガイド一覧</a></li>',

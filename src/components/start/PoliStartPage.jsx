@@ -955,7 +955,7 @@ export default function PoliStartPage() {
                   <span>PoliSideの詳細・無料相談を見る ↗</span>
                 </a>
                 <a
-                  href="https://lin.ee/yF63fbf"
+                  href="https://lin.ee/en5smI7"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="ps-poliside-line-btn"

@@ -1,6 +1,8 @@
 {
   "name": "PoliStart",
   "short_name": "PoliStart",
+  "start_url": "/start",
+  "scope": "/",
   "icons": [
     {
       "src": "/brand/polistart/android-chrome-192x192.png",
