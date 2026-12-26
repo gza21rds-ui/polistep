@@ -269,7 +269,7 @@ export default function SnsShareGenerator({ visible, onClose, stats, statsToday 
       // 画像として出力
       setImgDataUrl(canvas.toDataURL('image/png'));
     };
-    logoImg.src = '/polistep_logo_new.jpg?v=4';
+    logoImg.src = '/brand/polistep-mark-256.png?v=20261226';
     
     // もしロゴ読み込み前でも一旦出力しておく
     setImgDataUrl(canvas.toDataURL('image/png'));

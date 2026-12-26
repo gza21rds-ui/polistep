@@ -1,20 +1,15 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
-  Map,
-  Rocket,
-  ReceiptText,
-  Pin,
   ExternalLink,
   LogIn,
-  HeartHandshake,
 } from 'lucide-react';
 import { buildPoliStepUtmUrl, trackEvent } from '../../lib/analytics';
 import { supabase } from '../../lib/supabase';
 import './suiteAppBar.css';
 
 /**
- * PoliStep スイート共通アプリ切替バー
+ * PoliStep 連携ツール共通アプリ切替バー
  * 1ドメイン・1アカウント・1DB 構想のハブとして、
  * PoliStart / PoliStep / PoliMoney / PoliDash / PoliSide を統一ナビゲートする。
  */
@@ -78,16 +73,16 @@ export default function SuiteAppBar({ activeApp = 'polistep', user = null }) {
         : '/auth?mode=login';
 
   return (
-    <nav className="suite-app-bar" aria-label="PoliStepスイート アプリ切替">
+    <nav className="suite-app-bar" aria-label="連携ツール切替">
       <div className="suite-app-bar__inner">
         <div className="suite-app-bar__tabs">
           {/* 1. PoliStart（出馬手続き・最初の一歩） */}
           <Link
             to="/start"
             onClick={() => handleSwitchTrack('polistart')}
-            className={`suite-app-tab ${activeApp === 'polistart' ? 'is-active' : ''}`}
+            className={`suite-app-tab is-start ${activeApp === 'polistart' ? 'is-active' : ''}`}
           >
-            <Rocket size={14} />
+            <img src="/brand/polistart-mark.svg?v=20261226" alt="" className="suite-tab-mark" />
             <span>PoliStart</span>
             <span className="suite-app-tab__sub">出馬手続き</span>
           </Link>
@@ -96,9 +91,9 @@ export default function SuiteAppBar({ activeApp = 'polistep', user = null }) {
           <Link
             to={poliStepHref}
             onClick={() => handleSwitchTrack('polistep')}
-            className={`suite-app-tab ${activeApp === 'polistep' ? 'is-active' : ''}`}
+            className={`suite-app-tab is-step ${activeApp === 'polistep' ? 'is-active' : ''}`}
           >
-            <Map size={14} />
+            <img src="/brand/polistep-mark.svg?v=20261226" alt="" className="suite-tab-mark" />
             <span>PoliStep</span>
             <span className="suite-app-tab__sub">活動マップ</span>
           </Link>
@@ -107,9 +102,9 @@ export default function SuiteAppBar({ activeApp = 'polistep', user = null }) {
           <Link
             to={poliMoneyHref}
             onClick={() => handleSwitchTrack('polimoney')}
-            className={`suite-app-tab ${activeApp === 'polimoney' ? 'is-active is-money' : ''}`}
+            className={`suite-app-tab is-money ${activeApp === 'polimoney' ? 'is-active' : ''}`}
           >
-            <ReceiptText size={14} />
+            <img src="/brand/polimoney-mark.svg?v=20261226" alt="" className="suite-tab-mark" />
             <span>PoliMoney</span>
             <span className="suite-app-tab__sub">収支管理</span>
             {activeApp !== 'polimoney' && <span className="suite-badge-new is-money">NEW</span>}
@@ -122,9 +117,9 @@ export default function SuiteAppBar({ activeApp = 'polistep', user = null }) {
             rel={user ? undefined : 'noopener noreferrer'}
             data-cta-location={`suite_bar_${activeApp}_polidash`}
             onClick={handlePoliDashClick}
-            className="suite-app-tab is-external"
+            className="suite-app-tab is-dash is-external"
           >
-            <Pin size={14} />
+            <img src="/brand/polidash-mark.svg?v=20261226" alt="" className="suite-tab-mark" />
             <span>PoliDash</span>
             <span className="suite-app-tab__sub">ポスター</span>
             <ExternalLink size={11} className="suite-ext-icon" />
@@ -140,7 +135,7 @@ export default function SuiteAppBar({ activeApp = 'polistep', user = null }) {
             className="suite-poliside-link"
             title="伴走サポート・候補者HP制作（PoliSide）"
           >
-            <HeartHandshake size={13} />
+            <img src="/brand/poliside-mark.svg?v=20261226" alt="" className="suite-tab-mark" />
             <span>HP・伴走相談</span>
           </a>
 

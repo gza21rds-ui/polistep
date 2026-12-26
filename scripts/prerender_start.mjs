@@ -192,6 +192,30 @@ function main() {
     `<meta name="twitter:description" content="${escapeHtml(START_META.ogDescription)}" />`
   );
   html = html.replace(
+    /<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/,
+    `<meta property="og:image" content="https://polistep.jp/start/ogp.png?v=20261226" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/,
+    `<meta name="twitter:image" content="https://polistep.jp/start/ogp.png?v=20261226" />`
+  );
+  html = html.replace(
+    /<link\s+rel="icon"\s+type="image\/svg\+xml"\s+href="[^"]*"\s*\/>/,
+    `<link rel="icon" type="image/svg+xml" href="/start/favicon.svg?v=20261226" />`
+  );
+  html = html.replace(
+    /<link\s+rel="icon"\s+type="image\/x-icon"\s+href="[^"]*"\s*\/>/,
+    `<link rel="icon" type="image/x-icon" href="/start/favicon.ico?v=20261226" />`
+  );
+  html = html.replace(
+    /<link\s+rel="apple-touch-icon"\s+sizes="180x180"\s+href="[^"]*"\s*\/>/,
+    `<link rel="apple-touch-icon" sizes="180x180" href="/start/apple-touch-icon.png?v=20261226" />`
+  );
+  html = html.replace(
+    /<meta\s+name="theme-color"\s+content="[^"]*"\s*\/>/,
+    `<meta name="theme-color" content="#5B4AE6" />`
+  );
+  html = html.replace(
     /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/,
     `<script type="application/ld+json">\n${JSON.stringify(JSON_LD, null, 2).replace(/</g, '\\u003c')}\n    </script>`
   );

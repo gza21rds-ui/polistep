@@ -275,6 +275,22 @@ export default function PoliMoneyGuide() {
               </div>
             </div>
 
+            <div
+              style={{
+                marginBottom: '1.75rem',
+                padding: '0.95rem 1.15rem',
+                borderRadius: '14px',
+                background: '#FFF7ED',
+                border: '1.5px solid #FDBA74',
+                fontSize: '0.86rem',
+                color: '#7C2D12',
+                lineHeight: 1.6,
+              }}
+            >
+              <strong>★ PoliSide（月額5,000円・税別）ご契約者さま：</strong>
+              候補者HP保守・月1回相談に加え、PoliMoneyスタンダード（通常月額1,980円）とPoliStart / PoliStep / PoliDashの全有料機能が追加料金なしで利用できます。
+            </div>
+
             <div className="pm-table-wrap">
               <table className="pm-compare-table">
                 <thead>

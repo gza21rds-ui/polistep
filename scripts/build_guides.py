@@ -595,7 +595,7 @@ def render_guide_html(guide, all_guides):
             "@type": "Organization",
             "name": "PoliStep",
             "url": "https://polistep.jp/",
-            "logo": {"@type": "ImageObject", "url": "https://polistep.jp/polistep_ogp_banner.jpg"}
+            "logo": {"@type": "ImageObject", "url": "https://polistep.jp/ogp.png?v=20261226"}
         },
         "mainEntityOfPage": {"@type": "WebPage", "@id": page_url}
     }
@@ -615,8 +615,13 @@ def render_guide_html(guide, all_guides):
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4" />
-  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=4" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261226" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261226" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261226" />
+  <meta name="theme-color" content="#2563EB" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
   <title>{html_lib.escape(title)} | PoliStep</title>
   <meta name="description" content="{html_lib.escape(desc)}" />
   <meta name="keywords" content="{html_lib.escape(keywords)}" />
@@ -635,13 +640,13 @@ def render_guide_html(guide, all_guides):
   <meta property="og:description" content="{html_lib.escape(desc)}" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="{page_url}" />
-  <meta property="og:image" content="https://polistep.jp/polistep_ogp_banner.jpg" />
+  <meta property="og:image" content="https://polistep.jp/ogp.png?v=20261226" />
   <meta property="og:site_name" content="PoliStep" />
   <meta property="og:locale" content="ja_JP" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{html_lib.escape(title)}" />
   <meta name="twitter:description" content="{html_lib.escape(desc)}" />
-  <meta name="twitter:image" content="https://polistep.jp/polistep_ogp_banner.jpg" />
+  <meta name="twitter:image" content="https://polistep.jp/ogp.png?v=20261226" />
 
   <style>
     :root {{ --primary: #0284C7; --primary-dark: #0369A1; --bg: #F8FAFC; --text: #0F172A; --muted: #475569; --border: #E2E8F0; }}
@@ -650,7 +655,7 @@ def render_guide_html(guide, all_guides):
     a {{ color: var(--primary); }}
     .header {{ position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }}
     .header__inner {{ max-width: 960px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }}
-    .logo {{ display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); font-weight: 900; font-size: 1.2rem; }}
+    .logo {{ display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #161E2E; font-family: 'Fredoka', 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', ui-rounded, sans-serif; font-weight: 700; font-size: 1.24rem; }}
     .logo img {{ width: 28px; height: 28px; border-radius: 7px; box-shadow: 0 2px 6px rgba(14,165,233,0.18); }}
     .nav {{ display: flex; align-items: center; gap: 14px; font-size: 0.9rem; font-weight: 700; }}
     .nav a {{ text-decoration: none; color: var(--muted); }}
@@ -717,7 +722,7 @@ def render_guide_html(guide, all_guides):
 <body>
   <header class="header">
     <div class="header__inner">
-      <a href="/" class="logo"><img src="/polistep_logo_new.jpg?v=4" alt="PoliStep" />PoliStep</a>
+      <a href="/" class="logo"><img src="/brand/polistep-mark.svg?v=20261226" alt="PoliStep" />Poli<span style="color:#2563EB;">Step</span></a>
       <nav class="nav">
         <a href="/simulator" data-cta-location="guide_header_simulator">無料シミュレーター</a>
         <a href="/guides/">ブログ一覧</a>
@@ -977,8 +982,13 @@ def render_index_html(all_guides, ecosystem_articles=None):
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4" />
-  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=4" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261226" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261226" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261226" />
+  <meta name="theme-color" content="#2563EB" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
   <title>政治活動DXブログ（実践ガイド一覧） | PoliStep</title>
   <meta name="description" content="紙の住宅地図からの脱却、選挙日からの1日ノルマ逆算、30秒SNS日報ルーティン、公職選挙法チェックリストまで。日々の政治活動を可視化するPoliStep公式ブログ・実践ガイド集。" />
   <link rel="canonical" href="https://polistep.jp/guides/" />
@@ -993,14 +1003,14 @@ def render_index_html(all_guides, ecosystem_articles=None):
   <meta property="og:description" content="日々の政治活動をスマホ地図とグラフで可視化する実践ノウハウブログ。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://polistep.jp/guides/" />
-  <meta property="og:image" content="https://polistep.jp/polistep_ogp_banner.jpg" />
+  <meta property="og:image" content="https://polistep.jp/ogp.png?v=20261226" />
   <style>
     :root {{ --primary: #0284C7; --primary-dark: #0369A1; --bg: #F8FAFC; --surface: #FFFFFF; --text: #0F172A; --muted: #475569; --border: #E2E8F0; }}
     * {{ box-sizing: border-box; }}
     body {{ margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }}
     .header {{ position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }}
     .header__inner {{ max-width: 1080px; margin: 0 auto; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }}
-    .logo {{ display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); font-weight: 900; font-size: 1.18rem; }}
+    .logo {{ display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #161E2E; font-family: 'Fredoka', 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', ui-rounded, sans-serif; font-weight: 700; font-size: 1.22rem; }}
     .logo img {{ width: 28px; height: 28px; border-radius: 7px; box-shadow: 0 2px 6px rgba(14,165,233,0.18); }}
     .nav {{ display: flex; align-items: center; gap: 14px; }}
     .nav a {{ text-decoration: none; font-size: 0.86rem; font-weight: 700; color: var(--muted); white-space: nowrap; }}
@@ -1093,7 +1103,7 @@ def render_index_html(all_guides, ecosystem_articles=None):
 <body>
   <header class="header">
     <div class="header__inner">
-      <a href="/" class="logo"><img src="/polistep_logo_new.jpg?v=4" alt="PoliStep" />PoliStep</a>
+      <a href="/" class="logo"><img src="/brand/polistep-mark.svg?v=20261226" alt="PoliStep" />Poli<span style="color:#2563EB;">Step</span></a>
       <nav class="nav">
         <a href="/" class="hide-sm">TOP</a>
         <a href="/simulator" data-cta-location="guides_header_simulator" class="nav-sim">無料シミュレーター</a>

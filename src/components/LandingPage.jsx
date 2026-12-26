@@ -105,11 +105,11 @@ export default function LandingPage() {
           className="logo-text"
         >
           <img
-            src="/polistep_logo_new.jpg?v=4"
-            alt="PoliStep Logo"
-            style={{ width: '28px', height: '28px', borderRadius: '8px', boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }}
+            src="/brand/polistep-mark.svg?v=20261226"
+            alt="PoliStep"
+            style={{ width: '30px', height: '30px', display: 'block' }}
           />
-          PoliStep
+          <span>Poli<span style={{ color: '#2563EB' }}>Step</span></span>
         </Link>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
           <Link to="/start" data-cta-location="header_polistart" className="desktop-only header-sim-link tap-scale">
@@ -448,6 +448,34 @@ export default function LandingPage() {
               >
                 今すぐ無料で始める <ArrowRight size={17} />
               </Link>
+              <a
+                href={buildPoliStepUtmUrl('https://poliside.net/#pricing', 'home_pricing_poliside_bundle', 'homepage')}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '0.6rem',
+                  marginTop: '0.85rem',
+                  padding: '0.7rem 0.9rem',
+                  borderRadius: '12px',
+                  background: '#FFF7ED',
+                  border: '1px solid #FDBA74',
+                  color: '#9A3412',
+                  textDecoration: 'none',
+                  fontSize: '0.78rem',
+                  fontWeight: 700,
+                  textAlign: 'left',
+                  lineHeight: 1.5,
+                }}
+              >
+                <span>
+                  <strong style={{ color: '#C2410C' }}>PoliSide（月額5,000円・税別）ご契約者特典：</strong>
+                  候補者HP保守＋月1回相談に加え、PoliStart・PoliStep・PoliDash・PoliMoneyの全有料機能が追加料金なしで使えます。
+                </span>
+                <span style={{ whiteSpace: 'nowrap', fontWeight: 800, color: '#EA580C' }}>詳細 →</span>
+              </a>
             </div>
           </div>
         </div>

@@ -419,6 +419,39 @@ export default function PoliMoneyLanding() {
               </div>
             </div>
 
+            <a
+              href={buildPoliStepUtmUrl('https://poliside.net/#pricing', 'money_pricing_poliside_bundle', 'polimoney_lp')}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '0.75rem',
+                marginTop: '1.25rem',
+                padding: '1rem 1.25rem',
+                borderRadius: '16px',
+                background: 'linear-gradient(135deg, #FFF7ED 0%, #FFFFFF 100%)',
+                border: '1.5px solid #FDBA74',
+                textDecoration: 'none',
+                color: '#1E293B',
+                boxShadow: '0 4px 14px rgba(244, 123, 32, 0.08)',
+              }}
+            >
+              <div style={{ flex: '1 1 300px' }}>
+                <div style={{ fontSize: '0.74rem', fontWeight: 800, color: '#EA580C', marginBottom: '0.2rem' }}>
+                  ★ PoliSide（月額5,000円・税別）ご契約者さま限定
+                </div>
+                <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0F172A', lineHeight: 1.5 }}>
+                  候補者HP保守＋月1回相談に加え、PoliMoneyスタンダード（通常1,980円）を含む<span style={{ color: '#EA580C' }}>全4DXアプリが追加料金なし</span>で使い放題。
+                </div>
+              </div>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.84rem', fontWeight: 800, color: '#FFFFFF', background: '#F47B20', padding: '0.55rem 1.05rem', borderRadius: '9999px', whiteSpace: 'nowrap' }}>
+                PoliSideを見る →
+              </span>
+            </a>
+
             <div className="pm-pricing-visual-banner">
               <img
                 src="/money_pricing_visual.jpg"
@@ -445,7 +478,7 @@ export default function PoliMoneyLanding() {
           </div>
         </section>
 
-        {/* 6. PoliStep スイート連携（写真付きビジュアルカード） */}
+        {/* 6. 連携ツール（写真付きビジュアルカード） */}
         <section className="pm-section pm-section-alt">
           <div className="pm-container">
             <div className="pm-section-header">

@@ -843,7 +843,7 @@ export default function PoliStartPage() {
           </div>
         </section>
 
-        {/* ===== 6. スイート連携（写真付き3カード）＋ 統一・大型 PoliSide バナー ===== */}
+        {/* ===== 6. 連携ツール（写真付き3カード）＋ 統一・大型 PoliSide バナー ===== */}
         <section className="ps-section ps-section-white">
           <div className="ps-container">
             <div className="ps-section-header">
@@ -926,11 +926,11 @@ export default function PoliStartPage() {
                   </li>
                   <li>
                     <CheckCircle2 size={16} />
-                    <span>候補者HP制作＆保守運用（月額5,000円〜・先着で初期制作0円モニター実施中※）</span>
+                    <span>候補者HP保守＆月1回60分相談（月額5,000円・税別・先着で初期制作0円モニター※）</span>
                   </li>
                   <li>
                     <CheckCircle2 size={16} />
-                    <span>PoliStart・PoliStep・PoliDash連携（少人数・低予算のDX選挙を設計）</span>
+                    <span><strong>PoliStart・PoliStep・PoliDash・PoliMoneyの全有料機能がすべて込み</strong>（追加料金なし）</span>
                   </li>
                 </ul>
                 <p className="ps-poliside-banner__note">

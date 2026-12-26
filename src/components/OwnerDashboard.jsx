@@ -396,7 +396,7 @@ export default function OwnerDashboard() {
       <header className="owner-header">
         <div className="owner-header-inner">
           <div className="owner-brand">
-            <img src="/polistep_logo_new.jpg?v=4" alt="PoliStep" />
+            <img src="/brand/polistep-mark.svg?v=20261226" alt="PoliStep" />
             <div>
               <div className="owner-brand-title">
                 PoliStep <span className="owner-badge">OWNER</span>

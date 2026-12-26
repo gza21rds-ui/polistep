@@ -362,9 +362,9 @@ export default function AuthScreen() {
         <div className="auth-visual-overlay"></div>
 
         {/* 上部ロゴ */}
-        <Link to="/" className="auth-logo tap-scale" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.65rem' }}>
-          <img src="/polistep_logo_new.jpg?v=4" alt="Logo" style={{ width: '38px', height: '38px', borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.25)' }} />
-          <span>PoliStep</span>
+        <Link to="/" className="auth-logo tap-scale" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.55rem' }}>
+          <img src="/brand/polistep-mark.svg?v=20261226" alt="PoliStep" style={{ width: '38px', height: '38px', display: 'block' }} />
+          <span className="poli-wordmark">Poli<span style={{ color: '#60A5FA' }}>Step</span></span>
         </Link>
 
         {/* 下部メッセージ＆ハイライト */}
@@ -403,9 +403,9 @@ export default function AuthScreen() {
         <div className="auth-form-wrapper">
           
           {/* モバイル用ロゴ表示 */}
-          <div className="auth-mobile-logo" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.75rem', marginBottom: '1.75rem' }}>
-            <img src="/polistep_logo_new.jpg?v=4" alt="Logo" style={{ width: '44px', height: '44px', borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }} />
-            <span style={{ fontSize: '1.45rem', fontWeight: 900, color: '#0F172A', letterSpacing: '-0.5px' }}>PoliStep</span>
+          <div className="auth-mobile-logo" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.55rem', marginBottom: '1.75rem' }}>
+            <img src="/brand/polistep-mark.svg?v=20261226" alt="PoliStep" style={{ width: '42px', height: '42px', display: 'block' }} />
+            <span className="poli-wordmark" style={{ fontSize: '1.55rem', color: '#161E2E' }}>Poli<span style={{ color: '#2563EB' }}>Step</span></span>
           </div>
 
           <h2 className="auth-title" style={{ textAlign: 'center' }}>

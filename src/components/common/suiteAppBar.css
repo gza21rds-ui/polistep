@@ -1,4 +1,10 @@
-/* PoliStep スイート共通アプリ切替バー */
+/* PoliStep 連携ツール共通アプリ切替バー */
+.suite-tab-mark {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  display: block;
+}
 .suite-app-bar {
   position: sticky;
   top: 0;
@@ -56,16 +62,22 @@
 }
 
 .suite-app-tab.is-active {
-  background: #0284C7;
+  background: #2563EB;
   color: #FFFFFF;
-  border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.35);
+  border-color: rgba(147, 197, 253, 0.45);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
 }
 
-.suite-app-tab.is-active.is-money {
-  background: #059669;
+.suite-app-tab.is-start.is-active {
+  background: #5B4AE6;
+  border-color: rgba(196, 181, 253, 0.5);
+  box-shadow: 0 2px 8px rgba(91, 74, 230, 0.38);
+}
+
+.suite-app-tab.is-money.is-active {
+  background: #109B6B;
   border-color: rgba(110, 231, 183, 0.5);
-  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.38);
+  box-shadow: 0 2px 8px rgba(16, 155, 107, 0.38);
 }
 
 .suite-app-tab.is-soon {

@@ -486,7 +486,7 @@ export function GoalReverseCalcShowcase() {
             {/* 共通ミニヘッダー */}
             <div className="pd-goal-header">
               <div className="pd-goal-brand">
-                <img src="/polistep_logo_new.jpg?v=4" alt="" />
+                <img src="/brand/polistep-mark.svg?v=20261226" alt="" />
                 <span>目標ペース逆算</span>
               </div>
               <div className="pd-goal-step-dots">
@@ -978,7 +978,7 @@ export function DailyActivityPhoneShowcase() {
               {step !== 2 && (
                 <div className="pd-map-hud">
                   <div className="rich-app-chip pd-hud-chip">
-                    <img src="/polistep_logo_new.jpg?v=4" alt="" />
+                    <img src="/brand/polistep-mark.svg?v=20261226" alt="" />
                     <span>活動ログ</span>
                     <strong className="rich-count-tag">本日 {hudLogCount}件</strong>
                   </div>
@@ -1181,7 +1181,7 @@ export function DailyActivityPhoneShowcase() {
                     /* 生成前：本日の活動サマリー → 1タップ生成ボタン */
                     <div className="pd-sns-prep is-fade-in">
                       <div className="pd-sns-prep-head">
-                        <img src="/polistep_logo_new.jpg?v=4" alt="" />
+                        <img src="/brand/polistep-mark.svg?v=20261226" alt="" />
                         <div>
                           <strong>本日の活動まとめ</strong>
                           <span>ワンタップでSNS画像を自動作成</span>
@@ -1250,7 +1250,7 @@ export function DailyActivityPhoneShowcase() {
                         )}
                         <div className="demo-sns-card-inner pd-phone-sns-inner">
                           <div className="rich-sns-top">
-                            <img src="/polistep_logo_new.jpg?v=4" alt="" className="rich-sns-mini-logo" />
+                            <img src="/brand/polistep-mark.svg?v=20261226" alt="" className="rich-sns-mini-logo" />
                             <div>
                               <div className="demo-sns-kicker">POLISTEP REPORT</div>
                               <div className="demo-sns-title">本日の活動レポート</div>

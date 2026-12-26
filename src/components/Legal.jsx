@@ -37,7 +37,10 @@ export default function Legal() {
                 <th style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0', backgroundColor: '#F8FAFC', textAlign: 'left', fontWeight: 'bold', color: '#1E293B' }}>販売価格</th>
                 <td style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0' }}>
                   各サービスの購入ページにて表示する価格<br />
-                  <strong style={{ color: '#0284C7' }}>※【2027年 統一地方選挙 応援キャンペーン】現在、通常有料（月額980円）の全機能を「完全0円」で提供しております。</strong>
+                  ・<strong>PoliStart</strong>：完全無料（0円）<br />
+                  ・<strong>PoliStep</strong>：通常 月額980円（税込）<span style={{ color: '#2563EB', fontWeight: 700 }}> ※2027年統一地方選 応援キャンペーンにて現在0円</span><br />
+                  ・<strong>PoliMoney</strong>：フリープラン 0円 ／ スタンダードプラン 通常 月額1,980円（税込）<span style={{ color: '#109B6B', fontWeight: 700 }}> ※初回3ヶ月無料キャンペーン実施中</span><br />
+                  <strong style={{ color: '#EA580C' }}>※「PoliSide（月額5,000円・税別）」をご契約の方は、上記全サービスおよびPoliDash Plusの有料機能を追加料金なしでご利用いただけます。</strong>
                 </td>
               </tr>
               <tr>

@@ -44,6 +44,19 @@
   --radius-full: 9999px;
   
   --font-sans: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --poli-font-display: 'Fredoka', 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Nunito', ui-rounded, sans-serif;
+  --poli-side: #F47B20;
+  --poli-start: #5B4AE6;
+  --poli-step: #2563EB;
+  --poli-dash: #1AA7EC;
+  --poli-money: #109B6B;
+}
+
+.logo-text,
+.poli-wordmark {
+  font-family: var(--poli-font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }

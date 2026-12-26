@@ -58,12 +58,20 @@ const JSON_LD = [
     applicationCategory: 'FinanceApplication',
     operatingSystem: 'Web',
     inLanguage: 'ja',
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'JPY',
-      name: '2027年統一地方選挙応援キャンペーン完全0円（登録不要の費目診断あり）',
-    },
+    offers: [
+      {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'JPY',
+        name: 'フリープラン（ずっと0円・記帳無制限・AI自動仕分け月10枚まで無料）',
+      },
+      {
+        '@type': 'Offer',
+        price: '1980',
+        priceCurrency: 'JPY',
+        name: 'スタンダードプラン（通常月額1,980円税込・初回3ヶ月無料／PoliSide月額5,000円ご契約者は追加料金なし）',
+      },
+    ],
     description: MONEY_META.description,
     publisher: {
       '@type': 'Organization',
@@ -170,6 +178,30 @@ function renderSubPage({ baseHtml, outDir, meta, jsonLd, fallbackHtml }) {
   html = html.replace(
     /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/,
     `<meta name="twitter:description" content="${escapeHtml(meta.ogDescription)}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/,
+    `<meta property="og:image" content="https://polistep.jp/money/ogp.png?v=20261226" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/,
+    `<meta name="twitter:image" content="https://polistep.jp/money/ogp.png?v=20261226" />`
+  );
+  html = html.replace(
+    /<link\s+rel="icon"\s+type="image\/svg\+xml"\s+href="[^"]*"\s*\/>/,
+    `<link rel="icon" type="image/svg+xml" href="/money/favicon.svg?v=20261226" />`
+  );
+  html = html.replace(
+    /<link\s+rel="icon"\s+type="image\/x-icon"\s+href="[^"]*"\s*\/>/,
+    `<link rel="icon" type="image/x-icon" href="/money/favicon.ico?v=20261226" />`
+  );
+  html = html.replace(
+    /<link\s+rel="apple-touch-icon"\s+sizes="180x180"\s+href="[^"]*"\s*\/>/,
+    `<link rel="apple-touch-icon" sizes="180x180" href="/money/apple-touch-icon.png?v=20261226" />`
+  );
+  html = html.replace(
+    /<meta\s+name="theme-color"\s+content="[^"]*"\s*\/>/,
+    `<meta name="theme-color" content="#109B6B" />`
   );
   html = html.replace(
     /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/,

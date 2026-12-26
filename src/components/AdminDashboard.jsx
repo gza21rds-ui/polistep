@@ -264,7 +264,7 @@ ${url}`;
 
   return (
     <div className="page-container" style={{ padding: 0 }}>
-      {/* スイート共通アプリ切替バー */}
+      {/* 連携ツール共通アプリ切替バー */}
       <SuiteAppBar activeApp="polistep" user={user} />
 
       {/* チュートリアルツアー */}
@@ -273,8 +273,8 @@ ${url}`;
       <header className="glass-header admin-glass-header" style={{ position: 'relative', top: 'auto', zIndex: 90 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
           <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }} title="トップ画面へ戻る">
-            <img src="/polistep_logo_new.jpg?v=4" alt="PoliStep Logo" style={{ width: '28px', height: '28px', borderRadius: '8px', boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }} />
-            <h2 className="logo-text" style={{ fontSize: '1.25rem', letterSpacing: '-0.5px', margin: 0 }}>PoliStep</h2>
+            <img src="/brand/polistep-mark.svg?v=20261226" alt="PoliStep" style={{ width: '28px', height: '28px', display: 'block' }} />
+            <h2 className="logo-text" style={{ fontSize: '1.25rem', margin: 0, color: '#161E2E' }}>Poli<span style={{ color: '#2563EB' }}>Step</span></h2>
           </Link>
           <button
             onClick={() => setTourRun(true)}

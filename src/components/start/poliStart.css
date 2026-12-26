@@ -3324,7 +3324,7 @@
   font-weight: 600;
 }
 
-/* 6. スイート連携（写真付き3カード） */
+/* 6. 連携ツール（写真付き3カード） */
 .ps-eco-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

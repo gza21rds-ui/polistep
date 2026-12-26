@@ -58,9 +58,9 @@ export function SeoFooter() {
         </div>
 
         <div className="footer-seo-bottom">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.1rem', fontWeight: 900, color: 'white' }}>
-            <img src="/polistep_logo_new.jpg?v=4" alt="PoliStep" style={{ width: '26px', height: '26px', borderRadius: '7px' }} />
-            PoliStep
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.2rem', fontWeight: 700, color: 'white', fontFamily: 'var(--poli-font-display)' }}>
+            <img src="/brand/polistep-mark.svg?v=20261226" alt="PoliStep" style={{ width: '28px', height: '28px', display: 'block' }} />
+            <span>Poli<span style={{ color: '#60A5FA' }}>Step</span></span>
           </div>
           <div style={{ fontSize: '0.76rem', color: '#64748B' }}>
             &copy; {new Date().getFullYear()} PoliStep運営事務局. All rights reserved.
@@ -87,11 +87,11 @@ export default function SeoPageLayout({ activePath, children }) {
       <header className="glass-header seo-header">
         <Link to="/" className="logo-text seo-header-brand">
           <img
-            src="/polistep_logo_new.jpg?v=4"
-            alt="PoliStep Logo"
-            style={{ width: '28px', height: '28px', borderRadius: '8px', boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }}
+            src="/brand/polistep-mark.svg?v=20261226"
+            alt="PoliStep"
+            style={{ width: '30px', height: '30px', display: 'block' }}
           />
-          PoliStep
+          <span>Poli<span style={{ color: '#2563EB' }}>Step</span></span>
         </Link>
 
         <nav className="seo-header-nav" aria-label="ページ切替">
