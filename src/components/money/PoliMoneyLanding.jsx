@@ -13,10 +13,18 @@ import {
   ChevronDown,
   ReceiptText,
   Scale,
+  Lock,
+  Rocket,
+  MapPin,
+  Pin,
+  HeartHandshake,
+  Zap,
 } from 'lucide-react';
 import SuiteAppBar from '../common/SuiteAppBar';
+import { SeoFooter } from '../common/SeoPageLayout';
+import MoneyFeatureShowcase from './MoneyFeatureShowcase';
 import { supabase } from '../../lib/supabase';
-import { trackEvent } from '../../lib/analytics';
+import { buildPoliStepUtmUrl, trackEvent } from '../../lib/analytics';
 import {
   MONEY_COMPARISON_ROWS,
   MONEY_DISCLAIMER_TEXT,
@@ -29,6 +37,7 @@ import './poliMoney.css';
 
 export default function PoliMoneyLanding() {
   const [userRow, setUserRow] = useState(null);
+  const [showFloatingCta, setShowFloatingCta] = useState(false);
   const [orgType, setOrgType] = useState('fund_management');
   const [expenseText, setExpenseText] = useState(QUICK_CHECK_PRESETS[1].text);
   const [expenseAmount, setExpenseAmount] = useState(String(QUICK_CHECK_PRESETS[1].amount));
@@ -62,6 +71,15 @@ export default function PoliMoneyLanding() {
     return () => {
       active = false;
     };
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowFloatingCta(window.scrollY > 360);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   const runQuickCheck = (text, amount, nextOrgType, source = 'manual') => {
@@ -100,17 +118,17 @@ export default function PoliMoneyLanding() {
   };
 
   const primaryCtaTo = userRow ? '/money/app' : '/auth?mode=register&from=money';
-  const primaryCtaLabel = userRow ? 'PoliMoney アプリを開く' : '完全無料で始める（登録30秒）';
+  const primaryCtaLabel = userRow ? 'PoliMoney アプリを開く' : '完全無料で始める（30秒）';
 
   return (
-    <div className="pm-page">
+    <div className="pm-page pm-lp-page">
       <SuiteAppBar activeApp="polimoney" user={userRow} />
 
       <main>
-        {/* ヒーロー */}
-        <section className="pm-hero">
-          <div className="pm-container pm-hero-grid">
-            <div>
+        {/* 1. ビジュアルスプリット ヒーロー */}
+        <section className="pm-hero-v2">
+          <div className="pm-container pm-hero-v2-grid">
+            <div className="pm-hero-v2-copy">
               <div className="pm-hero-badge">
                 <Sparkles size={14} /> 基本機能0円・AI自動仕分けも月10枚まで無料
               </div>
@@ -120,66 +138,111 @@ export default function PoliMoneyLanding() {
                 スマホで完結。
               </h1>
               <p className="pm-hero-lead">
-                PoliMoney（ポリマネー）は、地方議員・新人候補者・後援会のための政治資金収支報告書サポートアプリです。
-                レシートを撮るだけでAIが法定費目に自動仕分け。5万円/1万円明細ルールや企業献金NGを自動警告し、転記用CSVとA4領収書台紙をワンクリック出力できます。
+                地方議員・新人候補者・後援会のための政治資金収支報告書サポート。撮るだけで法定13費目に自動仕分けし、5万円/1万円明細ルールや企業献金NGをその場でチェック。
               </p>
+
               <div className="pm-hero-actions">
-                <Link to={primaryCtaTo} className="pm-btn pm-btn-primary">
-                  {primaryCtaLabel} <ArrowRight size={17} />
+                <Link to={primaryCtaTo} className="pm-btn pm-btn-primary pm-btn-lg">
+                  {primaryCtaLabel} <ArrowRight size={18} />
                 </Link>
-                <a href="#quick-check" className="pm-btn pm-btn-outline">
-                  まずは登録不要で費目診断
+                <a href="#quick-check" className="pm-btn pm-btn-outline pm-btn-lg">
+                  <Zap size={16} color="#059669" /> 登録不要で3秒診断
                 </a>
               </div>
+
               <div className="pm-hero-checks">
                 <span><CheckCircle2 size={15} /> 団体3区分に完全対応</span>
                 <span><CheckCircle2 size={15} /> PoliStepと1アカウント共通</span>
-                <span><CheckCircle2 size={15} /> 本人限定RLSで厳格保護</span>
+                <span><Lock size={14} /> 本人限定RLSで厳格保護</span>
               </div>
             </div>
 
-            <div className="pm-hero-card">
-              <div className="pm-hero-card-title">
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
-                  <ReceiptText size={16} /> 3ステップで収支整理が完了
-                </span>
-                <span className="pm-badge pm-badge-income">月10枚AI無料</span>
+            <div className="pm-hero-visual-stage">
+              <div className="pm-hero-photo-frame">
+                <img
+                  src="/money_hero_visual.jpg"
+                  alt="スマホでレシートを撮影して政治資金の記帳を行うイメージ"
+                  className="pm-hero-photo"
+                  fetchPriority="high"
+                  decoding="async"
+                />
+                <div className="pm-hero-photo-shade" aria-hidden="true" />
               </div>
-              <div className="pm-mini-steps">
-                <div className="pm-mini-step">
-                  <div className="pm-mini-step-icon"><Camera size={18} /></div>
-                  <div>
-                    <strong>1. スマホで領収書をパシャリ</strong>
-                    <span>自動リサイズ圧縮して送信。AIが日付・金額・支払先・住所を読み取り。</span>
-                  </div>
+
+              {/* フローティングUIカード 1（右上）：AI仕分け結果 */}
+              <div className="pm-float-card pm-float-top" aria-hidden="true">
+                <div className="pm-float-icon green">
+                  <Sparkles size={15} />
                 </div>
-                <div className="pm-mini-step">
-                  <div className="pm-mini-step-icon"><ShieldAlert size={18} /></div>
-                  <div>
-                    <strong>2. 法定13費目へ自動仕分け＆警告</strong>
-                    <span>資金管理団体5万円以上・国会議員関係1万円超の添付漏れを即チェック。</span>
-                  </div>
+                <div>
+                  <span className="pm-float-label">AI自動仕分け</span>
+                  <strong>宣伝事業費 ・ ¥68,000</strong>
                 </div>
-                <div className="pm-mini-step">
-                  <div className="pm-mini-step-icon"><FileSpreadsheet size={18} /></div>
-                  <div>
-                    <strong>3. CSV ＆ 領収書A4台紙を出力</strong>
-                    <span>Excel文字化けゼロのBOM付きCSVと、提出用の領収書写し印刷に対応。</span>
-                  </div>
+              </div>
+
+              {/* フローティングUIカード 2（左下）：法令アラート */}
+              <div className="pm-float-card pm-float-bottom" aria-hidden="true">
+                <div className="pm-float-icon amber">
+                  <AlertTriangle size={15} />
+                </div>
+                <div>
+                  <span className="pm-float-label">5万円以上チェック</span>
+                  <strong>領収書写し添付対象 ✓</strong>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 登録不要クイック診断 */}
-        <section id="quick-check" className="pm-section">
+        {/* 2. 課題解決ポイント 3枚ストリップ */}
+        <section className="pm-pain-strip" aria-label="PoliMoneyが選ばれる理由">
+          <div className="pm-container pm-pain-grid">
+            <div className="pm-pain-item">
+              <div className="pm-pain-icon"><Camera size={20} /></div>
+              <div>
+                <strong>撮るだけで記帳完了</strong>
+                <span>紙の山から解放。スマホ圧縮＆自動仕分けでスキマ時間に整理。</span>
+              </div>
+            </div>
+            <div className="pm-pain-item">
+              <div className="pm-pain-icon"><ShieldAlert size={20} /></div>
+              <div>
+                <strong>法令ミスを事前に防止</strong>
+                <span>企業献金NG・パーティー5万円超・領収書添付漏れを自動警告。</span>
+              </div>
+            </div>
+            <div className="pm-pain-item">
+              <div className="pm-pain-icon"><Printer size={20} /></div>
+              <div>
+                <strong>提出準備を一気に短縮</strong>
+                <span>Excel文字化けゼロのCSVとA4領収書台紙をワンクリック出力。</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. インタラクティブ iPhone デモ（3ステップ） */}
+        <section id="how-to-use" className="pm-section pm-section-warm">
+          <div className="pm-container">
+            <div className="pm-section-header">
+              <span className="pm-eyebrow">STEP BY STEP · LIVE DEMO</span>
+              <h2 className="pm-section-title">スマホ3ステップで、収支報告の準備まで一直線</h2>
+              <p className="pm-section-desc">
+                撮影 → AI仕分け＆法令チェック → CSV・A4印刷。実際の操作イメージをタップして体験できます。
+              </p>
+            </div>
+            <MoneyFeatureShowcase />
+          </div>
+        </section>
+
+        {/* 4. 登録不要クイック診断（マグネット機能） */}
+        <section id="quick-check" className="pm-section pm-section-alt">
           <div className="pm-container">
             <div className="pm-section-header">
               <span className="pm-eyebrow">登録不要・無料お試し</span>
               <h2 className="pm-section-title">これ、どの費目？領収書添付いる？3秒診断</h2>
               <p className="pm-section-desc">
-                団体区分を選んで支出内容と金額を入力すると、総務省様式の法定費目と領収書写し添付の要否をその場でチェックできます。
+                団体区分を選んで支出内容と金額を入力すると、総務省様式の法定費目と領収書写し添付の要否をその場で判定します。
               </p>
             </div>
 
@@ -284,52 +347,59 @@ export default function PoliMoneyLanding() {
           </div>
         </section>
 
-        {/* 主な機能 */}
-        <section className="pm-section pm-section-alt">
+        {/* 5. ビジュアル料金カード（PoliStep スタイル統一）＋ 比較表 */}
+        <section id="pricing" className="pm-section pm-section-warm">
           <div className="pm-container">
             <div className="pm-section-header">
-              <span className="pm-eyebrow">MVP 機能</span>
-              <h2 className="pm-section-title">新人・若手地方議員の「経理の不安」をまるごと解消</h2>
+              <span className="pm-eyebrow">PRICING &amp; COMPARISON</span>
+              <h2 className="pm-section-title">基本機能はずっと0円。AI自動仕分けも月10枚無料。</h2>
               <p className="pm-section-desc">
-                高額な専用ソフトは不要。日々の政治活動のスキマ時間にスマホ1台で完結する4つのコア機能を搭載しました。
+                高額な専用ソフトに年5〜12万円かける必要はありません。若手地方議員・無所属新人でも安心して始められる価格設計です。
               </p>
             </div>
-            <div className="pm-features-grid">
-              <div className="pm-feature-card">
-                <div className="pm-feature-icon"><Camera size={21} /></div>
-                <h3>レシートAI自動仕分け</h3>
-                <p>スマホで撮影した領収書から日付・金額・支払先・住所・法定13費目をAIが自動抽出（月10枚まで無料・超過時は手動＆ローカル無料サジェスト対応）。</p>
-              </div>
-              <div className="pm-feature-card">
-                <div className="pm-feature-icon"><ShieldAlert size={21} /></div>
-                <h3>法令ミス防止アラート</h3>
-                <p>企業・法人献金NG、パーティー5万円超公開対象、個人寄附5万円超/150万円上限、領収書画像・住所漏れを自動警告。</p>
-              </div>
-              <div className="pm-feature-card">
-                <div className="pm-feature-icon"><FileSpreadsheet size={21} /></div>
-                <h3>転記用CSVワンクリック</h3>
-                <p>Excelで文字化けしないBOM付きUTF-8で出力。総務省ソフトや選管フォーマットへの転記作業を一気に短縮します。</p>
-              </div>
-              <div className="pm-feature-card">
-                <div className="pm-feature-icon"><Printer size={21} /></div>
-                <h3>領収書写しA4台紙印刷</h3>
-                <p>基準額以上（5万円以上／1万円超）の領収書画像に整理番号・費目・日付・金額を付けてA4用紙へ自動整列してPDF化。</p>
-              </div>
-            </div>
-          </div>
-        </section>
 
-        {/* 競合比較 */}
-        <section className="pm-section">
-          <div className="pm-container">
-            <div className="pm-section-header">
-              <span className="pm-eyebrow">比較表</span>
-              <h2 className="pm-section-title">他サービス・総務省公式ソフトとの比較</h2>
-              <p className="pm-section-desc">
-                PoliMoneyは「日々の記帳・仕分け・転記準備」に特化することで、個人・若手地方議員でも0円から使える圧倒的な導入しやすさを実現しました。
-              </p>
+            <div className="pm-pricing-card">
+              <div className="pm-pricing-media">
+                <img
+                  src="/money_pricing_visual.jpg"
+                  alt="整理整頓されたデスクとスマートフォンのイメージ"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className="pm-pricing-overlay">
+                  <span className="pm-pricing-pill">● 2027 統一地方選 応援</span>
+                  <div className="pm-pricing-caption">クレカ不要・30秒で開始</div>
+                </div>
+              </div>
+
+              <div className="pm-pricing-body">
+                <div className="pm-pricing-head">
+                  <div>
+                    <h3>フリープラン</h3>
+                    <p>競合相場：月額 4,400〜9,800円</p>
+                  </div>
+                  <div className="pm-pricing-amount">
+                    ¥0<span>/ 月</span>
+                  </div>
+                </div>
+
+                <div className="pm-pricing-chips">
+                  <div className="pm-pricing-chip"><ReceiptText size={15} color="#059669" /> 収支記帳 無制限</div>
+                  <div className="pm-pricing-chip"><Sparkles size={15} color="#059669" /> AI仕分け 月10枚無料</div>
+                  <div className="pm-pricing-chip"><FileSpreadsheet size={15} color="#0284C7" /> BOM付きCSV出力</div>
+                  <div className="pm-pricing-chip"><Printer size={15} color="#EA580C" /> A4領収書台紙印刷</div>
+                </div>
+
+                <Link to={primaryCtaTo} className="pm-btn pm-btn-primary pm-btn-block">
+                  {primaryCtaLabel} <ArrowRight size={17} />
+                </Link>
+                <div className="pm-pricing-foot-note">
+                  ※ AI自動仕分けの11枚目以降は有料プラン（準備中）を予定。手動入力・画像保管・ローカル費目サジェストはずっと無料です。
+                </div>
+              </div>
             </div>
-            <div className="pm-table-wrap">
+
+            <div className="pm-table-wrap" style={{ marginTop: '2.25rem' }}>
               <table className="pm-compare-table">
                 <thead>
                   <tr>
@@ -356,8 +426,81 @@ export default function PoliMoneyLanding() {
           </div>
         </section>
 
-        {/* FAQ */}
+        {/* 6. PoliStep スイート連携（写真付きビジュアルカード） */}
         <section className="pm-section pm-section-alt">
+          <div className="pm-container">
+            <div className="pm-section-header">
+              <span className="pm-eyebrow">ECOSYSTEM · 1 ACCOUNT</span>
+              <h2 className="pm-section-title">同じ無料アカウントで、選挙準備も活動もひとつに。</h2>
+              <p className="pm-section-desc">
+                駅頭や地域訪問を記録した直後に、そのまま同じアプリでガソリン代や印刷代のレシートを整理できます。
+              </p>
+            </div>
+
+            <div className="pm-eco-grid">
+              <Link to="/start" className="pm-eco-card">
+                <div className="pm-eco-thumb">
+                  <img src="/start_roadmap.jpg" alt="PoliStart 出馬手続きナビ" loading="lazy" decoding="async" />
+                  <span className="pm-eco-badge sky">完全0円 · 出馬手続き</span>
+                </div>
+                <div className="pm-eco-body">
+                  <h3><Rocket size={16} color="#0284C7" /> PoliStart</h3>
+                  <p>供託金・公費負担上限・必要書類＆逆算スケジュールを一括管理。</p>
+                  <span className="pm-eco-link">PoliStart を開く →</span>
+                </div>
+              </Link>
+
+              <Link to={userRow ? '/admin' : '/'} className="pm-eco-card">
+                <div className="pm-eco-thumb">
+                  <img src="/auth_visual_modern.jpg" alt="PoliStep 政治活動マップ" loading="lazy" decoding="async" />
+                  <span className="pm-eco-badge sky">完全0円 · 活動マップ</span>
+                </div>
+                <div className="pm-eco-body">
+                  <h3><MapPin size={16} color="#0284C7" /> PoliStep</h3>
+                  <p>地域訪問・駅頭・対話ログをスマホ地図に記録＆30秒SNS日報生成。</p>
+                  <span className="pm-eco-link">PoliStep を開く →</span>
+                </div>
+              </Link>
+
+              <a
+                href={buildPoliStepUtmUrl('https://polidash.jp/', 'money_lp_eco_polidash', 'polimoney_lp')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pm-eco-card"
+              >
+                <div className="pm-eco-thumb">
+                  <img src="/ecosystem_polidash.jpg" alt="PoliDash ポスター管理" loading="lazy" decoding="async" />
+                  <span className="pm-eco-badge emerald">完全0円 · ポスター管理</span>
+                </div>
+                <div className="pm-eco-body">
+                  <h3><Pin size={16} color="#059669" /> PoliDash</h3>
+                  <p>掲示板の一括地図化・AI最短ルート生成・スタッフ共有で初日完了。</p>
+                  <span className="pm-eco-link">PoliDash を見る →</span>
+                </div>
+              </a>
+
+              <a
+                href={buildPoliStepUtmUrl('https://poliside.net/', 'money_lp_eco_poliside', 'polimoney_lp')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pm-eco-card dark"
+              >
+                <div className="pm-eco-thumb">
+                  <img src="/ecosystem_poliside.jpg" alt="PoliSide 伴走支援・HP制作" loading="lazy" decoding="async" />
+                  <span className="pm-eco-badge dark">伴走支援 · 候補者HP</span>
+                </div>
+                <div className="pm-eco-body">
+                  <h3><HeartHandshake size={16} color="#38BDF8" /> PoliSide</h3>
+                  <p>候補者HP制作＆月1回の壁打ち伴走で、ひとりで抱えない準備を。</p>
+                  <span className="pm-eco-link light">PoliSide を見る →</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* 7. FAQ */}
+        <section className="pm-section pm-section-warm">
           <div className="pm-container">
             <div className="pm-section-header">
               <span className="pm-eyebrow">FAQ</span>
@@ -374,39 +517,61 @@ export default function PoliMoneyLanding() {
                 </details>
               ))}
             </div>
+          </div>
+        </section>
 
-            <div style={{ textAlign: 'center', marginTop: '2.25rem' }}>
-              <Link to={primaryCtaTo} className="pm-btn pm-btn-primary">
-                {primaryCtaLabel} <ArrowRight size={17} />
+        {/* 8. 最終CTA バンド */}
+        <section className="pm-final-cta">
+          <div className="pm-container pm-final-cta-inner">
+            <span className="pm-final-badge">
+              <Scale size={14} /> 2027年3月31日 提出期限に向けて
+            </span>
+            <h2>
+              溜まった領収書の整理は、<br />
+              今日からスマホで終わらせよう。
+            </h2>
+            <p>
+              まずは無料アカウントで政治団体の初期設定（30秒）。レシート1枚からその軽快さを体験できます。
+            </p>
+            <div className="pm-final-actions">
+              <Link to={primaryCtaTo} className="pm-btn pm-btn-white pm-btn-lg">
+                {primaryCtaLabel} <ArrowRight size={18} />
               </Link>
-              <div style={{ marginTop: '0.9rem', fontSize: '0.84rem', color: '#64748B' }}>
-                <Link to="/start" style={{ color: '#047857', fontWeight: 700, textDecoration: 'none' }}>
-                  <Scale size={13} style={{ verticalAlign: '-2px', marginRight: '3px' }} />
-                  出馬手続き・供託金ナビ（PoliStart）も見る →
-                </Link>
-              </div>
+              <a href="#quick-check" className="pm-btn pm-btn-ghost-white pm-btn-lg">
+                登録不要の費目診断を試す
+              </a>
             </div>
           </div>
         </section>
-      </main>
 
-      <footer className="pm-disclaimer-footer">
-        <div className="pm-container">
-          <div className="pm-disclaimer-box">
-            <Info size={16} style={{ flexShrink: 0, marginTop: '2px', color: '#64748B' }} />
-            <div>
-              <strong>免責事項：</strong>
-              {MONEY_DISCLAIMER_TEXT}
-              <div style={{ marginTop: '0.4rem' }}>
-                <Link to="/terms" style={{ color: '#475569', marginRight: '1rem' }}>利用規約</Link>
-                <Link to="/privacy" style={{ color: '#475569', marginRight: '1rem' }}>プライバシーポリシー</Link>
-                <Link to="/legal" style={{ color: '#475569', marginRight: '1rem' }}>特定商取引法に基づく表記</Link>
-                <Link to="/" style={{ color: '#475569' }}>PoliStep TOP</Link>
+        {/* 必須免責事項 */}
+        <div className="pm-disclaimer-band">
+          <div className="pm-container">
+            <div className="pm-disclaimer-box">
+              <Info size={16} style={{ flexShrink: 0, marginTop: '2px', color: '#64748B' }} />
+              <div>
+                <strong>免責事項：</strong>
+                {MONEY_DISCLAIMER_TEXT}
               </div>
             </div>
           </div>
         </div>
-      </footer>
+      </main>
+
+      <SeoFooter />
+
+      {/* スマホ固定フローティングCTA */}
+      {showFloatingCta && (
+        <div className="pm-mobile-float-bar">
+          <div className="pm-mobile-float-text">
+            <span>基本機能 ずっと0円</span>
+            <strong>AI自動仕分け 月10枚無料</strong>
+          </div>
+          <Link to={primaryCtaTo} className="pm-btn pm-btn-primary pm-btn-sm">
+            無料で始める <ArrowRight size={15} />
+          </Link>
+        </div>
+      )}
     </div>
   );
 }
