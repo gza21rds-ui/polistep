@@ -3269,16 +3269,31 @@
 /* ===== 総務省様式第7号 Before / After セクション ===== */
 .pm-ba-flow {
   display: grid;
-  grid-template-columns: 270px 64px 1fr;
-  gap: 1rem;
+  grid-template-columns: 230px 52px minmax(0, 1fr);
+  gap: 0.9rem;
   align-items: center;
+  max-width: 100%;
 }
 
 .pm-ba-card {
   background: #FFFFFF;
   border: 1.5px solid #E2E8F0;
   border-radius: 22px;
-  padding: 1.25rem;
+  padding: 1.15rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+@media (max-width: 1024px) {
+  .pm-ba-flow {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+  .pm-ba-arrow {
+    transform: rotate(90deg);
+    margin: 0 auto;
+  }
 }
 
 .pm-ba-card.is-before {
@@ -3412,6 +3427,15 @@
 
 .pm-form7-scroll {
   overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pm-form7-table th,
+.pm-form7-table td {
+  padding: 0.5rem 0.55rem;
+  font-size: 0.74rem;
+  white-space: nowrap;
 }
 
 .pm-form7-table {

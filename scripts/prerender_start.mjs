@@ -31,13 +31,13 @@ function escapeHtml(str) {
 }
 
 const START_META = {
-  title: 'PoliStart（ポリスタート）｜地方選挙の出馬手続き・供託金・公費負担・提出書類＆締切ナビ【無料・登録不要】 | PoliStep',
+  title: 'PoliStart（ポリスタート）｜地方選挙の出馬手続き・供託金・公費負担・提出書類＆締切ナビ【完全無料】',
   description:
-    '自治体区分と告示予定日を選ぶだけで、地方選挙の供託金・公費負担上限（令和7年改正対応）・立候補届出書類・逆算スケジュールを無料チェック。そのままPoliStepアカウントで進捗管理＆カレンダー出力できます。',
+    '自治体区分と告示予定日を選ぶだけで、地方選挙の供託金・公費負担上限（令和7年改正対応）・立候補届出書類・逆算スケジュールを無料チェック。試算は登録不要、進捗の保存・スマホPC同期はPoliStepの無料アカウント連携で行えます。',
   keywords:
     'PoliStart, ポリスタート, 地方選挙 出馬手続き, 立候補 必要書類, 供託金 計算, 公費負担 上限, 選挙公営, 統一地方選挙 2027 準備, PoliStep',
   canonical: 'https://polistep.jp/start',
-  ogTitle: 'PoliStart（ポリスタート）｜地方選挙の出馬手続き・供託金・公費負担＆締切ナビ【無料・登録不要】',
+  ogTitle: 'PoliStart（ポリスタート）｜地方選挙の出馬手続き・供託金・公費負担＆締切ナビ【完全無料】',
   ogDescription:
     '選挙区分と告示予定日を選ぶだけで、供託金・公費負担上限・必要書類・告示日からの逆算スケジュールが一目で分かる無料DXナビ。',
 };
@@ -56,7 +56,7 @@ const JSON_LD = [
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'JPY',
-      name: '完全無料（登録不要で試算・アカウント連携でクラウド保存）',
+      name: '完全無料（試算はそのまま・進捗保存は無料アカウント連携）',
     },
     description: START_META.description,
     image: 'https://polistep.jp/brand/polistart/ogp.png',

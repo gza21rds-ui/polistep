@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4" />
-  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=4" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261226" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261226" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261226" />
+  <meta name="theme-color" content="#2563EB" />
   <title>地方選挙 活動ノルマ＆費用・供託金シミュレーター【市議選・統一地方選対応・無料】 | PoliStep</title>
   <meta name="description" content="市議選・区議選・町村議選・首長選の「1日の必要活動件数（駅立ち・地域訪問）」と「供託金・公費負担・自己資金の目安」を登録不要・10秒で無料計算。算出した目標はそのままPoliStepに引き継いで毎日管理できます。" />
   <meta name="keywords" content="地方選挙 費用 シミュレーション, 市議選 供託金 計算, 選挙 活動量 ノルマ 逆算, 統一地方選挙 準備 計算, PoliStep" />
@@ -23,13 +25,13 @@
   <meta property="og:description" content="自治体規模と残日数を選ぶだけで、1日の必要活動ノルマ・供託金・公費負担・自己資金削減目安を10秒で無料試算。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://polistep.jp/simulator" />
-  <meta property="og:image" content="https://polistep.jp/polistep_ogp_banner.jpg" />
+  <meta property="og:image" content="https://polistep.jp/ogp.png?v=20261226" />
   <meta property="og:site_name" content="PoliStep" />
   <meta property="og:locale" content="ja_JP" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="地方選挙 活動ノルマ＆費用・供託金シミュレーター（無料）" />
   <meta name="twitter:description" content="1日の必要活動件数と供託金・公費負担目安を10秒で自動逆算。登録不要・完全無料。" />
-  <meta name="twitter:image" content="https://polistep.jp/polistep_ogp_banner.jpg" />
+  <meta name="twitter:image" content="https://polistep.jp/ogp.png?v=20261226" />
 
   <script type="application/ld+json">
   [
@@ -122,8 +124,9 @@
       max-width: 1020px; margin: 0 auto; padding: 12px 20px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .logo { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); font-weight: 900; font-size: 1.2rem; }
-    .logo img { width: 28px; height: 28px; border-radius: 7px; box-shadow: 0 2px 6px rgba(14,165,233,0.18); }
+    .logo { display: inline-flex; align-items: center; line-height: 1; text-decoration: none; flex-shrink: 0; }
+    .logo img { height: 36px; width: auto; display: block; }
+    @media (max-width: 768px) { .logo img { height: 30px; } }
     .nav { display: flex; align-items: center; gap: 14px; font-size: 0.88rem; font-weight: 700; }
     .nav a { text-decoration: none; color: var(--muted); }
     .btn-primary {
@@ -230,10 +233,11 @@
 <body>
   <header class="header">
     <div class="header__inner">
-      <a href="/" class="logo"><img src="/polistep_logo_new.jpg?v=4" alt="PoliStep" />PoliStep</a>
+      <a href="/" class="logo" aria-label="PoliStep ホーム"><img src="/brand/polistep-logo-light.svg?v=20261226d" alt="PoliStep" /></a>
       <nav class="nav">
-        <a href="/start">出馬手続きナビ</a>
         <a href="/guides/">実践ガイド</a>
+        <a href="/start">PoliStart</a>
+        <a href="/report">PoliReport</a>
         <a href="/auth?mode=register&utm_source=polistep&utm_medium=simulator&utm_campaign=election_simulator&utm_content=header_signup" data-cta-location="simulator_header_signup" class="btn-primary">無料で始める</a>
       </nav>
     </div>
@@ -438,13 +442,15 @@
   <footer class="footer">
     <div class="footer__inner">
       <div>
-        <a href="/">PoliStep TOP</a>
-        <a href="/start">PoliStart（出馬手続きナビ）</a>
+        <a href="/">PoliStep</a>
+        <a href="/start">PoliStart</a>
+        <a href="/report">PoliReport</a>
         <a href="/guides/">実践ガイド一覧</a>
-        <a href="https://polidash.jp/?utm_source=polistep&utm_medium=simulator&utm_campaign=election_simulator&utm_content=footer_polidash" target="_blank" rel="noopener noreferrer">PoliDash（ポスター管理）</a>
-        <a href="https://poliside.net/?utm_source=polistep&utm_medium=simulator&utm_campaign=election_simulator&utm_content=footer_poliside" target="_blank" rel="noopener noreferrer">PoliSide（伴走・HP制作）</a>
+        <a href="https://polidash.jp/?utm_source=polistep&utm_medium=simulator&utm_campaign=election_simulator&utm_content=footer_polidash" target="_blank" rel="noopener noreferrer">PoliDash</a>
+        <a href="https://poliside.net/?utm_source=polistep&utm_medium=simulator&utm_campaign=election_simulator&utm_content=footer_poliside" target="_blank" rel="noopener noreferrer">PoliSide</a>
         <a href="/terms">利用規約</a>
         <a href="/privacy">プライバシーポリシー</a>
+        <a href="/legal">特商法表記</a>
       </div>
       <div>&copy; 2026 PoliStep. All rights reserved.</div>
     </div>

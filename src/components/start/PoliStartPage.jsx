@@ -339,7 +339,7 @@ export default function PoliStartPage() {
             <div className="ps-hero-v2-copy">
               <div className="ps-eyebrow-row">
                 <span className="ps-pill">
-                  <Sparkles size={13} /> 登録不要・完全無料 · 令和7年改正＆2026年統一規格対応
+                  <Sparkles size={13} /> 完全無料 · 試算はそのままOK（保存は無料登録）
                 </span>
                 {authUser && (
                   <span className="ps-pill emerald">
@@ -382,7 +382,7 @@ export default function PoliStartPage() {
                 </Link>
                 <a href="#start-nav-tool" className="ps-btn-lg ps-btn-outline-lg">
                   <Zap size={16} color="#0284C7" />
-                  <span>登録不要で今すぐ試す</span>
+                  <span>まずは無料で試算する</span>
                 </a>
               </div>
 
@@ -523,7 +523,7 @@ export default function PoliStartPage() {
         <section id="start-nav-tool" className="ps-section ps-section-tool">
           <div className="ps-container">
             <div className="ps-section-header">
-              <span className="ps-eyebrow orange">登録不要・今すぐ試せる</span>
+              <span className="ps-eyebrow orange">試算はそのままOK（保存は無料登録）</span>
               <h2 className="ps-section-title">あなたの選挙に合わせた「やること＆お金」を作成</h2>
               <p className="ps-section-desc">
                 2つ選ぶだけで供託金・公費負担・提出スケジュールを自動反映。気になる行をタップすると詳細ツールが開きます。
@@ -804,7 +804,7 @@ export default function PoliStartPage() {
                 />
                 <div className="ps-pricing-overlay">
                   <span className="ps-pricing-pill">● 2027 統一地方選 応援</span>
-                  <div className="ps-pricing-caption">登録不要・クレカ不要</div>
+                  <div className="ps-pricing-caption">クレカ不要・保存は無料登録</div>
                 </div>
               </div>
 
@@ -1055,7 +1055,7 @@ export default function PoliStartPage() {
         <section className="ps-final-cta">
           <div className="ps-container ps-final-cta-inner">
             <span className="ps-final-badge">
-              <ShieldCheck size={14} /> 登録不要で試算・アカウント連携でクラウド保存
+              <ShieldCheck size={14} /> 試算はそのまま・無料アカウントで進捗をクラウド保存
             </span>
             <h2>
               出馬手続きの迷いをなくして、

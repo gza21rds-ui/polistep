@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calculator, Sparkles } from 'lucide-react';
 import { buildPoliStepUtmUrl } from '../../lib/analytics';
+import EcosystemDropdown from './EcosystemDropdown';
 
 export function SeoFooter() {
   return (
@@ -24,12 +25,12 @@ export function SeoFooter() {
           </div>
 
           <div className="footer-seo-col">
-            <h3 className="footer-seo-heading">無料ツール群</h3>
+            <h3 className="footer-seo-heading">連携ツール</h3>
             <ul className="footer-seo-list">
-              <li><Link to="/start" data-cta-location="footer_polistart" className="footer-seo-warm">PoliStart（出馬手続き）</Link></li>
-              <li><a href="/simulator" data-cta-location="footer_simulator">活動量＆費用試算ツール</a></li>
+              <li><Link to="/start" data-cta-location="footer_polistart">PoliStart（出馬手続き）</Link></li>
               <li><Link to="/report" data-cta-location="footer_polireport">PoliReport（収支報告書）</Link></li>
               <li><a href={buildPoliStepUtmUrl('https://polidash.jp/', 'footer_polidash', 'footer')} data-cta-location="footer_polidash" target="_blank" rel="noopener noreferrer">PoliDash（ポスター管理）</a></li>
+              <li><a href={buildPoliStepUtmUrl('https://poliside.net/', 'footer_poliside', 'footer')} data-cta-location="footer_poliside" target="_blank" rel="noopener noreferrer">PoliSide（伴走支援・HP）</a></li>
             </ul>
           </div>
 
@@ -107,6 +108,7 @@ export default function SeoPageLayout({ activePath, children }) {
           <a href="/simulator" className="desktop-only header-nav-link" data-cta-location="seo_header_simulator">
             試算ツール
           </a>
+          <EcosystemDropdown activeApp="polistep" />
           <Link
             to="/auth?mode=register"
             data-cta-location="seo_header_signup"

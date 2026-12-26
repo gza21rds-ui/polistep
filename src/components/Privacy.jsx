@@ -20,7 +20,7 @@ export default function Privacy() {
             プライバシーポリシー
           </h1>
       <p style={{ marginBottom: '1rem' }}>
-        PoliStep運営事務局（以下、「当事務局」といいます。）は、本ウェブサイト上で提供するサービス「PoliStep」（以下、「本サービス」といいます。）における、ユーザーの個人情報の取扱いについて、以下のとおりプライバシーポリシー（以下、「本ポリシー」といいます。）を定めます。
+        PoliStep運営事務局（以下、「当事務局」といいます。）は、当事務局が提供する各サービス「PoliStep」「PoliStart」「PoliReport」（以下総称して「本サービス」といいます。）における、ユーザーの個人情報の取扱いについて、以下のとおりプライバシーポリシー（以下、「本ポリシー」といいます。）を定めます。
       </p>
 
       <h2 style={{ fontSize: '1.5rem', marginTop: '2rem', marginBottom: '1rem', borderLeft: '4px solid #3b82f6', paddingLeft: '0.5rem' }}>第1条（個人情報）</h2>
@@ -43,8 +43,13 @@ export default function Privacy() {
       <h2 style={{ fontSize: '1.5rem', marginTop: '2rem', marginBottom: '1rem', borderLeft: '4px solid #3b82f6', paddingLeft: '0.5rem' }}>第4条（利用目的の変更）</h2>
       <p style={{ marginBottom: '1rem' }}>当事務局は、利用目的が変更前と関連性を有すると合理的に認められる場合に限り、個人情報の利用目的を変更するものとします。利用目的の変更を行った場合には、変更後の目的について、当事務局所定の方法により、ユーザーに通知し、または本ウェブサイト上に公表するものとします。</p>
 
-      <h2 style={{ fontSize: '1.5rem', marginTop: '2rem', marginBottom: '1rem', borderLeft: '4px solid #3b82f6', paddingLeft: '0.5rem' }}>第5条（個人情報の第三者提供）</h2>
+      <h2 style={{ fontSize: '1.5rem', marginTop: '2rem', marginBottom: '1rem', borderLeft: '4px solid #3b82f6', paddingLeft: '0.5rem' }}>第5条（個人情報の第三者提供および外部サービス連携）</h2>
       <p style={{ marginBottom: '1rem' }}>当事務局は、あらかじめユーザーの同意を得ることなく、第三者に個人情報を提供することはありません。ただし、個人情報保護法その他の法令で認められる場合を除きます。</p>
+      <ul style={{ paddingLeft: '1.5rem', marginBottom: '1rem', listStyleType: 'disc' }}>
+        <li style={{ marginBottom: '0.5rem' }}><strong>姉妹サービスとの1アカウントSSO連携</strong>：ユーザーの利便性向上のため、ユーザー自身の操作により姉妹サービス「PoliDash（polidash.jp）」へ移動する際、署名付き一時トークンを用いてメールアドレス・表示名等の認証情報を安全に連携します。</li>
+        <li style={{ marginBottom: '0.5rem' }}><strong>PoliReportにおける領収書画像のAI解析</strong>：ユーザーがアップロードした領収書画像は、費目・金額等の自動読取のために外部AI APIへ一時送信されます。当事務局はAIモデルの学習に利用されない設定のAPIを使用します。</li>
+        <li style={{ marginBottom: '0.5rem' }}><strong>アクセス解析</strong>：当事務局は利用状況把握・サービス改善のため Google アナリティクス（GA4）を利用し、Cookie等を通じて匿名のトラフィック情報を収集します。</li>
+      </ul>
 
       <h2 style={{ fontSize: '1.5rem', marginTop: '2rem', marginBottom: '1rem', borderLeft: '4px solid #3b82f6', paddingLeft: '0.5rem' }}>第6条（お問い合わせ窓口）</h2>
       <p style={{ marginBottom: '1rem' }}>本ポリシーに関するお問い合わせは、下記の窓口までお願いいたします。</p>
@@ -54,7 +59,7 @@ export default function Privacy() {
       </p>
 
       <div style={{ marginTop: '3rem', paddingTop: '1rem', borderTop: '1px solid #e2e8f0', fontSize: '0.9rem', color: '#64748b' }}>
-        <p>改定日：2026年9月5日</p>
+        <p>改定日：2026年12月26日</p>
         <p>PoliStep運営事務局</p>
       </div>
         </div>

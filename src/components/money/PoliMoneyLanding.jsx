@@ -14,10 +14,6 @@ import {
   ReceiptText,
   Scale,
   Lock,
-  Rocket,
-  MapPin,
-  Pin,
-  HeartHandshake,
   ScanLine,
   Download,
   Pause,
@@ -27,14 +23,14 @@ import {
   Building2,
 } from 'lucide-react';
 import MoneySubNav from './MoneySubNav';
+import ReportFooter from './ReportFooter';
+import EcosystemSection from '../common/EcosystemSection';
 import { supabase } from '../../lib/supabase';
-import { SeoFooter } from '../common/SeoPageLayout';
 import { buildPoliStepUtmUrl, trackEvent } from '../../lib/analytics';
 import {
   MONEY_COMPARISON_ROWS,
   MONEY_DISCLAIMER_TEXT,
   MONEY_FAQS,
-  ORG_TYPES,
 } from '../../data/moneyMasterData';
 import './poliMoney.css';
 
@@ -169,7 +165,7 @@ const FORM7_SAMPLE_ROWS = [
 export default function PoliMoneyLanding() {
   const [userRow, setUserRow] = useState(null);
   const [showFloatingCta, setShowFloatingCta] = useState(false);
-  const [receiptIdx, setReceiptIdx] = useState(0);
+  const [receiptIdx] = useState(0);
   const [stepIdx, setStepIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
 
@@ -233,13 +229,6 @@ export default function PoliMoneyLanding() {
     return () => clearInterval(timer);
   }, [isPlaying, stepIdx, receiptIdx]);
 
-  const handleReceiptSelect = (idx) => {
-    setReceiptIdx(idx);
-    setStepIdx(0);
-    setIsPlaying(true);
-    trackEvent('money_demo_action', { action: 'receipt_switch', receipt_id: DEMO_RECEIPTS[idx].id });
-  };
-
   const handleStepSelect = (idx) => {
     setStepIdx(idx);
     trackEvent('money_demo_action', { action: 'step_select', step: idx + 1 });
@@ -262,11 +251,11 @@ export default function PoliMoneyLanding() {
               </div>
               <h1 className="pm-hero-title">
                 レシート撮影だけで、<br />
-                <span className="pm-hero-title-accent">政治資金の記帳・仕分け</span>を<br />
+                <span className="pm-hero-title-accent">収支報告書づくり</span>を<br />
                 スマホで完結。
               </h1>
               <p className="pm-hero-lead">
-                撮ったレシートを法定13費目にAI自動仕分け。法令アラート・提出前エラーチェックから、<strong>総務省様式第7号（和暦CSV）＆A4領収書台紙</strong>の出力までスムーズにつながります。
+                撮るだけで法定13費目に自動仕分け。法令チェックから<strong>様式第7号CSV＆A4台紙</strong>まで出力できます。
               </p>
 
               <div className="pm-hero-actions">
@@ -327,21 +316,21 @@ export default function PoliMoneyLanding() {
               <div className="pm-pain-icon"><Camera size={20} /></div>
               <div>
                 <strong>撮るだけで記帳完了</strong>
-                <span>紙の山から解放。スマホ撮影＆自動仕分けでスキマ時間に整理。</span>
+                <span>自動仕分けでスキマ時間に整理。</span>
               </div>
             </div>
             <div className="pm-pain-item">
               <div className="pm-pain-icon"><ShieldAlert size={20} /></div>
               <div>
-                <strong>法令ミスを事前に防止</strong>
-                <span>企業献金NG・パーティー5万円超・領収書添付漏れを自動警告。</span>
+                <strong>法令ミスを防止</strong>
+                <span>5万円超や企業献金NGを自動警告。</span>
               </div>
             </div>
             <div className="pm-pain-item">
               <div className="pm-pain-icon"><Printer size={20} /></div>
               <div>
-                <strong>総務省様式＆A4台紙を一発出力</strong>
-                <span>和暦入りの様式第7号CSVと領収書A4台紙をワンクリック準備。</span>
+                <strong>提出準備を一発出力</strong>
+                <span>和暦CSVとA4台紙をすぐ印刷。</span>
               </div>
             </div>
           </div>
@@ -351,24 +340,11 @@ export default function PoliMoneyLanding() {
         <section id="demo" className="pm-section pm-section-warm pm-anchor-section">
           <div className="pm-container">
             <div className="pm-section-header">
-              <span className="pm-eyebrow">15秒でわかる操作イメージ</span>
-              <h2 className="pm-section-title">レシートを撮ってから提出準備まで、自動で流れます。</h2>
+              <span className="pm-eyebrow">15秒でわかる操作デモ</span>
+              <h2 className="pm-section-title">撮影から提出準備まで、4ステップで完了。</h2>
               <p className="pm-section-desc">
-                難しい操作はありません。サンプルレシートを切り替えると、実際の画面の流れをそのままご覧いただけます。
+                実際の画面の流れをそのまま自動再生でご覧いただけます（2連ポスター印刷 ¥68,000 の例）。
               </p>
-
-              <div className="pm-demo-chip-bar" role="group" aria-label="サンプルレシート切替">
-                {DEMO_RECEIPTS.map((r, idx) => (
-                  <button
-                    key={r.id}
-                    type="button"
-                    onClick={() => handleReceiptSelect(idx)}
-                    className={`pm-demo-receipt-chip ${receiptIdx === idx ? 'is-active' : ''}`}
-                  >
-                    <ReceiptText size={14} /> {r.label}
-                  </button>
-                ))}
-              </div>
             </div>
 
             <div className="pm-theater-grid" aria-label="PoliReport 自動再生操作デモ">
@@ -608,7 +584,7 @@ export default function PoliMoneyLanding() {
               <span className="pm-eyebrow">BEFORE / AFTER · 総務省様式対応</span>
               <h2 className="pm-section-title">溜まったレシートが、そのまま「総務省 様式第7号」の形に整う。</h2>
               <p className="pm-section-desc">
-                経常経費・政治活動費の並び順、和暦日付（R8等）、整理番号を自動で整列。Excelで文字化けしないCSVと、提出用のA4領収書台紙をワンクリックで出力できます。
+                和暦変換・費目分類・整理番号を自動整列。CSVとA4台紙をそのまま出力できます。
               </p>
             </div>
 
@@ -716,24 +692,18 @@ export default function PoliMoneyLanding() {
             <div className="pm-rule-strip">
               <div className="pm-rule-card">
                 <div className="pm-rule-icon"><Building2 size={19} /></div>
-                <h3>政治団体の3区分に対応</h3>
-                <p>
-                  {ORG_TYPES.map((o) => o.shortLabel).join('・')}を初期設定で選択可能（あとから切替OK）。基準額（5万円以上／1万円超／総額計上）を自動判定します。
-                </p>
+                <h3>団体3区分に対応</h3>
+                <p>資金管理団体・後援会・国会議員関係を切替OK。基準額を自動判定。</p>
               </div>
               <div className="pm-rule-card">
                 <div className="pm-rule-icon"><Scale size={19} /></div>
-                <h3>2027年1月法改正アラート</h3>
-                <p>
-                  政治資金パーティー対価1回1人5万円超の公開対象警告、企業・法人寄附NG警告、個人寄附の年5万円超／150万円上限チェックを標準搭載。
-                </p>
+                <h3>2027年法改正アラート</h3>
+                <p>パーティー5万円超・企業献金NG・上限額を自動で警告。</p>
               </div>
               <div className="pm-rule-card">
                 <div className="pm-rule-icon"><CalendarClock size={19} /></div>
-                <h3>提出前チェック＆期限管理</h3>
-                <p>
-                  毎年3月31日の提出期限カウントダウンと、添付漏れ・住所未入力を一括抽出する提出前チェックで直前の慌てを防ぎます。
-                </p>
+                <h3>提出前チェック</h3>
+                <p>3月31日までの日数と、添付漏れ・住所未入力を一括確認。</p>
               </div>
             </div>
           </div>
@@ -746,7 +716,7 @@ export default function PoliMoneyLanding() {
               <span className="pm-eyebrow">PRICING & COMPARE</span>
               <h2 className="pm-section-title">初回3ヶ月無料。その後も月額1,980円。</h2>
               <p className="pm-section-desc">
-                はじめての収支報告書準備から継続運用まで、無理なく続けられるシンプル料金。フリープランはずっと0円で、AI自動仕分けも毎月10枚まで無料です。
+                フリープランはずっと0円（AI仕分け月10枚まで無料）。
               </p>
             </div>
 
@@ -856,78 +826,8 @@ export default function PoliMoneyLanding() {
           </div>
         </section>
 
-        {/* 6. 連携ツール（写真付きビジュアルカード） */}
-        <section className="pm-section pm-section-alt">
-          <div className="pm-container">
-            <div className="pm-section-header">
-              <span className="pm-eyebrow">ECOSYSTEM · 1 ACCOUNT</span>
-              <h2 className="pm-section-title">同じ無料アカウントで、選挙準備も活動もひとつに。</h2>
-              <p className="pm-section-desc">
-                駅頭や地域訪問を記録した直後に、そのまま同じアカウントでガソリン代や印刷代のレシートを整理できます。
-              </p>
-            </div>
-
-            <div className="pm-eco-grid">
-              <Link to="/start" className="pm-eco-card">
-                <div className="pm-eco-thumb">
-                  <img src="/start_roadmap.jpg" alt="PoliStart 出馬手続きナビ" loading="lazy" decoding="async" />
-                  <span className="pm-eco-badge sky">完全0円 · 出馬手続き</span>
-                </div>
-                <div className="pm-eco-body">
-                  <h3><Rocket size={16} color="#0284C7" /> PoliStart</h3>
-                  <p>供託金・公費負担上限・必要書類＆逆算スケジュールを一括管理。</p>
-                  <span className="pm-eco-link">PoliStart を開く →</span>
-                </div>
-              </Link>
-
-              <Link to={userRow ? '/admin' : '/'} className="pm-eco-card">
-                <div className="pm-eco-thumb">
-                  <img src="/auth_visual_modern.jpg" alt="PoliStep 政治活動マップ" loading="lazy" decoding="async" />
-                  <span className="pm-eco-badge sky">完全0円 · 活動マップ</span>
-                </div>
-                <div className="pm-eco-body">
-                  <h3><MapPin size={16} color="#0284C7" /> PoliStep</h3>
-                  <p>地域訪問・駅頭・対話ログをスマホ地図に記録＆30秒SNS日報生成。</p>
-                  <span className="pm-eco-link">PoliStep を開く →</span>
-                </div>
-              </Link>
-
-              <a
-                href={buildPoliStepUtmUrl('https://polidash.jp/', 'report_lp_eco_polidash', 'polireport_lp')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="pm-eco-card"
-              >
-                <div className="pm-eco-thumb">
-                  <img src="/ecosystem_polidash.jpg" alt="PoliDash ポスター管理" loading="lazy" decoding="async" />
-                  <span className="pm-eco-badge emerald">完全0円 · ポスター管理</span>
-                </div>
-                <div className="pm-eco-body">
-                  <h3><Pin size={16} color="#059669" /> PoliDash</h3>
-                  <p>掲示板の一括地図化・AI最短ルート生成・スタッフ共有で初日完了。</p>
-                  <span className="pm-eco-link">PoliDash を見る →</span>
-                </div>
-              </a>
-
-              <a
-                href={buildPoliStepUtmUrl('https://poliside.net/', 'report_lp_eco_poliside', 'polireport_lp')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="pm-eco-card dark"
-              >
-                <div className="pm-eco-thumb">
-                  <img src="/ecosystem_poliside.jpg" alt="PoliSide 伴走支援・HP制作" loading="lazy" decoding="async" />
-                  <span className="pm-eco-badge dark">伴走支援 · 候補者HP</span>
-                </div>
-                <div className="pm-eco-body">
-                  <h3><HeartHandshake size={16} color="#38BDF8" /> PoliSide</h3>
-                  <p>候補者HP制作＆月1回の壁打ち伴走で、ひとりで抱えない準備を。</p>
-                  <span className="pm-eco-link light">PoliSide を見る →</span>
-                </div>
-              </a>
-            </div>
-          </div>
-        </section>
+        {/* 6. 連携ツール（PoliStart 統一フォーマット） */}
+        <EcosystemSection activeApp="polireport" user={userRow} />
 
         {/* 7. FAQ（全件表示） */}
         <section id="faq" className="pm-section pm-section-warm pm-anchor-section">
@@ -988,7 +888,7 @@ export default function PoliMoneyLanding() {
         </div>
       </main>
 
-      <SeoFooter />
+      <ReportFooter />
 
       {/* スマホ固定フローティングCTA */}
       {showFloatingCta && (

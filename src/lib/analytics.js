@@ -71,7 +71,7 @@ const ROUTE_SEO = {
   '/touitsu-2027': {
     title: '2027年統一地方選挙の準備ガイド＆無料ツールまとめ | PoliStep',
     description:
-      '2027年4月の統一地方選挙に向けた逆算スケジュールと無料ツール（活動マップ・目標シミュレーター・出馬手続きナビPoliStart・収支報告書PoliMoney・ポスター管理PoliDash）を一挙にまとめました。',
+      '2027年4月の統一地方選挙に向けた逆算スケジュールと無料ツール（活動マップ・目標シミュレーター・出馬手続きナビPoliStart・収支報告書PoliReport・ポスター管理PoliDash）を一挙にまとめました。',
     canonical: 'https://polistep.jp/touitsu-2027',
   },
   '/security': {

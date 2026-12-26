@@ -12,8 +12,6 @@ import {
   Play,
   Volume2,
   Sparkles,
-  Rocket,
-  ReceiptText,
   ShieldCheck,
   X,
 } from 'lucide-react';
@@ -21,6 +19,8 @@ import polistepGuides from '../data/polistepGuides.json';
 import { buildPoliStepUtmUrl, trackEvent } from '../lib/analytics';
 import { GoalReverseCalcShowcase, DailyActivityPhoneShowcase } from './FeatureDemos';
 import { SeoFooter } from './common/SeoPageLayout';
+import EcosystemDropdown from './common/EcosystemDropdown';
+import EcosystemSection from './common/EcosystemSection';
 
 const YOUTUBE_VIDEO_ID = '1LqbyVq2ByY';
 
@@ -102,13 +102,7 @@ export default function LandingPage() {
             className="brand-header-logo"
           />
         </Link>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-          <Link to="/start" data-cta-location="header_polistart" className="desktop-only header-sim-link tap-scale">
-            <Rocket size={15} /> 出馬手続きナビ
-          </Link>
-          <Link to="/report" data-cta-location="header_polireport" className="desktop-only header-nav-link">
-            収支管理
-          </Link>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
           <a href="/simulator" data-cta-location="header_simulator" className="desktop-only header-nav-link">
             試算ツール
           </a>
@@ -118,6 +112,7 @@ export default function LandingPage() {
           <a href="/guides/" data-cta-location="header_guides" className="desktop-only header-nav-link">
             ブログ
           </a>
+          <EcosystemDropdown activeApp="polistep" />
           <Link
             to="/auth?mode=login"
             className="btn-outline tap-scale"
@@ -473,159 +468,13 @@ export default function LandingPage() {
       </section>
 
       {/* ============================================
-          6. 姉妹サービス（PoliDash / PoliSide）＋ スリムDXブログ導線
+          6. 連携ツール・伴走支援（PoliStart 統一フォーマット）＋ DXブログ導線
          ============================================ */}
-      <section className="pd-section pd-bg-white">
+      <EcosystemSection activeApp="polistep" />
+
+      <section className="pd-section pd-bg-warm" style={{ paddingTop: '1.75rem', paddingBottom: '2.25rem' }}>
         <div style={{ maxWidth: '960px', margin: '0 auto' }}>
-          <div className="pd-section-head">
-            <span className="pd-eyebrow sky">ECOSYSTEM</span>
-            <h2>姉妹ツール・伴走支援</h2>
-          </div>
-
-          <div className="ecosystem-visual-grid">
-            <div className="ecosystem-visual-card light">
-              <div className="ecosystem-visual-thumb">
-                <img src="/ecosystem_polidash.jpg" alt="PoliDash ポスター貼り最適化イメージ" loading="lazy" decoding="async" />
-                <span className="ecosystem-thumb-badge light">完全0円 · ポスター管理</span>
-              </div>
-              <div className="ecosystem-visual-body">
-                <h3>PoliDash</h3>
-                <p>掲示板マッピング＆最短ルートで初日完了。</p>
-                <a
-                  href={buildPoliStepUtmUrl('https://polidash.jp/', 'home_ecosystem_polidash', 'homepage')}
-                  data-cta-location="home_ecosystem_polidash"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-outline tap-scale"
-                  style={{ textAlign: 'center', textDecoration: 'none', fontWeight: 800, padding: '0.68rem', fontSize: '0.88rem' }}
-                >
-                  PoliDash を見る →
-                </a>
-              </div>
-            </div>
-
-            <div className="ecosystem-visual-card dark">
-              <div className="ecosystem-visual-thumb">
-                <img src="/ecosystem_poliside.jpg" alt="PoliSide 伴走サポート＆HP構築イメージ" loading="lazy" decoding="async" />
-                <span className="ecosystem-thumb-badge dark">先着10名 · 初期HP 0円モニター</span>
-              </div>
-              <div className="ecosystem-visual-body">
-                <h3>PoliSide</h3>
-                <p>候補者HP制作＆月1回の壁打ち伴走（月額5,000円〜※）。</p>
-                <div style={{ fontSize: '0.68rem', color: '#64748B', marginBottom: '0.85rem' }}>
-                  ※継続サポート＋ポスター印刷委託条件あり
-                </div>
-                <a
-                  href={buildPoliStepUtmUrl('https://poliside.net/', 'home_ecosystem_poliside', 'homepage')}
-                  data-cta-location="home_ecosystem_poliside"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary tap-scale"
-                  style={{
-                    textAlign: 'center',
-                    textDecoration: 'none',
-                    fontWeight: 800,
-                    padding: '0.68rem',
-                    fontSize: '0.88rem',
-                    background: '#0284C7',
-                  }}
-                >
-                  PoliSide を見る →
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="blog-callout-bar" style={{ marginTop: '1.25rem', padding: '1rem 1.25rem', background: 'linear-gradient(135deg, #F0F9FF 0%, #FFF7ED 100%)', borderColor: '#7DD3FC' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flex: '1 1 260px' }}>
-              <div
-                style={{
-                  width: '38px',
-                  height: '38px',
-                  borderRadius: '10px',
-                  background: '#0284C7',
-                  color: '#FFFFFF',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0,
-                }}
-              >
-                <Rocket size={19} />
-              </div>
-              <div>
-                <div style={{ fontSize: '0.92rem', fontWeight: 900, color: '#0F172A' }}>
-                  【NEW】PoliStart｜出馬手続き・供託金・公費負担＆締切ナビ
-                </div>
-                <div style={{ fontSize: '0.76rem', color: '#475569', fontWeight: 600 }}>
-                  登録不要で供託金・公費負担上限・必要書類＆逆算スケジュールを一括確認
-                </div>
-              </div>
-            </div>
-            <Link
-              to="/start"
-              data-cta-location="home_ecosystem_polistart"
-              className="btn-primary tap-scale"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.35rem',
-                padding: '0.55rem 1.05rem',
-                fontSize: '0.82rem',
-                fontWeight: 800,
-                whiteSpace: 'nowrap',
-              }}
-            >
-              無料で開く <ArrowRight size={14} />
-            </Link>
-          </div>
-
-          <div className="blog-callout-bar" style={{ marginTop: '0.85rem', padding: '1rem 1.25rem', background: 'linear-gradient(135deg, #ECFDF5 0%, #F0F9FF 100%)', borderColor: '#6EE7B7' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flex: '1 1 260px' }}>
-              <div
-                style={{
-                  width: '38px',
-                  height: '38px',
-                  borderRadius: '10px',
-                  background: '#059669',
-                  color: '#FFFFFF',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0,
-                }}
-              >
-                <ReceiptText size={19} />
-              </div>
-              <div>
-                <div style={{ fontSize: '0.92rem', fontWeight: 900, color: '#0F172A' }}>
-                  【NEW】PoliReport｜政治資金収支報告書サポート・領収書AI自動仕分け
-                </div>
-                <div style={{ fontSize: '0.76rem', color: '#475569', fontWeight: 600 }}>
-                  レシート撮影で法定13費目へ自動仕分け（月10枚無料）・CSV＆A4領収書台紙出力
-                </div>
-              </div>
-            </div>
-            <Link
-              to="/report"
-              data-cta-location="home_ecosystem_polireport"
-              className="btn-primary tap-scale"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.35rem',
-                padding: '0.55rem 1.05rem',
-                fontSize: '0.82rem',
-                fontWeight: 800,
-                whiteSpace: 'nowrap',
-                background: '#059669',
-              }}
-            >
-              無料で開く <ArrowRight size={14} />
-            </Link>
-          </div>
-
-          <div className="blog-callout-bar" style={{ marginTop: '0.85rem', padding: '1rem 1.25rem' }}>
+          <div className="blog-callout-bar" style={{ marginTop: 0, padding: '1rem 1.25rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flex: '1 1 220px' }}>
               <div
                 style={{

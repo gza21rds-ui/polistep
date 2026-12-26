@@ -20,15 +20,21 @@ export default function Terms() {
             利用規約
           </h1>
       <p style={{ marginBottom: '1rem' }}>
-        この利用規約（以下、「本規約」といいます。）は、PoliStep運営事務局（以下、「当事務局」といいます。）が提供するサービス「PoliStep」（以下、「本サービス」といいます。）の利用条件を定めるものです。利用者の皆様（以下、「ユーザー」といいます。）には、本規約に従って、本サービスをご利用いただきます。
+        この利用規約（以下、「本規約」といいます。）は、PoliStep運営事務局（以下、「当事務局」といいます。）が提供する各サービス「PoliStep」「PoliStart」「PoliReport」（以下総称して「本サービス」といいます。）の利用条件を定めるものです。利用者の皆様（以下、「ユーザー」といいます。）には、本規約に従って、本サービスをご利用いただきます。
       </p>
 
-      <h2 style={{ fontSize: '1.5rem', marginTop: '2rem', marginBottom: '1rem', borderLeft: '4px solid #3b82f6', paddingLeft: '0.5rem' }}>第1条（適用）</h2>
-      <p style={{ marginBottom: '1rem' }}>本規約は、ユーザーと当事務局との間の本サービスの利用に関わる一切の関係に適用されるものとします。</p>
+      <h2 style={{ fontSize: '1.5rem', marginTop: '2rem', marginBottom: '1rem', borderLeft: '4px solid #3b82f6', paddingLeft: '0.5rem' }}>第1条（適用・姉妹サービス連携）</h2>
+      <p style={{ marginBottom: '1rem' }}>本規約は、ユーザーと当事務局との間の本サービスの利用に関わる一切の関係に適用されるものとします。ユーザーは、本サービスのアカウントを用いて姉妹サービス「PoliDash（polidash.jp）」へシングルサインオン連携（1アカウント利用）することができます。</p>
 
       <h2 style={{ fontSize: '1.5rem', marginTop: '2rem', marginBottom: '1rem', borderLeft: '4px solid #3b82f6', paddingLeft: '0.5rem' }}>第2条（利用登録・利用料金）</h2>
       <p style={{ marginBottom: '1rem' }}>1. 登録希望者が当事務局の定める方法によって利用登録を申請し、当事務局がこれを承認することによって、利用登録が完了するものとします。</p>
-      <p style={{ marginBottom: '1rem' }}>2. 本サービスは原則として有料サービスですが、<strong style={{ color: '#ef4444' }}>現在「2027年 政治活動応援キャンペーン」により、特例として全機能を完全無料で提供</strong>しております。キャンペーン終了後の有料化等については、事前にユーザーに通知するものとします。</p>
+      <p style={{ marginBottom: '1rem' }}>2. 各サービスの利用料金は以下のとおりです。キャンペーン終了後の有料化等については、事前にユーザーに通知するものとします。</p>
+      <ul style={{ paddingLeft: '1.5rem', marginBottom: '1rem', listStyleType: 'disc' }}>
+        <li style={{ marginBottom: '0.35rem' }}><strong>PoliStart</strong>：完全無料（試算は登録不要、進捗保存は無料アカウント登録が必要）</li>
+        <li style={{ marginBottom: '0.35rem' }}><strong>PoliStep</strong>：通常 月額980円（税込） ※2027年統一地方選応援キャンペーンにより現在0円</li>
+        <li style={{ marginBottom: '0.35rem' }}><strong>PoliReport</strong>：フリープラン 0円 ／ スタンダードプラン 通常 月額1,980円（税込） ※初回3ヶ月無料キャンペーン実施中</li>
+        <li style={{ marginBottom: '0.35rem' }}><strong>PoliSide（月額5,000円・税別）ご契約者特典</strong>：上記全サービスおよびPoliDash Plusの有料機能を追加料金なしでご利用いただけます。</li>
+      </ul>
 
       <h2 style={{ fontSize: '1.5rem', marginTop: '2rem', marginBottom: '1rem', borderLeft: '4px solid #3b82f6', paddingLeft: '0.5rem' }}>第3条（禁止事項）</h2>
       <p style={{ marginBottom: '1rem' }}>ユーザーは、本サービスの利用にあたり、以下の行為をしてはなりません。</p>
@@ -51,13 +57,13 @@ export default function Terms() {
       </ul>
 
       <h2 style={{ fontSize: '1.5rem', marginTop: '2rem', marginBottom: '1rem', borderLeft: '4px solid #3b82f6', paddingLeft: '0.5rem' }}>第5条（免責事項）</h2>
-      <p style={{ marginBottom: '1rem' }}>当事務局は、本サービスに事実上または法律上の瑕疵（安全性、信頼性、正確性、完全性、有効性、特定の目的への適合性、セキュリティなどに関する欠陥、エラーやバグ、権利侵害などを含みます。）がないことを明示的にも黙示的にも保証しておりません。</p>
+      <p style={{ marginBottom: '1rem' }}>当事務局は、本サービスに事実上または法律上の瑕疵（安全性、信頼性、正確性、完全性、有効性、特定の目的への適合性、セキュリティなどに関する欠陥、エラーやバグ、権利侵害などを含みます。）がないことを明示的にも黙示的にも保証しておりません。特にPoliStartの手続き情報およびPoliReportのAI仕分け・法令アラート・出力CSVは実務補助を目的とするものであり、最終的な税務・会計・公職選挙法・政治資金規正法上の適合確認はユーザーご自身の責任において管轄の選挙管理委員会や専門家へご確認ください。</p>
 
       <h2 style={{ fontSize: '1.5rem', marginTop: '2rem', marginBottom: '1rem', borderLeft: '4px solid #3b82f6', paddingLeft: '0.5rem' }}>第6条（利用規約の変更）</h2>
       <p style={{ marginBottom: '1rem' }}>当事務局は、必要と判断した場合には、ユーザーに通知することなくいつでも本規約を変更することができるものとします。</p>
 
       <div style={{ marginTop: '3rem', paddingTop: '1rem', borderTop: '1px solid #e2e8f0', fontSize: '0.9rem', color: '#64748b' }}>
-        <p>改定日：2026年9月5日</p>
+        <p>改定日：2026年12月26日</p>
         <p>PoliStep運営事務局</p>
       </div>
         </div>
