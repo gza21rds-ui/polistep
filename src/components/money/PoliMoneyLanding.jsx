@@ -130,7 +130,7 @@ export default function PoliMoneyLanding() {
           <div className="pm-container pm-hero-v2-grid">
             <div className="pm-hero-v2-copy">
               <div className="pm-hero-badge">
-                <Sparkles size={14} /> 基本機能0円・AI自動仕分けも月10枚まで無料
+                <Sparkles size={14} /> 2027年1月法改正対応・3ヶ月無料キャンペーン実施中
               </div>
               <h1 className="pm-hero-title">
                 レシート撮影だけで、<br />
@@ -138,7 +138,7 @@ export default function PoliMoneyLanding() {
                 スマホで完結。
               </h1>
               <p className="pm-hero-lead">
-                地方議員・新人候補者・後援会のための政治資金収支報告書サポート。撮るだけで法定13費目に自動仕分けし、5万円/1万円明細ルールや企業献金NGをその場でチェック。
+                <strong>地方自治体議員・新人候補者・後援会</strong>のための政治資金収支報告書サポート（国会議員関係団体にも対応）。レシート撮影で法定13費目に自動仕分けし、提出前エラーチェック＆総務省様式第7号エクスポートまでスマホで完結します。
               </p>
 
               <div className="pm-hero-actions">
@@ -347,55 +347,83 @@ export default function PoliMoneyLanding() {
           </div>
         </section>
 
-        {/* 5. ビジュアル料金カード（PoliStep スタイル統一）＋ 比較表 */}
+        {/* 5. 地方自治体議員向け 差別化＆料金2プラン比較 */}
         <section id="pricing" className="pm-section pm-section-warm">
           <div className="pm-container">
             <div className="pm-section-header">
-              <span className="pm-eyebrow">PRICING &amp; COMPARISON</span>
-              <h2 className="pm-section-title">基本機能はずっと0円。AI自動仕分けも月10枚無料。</h2>
+              <span className="pm-eyebrow">2027年1月法改正 応援キャンペーン</span>
+              <h2 className="pm-section-title">初回3ヶ月無料。その後も月額1,980円。</h2>
               <p className="pm-section-desc">
-                高額な専用ソフトに年5〜12万円かける必要はありません。若手地方議員・無所属新人でも安心して始められる価格設計です。
+                秘書がいない地方自治体議員・無所属新人でも導入しやすいシンプル料金。フリープランはずっと0円で、AI自動仕分けは毎月10枚まで無料で使えます。
               </p>
             </div>
 
-            <div className="pm-pricing-card">
-              <div className="pm-pricing-media">
-                <img
-                  src="/money_pricing_visual.jpg"
-                  alt="整理整頓されたデスクとスマートフォンのイメージ"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div className="pm-pricing-overlay">
-                  <span className="pm-pricing-pill">● 2027 統一地方選 応援</span>
-                  <div className="pm-pricing-caption">クレカ不要・30秒で開始</div>
+            <div className="pm-plan-grid">
+              {/* フリープラン */}
+              <div className="pm-plan-card">
+                <div className="pm-plan-top">
+                  <span className="pm-plan-badge free">ずっと無料</span>
+                  <h3>フリープラン</h3>
+                  <p>まずは小さく試したい後援会・新人候補者に</p>
                 </div>
+                <div className="pm-plan-price">
+                  ¥0<span>/ 月</span>
+                </div>
+                <ul className="pm-plan-list">
+                  <li><CheckCircle2 size={15} color="#059669" /> 収支記帳・領収書画像保管 <strong>無制限</strong></li>
+                  <li><CheckCircle2 size={15} color="#059669" /> レシートAI自動仕分け <strong>月10枚まで無料</strong></li>
+                  <li><CheckCircle2 size={15} color="#059669" /> ローカル費目サジェスト・支払先補完 <strong>無制限</strong></li>
+                  <li><CheckCircle2 size={15} color="#059669" /> 法令アラート・提出期限カウントダウン</li>
+                  <li><CheckCircle2 size={15} color="#059669" /> 会計帳簿CSV・領収書A4台紙印刷</li>
+                </ul>
+                <Link to={primaryCtaTo} className="pm-btn pm-btn-outline pm-btn-block">
+                  無料で始める（登録30秒）
+                </Link>
               </div>
 
-              <div className="pm-pricing-body">
-                <div className="pm-pricing-head">
-                  <div>
-                    <h3>フリープラン</h3>
-                    <p>競合相場：月額 4,400〜9,800円</p>
-                  </div>
-                  <div className="pm-pricing-amount">
-                    ¥0<span>/ 月</span>
-                  </div>
+              {/* スタンダードプラン（メイン訴求） */}
+              <div className="pm-plan-card is-featured">
+                <div className="pm-plan-ribbon">2027年1月法改正 応援・3ヶ月無料</div>
+                <div className="pm-plan-top">
+                  <span className="pm-plan-badge pro">地方議員におすすめ</span>
+                  <h3>スタンダードプラン</h3>
+                  <p>初回3ヶ月 0円 → 4ヶ月目以降も月1,980円（税込）</p>
                 </div>
-
-                <div className="pm-pricing-chips">
-                  <div className="pm-pricing-chip"><ReceiptText size={15} color="#059669" /> 収支記帳 無制限</div>
-                  <div className="pm-pricing-chip"><Sparkles size={15} color="#059669" /> AI仕分け 月10枚無料</div>
-                  <div className="pm-pricing-chip"><FileSpreadsheet size={15} color="#0284C7" /> BOM付きCSV出力</div>
-                  <div className="pm-pricing-chip"><Printer size={15} color="#EA580C" /> A4領収書台紙印刷</div>
+                <div className="pm-plan-price">
+                  ¥1,980<span>/ 月（税込）</span>
                 </div>
-
+                <div className="pm-plan-campaign-note">
+                  今なら開始キャンペーンで <strong>最初の3ヶ月間 ¥0</strong>（期間内いつでも停止可）
+                </div>
+                <ul className="pm-plan-list">
+                  <li><CheckCircle2 size={15} color="#059669" /> レシートAI自動仕分け <strong>月100枚まで</strong></li>
+                  <li><CheckCircle2 size={15} color="#059669" /> <strong>総務省 様式第7号エクスポート（和暦CSV）</strong></li>
+                  <li><CheckCircle2 size={15} color="#059669" /> 提出前エラー一括チェック（添付漏れ・上限）</li>
+                  <li><CheckCircle2 size={15} color="#059669" /> 領収書写し A4台紙印刷（整理番号自動付番）</li>
+                  <li><CheckCircle2 size={15} color="#059669" /> 資金管理団体・後援会・国会議員関係の3区分</li>
+                </ul>
                 <Link to={primaryCtaTo} className="pm-btn pm-btn-primary pm-btn-block">
-                  {primaryCtaLabel} <ArrowRight size={17} />
+                  {userRow ? 'アプリを開いて使う' : '3ヶ月無料で始めてみる'} <ArrowRight size={17} />
                 </Link>
                 <div className="pm-pricing-foot-note">
-                  ※ AI自動仕分けの11枚目以降は有料プラン（準備中）を予定。手動入力・画像保管・ローカル費目サジェストはずっと無料です。
+                  ※ 現在は先行公開中のため、アカウント登録後そのまま機能をお試しいただけます（課金開始前に必ずご案内します）。
                 </div>
+              </div>
+            </div>
+
+            <div className="pm-pricing-visual-banner">
+              <img
+                src="/money_pricing_visual.jpg"
+                alt="整理整頓されたデスクとスマートフォンのイメージ"
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="pm-pricing-visual-banner-body">
+                <span className="pm-eyebrow" style={{ marginBottom: '0.45rem' }}>地方自治体議員に特化</span>
+                <h3>秘書がいなくても、総務省ソフト転記までミスなく完走。</h3>
+                <p>
+                  地方議員に多い「資金管理団体（5万円以上明細）」と「後援会（総額計上）」をワンタップ切替。過去の支払先・住所の自動補完、3月31日提出期限カウントダウン、和暦（R8等）入りの様式第7号CSV出力で、年末の帳簿地獄をゼロにします。
+                </p>
               </div>
             </div>
 
@@ -564,8 +592,8 @@ export default function PoliMoneyLanding() {
       {showFloatingCta && (
         <div className="pm-mobile-float-bar">
           <div className="pm-mobile-float-text">
-            <span>基本機能 ずっと0円</span>
-            <strong>AI自動仕分け 月10枚無料</strong>
+            <span>2027年法改正 応援</span>
+            <strong>3ヶ月無料 → 月1,980円</strong>
           </div>
           <Link to={primaryCtaTo} className="pm-btn pm-btn-primary pm-btn-sm">
             無料で始める <ArrowRight size={15} />

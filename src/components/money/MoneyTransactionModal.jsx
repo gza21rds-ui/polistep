@@ -180,6 +180,23 @@ export default function MoneyTransactionModal({
     return res.category;
   }, [txType, purpose, amount, org?.org_type, categoryCode]);
 
+  const counterpartySuggestions = useMemo(() => {
+    const map = new Map();
+    allTransactions.forEach((t) => {
+      const name = String(t.counterparty_name || '').trim();
+      if (!name) return;
+      if (!map.has(name) || (!map.get(name) && t.counterparty_address)) {
+        map.set(name, String(t.counterparty_address || '').trim());
+      }
+    });
+    const q = counterpartyName.trim().toLowerCase();
+    const list = Array.from(map.entries()).map(([name, address]) => ({ name, address }));
+    if (!q) return list.slice(0, 4);
+    return list
+      .filter((item) => item.name.toLowerCase().includes(q) && item.name !== counterpartyName.trim())
+      .slice(0, 4);
+  }, [allTransactions, counterpartyName]);
+
   const isQuotaExhausted = ocrQuota !== null && ocrQuota.remaining <= 0;
 
   if (!isOpen) return null;
@@ -450,7 +467,7 @@ export default function MoneyTransactionModal({
             <div className="pm-inline-alert is-warning" style={{ marginTop: '0.65rem', textAlign: 'left' }}>
               <AlertTriangle size={15} style={{ flexShrink: 0, marginTop: '2px' }} />
               <div>
-                今月のAI自動仕分け無料枠（10枚）に達しました。11枚目以降は有料プラン（準備中・先行案内受付中）でのご提供となります。領収書画像の添付・手動登録・ローカル費目サジェストは引き続き無料で無制限にご利用いただけます。
+                今月のAI自動仕分け無料枠（10枚）に達しました。11枚目以降は<strong>スタンダードプラン（月額1,980円税込・初回3ヶ月無料キャンペーン／月100枚までAI自動仕分け）</strong>でのご提供を予定しています。領収書画像の添付・手動登録・ローカル費目サジェストは引き続き無料で無制限にご利用いただけます。
                 <div style={{ marginTop: '0.3rem' }}>
                   <a
                     href="https://lin.ee/yF63fbf"
@@ -458,7 +475,7 @@ export default function MoneyTransactionModal({
                     rel="noopener noreferrer"
                     style={{ color: '#92400E', fontWeight: 900, textDecoration: 'underline' }}
                   >
-                    公式LINEで有料プランの先行案内を受け取る ↗
+                    公式LINEでスタンダードプランの先行案内を受け取る ↗
                   </a>
                 </div>
               </div>
@@ -587,6 +604,25 @@ export default function MoneyTransactionModal({
                 onChange={(e) => setCounterpartyName(e.target.value)}
                 placeholder={txType === 'income' ? '例：山田 太郎' : '例：〇〇印刷株式会社'}
               />
+              {counterpartySuggestions.length > 0 && (
+                <div style={{ marginTop: '0.3rem', display: 'flex', flexWrap: 'wrap', gap: '0.35rem', alignItems: 'center' }}>
+                  <span style={{ fontSize: '0.7rem', color: '#64748B', fontWeight: 700 }}>過去の候補：</span>
+                  {counterpartySuggestions.map((s) => (
+                    <button
+                      key={s.name}
+                      type="button"
+                      className="pm-preset-btn"
+                      style={{ padding: '0.16rem 0.55rem', fontSize: '0.72rem' }}
+                      onClick={() => {
+                        setCounterpartyName(s.name);
+                        if (s.address) setCounterpartyAddress(s.address);
+                      }}
+                    >
+                      {s.name}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
             {txType === 'income' && categoryCode === 'donation_individual' ? (
               <div className="pm-field">

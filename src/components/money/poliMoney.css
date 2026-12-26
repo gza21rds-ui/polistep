@@ -762,6 +762,339 @@
   padding: 0.25rem 0.5rem;
 }
 
+/* ===== 2プラン料金カード ===== */
+.pm-plan-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: 1.35rem;
+  align-items: stretch;
+}
+
+.pm-plan-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 24px;
+  padding: 1.85rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.pm-plan-card.is-featured {
+  border: 2.5px solid #059669;
+  box-shadow: 0 24px 55px -24px rgba(5, 150, 105, 0.35);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F0FDF4 100%);
+}
+
+.pm-plan-ribbon {
+  position: absolute;
+  top: -13px;
+  left: 1.5rem;
+  background: #059669;
+  color: #FFFFFF;
+  font-size: 0.74rem;
+  font-weight: 900;
+  padding: 0.28rem 0.85rem;
+  border-radius: 9999px;
+  box-shadow: 0 8px 18px -6px rgba(5, 150, 105, 0.6);
+}
+
+.pm-plan-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  margin-bottom: 0.55rem;
+}
+
+.pm-plan-badge.free {
+  background: #F1F5F9;
+  color: #475569;
+}
+
+.pm-plan-badge.pro {
+  background: #ECFDF5;
+  color: #047857;
+  border: 1px solid #A7F3D0;
+}
+
+.pm-plan-top h3 {
+  font-size: 1.3rem;
+  font-weight: 900;
+  margin: 0 0 0.2rem;
+}
+
+.pm-plan-top p {
+  font-size: 0.82rem;
+  color: #64748B;
+  margin: 0;
+}
+
+.pm-plan-price {
+  font-size: 2.75rem;
+  font-weight: 900;
+  color: #0F172A;
+  line-height: 1;
+  margin: 1.15rem 0 0.65rem;
+}
+
+.pm-plan-card.is-featured .pm-plan-price {
+  color: #059669;
+}
+
+.pm-plan-price span {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #64748B;
+  margin-left: 0.25rem;
+}
+
+.pm-plan-campaign-note {
+  background: #FFFBEB;
+  border: 1px solid #FCD34D;
+  color: #92400E;
+  border-radius: 10px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 0.9rem;
+}
+
+.pm-plan-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+  flex: 1;
+}
+
+.pm-plan-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  color: #1E293B;
+  font-weight: 600;
+}
+
+.pm-pricing-visual-banner {
+  margin-top: 1.6rem;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  background: #FFFFFF;
+  border: 1px solid #D1FAE5;
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.pm-pricing-visual-banner img {
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.pm-pricing-visual-banner-body {
+  padding: 1.6rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.pm-pricing-visual-banner-body h3 {
+  font-size: 1.2rem;
+  font-weight: 900;
+  margin: 0 0 0.5rem;
+}
+
+.pm-pricing-visual-banner-body p {
+  font-size: 0.88rem;
+  color: #475569;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ===== 提出期限・総務省エクスポートセンター ===== */
+.pm-deadline-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 9999px;
+  background: #FFFBEB;
+  color: #92400E;
+  border: 1px solid #FCD34D;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.pm-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9999px;
+  background: #D97706;
+  color: #FFFFFF;
+  font-size: 0.68rem;
+  font-weight: 900;
+}
+
+.pm-deadline-panel {
+  background: linear-gradient(135deg, #ECFDF5 0%, #FFFFFF 60%, #FFFBEB 100%);
+  border-color: #A7F3D0;
+}
+
+.pm-deadline-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.pm-deadline-countdown {
+  background: #0F172A;
+  color: #FFFFFF;
+  border-radius: 16px;
+  padding: 0.9rem 1.35rem;
+  text-align: center;
+  min-width: 155px;
+}
+
+.pm-deadline-countdown span {
+  display: block;
+  font-size: 0.72rem;
+  color: #CBD5E1;
+  font-weight: 700;
+}
+
+.pm-deadline-countdown strong {
+  display: block;
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: #34D399;
+  margin: 0.15rem 0;
+}
+
+.pm-deadline-countdown small {
+  font-size: 0.7rem;
+  color: #94A3B8;
+}
+
+.pm-ready-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.2rem;
+  border-radius: 14px;
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  color: #065F46;
+}
+
+.pm-ready-banner strong {
+  display: block;
+  font-size: 0.94rem;
+  margin-bottom: 0.15rem;
+}
+
+.pm-ready-banner span {
+  font-size: 0.82rem;
+}
+
+.pm-export-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+
+.pm-export-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  border: 1px solid #E2E8F0;
+  background: #F8FAFC;
+}
+
+.pm-export-tile strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 900;
+  margin-bottom: 0.2rem;
+}
+
+.pm-export-tile span {
+  display: block;
+  font-size: 0.76rem;
+  color: #475569;
+  line-height: 1.45;
+}
+
+.pm-submit-steps {
+  margin-top: 1.15rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+}
+
+.pm-submit-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.85rem;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+}
+
+.pm-submit-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #059669;
+  color: #FFFFFF;
+  font-size: 0.76rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pm-submit-step strong {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin-bottom: 0.15rem;
+}
+
+.pm-submit-step span {
+  display: block;
+  font-size: 0.74rem;
+  color: #64748B;
+  line-height: 1.45;
+}
+
+@media (max-width: 960px) {
+  .pm-plan-grid,
+  .pm-pricing-visual-banner,
+  .pm-export-grid,
+  .pm-submit-steps,
+  .pm-deadline-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ===== ビジュアル料金カード ===== */
 .pm-pricing-card {
   display: grid;

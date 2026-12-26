@@ -17,6 +17,8 @@ import {
   Sparkles,
   Image as ImageIcon,
   Loader2,
+  ShieldCheck,
+  CalendarClock,
 } from 'lucide-react';
 import SuiteAppBar from '../common/SuiteAppBar';
 import useNoIndex from '../../hooks/useNoIndex';
@@ -30,10 +32,11 @@ import {
   getCategoryMeta,
   getOrgTypeMeta,
 } from '../../data/moneyMasterData';
-import { exportTransactionsToCsv, formatDateJp, formatYen } from '../../lib/moneyUtils';
+import { exportTransactionsToCsv, formatDateJp, formatYen, getSubmissionDeadlineInfo } from '../../lib/moneyUtils';
 import MoneyOrgSetupModal from './MoneyOrgSetupModal';
 import MoneyTransactionModal from './MoneyTransactionModal';
 import MoneyReceiptPrintView from './MoneyReceiptPrintView';
+import MoneySubmissionGuide from './MoneySubmissionGuide';
 import './poliMoney.css';
 
 const YEAR_OPTIONS = [2025, 2026, 2027, 2028];
@@ -317,6 +320,7 @@ export default function PoliMoneyApp() {
   };
 
   const orgMeta = getOrgTypeMeta(org?.org_type);
+  const deadlineInfo = getSubmissionDeadlineInfo(fiscalYear, org?.org_type);
 
   // 1. 認証読み込み中
   if (authLoading) {
@@ -376,6 +380,9 @@ export default function PoliMoneyApp() {
             <div className="pm-app-title-row">
               <h1>{org?.name || 'PoliMoney（初期設定待ち）'}</h1>
               {org && <span className="pm-org-badge">{orgMeta.shortLabel}</span>}
+              <span className="pm-deadline-pill">
+                <CalendarClock size={12} /> {deadlineInfo.label}提出（{deadlineInfo.daysLeft >= 0 ? `あと${deadlineInfo.daysLeft}日` : '期限超過'}）
+              </span>
             </div>
             <div className="pm-app-header-meta">
               {org ? orgMeta.ruleBadge : '政治団体の名称と区分を設定してください'}
@@ -480,6 +487,18 @@ export default function PoliMoneyApp() {
               onClick={() => setActiveTab('print')}
             >
               <Printer size={15} /> 領収書A4印刷
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'submit'}
+              className={`pm-tab-btn ${activeTab === 'submit' ? 'is-active' : ''}`}
+              onClick={() => setActiveTab('submit')}
+            >
+              <ShieldCheck size={15} /> 提出チェック＆総務省出力
+              {stats.alertCount > 0 && (
+                <span className="pm-tab-count">{stats.alertCount}</span>
+              )}
             </button>
           </div>
 
@@ -717,8 +736,18 @@ export default function PoliMoneyApp() {
               </table>
             </div>
           </section>
-        ) : (
+        ) : activeTab === 'print' ? (
           <MoneyReceiptPrintView org={org} fiscalYear={fiscalYear} transactions={transactions} />
+        ) : (
+          <MoneySubmissionGuide
+            org={org}
+            fiscalYear={fiscalYear}
+            transactions={transactions}
+            onEditTransaction={(tx) =>
+              setTxModalState({ open: true, mode: tx.tx_type, tx, autoOpenCamera: false })
+            }
+            onGoPrintView={() => setActiveTab('print')}
+          />
         )}
       </main>
 

@@ -20,6 +20,54 @@ export function formatDateJp(dateStr) {
   return `${parts[0]}/${parts[1]}/${parts[2]}`;
 }
 
+/**
+ * YYYY-MM-DD を和暦表記（例: R8/12/26）へ変換（総務省様式・選管提出向け）
+ */
+export function toWarekiDate(dateStr) {
+  if (!dateStr) return '';
+  const m = String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return String(dateStr);
+  const y = Number(m[1]);
+  const mo = Number(m[2]);
+  const d = Number(m[3]);
+  const ymd = y * 10000 + mo * 100 + d;
+
+  if (ymd >= 20190501) {
+    return `R${y - 2018}/${mo}/${d}`;
+  }
+  if (ymd >= 19890108) {
+    return `H${y - 1988}/${mo}/${d}`;
+  }
+  if (ymd >= 19261225) {
+    return `S${y - 1925}/${mo}/${d}`;
+  }
+  return `${y}/${mo}/${d}`;
+}
+
+/**
+ * 対象年度の収支報告書提出期限（翌年3月31日）と残日数を算出
+ * （※国会議員関係政治団体は5月31日の場合あり）
+ */
+export function getSubmissionDeadlineInfo(fiscalYear, orgType = 'fund_management') {
+  const submitYear = Number(fiscalYear || 2026) + 1;
+  const isDiet = orgType === 'diet_related';
+  const month = isDiet ? 5 : 3;
+  const day = 31;
+  const deadline = new Date(submitYear, month - 1, day, 23, 59, 59);
+  const today = new Date();
+  const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const diffMs = deadline.getTime() - todayStart.getTime();
+  const daysLeft = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+  return {
+    submitYear,
+    month,
+    day,
+    label: `${submitYear}年${month}月${day}日`,
+    daysLeft,
+    isDietNote: isDiet ? '国会議員関係政治団体の法定提出期限' : '地方議員・一般政治団体の法定提出期限',
+  };
+}
+
 export function getTodayIso() {
   const now = new Date();
   const y = now.getFullYear();
@@ -185,4 +233,137 @@ export function exportTransactionsToCsv({ org, fiscalYear, transactions = [] }) 
   a.click();
   document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function downloadUtf8BomCsv(filename, rows) {
+  const csvBody = rows.map((row) => row.map(escapeCsvCell).join(',')).join('\r\n');
+  const bom = '\uFEFF';
+  const blob = new Blob([bom + csvBody], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function safeOrgFilename(orgName) {
+  return String(orgName || 'polimoney')
+    .replace(/[\\/:*?"<>|\s]+/g, '_')
+    .slice(0, 40);
+}
+
+/**
+ * 総務省「会計帳簿・収支報告書等作成ソフト」／様式第7号（その14・15）転記用 支出明細 CSV
+ */
+export function exportSoumuExpenseCsv({ org, fiscalYear, transactions = [] }) {
+  const orgMeta = getOrgTypeMeta(org?.org_type);
+  const expenses = transactions
+    .filter((t) => t.tx_type === 'expense')
+    .sort((a, b) => {
+      const catDiff = String(a.category_code || '').localeCompare(String(b.category_code || ''));
+      if (catDiff !== 0) return catDiff;
+      return String(a.tx_date || '').localeCompare(String(b.tx_date || ''));
+    });
+
+  const header = [
+    '整理番号',
+    '大区分（経常/政治活動）',
+    '法定費目（様式第7号）',
+    '支出の目的',
+    '金額（円）',
+    '年月日（和暦）',
+    '年月日（西暦）',
+    '支出を受けた者の氏名・名称',
+    '所在地（住所）',
+    '明細記載・領収書写し要否',
+    '領収書画像添付',
+    '備考・チェック結果',
+  ];
+
+  const dataRows = expenses.map((tx, idx) => {
+    const cat = getCategoryMeta('expense', tx.category_code);
+    const detailRequired = isReceiptDetailRequired(tx, org?.org_type);
+    const alerts = evaluateTransactionAlerts(tx, org?.org_type, transactions);
+    return [
+      idx + 1,
+      cat.group || '',
+      cat.label || '',
+      tx.purpose || cat.label || '',
+      Number(tx.amount || 0),
+      toWarekiDate(tx.tx_date),
+      tx.tx_date || '',
+      tx.counterparty_name || '',
+      tx.counterparty_address || '',
+      detailRequired ? '明細記載・写し添付要' : '総額記載のみ',
+      tx.receipt_path ? 'あり' : 'なし',
+      [tx.memo || '', ...alerts.map((a) => `【要確認】${a.message}`)].filter(Boolean).join(' / '),
+    ];
+  });
+
+  const metaRows = [
+    ['様式', '総務省 政治資金収支報告書（様式第7号 その14・15 支出簿転記用）'],
+    ['団体名', org?.name || '', '団体区分', orgMeta.label, '対象年度', `${fiscalYear}年分`],
+    header,
+    ...dataRows,
+  ];
+
+  downloadUtf8BomCsv(`soumu_expense_${safeOrgFilename(org?.name)}_${fiscalYear}.csv`, metaRows);
+}
+
+/**
+ * 総務省「会計帳簿・収支報告書等作成ソフト」／様式第7号（その2〜12）転記用 収入明細 CSV
+ */
+export function exportSoumuIncomeCsv({ org, fiscalYear, transactions = [] }) {
+  const orgMeta = getOrgTypeMeta(org?.org_type);
+  const incomes = transactions
+    .filter((t) => t.tx_type === 'income')
+    .sort((a, b) => {
+      const catDiff = String(a.category_code || '').localeCompare(String(b.category_code || ''));
+      if (catDiff !== 0) return catDiff;
+      return String(a.tx_date || '').localeCompare(String(b.tx_date || ''));
+    });
+
+  const header = [
+    '整理番号',
+    '収入区分（様式第7号）',
+    '内容・摘要',
+    '金額（円）',
+    '年月日（和暦）',
+    '年月日（西暦）',
+    '寄附者・支払者の氏名',
+    '住所',
+    '職業（個人寄附等）',
+    '公開対象・注意事項',
+    '備考',
+  ];
+
+  const dataRows = incomes.map((tx, idx) => {
+    const cat = getCategoryMeta('income', tx.category_code);
+    const alerts = evaluateTransactionAlerts(tx, org?.org_type, transactions);
+    return [
+      idx + 1,
+      cat.label || '',
+      tx.purpose || '',
+      Number(tx.amount || 0),
+      toWarekiDate(tx.tx_date),
+      tx.tx_date || '',
+      tx.counterparty_name || '',
+      tx.counterparty_address || '',
+      tx.counterparty_occupation || '',
+      alerts.map((a) => a.message).join(' / ') || '問題なし',
+      tx.memo || '',
+    ];
+  });
+
+  const metaRows = [
+    ['様式', '総務省 政治資金収支報告書（様式第7号 その2〜12 収入簿転記用）'],
+    ['団体名', org?.name || '', '団体区分', orgMeta.label, '対象年度', `${fiscalYear}年分`],
+    header,
+    ...dataRows,
+  ];
+
+  downloadUtf8BomCsv(`soumu_income_${safeOrgFilename(org?.name)}_${fiscalYear}.csv`, metaRows);
 }
