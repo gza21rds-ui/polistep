@@ -88,6 +88,17 @@ const ROUTE_SEO = {
       '自治体区分と告示予定日を選ぶだけで、地方選挙の供託金・公費負担上限（令和7年改正対応）・立候補届出書類・逆算スケジュールを無料チェック。そのままPoliStepアカウントで進捗管理＆Googleカレンダー1タップ登録・.ics出力できます。',
     canonical: 'https://polistep.jp/start',
   },
+  '/money': {
+    title: 'PoliMoney（ポリマネー）｜政治資金収支報告書サポート・領収書AI自動仕分け【無料】 | PoliStep',
+    description:
+      'レシートをスマホで撮影するだけでAIが法定13費目に自動仕分け。資金管理団体（5万円以上）・その他政治団体・国会議員関係（1万円超）の3区分ルール、企業献金NGアラート、CSV出力・A4領収書台紙印刷に完全対応。',
+    canonical: 'https://polistep.jp/money',
+  },
+  '/money/app': {
+    title: 'PoliMoney 収支管理ダッシュボード | PoliStep',
+    description: '政治資金収支報告書の記帳・領収書AI仕分け・法令アラート・CSV/A4印刷画面です。',
+    canonical: 'https://polistep.jp/money/app',
+  },
 };
 
 export function syncRouteSeoAndPageView(pathname, search = '') {

@@ -1,0 +1,577 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  X,
+  Camera,
+  Loader2,
+  Sparkles,
+  AlertTriangle,
+  Trash2,
+  Upload,
+  Image as ImageIcon,
+} from 'lucide-react';
+import { supabase } from '../../lib/supabase';
+import { trackEvent } from '../../lib/analytics';
+import {
+  EXPENSE_CATEGORIES,
+  INCOME_CATEGORIES,
+  evaluateTransactionAlerts,
+} from '../../data/moneyMasterData';
+import { compressReceiptImage, getTodayIso } from '../../lib/moneyUtils';
+
+export default function MoneyTransactionModal({
+  isOpen,
+  mode = 'expense', // 'expense' | 'income'
+  initialTx = null,
+  org,
+  fiscalYear,
+  userId,
+  allTransactions = [],
+  autoOpenCamera = false,
+  onSave,
+  onDelete,
+  onClose,
+}) {
+  const fileInputRef = useRef(null);
+  const [txType, setTxType] = useState(mode);
+  const [txDate, setTxDate] = useState(getTodayIso());
+  const [amount, setAmount] = useState('');
+  const [categoryCode, setCategoryCode] = useState('supplies');
+  const [purpose, setPurpose] = useState('');
+  const [counterpartyName, setCounterpartyName] = useState('');
+  const [counterpartyAddress, setCounterpartyAddress] = useState('');
+  const [counterpartyOccupation, setCounterpartyOccupation] = useState('');
+  const [memo, setMemo] = useState('');
+  const [receiptPath, setReceiptPath] = useState(null);
+  const [pendingBlob, setPendingBlob] = useState(null);
+  const [previewUrl, setPreviewUrl] = useState('');
+  const [aiClassified, setAiClassified] = useState(false);
+  const [aiReason, setAiReason] = useState('');
+  const [aiStatusMsg, setAiStatusMsg] = useState('');
+  const [ocrLoading, setOcrLoading] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (!isOpen) return;
+    if (initialTx) {
+      setTxType(initialTx.tx_type || 'expense');
+      setTxDate(initialTx.tx_date || getTodayIso());
+      setAmount(String(initialTx.amount || ''));
+      setCategoryCode(
+        initialTx.category_code || (initialTx.tx_type === 'income' ? 'donation_individual' : 'supplies')
+      );
+      setPurpose(initialTx.purpose || '');
+      setCounterpartyName(initialTx.counterparty_name || '');
+      setCounterpartyAddress(initialTx.counterparty_address || '');
+      setCounterpartyOccupation(initialTx.counterparty_occupation || '');
+      setMemo(initialTx.memo || '');
+      setReceiptPath(initialTx.receipt_path || null);
+      setAiClassified(Boolean(initialTx.ai_classified));
+    } else {
+      const nextType = mode === 'income' ? 'income' : 'expense';
+      setTxType(nextType);
+      setTxDate(getTodayIso());
+      setAmount('');
+      setCategoryCode(nextType === 'income' ? 'donation_individual' : 'supplies');
+      setPurpose('');
+      setCounterpartyName('');
+      setCounterpartyAddress('');
+      setCounterpartyOccupation('');
+      setMemo('');
+      setReceiptPath(null);
+      setAiClassified(false);
+    }
+    setPendingBlob(null);
+    setPreviewUrl('');
+    setAiReason('');
+    setAiStatusMsg('');
+    setError('');
+
+    if (initialTx?.receipt_path) {
+      supabase.storage
+        .from('money-receipts')
+        .createSignedUrl(initialTx.receipt_path, 600)
+        .then(({ data }) => {
+          if (data?.signedUrl) setPreviewUrl(data.signedUrl);
+        })
+        .catch(() => {});
+    }
+
+    if (!initialTx && autoOpenCamera && mode === 'expense') {
+      setTimeout(() => {
+        fileInputRef.current?.click();
+      }, 150);
+    }
+  }, [isOpen, initialTx, mode, autoOpenCamera]);
+
+  useEffect(() => {
+    return () => {
+      if (previewUrl && previewUrl.startsWith('blob:')) {
+        URL.revokeObjectURL(previewUrl);
+      }
+    };
+  }, [previewUrl]);
+
+  const liveAlerts = useMemo(() => {
+    const parsedAmount = Math.max(0, Math.round(Number(amount || 0)));
+    if (parsedAmount <= 0 && categoryCode !== 'donation_corp_alert') return [];
+    const candidate = {
+      id: initialTx?.id || '__draft__',
+      tx_type: txType,
+      category_code: categoryCode,
+      amount: parsedAmount,
+      fiscal_year: Number(txDate?.slice(0, 4) || fiscalYear),
+      counterparty_name: counterpartyName,
+      counterparty_address: counterpartyAddress,
+      counterparty_occupation: counterpartyOccupation,
+      receipt_path: pendingBlob ? '__pending__' : receiptPath,
+    };
+    const others = allTransactions.filter((t) => t.id !== initialTx?.id);
+    return evaluateTransactionAlerts(candidate, org?.org_type, [...others, candidate]);
+  }, [
+    txType,
+    categoryCode,
+    amount,
+    txDate,
+    fiscalYear,
+    counterpartyName,
+    counterpartyAddress,
+    counterpartyOccupation,
+    receiptPath,
+    pendingBlob,
+    org?.org_type,
+    allTransactions,
+    initialTx?.id,
+  ]);
+
+  if (!isOpen) return null;
+
+  const categories = txType === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
+
+  const handleTypeSwitch = (nextType) => {
+    setTxType(nextType);
+    setCategoryCode(nextType === 'income' ? 'donation_individual' : 'supplies');
+  };
+
+  const handleFileChange = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    e.target.value = '';
+    setError('');
+    setAiReason('');
+    setAiStatusMsg('');
+    setOcrLoading(true);
+
+    try {
+      const compressed = await compressReceiptImage(file, 1280, 0.8);
+      if (previewUrl && previewUrl.startsWith('blob:')) {
+        URL.revokeObjectURL(previewUrl);
+      }
+      setPendingBlob(compressed.blob);
+      setPreviewUrl(compressed.previewUrl);
+
+      if (txType !== 'expense') {
+        setOcrLoading(false);
+        setAiStatusMsg('画像を添付しました（収入のためAI費目抽出はスキップしました）。');
+        return;
+      }
+
+      const { data: sessionData } = await supabase.auth.getSession();
+      const accessToken = sessionData?.session?.access_token;
+      if (!accessToken) {
+        setAiStatusMsg('画像を添付しました。AI読み取りを行うには再ログインしてください。');
+        setOcrLoading(false);
+        return;
+      }
+
+      const res = await fetch('/api/money-ocr', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${accessToken}`,
+        },
+        body: JSON.stringify({
+          imageBase64: compressed.base64,
+          mimeType: compressed.mimeType,
+        }),
+      });
+
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        trackEvent('money_ocr_scan', {
+          event_category: 'ai_ocr',
+          status: 'fallback_manual',
+          error_code: payload?.code || String(res.status),
+        });
+        setAiStatusMsg(
+          payload?.error || 'AI読み取りが利用できないため、画像を添付して手動入力モードへ切り替えました。'
+        );
+        return;
+      }
+
+      if (payload.tx_date) setTxDate(payload.tx_date);
+      if (payload.amount > 0) setAmount(String(payload.amount));
+      if (payload.counterparty_name) setCounterpartyName(payload.counterparty_name);
+      if (payload.counterparty_address) setCounterpartyAddress(payload.counterparty_address);
+      if (payload.category_code) setCategoryCode(payload.category_code);
+      if (payload.purpose) setPurpose(payload.purpose);
+      setAiClassified(true);
+      setAiReason(payload.ai_reason || '領収書の内容から自動推定しました。内容を確認のうえ保存してください。');
+      setAiStatusMsg(`AI読み取り完了（精度: ${payload.confidence || 'medium'}）`);
+
+      trackEvent('money_ocr_scan', {
+        event_category: 'ai_ocr',
+        status: 'success',
+        category_code: payload.category_code || 'unknown',
+        confidence: payload.confidence || 'medium',
+      });
+    } catch (err) {
+      setError(err?.message || '画像の処理に失敗しました。');
+    } finally {
+      setOcrLoading(false);
+    }
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const parsedAmount = Math.round(Number(amount || 0));
+    if (!Number.isFinite(parsedAmount) || parsedAmount <= 0) {
+      setError('金額は1円以上の整数で入力してください。');
+      return;
+    }
+    if (!txDate) {
+      setError('日付を入力してください。');
+      return;
+    }
+
+    setSaving(true);
+    setError('');
+    try {
+      let nextReceiptPath = receiptPath;
+      if (pendingBlob && userId) {
+        const fileUuid =
+          typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+            ? crypto.randomUUID()
+            : `${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+        const uploadPath = `${userId}/${fileUuid}.jpg`;
+        const { error: uploadErr } = await supabase.storage
+          .from('money-receipts')
+          .upload(uploadPath, pendingBlob, {
+            contentType: 'image/jpeg',
+            upsert: false,
+          });
+        if (uploadErr) {
+          throw new Error(`領収書画像のアップロードに失敗しました: ${uploadErr.message}`);
+        }
+        nextReceiptPath = uploadPath;
+      }
+
+      const txYear = Number(txDate.slice(0, 4)) || fiscalYear;
+      await onSave({
+        id: initialTx?.id || undefined,
+        org_id: org.id,
+        fiscal_year: txYear,
+        tx_type: txType,
+        tx_date: txDate,
+        amount: parsedAmount,
+        category_code: categoryCode,
+        purpose: purpose.trim(),
+        counterparty_name: counterpartyName.trim(),
+        counterparty_address: counterpartyAddress.trim(),
+        counterparty_occupation: counterpartyOccupation.trim(),
+        receipt_path: nextReceiptPath,
+        ai_classified: aiClassified,
+        memo: memo.trim(),
+      });
+
+      trackEvent('money_tx_save', {
+        event_category: 'engagement',
+        tx_type: txType,
+        category_code: categoryCode,
+        ai_classified: aiClassified,
+        has_receipt: Boolean(nextReceiptPath),
+        is_edit: Boolean(initialTx),
+      });
+    } catch (err) {
+      setError(err?.message || '収支明細の保存に失敗しました。');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleDeleteClick = async () => {
+    if (!initialTx || !onDelete) return;
+    if (!window.confirm('この収支明細を削除しますか？')) return;
+    setSaving(true);
+    try {
+      await onDelete(initialTx);
+    } catch (err) {
+      setError(err?.message || '削除に失敗しました。');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div
+      className="pm-modal-backdrop pm-no-print"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pm-tx-modal-title"
+      onClick={onClose}
+    >
+      <div className="pm-modal-card" onClick={(e) => e.stopPropagation()}>
+        <div className="pm-modal-header">
+          <h2 id="pm-tx-modal-title">
+            {initialTx ? '収支明細を編集' : txType === 'income' ? '収入を登録' : '支出を登録（レシート撮影 / 手動）'}
+          </h2>
+          <button type="button" className="pm-icon-btn" onClick={onClose} aria-label="閉じる">
+            <X size={18} />
+          </button>
+        </div>
+
+        <div className="pm-tabs" style={{ marginBottom: '1rem' }}>
+          <button
+            type="button"
+            className={`pm-tab-btn ${txType === 'expense' ? 'is-active' : ''}`}
+            onClick={() => handleTypeSwitch('expense')}
+          >
+            支出
+          </button>
+          <button
+            type="button"
+            className={`pm-tab-btn ${txType === 'income' ? 'is-active' : ''}`}
+            onClick={() => handleTypeSwitch('income')}
+          >
+            収入
+          </button>
+        </div>
+
+        {/* レシート撮影 / 画像選択 */}
+        <div className="pm-ocr-box" style={{ marginBottom: '1rem' }}>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            capture="environment"
+            style={{ display: 'none' }}
+            onChange={handleFileChange}
+          />
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', justifyContent: 'center' }}>
+            <button
+              type="button"
+              className="pm-btn pm-btn-primary pm-btn-sm"
+              onClick={() => fileInputRef.current?.click()}
+              disabled={ocrLoading}
+            >
+              {ocrLoading ? (
+                <>
+                  <Loader2 size={15} className="animate-spin" /> AI読み取り中...
+                </>
+              ) : (
+                <>
+                  <Camera size={15} /> {previewUrl ? '領収書を撮り直す' : 'レシートを撮影 / 画像選択'}
+                </>
+              )}
+            </button>
+            {txType === 'expense' && (
+              <span style={{ fontSize: '0.76rem', color: '#065F46', alignSelf: 'center', fontWeight: 700 }}>
+                <Sparkles size={13} style={{ verticalAlign: '-2px' }} /> AIが費目・金額を自動入力
+              </span>
+            )}
+          </div>
+
+          {aiStatusMsg && (
+            <div style={{ fontSize: '0.78rem', color: '#065F46', marginTop: '0.55rem', fontWeight: 700 }}>
+              {aiStatusMsg}
+            </div>
+          )}
+
+          {aiReason && (
+            <div className="pm-ai-reason">
+              <strong>AI仕分け理由：</strong>{aiReason}
+            </div>
+          )}
+
+          {previewUrl && (
+            <div>
+              <img src={previewUrl} alt="領収書プレビュー" className="pm-ocr-preview" />
+              <div style={{ fontSize: '0.72rem', color: '#64748B', marginTop: '0.35rem' }}>
+                <ImageIcon size={12} style={{ verticalAlign: '-2px', marginRight: '3px' }} />
+                保存時に非公開バケット（本人限定RLS）へ安全に保管されます
+              </div>
+            </div>
+          )}
+        </div>
+
+        <form onSubmit={handleSubmit} className="pm-form-stack">
+          <div className="pm-form-row-2">
+            <div className="pm-field">
+              <label htmlFor="pm-tx-date">日付（必須）</label>
+              <input
+                id="pm-tx-date"
+                type="date"
+                className="pm-input"
+                value={txDate}
+                onChange={(e) => setTxDate(e.target.value)}
+                required
+              />
+            </div>
+            <div className="pm-field">
+              <label htmlFor="pm-tx-amount">金額・円（必須）</label>
+              <input
+                id="pm-tx-amount"
+                type="number"
+                min="1"
+                className="pm-input"
+                value={amount}
+                onChange={(e) => setAmount(e.target.value)}
+                placeholder="例：1500"
+                required
+              />
+            </div>
+          </div>
+
+          <div className="pm-field">
+            <label htmlFor="pm-tx-category">法定費目（総務省様式準拠）</label>
+            <select
+              id="pm-tx-category"
+              className="pm-select"
+              value={categoryCode}
+              onChange={(e) => setCategoryCode(e.target.value)}
+            >
+              {txType === 'expense' ? (
+                <>
+                  <optgroup label="I. 経常経費">
+                    {categories
+                      .filter((c) => c.groupCode === 'ordinary')
+                      .map((c) => (
+                        <option key={c.code} value={c.code}>{c.label}</option>
+                      ))}
+                  </optgroup>
+                  <optgroup label="II. 政治活動費">
+                    {categories
+                      .filter((c) => c.groupCode === 'political')
+                      .map((c) => (
+                        <option key={c.code} value={c.code}>{c.label}</option>
+                      ))}
+                  </optgroup>
+                </>
+              ) : (
+                categories.map((c) => (
+                  <option key={c.code} value={c.code}>{c.label}</option>
+                ))
+              )}
+            </select>
+          </div>
+
+          <div className="pm-field">
+            <label htmlFor="pm-tx-purpose">{txType === 'income' ? '収入の内容・摘要' : '支出の目的（例：ガソリン代、ポスター印刷代）'}</label>
+            <input
+              id="pm-tx-purpose"
+              type="text"
+              className="pm-input"
+              value={purpose}
+              onChange={(e) => setPurpose(e.target.value)}
+              placeholder={txType === 'income' ? '例：2026年分後援会会費' : '例：2連ポスター印刷代'}
+            />
+          </div>
+
+          <div className="pm-form-row-2">
+            <div className="pm-field">
+              <label htmlFor="pm-tx-name">{txType === 'income' ? '寄附者・支払元氏名' : '支払先名称'}</label>
+              <input
+                id="pm-tx-name"
+                type="text"
+                className="pm-input"
+                value={counterpartyName}
+                onChange={(e) => setCounterpartyName(e.target.value)}
+                placeholder={txType === 'income' ? '例：山田 太郎' : '例：〇〇印刷株式会社'}
+              />
+            </div>
+            {txType === 'income' && categoryCode === 'donation_individual' ? (
+              <div className="pm-field">
+                <label htmlFor="pm-tx-occ">職業（年5万円超で必須）</label>
+                <input
+                  id="pm-tx-occ"
+                  type="text"
+                  className="pm-input"
+                  value={counterpartyOccupation}
+                  onChange={(e) => setCounterpartyOccupation(e.target.value)}
+                  placeholder="例：会社員"
+                />
+              </div>
+            ) : (
+              <div className="pm-field">
+                <label htmlFor="pm-tx-memo">メモ（任意）</label>
+                <input
+                  id="pm-tx-memo"
+                  type="text"
+                  className="pm-input"
+                  value={memo}
+                  onChange={(e) => setMemo(e.target.value)}
+                  placeholder="打合せ相手・按分根拠など"
+                />
+              </div>
+            )}
+          </div>
+
+          <div className="pm-field">
+            <label htmlFor="pm-tx-addr">
+              {txType === 'income' ? '住所（年5万円超の寄附・パーティー等で必要）' : '支払先住所（基準額以上の支出で必須）'}
+            </label>
+            <input
+              id="pm-tx-addr"
+              type="text"
+              className="pm-input"
+              value={counterpartyAddress}
+              onChange={(e) => setCounterpartyAddress(e.target.value)}
+              placeholder="例：愛媛県松山市〇〇町1-2-3"
+            />
+          </div>
+
+          {liveAlerts.length > 0 && (
+            <div className="pm-tx-alerts" aria-live="polite">
+              {liveAlerts.map((a) => (
+                <div key={a.code} className={`pm-inline-alert is-${a.level}`}>
+                  <AlertTriangle size={15} style={{ flexShrink: 0, marginTop: '1px' }} />
+                  <span>{a.message}</span>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {error && (
+            <div className="pm-inline-alert is-error" role="alert">
+              {error}
+            </div>
+          )}
+
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.6rem', marginTop: '0.4rem' }}>
+            <div>
+              {initialTx && onDelete && (
+                <button
+                  type="button"
+                  className="pm-btn pm-btn-danger pm-btn-sm"
+                  onClick={handleDeleteClick}
+                  disabled={saving}
+                >
+                  <Trash2 size={14} /> 削除
+                </button>
+              )}
+            </div>
+            <div style={{ display: 'flex', gap: '0.55rem' }}>
+              <button type="button" className="pm-btn pm-btn-outline" onClick={onClose} disabled={saving}>
+                キャンセル
+              </button>
+              <button type="submit" className="pm-btn pm-btn-primary" disabled={saving || ocrLoading}>
+                {saving ? <Loader2 size={16} className="animate-spin" /> : <Upload size={15} />}
+                {initialTx ? '変更を保存' : '登録する'}
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}

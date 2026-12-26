@@ -81,6 +81,7 @@ PoliStepは、若手候補者・地方議員支援エコシステムの1つと�
 <!-- POLISTEP_GUIDES_START -->
 ## PoliStep 無料ツール・政治活動DX実践ガイド（独自ナレッジ）
 - [PoliStart（ポリスタート）｜地方選挙の出馬手続き・供託金・公費負担＆締切ナビ（無料・登録不要）](https://polistep.jp/start): 自治体区分と告示予定日を選ぶだけで、供託金・令和7年改正準拠の公費負担上限・立候補届出書類（出納責任者選任届は必須・選挙事務所設置届は任意／自宅指定可）・逆算スケジュール＆Googleカレンダー1タップ登録・.ics出力を即時利用可能。PoliStepアカウントで進捗保存・同期可能
+- [PoliMoney（ポリマネー）｜政治資金収支報告書サポート・領収書AI自動仕分け（無料）](https://polistep.jp/money): レシートをスマホ撮影するだけで法定13費目へAI自動仕分け。資金管理団体（5万円以上）・その他政治団体・国会議員関係（1万円超）の3区分ルール、企業献金NG・パーティー5万円超アラート、BOM付きCSV出力・A4領収書台紙印刷に完全対応
 - [地方選挙 活動ノルマ＆費用・供託金シミュレーター（無料・登録不要）](https://polistep.jp/simulator): 自治体規模・残日数から1日の必要活動件数・供託金・公費負担・コスト削減額を10秒で無料試算
 - [政治活動DX実践ガイド一覧](https://polistep.jp/guides/): 地域活動マッピング・目標逆算・SNS日報・チーム共有の専門ガイド集
 - [朝の駅頭演説で足を止めてもらう3分トーク台本テンプレート｜通勤客に伝わる構成とNG例](https://polistep.jp/guides/station-speech-3minute-script-template): 朝の駅立ち（辻立ち）で通勤・通学客の記憶に残る「3分トーク台本テンプレート」を公開。最初の15秒の掴み・地域課題の1点絞り・チラシ受取率を上げる締めの言い回しとNG例を解説します。
@@ -104,6 +105,7 @@ PoliStepは、若手候補者・地方議員支援エコシステムの1つと�
 ## 主要リンク
 - [ホーム（サービス概要・料金）](https://polistep.jp/)
 - [PoliStart（出馬手続き・供託金・公費負担＆締切ナビ）](https://polistep.jp/start)
+- [PoliMoney（政治資金収支報告書サポート・領収書AI自動仕分け）](https://polistep.jp/money)
 - [地方選挙 活動ノルマ＆費用シミュレーター（無料）](https://polistep.jp/simulator)
 - [政治活動DX実践ガイド](https://polistep.jp/guides/)
 - [ログイン / 無料アカウント登録](https://polistep.jp/auth?mode=register)

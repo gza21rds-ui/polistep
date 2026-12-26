@@ -209,6 +209,8 @@ export default function AuthScreen() {
 
         if (fromSource === 'start') {
           navigate('/start?synced=1');
+        } else if (fromSource === 'money') {
+          navigate('/money/app');
         } else if (userData.role === 'staff') {
           navigate('/staff');
         } else if (!userData.election_date && !userData.target_visits) {
@@ -320,6 +322,8 @@ export default function AuthScreen() {
 
           if (fromSource === 'start') {
             navigate(syncRes?.synced ? '/start?synced=1' : '/start');
+          } else if (fromSource === 'money') {
+            navigate('/money/app');
           } else {
             navigate('/onboarding');
           }
@@ -645,7 +649,16 @@ export default function AuthScreen() {
               </>
             )}
             
-            {!isLogin && startPreset && (
+            {fromSource === 'money' && (
+              <div style={{ fontSize: '0.8rem', color: '#065F46', background: 'linear-gradient(135deg, #ECFDF5, #F0FDF4)', border: '1.5px solid #6EE7B7', borderRadius: '12px', padding: '0.7rem 0.85rem', marginBottom: '0.75rem', lineHeight: 1.5, fontWeight: 700 }}>
+                🧾 PoliMoney（政治資金収支管理）へ進みます<br />
+                <span style={{ fontSize: '0.76rem', fontWeight: 600, color: '#047857' }}>
+                  {isLogin ? 'ログイン後に収支ダッシュボードを開きます' : '登録後そのまま団体初期設定＆レシートAI仕分けが使えます（完全0円）'}
+                </span>
+              </div>
+            )}
+
+            {!isLogin && startPreset && fromSource !== 'money' && (
               <div style={{ fontSize: '0.8rem', color: '#065F46', background: 'linear-gradient(135deg, #ECFDF5, #F0F9FF)', border: '1.5px solid #6EE7B7', borderRadius: '12px', padding: '0.7rem 0.85rem', marginBottom: '0.75rem', lineHeight: 1.5, fontWeight: 700 }}>
                 🚀 PoliStart の出馬手続き設定を引き継ぎます<br />
                 <span style={{ fontSize: '0.76rem', fontWeight: 600, color: '#047857' }}>

@@ -23,6 +23,8 @@ const Privacy = lazy(() => import('./components/Privacy'));
 const Legal = lazy(() => import('./components/Legal'));
 const StaffDashboard = lazy(() => import('./components/StaffDashboard'));
 const PoliStartPage = lazy(() => import('./components/start/PoliStartPage'));
+const PoliMoneyLanding = lazy(() => import('./components/money/PoliMoneyLanding'));
+const PoliMoneyApp = lazy(() => import('./components/money/PoliMoneyApp'));
 
 function RouteAnalyticsSync() {
   const location = useLocation();
@@ -94,6 +96,16 @@ function RouteAnalyticsSync() {
         return;
       }
 
+      if (href.startsWith('/money')) {
+        trackEvent('cta_polimoney_click', {
+          event_category: 'CTA',
+          cta_location: ctaLocation,
+          page_path: currentPath,
+          event_label: text || href,
+        });
+        return;
+      }
+
       if (href.startsWith('/guides')) {
         trackEvent('guide_navigation_click', {
           event_category: 'Navigation',
@@ -140,6 +152,8 @@ export default function App() {
           <Route path="/" element={<LandingPage />} />
           <Route path="/auth" element={<AuthScreen />} />
           <Route path="/start" element={<PoliStartPage />} />
+          <Route path="/money" element={<PoliMoneyLanding />} />
+          <Route path="/money/app" element={<PoliMoneyApp />} />
           <Route path="/onboarding" element={<Onboarding />} />
           <Route path="/admin" element={<AdminDashboard />} />
           <Route path="/owner" element={<OwnerDashboard />} />
