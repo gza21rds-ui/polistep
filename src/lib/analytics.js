@@ -146,6 +146,34 @@ export function syncRouteSeoAndPageView(pathname, search = '') {
     }
   }
 
+  // PoliReport (/report*) 遷移時にファビコン・OGP・theme-color を動的切替
+  const isReportRoute = pathname.startsWith('/report');
+  const setAttr = (selector, attr, val) => {
+    const el = document.querySelector(selector);
+    if (el) el.setAttribute(attr, val);
+  };
+  if (isReportRoute) {
+    setAttr('link[rel="icon"][type="image/svg+xml"]', 'href', '/brand/polireport/favicon.svg?v=20261226b');
+    setAttr('link[rel="icon"][type="image/x-icon"]', 'href', '/brand/polireport/favicon.ico?v=20261226b');
+    setAttr('link[rel="icon"][sizes="32x32"]', 'href', '/brand/polireport/favicon-32x32.png?v=20261226b');
+    setAttr('link[rel="icon"][sizes="16x16"]', 'href', '/brand/polireport/favicon-16x16.png?v=20261226b');
+    setAttr('link[rel="apple-touch-icon"]', 'href', '/brand/polireport/apple-touch-icon.png?v=20261226b');
+    setAttr('meta[name="theme-color"]', 'content', '#109B6B');
+    setAttr('meta[property="og:image"]', 'content', 'https://polistep.jp/brand/polireport/ogp.png');
+    setAttr('meta[property="og:site_name"]', 'content', 'PoliReport');
+    setAttr('meta[name="twitter:image"]', 'content', 'https://polistep.jp/brand/polireport/ogp.png');
+  } else {
+    setAttr('link[rel="icon"][type="image/svg+xml"]', 'href', '/favicon.svg?v=4');
+    setAttr('link[rel="icon"][type="image/x-icon"]', 'href', '/favicon.ico?v=4');
+    setAttr('link[rel="icon"][sizes="32x32"]', 'href', '/favicon-32x32.png?v=4');
+    setAttr('link[rel="icon"][sizes="16x16"]', 'href', '/favicon-16x16.png?v=4');
+    setAttr('link[rel="apple-touch-icon"]', 'href', '/apple-touch-icon.png?v=4');
+    setAttr('meta[name="theme-color"]', 'content', '#0EA5E9');
+    setAttr('meta[property="og:image"]', 'content', 'https://polistep.jp/polistep_ogp_banner.jpg');
+    setAttr('meta[property="og:site_name"]', 'content', 'PoliStep');
+    setAttr('meta[name="twitter:image"]', 'content', 'https://polistep.jp/polistep_ogp_banner.jpg');
+  }
+
   trackEvent('page_view', {
     page_path: pathname + search,
     page_title: document.title,

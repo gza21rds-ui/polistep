@@ -54,7 +54,7 @@ export default function MoneySubNav({ activePath = '/report', user = null }) {
         {/* 左：独立サービスロゴ */}
         <Link to={isApp ? '/report/app' : '/report'} className="pm-header-brand" aria-label="PoliReport ホーム">
           <img
-            src="/brand/polireport-logo-light.svg?v=20261226"
+            src="/brand/polireport-logo-light.svg?v=20261226b"
             alt="PoliReport"
             className="pm-header-logo"
           />

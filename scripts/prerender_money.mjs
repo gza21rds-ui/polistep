@@ -73,6 +73,7 @@ const JSON_LD = [
       },
     ],
     description: MONEY_META.description,
+    image: 'https://polistep.jp/brand/polireport/ogp.png',
     publisher: {
       '@type': 'Organization',
       name: 'PoliReport',
@@ -168,6 +169,46 @@ function renderSubPage({ baseHtml, outDir, meta, jsonLd, fallbackHtml }) {
     `<meta property="og:description" content="${escapeHtml(meta.ogDescription)}" />`
   );
   html = html.replace(
+    /<link\s+rel="icon"\s+type="image\/svg\+xml"\s+href="[^"]*"\s*\/>/,
+    '<link rel="icon" type="image/svg+xml" href="/brand/polireport/favicon.svg?v=20261226b" />'
+  );
+  html = html.replace(
+    /<link\s+rel="icon"\s+type="image\/x-icon"\s+href="[^"]*"\s*\/>/,
+    '<link rel="icon" type="image/x-icon" href="/brand/polireport/favicon.ico?v=20261226b" />'
+  );
+  html = html.replace(
+    /<link\s+rel="icon"\s+type="image\/png"\s+sizes="32x32"\s+href="[^"]*"\s*\/>/,
+    '<link rel="icon" type="image/png" sizes="32x32" href="/brand/polireport/favicon-32x32.png?v=20261226b" />'
+  );
+  html = html.replace(
+    /<link\s+rel="icon"\s+type="image\/png"\s+sizes="16x16"\s+href="[^"]*"\s*\/>/,
+    '<link rel="icon" type="image/png" sizes="16x16" href="/brand/polireport/favicon-16x16.png?v=20261226b" />'
+  );
+  html = html.replace(
+    /<link\s+rel="apple-touch-icon"\s+sizes="180x180"\s+href="[^"]*"\s*\/>/,
+    '<link rel="apple-touch-icon" sizes="180x180" href="/brand/polireport/apple-touch-icon.png?v=20261226b" />'
+  );
+  html = html.replace(
+    /<link\s+rel="manifest"\s+href="[^"]*"\s*\/>/,
+    '<link rel="manifest" href="/brand/polireport/site.webmanifest?v=20261226b" />'
+  );
+  html = html.replace(
+    /<meta\s+name="theme-color"\s+content="[^"]*"\s*\/>/,
+    '<meta name="theme-color" content="#109B6B" />'
+  );
+  html = html.replace(
+    /<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/,
+    '<meta property="og:image" content="https://polistep.jp/brand/polireport/ogp.png" />'
+  );
+  html = html.replace(
+    /<meta\s+property="og:site_name"\s+content="[^"]*"\s*\/>/,
+    '<meta property="og:site_name" content="PoliReport" />'
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/,
+    '<meta name="twitter:image" content="https://polistep.jp/brand/polireport/ogp.png" />'
+  );
+  html = html.replace(
     /<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/,
     `<meta property="og:url" content="${meta.canonical}" />`
   );
@@ -178,30 +219,6 @@ function renderSubPage({ baseHtml, outDir, meta, jsonLd, fallbackHtml }) {
   html = html.replace(
     /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/,
     `<meta name="twitter:description" content="${escapeHtml(meta.ogDescription)}" />`
-  );
-  html = html.replace(
-    /<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/,
-    `<meta property="og:image" content="https://polistep.jp/money/ogp.png?v=20261226" />`
-  );
-  html = html.replace(
-    /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/,
-    `<meta name="twitter:image" content="https://polistep.jp/money/ogp.png?v=20261226" />`
-  );
-  html = html.replace(
-    /<link\s+rel="icon"\s+type="image\/svg\+xml"\s+href="[^"]*"\s*\/>/,
-    `<link rel="icon" type="image/svg+xml" href="/money/favicon.svg?v=20261226" />`
-  );
-  html = html.replace(
-    /<link\s+rel="icon"\s+type="image\/x-icon"\s+href="[^"]*"\s*\/>/,
-    `<link rel="icon" type="image/x-icon" href="/money/favicon.ico?v=20261226" />`
-  );
-  html = html.replace(
-    /<link\s+rel="apple-touch-icon"\s+sizes="180x180"\s+href="[^"]*"\s*\/>/,
-    `<link rel="apple-touch-icon" sizes="180x180" href="/money/apple-touch-icon.png?v=20261226" />`
-  );
-  html = html.replace(
-    /<meta\s+name="theme-color"\s+content="[^"]*"\s*\/>/,
-    `<meta name="theme-color" content="#109B6B" />`
   );
   html = html.replace(
     /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/,

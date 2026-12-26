@@ -104,7 +104,7 @@ export default function SuiteAppBar({ activeApp = 'polistep', user = null }) {
             onClick={() => handleSwitchTrack('polireport')}
             className={`suite-app-tab is-money ${activeApp === 'polireport' || activeApp === 'polimoney' ? 'is-active' : ''}`}
           >
-            <img src="/brand/polireport-mark.svg?v=20261226" alt="" className="suite-tab-mark" />
+            <img src="/brand/polireport-mark.svg?v=20261226b" alt="" className="suite-tab-mark" />
             <span>PoliReport</span>
             <span className="suite-app-tab__sub">収支管理</span>
             {activeApp !== 'polireport' && activeApp !== 'polimoney' && <span className="suite-badge-new is-money">NEW</span>}
