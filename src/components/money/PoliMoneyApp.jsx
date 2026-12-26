@@ -401,6 +401,12 @@ export default function PoliMoneyApp() {
             >
               <Settings size={15} /> 団体設定
             </button>
+            <Link
+              to="/money"
+              className="pm-btn pm-btn-outline pm-btn-sm"
+            >
+              LP・無料費目診断
+            </Link>
           </div>
         </header>
 

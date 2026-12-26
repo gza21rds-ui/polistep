@@ -13,6 +13,7 @@ import {
   Volume2,
   Sparkles,
   Rocket,
+  ReceiptText,
   ShieldCheck,
   X,
 } from 'lucide-react';
@@ -113,6 +114,9 @@ export default function LandingPage() {
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
           <Link to="/start" data-cta-location="header_polistart" className="desktop-only header-sim-link tap-scale">
             <Rocket size={15} /> 出馬手続きナビ
+          </Link>
+          <Link to="/money" data-cta-location="header_polimoney" className="desktop-only header-nav-link">
+            収支管理
           </Link>
           <a href="/simulator" data-cta-location="header_simulator" className="desktop-only header-nav-link">
             試算ツール
@@ -551,6 +555,51 @@ export default function LandingPage() {
                 fontSize: '0.82rem',
                 fontWeight: 800,
                 whiteSpace: 'nowrap',
+              }}
+            >
+              無料で開く <ArrowRight size={14} />
+            </Link>
+          </div>
+
+          <div className="blog-callout-bar" style={{ marginTop: '0.85rem', padding: '1rem 1.25rem', background: 'linear-gradient(135deg, #ECFDF5 0%, #F0F9FF 100%)', borderColor: '#6EE7B7' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flex: '1 1 260px' }}>
+              <div
+                style={{
+                  width: '38px',
+                  height: '38px',
+                  borderRadius: '10px',
+                  background: '#059669',
+                  color: '#FFFFFF',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0,
+                }}
+              >
+                <ReceiptText size={19} />
+              </div>
+              <div>
+                <div style={{ fontSize: '0.92rem', fontWeight: 900, color: '#0F172A' }}>
+                  【NEW】PoliMoney｜政治資金収支報告書サポート・領収書AI自動仕分け
+                </div>
+                <div style={{ fontSize: '0.76rem', color: '#475569', fontWeight: 600 }}>
+                  レシート撮影で法定13費目へ自動仕分け（月10枚無料）・CSV＆A4領収書台紙出力
+                </div>
+              </div>
+            </div>
+            <Link
+              to="/money"
+              data-cta-location="home_ecosystem_polimoney"
+              className="btn-primary tap-scale"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.35rem',
+                padding: '0.55rem 1.05rem',
+                fontSize: '0.82rem',
+                fontWeight: 800,
+                whiteSpace: 'nowrap',
+                background: '#059669',
               }}
             >
               無料で開く <ArrowRight size={14} />
