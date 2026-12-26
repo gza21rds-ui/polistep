@@ -24,8 +24,6 @@ const Legal = lazy(() => import('./components/Legal'));
 const StaffDashboard = lazy(() => import('./components/StaffDashboard'));
 const PoliStartPage = lazy(() => import('./components/start/PoliStartPage'));
 const PoliMoneyLanding = lazy(() => import('./components/money/PoliMoneyLanding'));
-const PoliMoneyDemo = lazy(() => import('./components/money/PoliMoneyDemo'));
-const PoliMoneyGuide = lazy(() => import('./components/money/PoliMoneyGuide'));
 const PoliMoneyApp = lazy(() => import('./components/money/PoliMoneyApp'));
 const ComparePage = lazy(() => import('./components/ComparePage'));
 const Touitsu2027Page = lazy(() => import('./components/Touitsu2027Page'));
@@ -158,12 +156,12 @@ export default function App() {
           <Route path="/auth" element={<AuthScreen />} />
           <Route path="/start" element={<PoliStartPage />} />
           <Route path="/report" element={<PoliMoneyLanding />} />
-          <Route path="/report/demo" element={<PoliMoneyDemo />} />
-          <Route path="/report/guide" element={<PoliMoneyGuide />} />
+          <Route path="/report/demo" element={<Navigate to="/report" replace />} />
+          <Route path="/report/guide" element={<Navigate to="/report" replace />} />
           <Route path="/report/app" element={<PoliMoneyApp />} />
           <Route path="/money" element={<Navigate to="/report" replace />} />
-          <Route path="/money/demo" element={<Navigate to="/report/demo" replace />} />
-          <Route path="/money/guide" element={<Navigate to="/report/guide" replace />} />
+          <Route path="/money/demo" element={<Navigate to="/report" replace />} />
+          <Route path="/money/guide" element={<Navigate to="/report" replace />} />
           <Route path="/money/app" element={<Navigate to="/report/app" replace />} />
           <Route path="/compare" element={<ComparePage />} />
           <Route path="/touitsu-2027" element={<Touitsu2027Page />} />

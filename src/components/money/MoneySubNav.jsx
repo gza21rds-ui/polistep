@@ -7,15 +7,12 @@ import {
   Menu,
   X,
   ArrowRight,
-  PlayCircle,
-  BookOpen,
 } from 'lucide-react';
 import { buildPoliStepUtmUrl } from '../../lib/analytics';
 
 /**
  * PoliReport 独立サービス専用グローバルヘッダー
- * 上部に別サービスのバーを置かず、1サービスとして完結したヘッダーを提供。
- * 他サービス（PoliStart / PoliStep / PoliDash / PoliSide）へは「連携ツール ▾」ドロップダウンから誘導する。
+ * LP1枚完結の構成に合わせて、各セクションへスムーズに移動するアンカーリンクを提供する。
  */
 export default function MoneySubNav({ activePath = '/report', user = null }) {
   const [suiteOpen, setSuiteOpen] = useState(false);
@@ -43,6 +40,14 @@ export default function MoneySubNav({ activePath = '/report', user = null }) {
   }, []);
 
   const isApp = activePath === '/report/app';
+  const anchorPrefix = isApp ? '/report' : '';
+  const navItems = [
+    { label: '操作デモ', href: `${anchorPrefix}#demo` },
+    { label: '総務省様式対応', href: `${anchorPrefix}#soumu` },
+    { label: '料金・比較', href: `${anchorPrefix}#pricing` },
+    { label: 'よくある質問', href: `${anchorPrefix}#faq` },
+  ];
+
   const registerHref = '/auth?mode=register&from=report';
   const loginHref = '/auth?mode=login&from=report';
   const poliDashUrl = buildPoliStepUtmUrl('https://polidash.jp/', 'polireport_header', 'polireport');
@@ -62,29 +67,11 @@ export default function MoneySubNav({ activePath = '/report', user = null }) {
 
         {/* 中央：デスクトップナビ */}
         <nav className="pm-header-nav" aria-label="PoliReport ナビゲーション">
-          <Link
-            to="/report"
-            className={`pm-header-link ${activePath === '/report' ? 'is-active' : ''}`}
-          >
-            トップ
-          </Link>
-          <Link
-            to="/report/demo"
-            className={`pm-header-link ${activePath === '/report/demo' ? 'is-active' : ''}`}
-          >
-            操作デモ
-          </Link>
-          <Link
-            to="/report/guide"
-            className={`pm-header-link ${activePath === '/report/guide' ? 'is-active' : ''}`}
-          >
-            機能・法改正
-          </Link>
-          {!isApp && (
-            <a href="/report#pricing" className="pm-header-link">
-              料金
+          {navItems.map((item) => (
+            <a key={item.href} href={item.href} className="pm-header-link">
+              {item.label}
             </a>
-          )}
+          ))}
 
           <div className="pm-suite-wrap" ref={dropdownRef}>
             <button
@@ -155,7 +142,7 @@ export default function MoneySubNav({ activePath = '/report', user = null }) {
                 </Link>
               ) : (
                 <Link to="/report" className="pm-btn pm-btn-outline pm-btn-sm pm-hide-sm">
-                  LP・デモ
+                  サービス紹介
                 </Link>
               )}
               <Link to="/admin" className="pm-user-chip pm-hide-sm" title="PoliStep アカウントへ">
@@ -190,15 +177,16 @@ export default function MoneySubNav({ activePath = '/report', user = null }) {
       {mobileOpen && (
         <div className="pm-mobile-drawer">
           <div className="pm-container pm-mobile-drawer-inner">
-            <Link to="/report" className="pm-mobile-link" onClick={() => setMobileOpen(false)}>
-              トップ（サービス概要・診断）
-            </Link>
-            <Link to="/report/demo" className="pm-mobile-link" onClick={() => setMobileOpen(false)}>
-              <PlayCircle size={15} /> 操作デモ（登録不要）
-            </Link>
-            <Link to="/report/guide" className="pm-mobile-link" onClick={() => setMobileOpen(false)}>
-              <BookOpen size={15} /> 機能・2027年法改正・料金詳細
-            </Link>
+            {navItems.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="pm-mobile-link"
+                onClick={() => setMobileOpen(false)}
+              >
+                {item.label}
+              </a>
+            ))}
 
             <div className="pm-mobile-divider">姉妹サービス（1アカウント共通）</div>
             <div className="pm-mobile-suite-grid">

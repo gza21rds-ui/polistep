@@ -37,15 +37,15 @@ function escapeHtml(str) {
 }
 
 const MONEY_META = {
-  title: 'PoliReport（ポリレポート）｜地方議員向け 政治資金収支報告書サポート・領収書AI自動仕分け',
+  title: 'PoliReport（ポリレポート）｜政治資金収支報告書サポート・領収書AI自動仕分け',
   description:
-    '2027年1月改正政治資金規正法対応。初回3ヶ月無料キャンペーン実施中（通常月額1,980円税込・ずっと無料のフリープランあり）。地方議員・後援会・国会議員関係の3区分ルール、レシートAI自動仕分け、提出前エラー一括チェック、総務省様式第7号エクスポート＆A4領収書台紙印刷に対応。',
+    '2027年1月改正政治資金規正法対応。初回3ヶ月無料キャンペーン実施中（通常月額1,980円税込・ずっと無料のフリープランあり）。政治団体の3区分ルール、レシートAI自動仕分け、提出前エラー一括チェック、総務省様式第7号エクスポート＆A4領収書台紙印刷に対応。',
   keywords:
-    'PoliReport, ポリレポート, 政治資金収支報告書, 領収書 AI 仕分け, 地方議員 会計, 資金管理団体 5万円, 総務省 様式第7号 CSV, 政治資金規正法 2027',
+    'PoliReport, ポリレポート, 政治資金収支報告書, 領収書 AI 仕分け, 政治資金 会計, 資金管理団体 5万円, 総務省 様式第7号 CSV, 政治資金規正法 2027',
   canonical: 'https://polistep.jp/report',
   ogTitle: 'PoliReport（ポリレポート）｜レシート撮影だけで政治資金の記帳・仕分けをスマホ完結【3ヶ月無料】',
   ogDescription:
-    '地方自治体議員・新人候補者向け。2027年1月法改正対応、初回3ヶ月無料（その後月額1,980円税込・AI仕分け月10枚無料枠あり）。総務省様式第7号CSV＆A4領収書台紙出力まで対応。',
+    '2027年1月法改正対応、初回3ヶ月無料（その後月額1,980円税込・AI仕分け月10枚無料枠あり）。総務省様式第7号CSV＆A4領収書台紙出力まで対応。',
 };
 
 const JSON_LD = [
@@ -234,26 +234,6 @@ function renderSubPage({ baseHtml, outDir, meta, jsonLd, fallbackHtml }) {
   console.log(`[prerender_money] Generated ${outPath}`);
 }
 
-const DEMO_META = {
-  title: 'PoliReport 操作デモ（登録不要・15秒でわかる）｜領収書AI仕分けの流れ',
-  description:
-    '登録不要・開くだけで自動再生されるPoliReportの操作イメージデモ。レシート撮影からAI自動仕分け、法令ミスチェック、総務省様式CSV＆A4領収書台紙出力までの流れをひと目で確認できます。',
-  keywords: 'PoliReport デモ, 政治資金収支報告書 デモ, 領収書 AI 体験, 収支報告書 アプリ イメージ',
-  canonical: 'https://polistep.jp/report/demo',
-  ogTitle: 'PoliReport 操作デモ（15秒でわかる自動再生）',
-  ogDescription: '登録不要でレシート撮影〜提出準備までの操作イメージをご覧いただけます。',
-};
-
-const GUIDE_META = {
-  title: 'PoliReport 機能・2027年法改正・法定13費目・総務省出力・料金詳細',
-  description:
-    '政治資金規正法の2027年1月改正ポイント（パーティー5万円超公開・オンライン提出義務化）、地方議員の3区分ルール、総務省様式第7号の支出13費目・収入8費目、CSV出力手順、料金比較を詳しく解説します。',
-  keywords: '政治資金規正法 2027, 政治資金 法定費目 一覧, 資金管理団体 5万円, 総務省 収支報告書 CSV, PoliReport 料金',
-  canonical: 'https://polistep.jp/report/guide',
-  ogTitle: 'PoliReport 機能・2027年法改正・総務省出力・料金詳細',
-  ogDescription: '法定13費目・団体3区分ルール・2027年1月法改正・総務省ソフト転記手順を網羅。',
-};
-
 function main() {
   if (!fs.existsSync(INDEX_HTML_PATH)) {
     console.error(`[prerender_money] dist/index.html が見つかりません: ${INDEX_HTML_PATH}`);
@@ -267,57 +247,6 @@ function main() {
     outDir: OUT_DIR,
     meta: MONEY_META,
     jsonLd: JSON_LD,
-    fallbackHtml: buildFallbackRootHtml(),
-  });
-
-  renderSubPage({
-    baseHtml,
-    outDir: path.join(OUT_DIR, 'demo'),
-    meta: DEMO_META,
-    jsonLd: [
-      {
-        '@context': 'https://schema.org',
-        '@type': 'WebApplication',
-        name: 'PoliReport 操作デモ',
-        url: DEMO_META.canonical,
-        applicationCategory: 'FinanceApplication',
-        operatingSystem: 'Web',
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' },
-        description: DEMO_META.description,
-      },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'PoliStep TOP', item: 'https://polistep.jp/' },
-          { '@type': 'ListItem', position: 2, name: 'PoliReport', item: MONEY_META.canonical },
-          { '@type': 'ListItem', position: 3, name: '操作デモ', item: DEMO_META.canonical },
-        ],
-      },
-    ],
-    fallbackHtml: `<main style="max-width:860px;margin:40px auto;padding:0 20px;font-family:sans-serif;line-height:1.8;color:#0F172A;">
-        <h1>PoliReport 操作デモ（登録不要・無料体験）</h1>
-        <p>${escapeHtml(DEMO_META.description)}</p>
-        <p><a href="/report">PoliReport トップへ</a> / <a href="/report/guide">機能・法改正・料金詳細</a> / <a href="/auth?mode=register&from=report">無料アカウント作成</a></p>
-      </main>`,
-  });
-
-  renderSubPage({
-    baseHtml,
-    outDir: path.join(OUT_DIR, 'guide'),
-    meta: GUIDE_META,
-    jsonLd: [
-      JSON_LD[1],
-      {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'PoliStep TOP', item: 'https://polistep.jp/' },
-          { '@type': 'ListItem', position: 2, name: 'PoliReport', item: MONEY_META.canonical },
-          { '@type': 'ListItem', position: 3, name: '機能・法改正・料金詳細', item: GUIDE_META.canonical },
-        ],
-      },
-    ],
     fallbackHtml: buildFallbackRootHtml(),
   });
 }

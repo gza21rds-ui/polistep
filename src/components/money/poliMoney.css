@@ -3261,6 +3261,403 @@
   }
 }
 
+/* ===== アンカー遷移時のヘッダーオフセット ===== */
+.pm-anchor-section {
+  scroll-margin-top: 72px;
+}
+
+/* ===== 総務省様式第7号 Before / After セクション ===== */
+.pm-ba-flow {
+  display: grid;
+  grid-template-columns: 270px 64px 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+
+.pm-ba-card {
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 22px;
+  padding: 1.25rem;
+}
+
+.pm-ba-card.is-before {
+  background: #F8FAFC;
+  border-style: dashed;
+  border-color: #CBD5E1;
+}
+
+.pm-ba-card.is-after {
+  border-color: #6EE7B7;
+  box-shadow: 0 22px 48px -26px rgba(5, 150, 105, 0.35);
+}
+
+.pm-ba-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24rem 0.7rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  margin-bottom: 0.9rem;
+}
+
+.pm-ba-tag.before {
+  background: #E2E8F0;
+  color: #475569;
+}
+
+.pm-ba-tag.after {
+  background: #ECFDF5;
+  color: #065F46;
+  border: 1px solid #A7F3D0;
+}
+
+.pm-ba-receipt-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.pm-ba-mini-receipt {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.78rem;
+  color: #334155;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.04);
+}
+
+.pm-ba-mini-receipt:nth-child(2) {
+  transform: rotate(-1.2deg);
+}
+
+.pm-ba-mini-receipt:nth-child(3) {
+  transform: rotate(0.9deg);
+}
+
+.pm-ba-mini-receipt strong {
+  color: #0F172A;
+  font-weight: 900;
+}
+
+.pm-ba-caption {
+  font-size: 0.78rem;
+  color: #64748B;
+  line-height: 1.55;
+  margin: 0.9rem 0 0;
+}
+
+.pm-ba-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  color: #059669;
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.pm-ba-arrow-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #109B6B;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 22px -8px rgba(16, 155, 107, 0.55);
+}
+
+.pm-form7-wrap {
+  border: 1px solid #CBD5E1;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.pm-form7-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.65rem 0.9rem;
+  background: #0F172A;
+  color: #FFFFFF;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.pm-form7-head span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pm-form7-badge {
+  padding: 0.16rem 0.55rem;
+  border-radius: 9999px;
+  background: rgba(52, 211, 153, 0.22);
+  color: #6EE7B7;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.pm-form7-scroll {
+  overflow-x: auto;
+}
+
+.pm-form7-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+  font-size: 0.75rem;
+}
+
+.pm-form7-table th,
+.pm-form7-table td {
+  padding: 0.58rem 0.62rem;
+  border-bottom: 1px solid #E2E8F0;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.pm-form7-table thead th {
+  background: #F1F5F9;
+  color: #334155;
+  font-weight: 800;
+}
+
+.pm-form7-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.pm-form7-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.pm-form7-cat {
+  display: inline-block;
+  padding: 0.14rem 0.5rem;
+  border-radius: 9999px;
+  background: #ECFDF5;
+  color: #065F46;
+  font-weight: 800;
+  font-size: 0.7rem;
+}
+
+.pm-form7-attach {
+  display: inline-block;
+  padding: 0.14rem 0.48rem;
+  border-radius: 9999px;
+  background: #F1F5F9;
+  color: #475569;
+  font-weight: 700;
+  font-size: 0.68rem;
+}
+
+.pm-form7-attach.is-ok {
+  background: #FFFBEB;
+  color: #92400E;
+  border: 1px solid #FCD34D;
+}
+
+.pm-a4-preview-bar {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  background: #F0FDF4;
+  border: 1px solid #A7F3D0;
+}
+
+.pm-a4-preview-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #109B6B;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pm-a4-preview-text {
+  flex: 1 1 240px;
+}
+
+.pm-a4-preview-text strong {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 900;
+  color: #065F46;
+  margin-bottom: 0.15rem;
+}
+
+.pm-a4-preview-text span {
+  display: block;
+  font-size: 0.74rem;
+  color: #475569;
+  line-height: 1.45;
+}
+
+.pm-a4-mini-pages {
+  display: flex;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.pm-a4-mini-page {
+  width: 66px;
+  padding: 0.45rem 0.4rem;
+  border-radius: 6px;
+  background: #FFFFFF;
+  border: 1px dashed #34D399;
+  text-align: center;
+  font-size: 0.64rem;
+  color: #065F46;
+}
+
+.pm-a4-mini-page span {
+  display: block;
+  font-weight: 800;
+  opacity: 0.75;
+}
+
+.pm-a4-mini-page strong {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 900;
+  margin-top: 0.15rem;
+}
+
+.pm-soumu-note {
+  margin: 0.85rem 0 0;
+  font-size: 0.76rem;
+  color: #64748B;
+  line-height: 1.6;
+}
+
+.pm-rule-strip {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.pm-rule-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 18px;
+  padding: 1.25rem;
+}
+
+.pm-rule-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: #ECFDF5;
+  color: #059669;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+
+.pm-rule-card h3 {
+  font-size: 0.96rem;
+  font-weight: 900;
+  margin: 0 0 0.4rem;
+}
+
+.pm-rule-card p {
+  font-size: 0.82rem;
+  color: #475569;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.pm-poliside-bundle-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #FFF7ED 0%, #FFFFFF 100%);
+  border: 1.5px solid #FDBA74;
+  text-decoration: none;
+  color: #1E293B;
+  box-shadow: 0 4px 14px rgba(244, 123, 32, 0.08);
+}
+
+.pm-poliside-bundle-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  background: #F47B20;
+  padding: 0.55rem 1.05rem;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+.pm-compare-block {
+  margin-top: 2.25rem;
+}
+
+.pm-compare-head {
+  text-align: center;
+  margin-bottom: 1.15rem;
+}
+
+.pm-compare-head h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 1.22rem;
+  font-weight: 900;
+  margin: 0 0 0.3rem;
+}
+
+.pm-compare-head p {
+  font-size: 0.88rem;
+  color: #475569;
+  margin: 0;
+}
+
+@media (max-width: 960px) {
+  .pm-ba-flow {
+    grid-template-columns: 1fr;
+  }
+  .pm-ba-arrow {
+    flex-direction: row;
+    justify-content: center;
+  }
+  .pm-ba-arrow-circle {
+    transform: rotate(90deg);
+  }
+  .pm-rule-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* 印刷専用スタイル（A4縦・領収書台紙整列） */
 @media print {
   @page {

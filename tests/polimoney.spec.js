@@ -1,18 +1,31 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('PoliReport (/report, /report/demo, /report/guide, /report/app) E2E 検証', () => {
-  test('公開LP・独立ヘッダー・クイック診断・操作デモ・詳細ページ・旧URLリダイレクトまで一連で動作する', async ({ page }) => {
+test.describe('PoliReport (/report, /report/app) E2E 検証', () => {
+  test('1枚LP・独立ヘッダー・自動再生デモ・総務省様式第7号・料金比較・FAQ・旧URLリダイレクトが一連で動作する', async ({ page }) => {
     const errors = [];
     page.on('pageerror', (err) => errors.push(err.message));
 
-    // 1. /money -> /report リダイレクト
+    // 1. 旧URL / サブページ -> /report リダイレクト
     await page.goto('/money');
     await expect(page).toHaveURL(/\/report$/);
 
-    // 2. /report 公開LP ＆ 独立サービス専用ヘッダー確認（SuiteAppBar が二重に出ていないこと）
+    await page.goto('/report/demo');
+    await expect(page).toHaveURL(/\/report$/);
+
+    await page.goto('/report/guide');
+    await expect(page).toHaveURL(/\/report$/);
+
+    // 2. /report 独立サービス専用ヘッダー確認（SuiteAppBar が二重に出ていないこと）
     await expect(page.locator('h1')).toContainText('政治資金の記帳・仕分け');
     await expect(page.getByRole('banner').locator('img[alt="PoliReport"]')).toBeVisible();
     await expect(page.getByRole('navigation', { name: '連携ツール切替' })).toHaveCount(0);
+
+    // ヘッダーナビのアンカーリンク確認
+    const nav = page.getByRole('navigation', { name: 'PoliReport ナビゲーション' });
+    await expect(nav.getByRole('link', { name: '操作デモ' })).toHaveAttribute('href', '#demo');
+    await expect(nav.getByRole('link', { name: '総務省様式対応' })).toHaveAttribute('href', '#soumu');
+    await expect(nav.getByRole('link', { name: '料金・比較' })).toHaveAttribute('href', '#pricing');
+    await expect(nav.getByRole('link', { name: 'よくある質問' })).toHaveAttribute('href', '#faq');
 
     // 連携ツールドロップダウン開閉確認
     await page.getByRole('button', { name: '連携ツール' }).click();
@@ -20,55 +33,54 @@ test.describe('PoliReport (/report, /report/demo, /report/guide, /report/app) E2
     await expect(page.getByRole('menu')).toContainText('PoliStart');
     await page.keyboard.press('Escape');
 
-    // 初期診断結果
-    const diagResult = page.locator('.pm-diag-result');
-    await expect(diagResult).toContainText('宣伝事業費');
-    await expect(diagResult).toContainText('明細記載＆領収書写しの添付が必要です');
+    // 削除済みセクション＆不要文言・内部用語・他社名が含まれていないこと
+    const bodyText = await page.locator('body').innerText();
+    expect(bodyText).not.toContain('3秒診断');
+    expect(bodyText).not.toContain('地方自治体議員に特化');
+    expect(bodyText).not.toContain('地方議員特化');
+    expect(bodyText).not.toContain('APIトークン');
+    expect(bodyText).not.toContain('RLS');
+    expect(bodyText).not.toContain('ポリスケ');
+    expect(bodyText).not.toContain('Poli-suke');
+    expect(bodyText).not.toContain('freee');
+    expect(bodyText).not.toContain('マネーフォワード');
+    expect(bodyText).not.toContain('セムカン');
 
-    // プリセット切替
-    await page.getByRole('button', { name: '支援者とカフェ打ち合わせ 1,800円' }).click();
-    await expect(diagResult).toContainText('組織活動費');
-    await expect(diagResult).toContainText('領収書写しの添付は不要です');
+    // 3. #demo 自動再生操作デモ
+    const demoSection = page.locator('#demo');
+    await expect(demoSection).toBeVisible();
+    await demoSection.getByRole('button', { name: /活動車ガソリン代 ¥6,200/ }).click();
+    await demoSection.getByRole('button', { name: /STEP 2/ }).click();
+    await expect(demoSection.locator('.pm-iphone-screen')).toContainText('備品・消耗品費');
+    await demoSection.getByRole('button', { name: /STEP 3/ }).click();
+    await expect(demoSection.locator('.pm-iphone-screen')).toContainText('チェック完了・問題なし');
+    await demoSection.getByRole('button', { name: /STEP 4/ }).click();
+    await expect(demoSection.locator('.pm-iphone-screen')).toContainText('総務省 様式第7号 CSV');
 
-    // 団体区分切替
-    await page.getByRole('button', { name: '後援会案内用の切手 11,000円' }).click();
-    await expect(diagResult).toContainText('事務所費');
-    await page.getByRole('radio', { name: /国会議員関係/ }).click();
-    await expect(diagResult).toContainText('明細記載＆領収書写しの添付が必要です');
-    await page.getByRole('radio', { name: /その他政治団体/ }).click();
-    await expect(diagResult).toContainText('総額記載のみ');
+    // 4. #soumu 総務省様式第7号 Before/After セクション
+    const soumuSection = page.locator('#soumu');
+    await expect(soumuSection).toContainText('総務省 様式第7号');
+    await expect(soumuSection).toContainText('R8/12/20');
+    await expect(soumuSection).toContainText('領収書写し A4印刷台紙');
 
-    // 自由入力診断
-    await page.fill('#pm-diag-text', '自治体財政の勉強会参加費');
-    await page.fill('#pm-diag-amount', '5000');
-    await page.getByRole('button', { name: '診断する' }).click();
-    await expect(diagResult).toContainText('調査研究費');
+    // 5. #pricing 2プラン料金＆比較テーブル
+    const pricingSection = page.locator('#pricing');
+    await expect(pricingSection).toContainText('フリープラン');
+    await expect(pricingSection).toContainText('スタンダードプラン');
+    await expect(pricingSection).toContainText('1,980');
+    await expect(pricingSection.locator('.pm-compare-table')).toContainText('PoliReport');
+    await expect(pricingSection.locator('.pm-compare-table')).toContainText('団体3区分＆法定費目ルール');
 
-    // 登録CTA遷移
-    await page.locator('.pm-diag-cta-bar a').click();
+    // 6. #faq よくある質問（全件表示）
+    const faqItems = page.locator('#faq .pm-faq-item');
+    await expect(faqItems).toHaveCount(6);
+
+    // 7. 登録CTA遷移
+    await page.locator('.pm-hero-actions a[href="/auth?mode=register&from=report"]').click();
     await expect(page).toHaveURL(/\/auth\?mode=register&from=report/);
     await expect(page.locator('text=PoliReport（政治資金収支管理）へ進みます')).toBeVisible();
 
-    // 3. /report/demo 自動再生ビジュアルデモ
-    await page.goto('/report/demo');
-    await expect(page.locator('h1')).toContainText('自動で流れます');
-    await expect(page.locator('body')).not.toContainText('APIトークン');
-    await expect(page.locator('body')).not.toContainText('RLS');
-    await page.getByRole('button', { name: /活動車ガソリン代 ¥6,200/ }).click();
-    await page.getByRole('button', { name: /STEP 2/ }).click();
-    await expect(page.locator('.pm-iphone-screen')).toContainText('備品・消耗品費');
-    await page.getByRole('button', { name: /STEP 3/ }).click();
-    await expect(page.locator('.pm-iphone-screen')).toContainText('チェック完了・問題なし');
-    await page.getByRole('button', { name: /STEP 4/ }).click();
-    await expect(page.locator('.pm-iphone-screen')).toContainText('総務省 様式第7号 CSV');
-
-    // 4. /report/guide 機能・法改正・料金詳細ページ
-    await page.goto('/report/guide');
-    await expect(page.locator('h1')).toContainText('PoliReport 機能・2027年法改正');
-    await expect(page.locator('#categories')).toContainText('機関紙誌の発行事業費');
-    await expect(page.locator('#pricing-detail')).toContainText('1,980');
-
-    // 5. /report/app 未ログインガード表示
+    // 8. /report/app 未ログインガード表示
     await page.goto('/report/app');
     await expect(page.locator('.pm-auth-guard')).toBeVisible();
     await expect(page.locator('.pm-auth-guard a[href="/auth?mode=register&from=report"]')).toBeVisible();

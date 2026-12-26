@@ -18,37 +18,162 @@ import {
   MapPin,
   Pin,
   HeartHandshake,
-  Zap,
-  PlayCircle,
-  BookOpen,
+  ScanLine,
+  Download,
+  Pause,
+  Play,
+  CalendarClock,
+  FileCheck2,
+  Building2,
 } from 'lucide-react';
 import MoneySubNav from './MoneySubNav';
-import MoneyFeatureShowcase from './MoneyFeatureShowcase';
 import { supabase } from '../../lib/supabase';
 import { SeoFooter } from '../common/SeoPageLayout';
 import { buildPoliStepUtmUrl, trackEvent } from '../../lib/analytics';
 import {
+  MONEY_COMPARISON_ROWS,
   MONEY_DISCLAIMER_TEXT,
   MONEY_FAQS,
   ORG_TYPES,
-  QUICK_CHECK_PRESETS,
-  diagnoseExpenseQuick,
 } from '../../data/moneyMasterData';
 import './poliMoney.css';
+
+const AUTOPLAY_MS = 3500;
+
+const DEMO_RECEIPTS = [
+  {
+    id: 'poster',
+    label: '2連ポスター印刷 ¥68,000',
+    title: '2連ポスター印刷',
+    amount: '¥68,000',
+    category: '宣伝事業費',
+    date: '2026/12/20（R8/12/20）',
+    shop: '瀬戸内プリント株式会社',
+    address: '愛媛県松山市〇〇町2-4-1',
+    purpose: '政治活動用2連ポスター印刷代',
+    alertType: 'warning',
+    alertTitle: '5万円以上の支出です',
+    alertText: '明細の記載と領収書写しの添付が必要です。画像もあわせて保存されるので提出前も安心。',
+    aiReason: '政治活動用ポスターの印刷のため「宣伝事業費」と判断しました。',
+  },
+  {
+    id: 'gas',
+    label: '活動車ガソリン代 ¥6,200',
+    title: 'ガソリン給油代',
+    amount: '¥6,200',
+    category: '備品・消耗品費',
+    date: '2026/12/22（R8/12/22）',
+    shop: '中央セルフSS',
+    address: '愛媛県松山市△△町5-1',
+    purpose: '地域訪問用車両ガソリン代',
+    alertType: 'ok',
+    alertTitle: 'チェック完了・問題なし',
+    alertText: '資金管理団体の基準（5万円未満）のため写し添付は不要。領収書画像は3年保存用に保管されます。',
+    aiReason: '活動車両の燃料費のため「備品・消耗品費」と判断しました。',
+  },
+  {
+    id: 'cafe',
+    label: '支援者カフェ打合せ ¥1,800',
+    title: 'カフェ打ち合わせ',
+    amount: '¥1,800',
+    category: '組織活動費',
+    date: '2026/12/24（R8/12/24）',
+    shop: '駅前カフェテラス',
+    address: '愛媛県松山市□□1-3',
+    purpose: 'ボランティア打ち合わせ茶菓代',
+    alertType: 'ok',
+    alertTitle: 'チェック完了・メモ記録済',
+    alertText: '私的飲食と誤解されないよう、メモ欄に「相手・議題」も一緒に残せます。',
+    aiReason: '支援者との打ち合わせ飲食のため「組織活動費」と判断しました。',
+  },
+];
+
+const DEMO_STEPS = [
+  {
+    id: 0,
+    badge: 'STEP 1',
+    title: 'レシートをスマホで撮る',
+    desc: '受け取ったらその場でパシャリ。斜めや少し暗い写真でもそのまま取り込めます。',
+    icon: Camera,
+  },
+  {
+    id: 1,
+    badge: 'STEP 2',
+    title: 'AIが法定費目へ自動仕分け',
+    desc: '日付・金額・支払先・住所・費目を一瞬で読み取り。手入力の手間がグッと減ります。',
+    icon: Sparkles,
+  },
+  {
+    id: 2,
+    badge: 'STEP 3',
+    title: '法令ミス・添付漏れを自動チェック',
+    desc: '5万円以上の写し添付や企業献金NGなど、うっかりしやすいルールをその場でお知らせ。',
+    icon: ShieldAlert,
+  },
+  {
+    id: 3,
+    badge: 'STEP 4',
+    title: '総務省様式CSV＆A4台紙を出力',
+    desc: '和暦付きの転記用CSVと、整理番号入りの領収書A4印刷台紙をワンタップで準備できます。',
+    icon: FileSpreadsheet,
+  },
+];
+
+const FORM7_SAMPLE_ROWS = [
+  {
+    no: '1',
+    group: '経常経費',
+    category: '備品・消耗品費',
+    purpose: '地域訪問用車両ガソリン代',
+    amount: '¥6,200',
+    wareki: 'R8/12/22',
+    payee: '中央セルフSS（松山市△△町5-1）',
+    attach: '不要',
+    attachOk: false,
+  },
+  {
+    no: '2',
+    group: '経常経費',
+    category: '事務所費',
+    purpose: '案内状郵送用 切手代',
+    amount: '¥11,000',
+    wareki: 'R8/12/23',
+    payee: '中央郵便局（松山市〇〇1-1）',
+    attach: '区分により要',
+    attachOk: false,
+  },
+  {
+    no: '3',
+    group: '政治活動費',
+    category: '宣伝事業費',
+    purpose: '2連ポスター印刷代',
+    amount: '¥68,000',
+    wareki: 'R8/12/20',
+    payee: '瀬戸内プリント㈱（松山市〇〇町2-4-1）',
+    attach: '写し添付 ✓',
+    attachOk: true,
+  },
+  {
+    no: '4',
+    group: '政治活動費',
+    category: '機関紙誌の発行事業費',
+    purpose: '活動レポート印刷代',
+    amount: '¥54,000',
+    wareki: 'R8/12/18',
+    payee: '瀬戸内プリント㈱（松山市〇〇町2-4-1）',
+    attach: '写し添付 ✓',
+    attachOk: true,
+  },
+];
 
 export default function PoliMoneyLanding() {
   const [userRow, setUserRow] = useState(null);
   const [showFloatingCta, setShowFloatingCta] = useState(false);
-  const [orgType, setOrgType] = useState('fund_management');
-  const [expenseText, setExpenseText] = useState(QUICK_CHECK_PRESETS[1].text);
-  const [expenseAmount, setExpenseAmount] = useState(String(QUICK_CHECK_PRESETS[1].amount));
-  const [diagResult, setDiagResult] = useState(() =>
-    diagnoseExpenseQuick({
-      text: QUICK_CHECK_PRESETS[1].text,
-      amount: QUICK_CHECK_PRESETS[1].amount,
-      orgType: 'fund_management',
-    })
-  );
+  const [receiptIdx, setReceiptIdx] = useState(0);
+  const [stepIdx, setStepIdx] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+
+  const currentReceipt = DEMO_RECEIPTS[receiptIdx];
 
   useEffect(() => {
     let active = true;
@@ -83,43 +208,45 @@ export default function PoliMoneyLanding() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const runQuickCheck = (text, amount, nextOrgType, source = 'manual') => {
-    const res = diagnoseExpenseQuick({
-      text,
-      amount,
-      orgType: nextOrgType,
-    });
-    setDiagResult(res);
-    trackEvent('money_quick_check', {
-      event_category: 'engagement',
-      org_type: nextOrgType,
-      category_code: res.category.code,
-      requires_detail: res.requiresDetail,
-      amount: res.amount,
-      source,
-    });
+  useEffect(() => {
+    const scrollToHash = () => {
+      const hash = window.location.hash;
+      if (!hash) return;
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+    const t = setTimeout(scrollToHash, 80);
+    window.addEventListener('hashchange', scrollToHash);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener('hashchange', scrollToHash);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isPlaying) return undefined;
+    const timer = setInterval(() => {
+      setStepIdx((prev) => (prev + 1) % DEMO_STEPS.length);
+    }, AUTOPLAY_MS);
+    return () => clearInterval(timer);
+  }, [isPlaying, stepIdx, receiptIdx]);
+
+  const handleReceiptSelect = (idx) => {
+    setReceiptIdx(idx);
+    setStepIdx(0);
+    setIsPlaying(true);
+    trackEvent('money_demo_action', { action: 'receipt_switch', receipt_id: DEMO_RECEIPTS[idx].id });
   };
 
-  const handleOrgChange = (nextOrgType) => {
-    setOrgType(nextOrgType);
-    if (expenseText.trim()) {
-      runQuickCheck(expenseText, expenseAmount, nextOrgType, 'org_switch');
-    }
-  };
-
-  const handlePresetClick = (preset) => {
-    setExpenseText(preset.text);
-    setExpenseAmount(String(preset.amount));
-    runQuickCheck(preset.text, preset.amount, orgType, `preset_${preset.id}`);
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    runQuickCheck(expenseText, expenseAmount, orgType, 'manual_submit');
+  const handleStepSelect = (idx) => {
+    setStepIdx(idx);
+    trackEvent('money_demo_action', { action: 'step_select', step: idx + 1 });
   };
 
   const primaryCtaTo = userRow ? '/report/app' : '/auth?mode=register&from=report';
-  const primaryCtaLabel = userRow ? 'PoliReport アプリを開く' : '完全無料で始める（30秒）';
+  const primaryCtaLabel = userRow ? 'PoliReport アプリを開く' : '3ヶ月無料で始める';
 
   return (
     <div className="pm-page pm-lp-page">
@@ -139,20 +266,15 @@ export default function PoliMoneyLanding() {
                 スマホで完結。
               </h1>
               <p className="pm-hero-lead">
-                <strong>地方自治体議員・新人候補者・後援会</strong>のための政治資金収支報告書サポート（国会議員関係団体にも対応）。レシート撮影で法定13費目に自動仕分けし、提出前エラーチェック＆総務省様式第7号エクスポートまでスマホで完結します。
+                撮ったレシートを法定13費目にAI自動仕分け。法令アラート・提出前エラーチェックから、<strong>総務省様式第7号（和暦CSV）＆A4領収書台紙</strong>の出力までスムーズにつながります。
               </p>
 
               <div className="pm-hero-actions">
                 <Link to={primaryCtaTo} className="pm-btn pm-btn-primary pm-btn-lg">
                   {primaryCtaLabel} <ArrowRight size={18} />
                 </Link>
-                <Link to="/report/demo" className="pm-btn pm-btn-outline pm-btn-lg">
-                  <PlayCircle size={17} color="#109B6B" /> 登録不要で操作デモ
-                </Link>
-              </div>
-              <div style={{ marginBottom: '1rem', fontSize: '0.84rem' }}>
-                <a href="#quick-check" style={{ color: '#047857', fontWeight: 800, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
-                  <Zap size={14} /> 「これ何費目？領収書いる？」3秒クイック診断を試す ↓
+                <a href="#demo" className="pm-btn pm-btn-outline pm-btn-lg">
+                  <Play size={16} color="#109B6B" /> 操作デモを見る
                 </a>
               </div>
 
@@ -175,7 +297,6 @@ export default function PoliMoneyLanding() {
                 <div className="pm-hero-photo-shade" aria-hidden="true" />
               </div>
 
-              {/* フローティングUIカード 1（右上）：AI仕分け結果 */}
               <div className="pm-float-card pm-float-top" aria-hidden="true">
                 <div className="pm-float-icon green">
                   <Sparkles size={15} />
@@ -186,7 +307,6 @@ export default function PoliMoneyLanding() {
                 </div>
               </div>
 
-              {/* フローティングUIカード 2（左下）：法令アラート */}
               <div className="pm-float-card pm-float-bottom" aria-hidden="true">
                 <div className="pm-float-icon amber">
                   <AlertTriangle size={15} />
@@ -207,7 +327,7 @@ export default function PoliMoneyLanding() {
               <div className="pm-pain-icon"><Camera size={20} /></div>
               <div>
                 <strong>撮るだけで記帳完了</strong>
-                <span>紙の山から解放。スマホ圧縮＆自動仕分けでスキマ時間に整理。</span>
+                <span>紙の山から解放。スマホ撮影＆自動仕分けでスキマ時間に整理。</span>
               </div>
             </div>
             <div className="pm-pain-item">
@@ -220,147 +340,413 @@ export default function PoliMoneyLanding() {
             <div className="pm-pain-item">
               <div className="pm-pain-icon"><Printer size={20} /></div>
               <div>
-                <strong>提出準備を一気に短縮</strong>
-                <span>Excel文字化けゼロのCSVとA4領収書台紙をワンクリック出力。</span>
+                <strong>総務省様式＆A4台紙を一発出力</strong>
+                <span>和暦入りの様式第7号CSVと領収書A4台紙をワンクリック準備。</span>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 3. インタラクティブ iPhone デモ（3ステップ） */}
-        <section id="how-to-use" className="pm-section pm-section-warm">
+        {/* 3. オートプレイ操作デモ（#demo） */}
+        <section id="demo" className="pm-section pm-section-warm pm-anchor-section">
           <div className="pm-container">
             <div className="pm-section-header">
-              <span className="pm-eyebrow">STEP BY STEP · LIVE DEMO</span>
-              <h2 className="pm-section-title">スマホ3ステップで、収支報告の準備まで一直線</h2>
+              <span className="pm-eyebrow">15秒でわかる操作イメージ</span>
+              <h2 className="pm-section-title">レシートを撮ってから提出準備まで、自動で流れます。</h2>
               <p className="pm-section-desc">
-                撮影 → AI仕分け＆法令チェック → CSV・A4印刷。実際の操作イメージをタップして体験できます。
+                難しい操作はありません。サンプルレシートを切り替えると、実際の画面の流れをそのままご覧いただけます。
               </p>
-            </div>
-            <MoneyFeatureShowcase />
-          </div>
-        </section>
 
-        {/* 4. 登録不要クイック診断（マグネット機能） */}
-        <section id="quick-check" className="pm-section pm-section-alt">
-          <div className="pm-container">
-            <div className="pm-section-header">
-              <span className="pm-eyebrow">登録不要・無料お試し</span>
-              <h2 className="pm-section-title">これ、どの費目？領収書添付いる？3秒診断</h2>
-              <p className="pm-section-desc">
-                団体区分を選んで支出内容と金額を入力すると、総務省様式の法定費目と領収書写し添付の要否をその場で判定します。
-              </p>
-            </div>
-
-            <div className="pm-diag-card">
-              <div className="pm-org-switch" role="radiogroup" aria-label="政治団体の区分">
-                {ORG_TYPES.map((org) => (
+              <div className="pm-demo-chip-bar" role="group" aria-label="サンプルレシート切替">
+                {DEMO_RECEIPTS.map((r, idx) => (
                   <button
-                    key={org.key}
+                    key={r.id}
                     type="button"
-                    role="radio"
-                    aria-checked={orgType === org.key}
-                    onClick={() => handleOrgChange(org.key)}
-                    className={`pm-org-pill ${orgType === org.key ? 'is-active' : ''}`}
+                    onClick={() => handleReceiptSelect(idx)}
+                    className={`pm-demo-receipt-chip ${receiptIdx === idx ? 'is-active' : ''}`}
                   >
-                    <strong>{org.shortLabel}</strong>
-                    <span>{org.ruleBadge}</span>
+                    <ReceiptText size={14} /> {r.label}
                   </button>
                 ))}
               </div>
+            </div>
 
-              <p className="pm-preset-label">よくある支出をワンタップで試す：</p>
-              <div className="pm-presets">
-                {QUICK_CHECK_PRESETS.map((preset) => (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    onClick={() => handlePresetClick(preset)}
-                    className="pm-preset-btn"
-                  >
-                    {preset.label}
-                  </button>
-                ))}
-              </div>
-
-              <form onSubmit={handleSubmit} className="pm-diag-form">
-                <div className="pm-field">
-                  <label htmlFor="pm-diag-text">支出の内容（自由入力）</label>
-                  <input
-                    id="pm-diag-text"
-                    type="text"
-                    className="pm-input"
-                    value={expenseText}
-                    onChange={(e) => setExpenseText(e.target.value)}
-                    placeholder="例：駅前のカフェで支援者と打ち合わせ、2連ポスター印刷"
-                    required
-                  />
-                </div>
-                <div className="pm-field">
-                  <label htmlFor="pm-diag-amount">金額（円・税込）</label>
-                  <input
-                    id="pm-diag-amount"
-                    type="number"
-                    min="0"
-                    className="pm-input"
-                    value={expenseAmount}
-                    onChange={(e) => setExpenseAmount(e.target.value)}
-                    placeholder="例：68000"
-                  />
-                </div>
-                <button type="submit" className="pm-btn pm-btn-primary">
-                  診断する
-                </button>
-              </form>
-
-              {diagResult && (
-                <div className="pm-diag-result" aria-live="polite">
-                  <div className="pm-diag-result-grid">
-                    <div className="pm-diag-box">
-                      <div className="pm-diag-box-label">推奨される法定費目（{diagResult.category.group}）</div>
-                      <div className="pm-diag-box-value">{diagResult.category.label}</div>
-                      <div className="pm-diag-box-sub">{diagResult.category.description}</div>
+            <div className="pm-theater-grid" aria-label="PoliReport 自動再生操作デモ">
+              {/* 左：iPhone モックアップ */}
+              <div className="pm-phone-stage">
+                <div className="pm-phone-glow" aria-hidden="true" />
+                <div className="pm-iphone-frame">
+                  <div className="pm-iphone-island" aria-hidden="true" />
+                  <div className="pm-iphone-screen">
+                    <div className="pm-iphone-statusbar">
+                      <span>9:41</span>
+                      <span className="pm-iphone-app-tag">PoliReport</span>
+                      <span className="pm-iphone-dots">•••</span>
                     </div>
-                    <div className={`pm-diag-box ${diagResult.requiresDetail ? 'is-warning' : ''}`}>
-                      <div className="pm-diag-box-label">領収書写し・明細記載の判定（{diagResult.orgMeta.shortLabel}）</div>
-                      <div className="pm-diag-box-value" style={{ display: 'flex', alignItems: 'flex-start', gap: '0.4rem' }}>
-                        {diagResult.requiresDetail ? (
-                          <AlertTriangle size={18} style={{ flexShrink: 0, marginTop: '2px' }} />
-                        ) : (
-                          <CheckCircle2 size={18} color="#059669" style={{ flexShrink: 0, marginTop: '2px' }} />
-                        )}
-                        <span>{diagResult.receiptStatus}</span>
+
+                    <div className="pm-autoplay-track" aria-hidden="true">
+                      <div
+                        key={`${receiptIdx}-${stepIdx}-${isPlaying}`}
+                        className={`pm-autoplay-fill ${isPlaying ? 'is-running' : ''}`}
+                        style={{ animationDuration: `${AUTOPLAY_MS}ms` }}
+                      />
+                    </div>
+
+                    {stepIdx === 0 && (
+                      <div className="pm-demo-pane" key={`s0-${currentReceipt.id}`}>
+                        <div className="pm-demo-cam-view">
+                          <div className="pm-demo-receipt-paper">
+                            <div className="pm-demo-receipt-head">領 収 書</div>
+                            <div className="pm-demo-receipt-line w80" />
+                            <div className="pm-demo-receipt-row">
+                              <span>{currentReceipt.title}</span>
+                              <strong>{currentReceipt.amount}</strong>
+                            </div>
+                            <div className="pm-demo-receipt-line w60" />
+                            <div className="pm-demo-receipt-line w70" />
+                            <div className="pm-demo-receipt-foot">{currentReceipt.shop}</div>
+                          </div>
+                          <div className="pm-demo-scan-line" aria-hidden="true" />
+                          <div className="pm-demo-corner tl" aria-hidden="true" />
+                          <div className="pm-demo-corner tr" aria-hidden="true" />
+                          <div className="pm-demo-corner bl" aria-hidden="true" />
+                          <div className="pm-demo-corner br" aria-hidden="true" />
+                        </div>
+                        <div className="pm-demo-cam-footer">
+                          <div className="pm-demo-status-pill">
+                            <ScanLine size={13} /> レシートを読み取り中...
+                          </div>
+                          <div className="pm-demo-shutter-row">
+                            <span className="pm-demo-mini-note">カメラ撮影</span>
+                            <div className="pm-demo-shutter-btn" aria-hidden="true">
+                              <Camera size={18} color="#FFFFFF" />
+                            </div>
+                            <span className="pm-demo-mini-note">画像選択OK</span>
+                          </div>
+                        </div>
                       </div>
-                      {diagResult.amount > 0 && (
-                        <div className="pm-diag-box-sub">判定金額：{diagResult.amount.toLocaleString()}円</div>
-                      )}
-                    </div>
-                  </div>
-                  <div className="pm-diag-note">
-                    <strong>実務ポイント：</strong>{diagResult.note}
-                  </div>
-                  <div className="pm-diag-cta-bar">
-                    <span style={{ fontSize: '0.84rem', fontWeight: 700, color: '#065F46' }}>
-                      領収書を撮って年間集計＆CSV出力するなら、無料アカウント登録へ
-                    </span>
-                    <Link to={primaryCtaTo} className="pm-btn pm-btn-primary pm-btn-sm">
-                      {userRow ? 'アプリで領収書を登録する' : '領収書を撮って集計する（無料登録）'} <ArrowRight size={15} />
-                    </Link>
+                    )}
+
+                    {stepIdx === 1 && (
+                      <div className="pm-demo-pane" key={`s1-${currentReceipt.id}`}>
+                        <div className="pm-demo-ai-banner">
+                          <Sparkles size={14} /> AIが自動で入力しました
+                        </div>
+                        <div className="pm-demo-field-card">
+                          <div className="pm-demo-field-row">
+                            <span>法定費目</span>
+                            <strong className="pm-demo-cat-chip">{currentReceipt.category}</strong>
+                          </div>
+                          <div className="pm-demo-field-row">
+                            <span>金額（税込）</span>
+                            <strong className="pm-demo-price">{currentReceipt.amount}</strong>
+                          </div>
+                          <div className="pm-demo-field-row">
+                            <span>日付</span>
+                            <strong>{currentReceipt.date}</strong>
+                          </div>
+                          <div className="pm-demo-field-row">
+                            <span>支払先</span>
+                            <strong>{currentReceipt.shop}</strong>
+                          </div>
+                          <div className="pm-demo-field-row">
+                            <span>住所</span>
+                            <strong>{currentReceipt.address}</strong>
+                          </div>
+                        </div>
+                        <div className="pm-demo-reason-note">
+                          <strong>仕分けメモ：</strong>{currentReceipt.aiReason}
+                        </div>
+                        <div className="pm-demo-save-btn">
+                          <CheckCircle2 size={15} /> 確認して保存
+                        </div>
+                      </div>
+                    )}
+
+                    {stepIdx === 2 && (
+                      <div className="pm-demo-pane" key={`s2-${currentReceipt.id}`}>
+                        <div className="pm-demo-summary-head">
+                          <span>法令・添付チェック</span>
+                          <span className="pm-demo-org-tag">資金管理団体</span>
+                        </div>
+
+                        <div className={`pm-demo-check-big ${currentReceipt.alertType}`}>
+                          {currentReceipt.alertType === 'warning' ? (
+                            <AlertTriangle size={28} />
+                          ) : (
+                            <CheckCircle2 size={28} />
+                          )}
+                          <strong>{currentReceipt.alertTitle}</strong>
+                          <span>{currentReceipt.alertText}</span>
+                        </div>
+
+                        <div className="pm-demo-field-card">
+                          <div className="pm-demo-field-row">
+                            <span>目的</span>
+                            <strong>{currentReceipt.purpose}</strong>
+                          </div>
+                          <div className="pm-demo-field-row">
+                            <span>企業献金NGチェック</span>
+                            <strong style={{ color: '#0D8259' }}>OK ✓</strong>
+                          </div>
+                          <div className="pm-demo-field-row">
+                            <span>パーティー5万円超</span>
+                            <strong style={{ color: '#0D8259' }}>OK ✓</strong>
+                          </div>
+                        </div>
+
+                        <div className="pm-demo-save-btn">
+                          <Lock size={14} /> 本人専用で安全に保存済
+                        </div>
+                      </div>
+                    )}
+
+                    {stepIdx === 3 && (
+                      <div className="pm-demo-pane" key={`s3-${currentReceipt.id}`}>
+                        <div className="pm-demo-summary-head">
+                          <span>提出準備まとめ</span>
+                          <span className="pm-demo-org-tag">3月31日期限</span>
+                        </div>
+
+                        <div className="pm-demo-kpi-row">
+                          <div className="pm-demo-kpi">
+                            <span>登録済み支出</span>
+                            <strong>¥482,600</strong>
+                          </div>
+                          <div className="pm-demo-kpi ok">
+                            <span>確認漏れ</span>
+                            <strong>0件 ✓</strong>
+                          </div>
+                        </div>
+
+                        <div className="pm-demo-export-card">
+                          <div className="pm-demo-export-icon csv">
+                            <FileSpreadsheet size={18} />
+                          </div>
+                          <div className="pm-demo-export-body">
+                            <strong>総務省 様式第7号 CSV</strong>
+                            <span>和暦日付・整理番号付きで出力</span>
+                          </div>
+                          <Download size={15} color="#109B6B" />
+                        </div>
+
+                        <div className="pm-demo-export-card">
+                          <div className="pm-demo-export-icon print">
+                            <Printer size={18} />
+                          </div>
+                          <div className="pm-demo-export-body">
+                            <strong>領収書写し A4台紙印刷</strong>
+                            <span>そのままPDF保存・印刷OK</span>
+                          </div>
+                          <CheckCircle2 size={15} color="#109B6B" />
+                        </div>
+
+                        <div className="pm-demo-sheet-preview">
+                          <div className="pm-demo-sheet-card">
+                            <span>No.1</span>
+                            <ReceiptText size={16} color="#0D8259" />
+                            <strong>{currentReceipt.amount}</strong>
+                          </div>
+                          <div className="pm-demo-sheet-card">
+                            <span>No.2</span>
+                            <ReceiptText size={16} color="#0D8259" />
+                            <strong>¥54,000</strong>
+                          </div>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
-              )}
+              </div>
+
+              {/* 右：4ステップ進行リスト */}
+              <div className="pm-showcase-steps">
+                <div className="pm-autoplay-controls">
+                  <button
+                    type="button"
+                    className="pm-autoplay-btn"
+                    onClick={() => setIsPlaying((prev) => !prev)}
+                  >
+                    {isPlaying ? <Pause size={14} /> : <Play size={14} />}
+                    <span>{isPlaying ? '自動再生中（一時停止）' : '一時停止中（再開）'}</span>
+                  </button>
+                  <span className="pm-autoplay-step-num">
+                    {stepIdx + 1} / {DEMO_STEPS.length}
+                  </span>
+                </div>
+
+                {DEMO_STEPS.map((step, idx) => {
+                  const Icon = step.icon;
+                  const isActive = stepIdx === idx;
+                  return (
+                    <button
+                      key={step.id}
+                      type="button"
+                      onClick={() => handleStepSelect(idx)}
+                      className={`pm-step-tab ${isActive ? 'is-active' : ''}`}
+                    >
+                      <div className="pm-step-tab-icon">
+                        <Icon size={20} />
+                      </div>
+                      <div className="pm-step-tab-body">
+                        <span className="pm-step-tab-badge">{step.badge}</span>
+                        <h3>{step.title}</h3>
+                        <p>{step.desc}</p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </section>
 
-        {/* 5. 地方自治体議員向け 差別化＆料金2プラン比較 */}
-        <section id="pricing" className="pm-section pm-section-warm">
+        {/* 4. 総務省様式第7号 Before / After ビジュアルセクション（#soumu） */}
+        <section id="soumu" className="pm-section pm-section-alt pm-anchor-section">
           <div className="pm-container">
             <div className="pm-section-header">
-              <span className="pm-eyebrow">2027年1月法改正 応援キャンペーン</span>
+              <span className="pm-eyebrow">BEFORE / AFTER · 総務省様式対応</span>
+              <h2 className="pm-section-title">溜まったレシートが、そのまま「総務省 様式第7号」の形に整う。</h2>
+              <p className="pm-section-desc">
+                経常経費・政治活動費の並び順、和暦日付（R8等）、整理番号を自動で整列。Excelで文字化けしないCSVと、提出用のA4領収書台紙をワンクリックで出力できます。
+              </p>
+            </div>
+
+            {/* Before -> Transform -> After フロー */}
+            <div className="pm-ba-flow">
+              <div className="pm-ba-card is-before">
+                <div className="pm-ba-tag before">BEFORE：普段のレシート</div>
+                <div className="pm-ba-receipt-stack">
+                  <div className="pm-ba-mini-receipt">
+                    <span>領収書 · ガソリン</span>
+                    <strong>¥6,200</strong>
+                  </div>
+                  <div className="pm-ba-mini-receipt">
+                    <span>領収書 · 2連ポスター</span>
+                    <strong>¥68,000</strong>
+                  </div>
+                  <div className="pm-ba-mini-receipt">
+                    <span>領収書 · 切手代</span>
+                    <strong>¥11,000</strong>
+                  </div>
+                </div>
+                <p className="pm-ba-caption">
+                  費目の判定・和暦変換・5万円以上の仕分け・台紙への糊付けが毎年大変…
+                </p>
+              </div>
+
+              <div className="pm-ba-arrow" aria-hidden="true">
+                <div className="pm-ba-arrow-circle">
+                  <Sparkles size={18} />
+                </div>
+                <span>自動整列</span>
+              </div>
+
+              <div className="pm-ba-card is-after">
+                <div className="pm-ba-tag after">AFTER：様式第7号 出力イメージ</div>
+                <div className="pm-form7-wrap">
+                  <div className="pm-form7-head">
+                    <span><FileSpreadsheet size={15} /> 支出簿（総務省 様式第7号 準拠・BOM付きUTF-8 CSV）</span>
+                    <span className="pm-form7-badge">和暦自動変換</span>
+                  </div>
+                  <div className="pm-form7-scroll">
+                    <table className="pm-form7-table">
+                      <thead>
+                        <tr>
+                          <th>No.</th>
+                          <th>大区分</th>
+                          <th>法定費目</th>
+                          <th>支出の目的</th>
+                          <th className="num">金額</th>
+                          <th>和暦</th>
+                          <th>支払先・住所</th>
+                          <th>写し</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {FORM7_SAMPLE_ROWS.map((row) => (
+                          <tr key={row.no}>
+                            <td>{row.no}</td>
+                            <td>{row.group}</td>
+                            <td><span className="pm-form7-cat">{row.category}</span></td>
+                            <td>{row.purpose}</td>
+                            <td className="num"><strong>{row.amount}</strong></td>
+                            <td>{row.wareki}</td>
+                            <td>{row.payee}</td>
+                            <td>
+                              <span className={`pm-form7-attach ${row.attachOk ? 'is-ok' : ''}`}>
+                                {row.attach}
+                              </span>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                {/* A4 領収書台紙ミニプレビュー */}
+                <div className="pm-a4-preview-bar">
+                  <div className="pm-a4-preview-icon">
+                    <Printer size={18} />
+                  </div>
+                  <div className="pm-a4-preview-text">
+                    <strong>あわせて「領収書写し A4印刷台紙」も自動整列</strong>
+                    <span>整理番号・日付・金額・支払先・法定費目と画像をA4縦にレイアウトし、そのままPDF保存・印刷できます。</span>
+                  </div>
+                  <div className="pm-a4-mini-pages" aria-hidden="true">
+                    <div className="pm-a4-mini-page">
+                      <span>No.3</span>
+                      <strong>¥68,000</strong>
+                    </div>
+                    <div className="pm-a4-mini-page">
+                      <span>No.4</span>
+                      <strong>¥54,000</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p className="pm-soumu-note">
+              ※ 総務省公式デスクトップソフトは外部CSVの直接一括取込仕様が非公開のため、PoliReportでは様式第7号の項目順・和暦日付に揃えた転記用CSVを出力し、手作業の転記ミス・時間ロスを大幅に削減します。
+            </p>
+
+            {/* 3つの法令・実務サポートカード */}
+            <div className="pm-rule-strip">
+              <div className="pm-rule-card">
+                <div className="pm-rule-icon"><Building2 size={19} /></div>
+                <h3>政治団体の3区分に対応</h3>
+                <p>
+                  {ORG_TYPES.map((o) => o.shortLabel).join('・')}を初期設定で選択可能（あとから切替OK）。基準額（5万円以上／1万円超／総額計上）を自動判定します。
+                </p>
+              </div>
+              <div className="pm-rule-card">
+                <div className="pm-rule-icon"><Scale size={19} /></div>
+                <h3>2027年1月法改正アラート</h3>
+                <p>
+                  政治資金パーティー対価1回1人5万円超の公開対象警告、企業・法人寄附NG警告、個人寄附の年5万円超／150万円上限チェックを標準搭載。
+                </p>
+              </div>
+              <div className="pm-rule-card">
+                <div className="pm-rule-icon"><CalendarClock size={19} /></div>
+                <h3>提出前チェック＆期限管理</h3>
+                <p>
+                  毎年3月31日の提出期限カウントダウンと、添付漏れ・住所未入力を一括抽出する提出前チェックで直前の慌てを防ぎます。
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 5. 料金2プラン＆比較表（#pricing） */}
+        <section id="pricing" className="pm-section pm-section-warm pm-anchor-section">
+          <div className="pm-container">
+            <div className="pm-section-header">
+              <span className="pm-eyebrow">PRICING & COMPARE</span>
               <h2 className="pm-section-title">初回3ヶ月無料。その後も月額1,980円。</h2>
               <p className="pm-section-desc">
-                秘書がいない地方自治体議員・無所属新人でも導入しやすいシンプル料金。フリープランはずっと0円で、AI自動仕分けは毎月10枚まで無料で使えます。
+                はじめての収支報告書準備から継続運用まで、無理なく続けられるシンプル料金。フリープランはずっと0円で、AI自動仕分けも毎月10枚まで無料です。
               </p>
             </div>
 
@@ -370,7 +756,7 @@ export default function PoliMoneyLanding() {
                 <div className="pm-plan-top">
                   <span className="pm-plan-badge free">ずっと無料</span>
                   <h3>フリープラン</h3>
-                  <p>まずは小さく試したい後援会・新人候補者に</p>
+                  <p>まずは小さく試したい候補者・後援会に</p>
                 </div>
                 <div className="pm-plan-price">
                   ¥0<span>/ 月</span>
@@ -387,11 +773,11 @@ export default function PoliMoneyLanding() {
                 </Link>
               </div>
 
-              {/* スタンダードプラン（メイン訴求） */}
+              {/* スタンダードプラン */}
               <div className="pm-plan-card is-featured">
                 <div className="pm-plan-ribbon">2027年1月法改正 応援・3ヶ月無料</div>
                 <div className="pm-plan-top">
-                  <span className="pm-plan-badge pro">地方議員におすすめ</span>
+                  <span className="pm-plan-badge pro">おすすめ</span>
                   <h3>スタンダードプラン</h3>
                   <p>初回3ヶ月 0円 → 4ヶ月目以降も月1,980円（税込）</p>
                 </div>
@@ -406,7 +792,7 @@ export default function PoliMoneyLanding() {
                   <li><CheckCircle2 size={15} color="#059669" /> <strong>総務省 様式第7号エクスポート（和暦CSV）</strong></li>
                   <li><CheckCircle2 size={15} color="#059669" /> 提出前エラー一括チェック（添付漏れ・上限）</li>
                   <li><CheckCircle2 size={15} color="#059669" /> 領収書写し A4台紙印刷（整理番号自動付番）</li>
-                  <li><CheckCircle2 size={15} color="#059669" /> 資金管理団体・後援会・国会議員関係の3区分</li>
+                  <li><CheckCircle2 size={15} color="#059669" /> 資金管理団体・その他政治団体・国会議員関係の3区分</li>
                 </ul>
                 <Link to={primaryCtaTo} className="pm-btn pm-btn-primary pm-btn-block">
                   {userRow ? 'アプリを開いて使う' : '3ヶ月無料で始めてみる'} <ArrowRight size={17} />
@@ -418,59 +804,53 @@ export default function PoliMoneyLanding() {
             </div>
 
             <a
-              href={buildPoliStepUtmUrl('https://poliside.net/#pricing', 'money_pricing_poliside_bundle', 'polimoney_lp')}
+              href={buildPoliStepUtmUrl('https://poliside.net/#pricing', 'money_pricing_poliside_bundle', 'polireport_lp')}
               target="_blank"
               rel="noopener noreferrer"
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '0.75rem',
-                marginTop: '1.25rem',
-                padding: '1rem 1.25rem',
-                borderRadius: '16px',
-                background: 'linear-gradient(135deg, #FFF7ED 0%, #FFFFFF 100%)',
-                border: '1.5px solid #FDBA74',
-                textDecoration: 'none',
-                color: '#1E293B',
-                boxShadow: '0 4px 14px rgba(244, 123, 32, 0.08)',
-              }}
+              className="pm-poliside-bundle-banner"
             >
               <div style={{ flex: '1 1 300px' }}>
                 <div style={{ fontSize: '0.74rem', fontWeight: 800, color: '#EA580C', marginBottom: '0.2rem' }}>
                   ★ PoliSide（月額5,000円・税別）ご契約者さま限定
                 </div>
                 <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0F172A', lineHeight: 1.5 }}>
-                  候補者HP保守＋月1回相談に加え、PoliMoneyスタンダード（通常1,980円）を含む<span style={{ color: '#EA580C' }}>全4DXアプリが追加料金なし</span>で使い放題。
+                  候補者HP保守＋月1回相談に加え、PoliReportスタンダード（通常1,980円）を含む<span style={{ color: '#EA580C' }}>全4DXアプリが追加料金なし</span>で使い放題。
                 </div>
               </div>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.84rem', fontWeight: 800, color: '#FFFFFF', background: '#F47B20', padding: '0.55rem 1.05rem', borderRadius: '9999px', whiteSpace: 'nowrap' }}>
+              <span className="pm-poliside-bundle-cta">
                 PoliSideを見る →
               </span>
             </a>
 
-            <div className="pm-pricing-visual-banner">
-              <img
-                src="/money_pricing_visual.jpg"
-                alt="整理整頓されたデスクとスマートフォンのイメージ"
-                loading="lazy"
-                decoding="async"
-              />
-              <div className="pm-pricing-visual-banner-body">
-                <span className="pm-eyebrow" style={{ marginBottom: '0.45rem' }}>地方自治体議員に特化</span>
-                <h3>秘書がいなくても、総務省ソフト転記までミスなく完走。</h3>
-                <p>
-                  地方議員に多い「資金管理団体（5万円以上明細）」と「後援会（総額計上）」をワンタップ切替。過去の支払先・住所の自動補完、3月31日提出期限カウントダウン、和暦（R8等）入りの様式第7号CSV出力で、年末の帳簿地獄をゼロにします。
-                </p>
-                <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', marginTop: '1rem' }}>
-                  <Link to="/report/demo" className="pm-btn pm-btn-primary pm-btn-sm">
-                    <PlayCircle size={15} /> 操作デモを試す
-                  </Link>
-                  <Link to="/report/guide" className="pm-btn pm-btn-outline pm-btn-sm">
-                    <BookOpen size={15} /> 法改正・費目・比較表を見る
-                  </Link>
-                </div>
+            {/* 比較テーブル */}
+            <div className="pm-compare-block">
+              <div className="pm-compare-head">
+                <h3><FileCheck2 size={18} color="#059669" /> 他の管理方法との比較</h3>
+                <p>エクセル・汎用会計・公式デスクトップソフトと、実務のしやすさを比較しました。</p>
+              </div>
+              <div className="pm-table-wrap">
+                <table className="pm-compare-table">
+                  <thead>
+                    <tr>
+                      <th>比較項目</th>
+                      <th className="is-highlight">PoliReport</th>
+                      <th>政治資金向け民間SaaS</th>
+                      <th>汎用クラウド会計</th>
+                      <th>総務省ソフト</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {MONEY_COMPARISON_ROWS.map((row) => (
+                      <tr key={row.feature}>
+                        <th>{row.feature}</th>
+                        <td className="is-highlight">{row.polimoney}</td>
+                        <td>{row.polisuke}</td>
+                        <td>{row.generic}</td>
+                        <td>{row.mic}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             </div>
           </div>
@@ -483,7 +863,7 @@ export default function PoliMoneyLanding() {
               <span className="pm-eyebrow">ECOSYSTEM · 1 ACCOUNT</span>
               <h2 className="pm-section-title">同じ無料アカウントで、選挙準備も活動もひとつに。</h2>
               <p className="pm-section-desc">
-                駅頭や地域訪問を記録した直後に、そのまま同じアプリでガソリン代や印刷代のレシートを整理できます。
+                駅頭や地域訪問を記録した直後に、そのまま同じアカウントでガソリン代や印刷代のレシートを整理できます。
               </p>
             </div>
 
@@ -549,15 +929,15 @@ export default function PoliMoneyLanding() {
           </div>
         </section>
 
-        {/* 7. FAQ */}
-        <section className="pm-section pm-section-warm">
+        {/* 7. FAQ（全件表示） */}
+        <section id="faq" className="pm-section pm-section-warm pm-anchor-section">
           <div className="pm-container">
             <div className="pm-section-header">
               <span className="pm-eyebrow">FAQ</span>
               <h2 className="pm-section-title">よくある質問</h2>
             </div>
             <div className="pm-faq-list">
-              {MONEY_FAQS.slice(0, 3).map((item) => (
+              {MONEY_FAQS.map((item) => (
                 <details key={item.q} className="pm-faq-item">
                   <summary>
                     <span>{item.q}</span>
@@ -566,11 +946,6 @@ export default function PoliMoneyLanding() {
                   <p>{item.a}</p>
                 </details>
               ))}
-            </div>
-            <div style={{ textAlign: 'center', marginTop: '1.5rem' }}>
-              <Link to="/report/guide" className="pm-btn pm-btn-outline">
-                <BookOpen size={16} /> すべてのFAQ・法定13費目・2027年法改正・比較表を見る <ArrowRight size={15} />
-              </Link>
             </div>
           </div>
         </section>
@@ -592,8 +967,8 @@ export default function PoliMoneyLanding() {
               <Link to={primaryCtaTo} className="pm-btn pm-btn-white pm-btn-lg">
                 {primaryCtaLabel} <ArrowRight size={18} />
               </Link>
-              <a href="#quick-check" className="pm-btn pm-btn-ghost-white pm-btn-lg">
-                登録不要の費目診断を試す
+              <a href="#demo" className="pm-btn pm-btn-ghost-white pm-btn-lg">
+                操作デモを見返す
               </a>
             </div>
           </div>
