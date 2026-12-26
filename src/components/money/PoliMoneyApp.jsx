@@ -144,7 +144,7 @@ export default function PoliMoneyApp() {
     } catch (err) {
       setDbError(
         err?.message?.includes('does not exist') || err?.code === '42P01'
-          ? 'PoliMoney のデータベーステーブルが未作成です。supabase_money_setup.sql を Supabase SQL Editor で実行してください。'
+          ? 'PoliReport のデータベーステーブルが未作成です。supabase_money_setup.sql を Supabase SQL Editor で実行してください。'
           : err?.message || '政治団体設定の読み込みに失敗しました。'
       );
     } finally {

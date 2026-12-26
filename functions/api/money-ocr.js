@@ -216,7 +216,7 @@ export async function onRequestPost(context) {
       if (reason === 'monthly_limit_exceeded') {
         return jsonResponse(
           {
-            error: `今月のAI自動仕分け無料枠（${MONTHLY_FREE_LIMIT}枚）に達しました。11枚目以降は有料プラン（準備中）でのご提供となります。領収書画像の添付・手動入力・ローカル費目サジェストは引き続き無料で無制限にご利用いただけます。`,
+            error: `今月のAI自動仕分け無料枠（${MONTHLY_FREE_LIMIT}枚）に達しました。11枚目以降はスタンダードプラン（月額980円税込・初回3ヶ月無料／月100枚までAI自動仕分け）でのご提供となります。領収書画像の添付・手動入力・費目の自動候補は引き続き無料で無制限にご利用いただけます。`,
             code: 'QUOTA_EXCEEDED',
             quota: {
               used: quotaData?.used ?? MONTHLY_FREE_LIMIT,
@@ -269,6 +269,7 @@ export async function onRequestPost(context) {
       '- purpose: 支出の目的（短く具体的に。例: ガソリン代、2連ポスター印刷代、支援者との打ち合わせ茶菓代）',
       '- confidence: 読み取り自信度（"high" | "medium" | "low"）',
       '- ai_reason: その費目に仕分けた簡潔な1行理由（日本語40文字程度）',
+      '- receipt_warnings: 領収書の不備や確認が必要な点の文字列配列（最大5件・各60文字程度）。例: 「宛名が空欄または『上様』のため正式名称の確認が必要」「但し書きが『お品代』等あいまいなため具体用途の記入推奨」「日付が読み取れない／欠落」「発行元住所の記載なし」。不備が見当たらなければ空配列 []',
     ].join('\n');
 
     const primaryModel = String(env?.GEMINI_OCR_MODEL || 'gemini-3.5-flash-lite').trim();
@@ -351,6 +352,12 @@ export async function onRequestPost(context) {
     const categoryCode = VALID_EXPENSE_CODES.has(rawCategory) ? rawCategory : 'other_expense';
     const rawConfidence = String(parsed?.confidence || 'medium').toLowerCase();
     const confidence = ['high', 'medium', 'low'].includes(rawConfidence) ? rawConfidence : 'medium';
+    const receiptWarnings = Array.isArray(parsed?.receipt_warnings)
+      ? parsed.receipt_warnings
+          .map((w) => sanitizeText(w, 80))
+          .filter(Boolean)
+          .slice(0, 5)
+      : [];
 
     return jsonResponse({
       tx_date: sanitizeDate(parsed?.tx_date),
@@ -361,6 +368,7 @@ export async function onRequestPost(context) {
       purpose: sanitizeText(parsed?.purpose, 100),
       confidence,
       ai_reason: sanitizeText(parsed?.ai_reason, 120),
+      receipt_warnings: receiptWarnings,
       quota: quotaSummary,
     });
   } catch (error) {

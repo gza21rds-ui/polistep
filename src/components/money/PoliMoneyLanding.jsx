@@ -21,6 +21,9 @@ import {
   CalendarClock,
   FileCheck2,
   Building2,
+  ShieldCheck,
+  HardDriveDownload,
+  MessageCircle,
 } from 'lucide-react';
 import MoneySubNav from './MoneySubNav';
 import ReportFooter from './ReportFooter';
@@ -247,7 +250,7 @@ export default function PoliMoneyLanding() {
           <div className="pm-container pm-hero-v2-grid">
             <div className="pm-hero-v2-copy">
               <div className="pm-hero-badge">
-                <Sparkles size={14} /> 2027年1月法改正対応・3ヶ月無料キャンペーン実施中
+                <Sparkles size={14} /> 初回3ヶ月無料キャンペーン実施中・ずっと使える無料プランあり
               </div>
               <h1 className="pm-hero-title">
                 レシート撮影だけで、<br />
@@ -322,8 +325,8 @@ export default function PoliMoneyLanding() {
             <div className="pm-pain-item">
               <div className="pm-pain-icon"><ShieldAlert size={20} /></div>
               <div>
-                <strong>法令ミスを防止</strong>
-                <span>5万円超や企業献金NGを自動警告。</span>
+                <strong>法令ミス・不備を防止</strong>
+                <span>記載ミス・領収書不備・添付漏れ・企業献金NGを自動チェック。</span>
               </div>
             </div>
             <div className="pm-pain-item">
@@ -462,11 +465,11 @@ export default function PoliMoneyLanding() {
                             <strong>{currentReceipt.purpose}</strong>
                           </div>
                           <div className="pm-demo-field-row">
-                            <span>企業献金NGチェック</span>
+                            <span>領収書の宛名・但し書き不備</span>
                             <strong style={{ color: '#0D8259' }}>OK ✓</strong>
                           </div>
                           <div className="pm-demo-field-row">
-                            <span>パーティー5万円超</span>
+                            <span>企業献金NG・資金混在</span>
                             <strong style={{ color: '#0D8259' }}>OK ✓</strong>
                           </div>
                         </div>
@@ -692,18 +695,18 @@ export default function PoliMoneyLanding() {
             <div className="pm-rule-strip">
               <div className="pm-rule-card">
                 <div className="pm-rule-icon"><Building2 size={19} /></div>
-                <h3>団体3区分に対応</h3>
-                <p>資金管理団体・後援会・国会議員関係を切替OK。基準額を自動判定。</p>
+                <h3>政治団体の3区分に対応</h3>
+                <p>資金管理団体・その他政治団体・国会議員関係を切替OK。基準額を自動判定。</p>
               </div>
               <div className="pm-rule-card">
                 <div className="pm-rule-icon"><Scale size={19} /></div>
-                <h3>2027年法改正アラート</h3>
-                <p>パーティー5万円超・企業献金NG・上限額を自動で警告。</p>
+                <h3>ネット公表時代の記載ミス・資金混在を防止</h3>
+                <p>領収書の宛名・但し書き不備のAI警告、企業献金NG、個人資金と団体会計の分離チェックを搭載。</p>
               </div>
               <div className="pm-rule-card">
                 <div className="pm-rule-icon"><CalendarClock size={19} /></div>
-                <h3>提出前チェック</h3>
-                <p>3月31日までの日数と、添付漏れ・住所未入力を一括確認。</p>
+                <h3>提出前チェック＆3月31日期限管理</h3>
+                <p>3月31日までの残日数表示と、添付漏れ・住所未入力の一括抽出で直前の慌てを防止。</p>
               </div>
             </div>
           </div>
@@ -714,7 +717,7 @@ export default function PoliMoneyLanding() {
           <div className="pm-container">
             <div className="pm-section-header">
               <span className="pm-eyebrow">PRICING & COMPARE</span>
-              <h2 className="pm-section-title">初回3ヶ月無料。その後も月額1,980円。</h2>
+              <h2 className="pm-section-title">初回3ヶ月無料。その後も月額980円。</h2>
               <p className="pm-section-desc">
                 フリープランはずっと0円（AI仕分け月10枚まで無料）。
               </p>
@@ -736,7 +739,7 @@ export default function PoliMoneyLanding() {
                   <li><CheckCircle2 size={15} color="#059669" /> レシートAI自動仕分け <strong>月10枚まで無料</strong></li>
                   <li><CheckCircle2 size={15} color="#059669" /> 費目の自動候補・支払先補完 <strong>無制限</strong></li>
                   <li><CheckCircle2 size={15} color="#059669" /> 法令アラート・提出期限カウントダウン</li>
-                  <li><CheckCircle2 size={15} color="#059669" /> 会計帳簿CSV・領収書A4台紙印刷</li>
+                  <li><CheckCircle2 size={15} color="#059669" /> 会計帳簿CSV・領収書A4台紙印刷・3年保存バックアップ</li>
                 </ul>
                 <Link to={primaryCtaTo} className="pm-btn pm-btn-outline pm-btn-block">
                   無料で始める（登録30秒）
@@ -745,14 +748,14 @@ export default function PoliMoneyLanding() {
 
               {/* スタンダードプラン */}
               <div className="pm-plan-card is-featured">
-                <div className="pm-plan-ribbon">2027年1月法改正 応援・3ヶ月無料</div>
+                <div className="pm-plan-ribbon">統一地方選 応援・3ヶ月無料</div>
                 <div className="pm-plan-top">
                   <span className="pm-plan-badge pro">おすすめ</span>
                   <h3>スタンダードプラン</h3>
-                  <p>初回3ヶ月 0円 → 4ヶ月目以降も月1,980円（税込）</p>
+                  <p>初回3ヶ月 0円 → 4ヶ月目以降も月980円（税込）</p>
                 </div>
                 <div className="pm-plan-price">
-                  ¥1,980<span>/ 月（税込）</span>
+                  ¥980<span>/ 月（税込）</span>
                 </div>
                 <div className="pm-plan-campaign-note">
                   今なら開始キャンペーンで <strong>最初の3ヶ月間 ¥0</strong>（期間内いつでも停止可）
@@ -760,7 +763,7 @@ export default function PoliMoneyLanding() {
                 <ul className="pm-plan-list">
                   <li><CheckCircle2 size={15} color="#059669" /> レシートAI自動仕分け <strong>月100枚まで</strong></li>
                   <li><CheckCircle2 size={15} color="#059669" /> <strong>総務省 様式第7号エクスポート（和暦CSV）</strong></li>
-                  <li><CheckCircle2 size={15} color="#059669" /> 提出前エラー一括チェック（添付漏れ・上限）</li>
+                  <li><CheckCircle2 size={15} color="#059669" /> 提出前エラー一括チェック（添付漏れ・不備警告）</li>
                   <li><CheckCircle2 size={15} color="#059669" /> 領収書写し A4台紙印刷（整理番号自動付番）</li>
                   <li><CheckCircle2 size={15} color="#059669" /> 資金管理団体・その他政治団体・国会議員関係の3区分</li>
                 </ul>
@@ -781,10 +784,10 @@ export default function PoliMoneyLanding() {
             >
               <div style={{ flex: '1 1 300px' }}>
                 <div style={{ fontSize: '0.74rem', fontWeight: 800, color: '#EA580C', marginBottom: '0.2rem' }}>
-                  ★ PoliSide（月額5,000円・税別）ご契約者さま限定
+                  ★ PoliSide（月額5,000円・税別）ご契約者さま限定・いちばんお得
                 </div>
                 <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0F172A', lineHeight: 1.5 }}>
-                  候補者HP保守＋月1回相談に加え、PoliReportスタンダード（通常1,980円）を含む<span style={{ color: '#EA580C' }}>全4DXアプリが追加料金なし</span>で使い放題。
+                  HP制作・保守＋月1回60分の個別相談＋PoliReportスタンダードを含む<span style={{ color: '#EA580C' }}>全4アプリが追加料金なし</span>で使い放題。
                 </div>
               </div>
               <span className="pm-poliside-bundle-cta">
@@ -821,6 +824,51 @@ export default function PoliMoneyLanding() {
                     ))}
                   </tbody>
                 </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 5.5 安心材料（セキュリティ・3年保存・相談窓口） */}
+        <section id="security" className="pm-section pm-section-alt pm-anchor-section">
+          <div className="pm-container">
+            <div className="pm-section-header">
+              <span className="pm-eyebrow">SECURITY & SUPPORT</span>
+              <h2 className="pm-section-title">大切な収支データを、安心して管理できる仕組み。</h2>
+              <p className="pm-section-desc">
+                政治資金データは機密性の高い情報だからこそ、データ分離・手元保存・相談窓口を整えています。
+              </p>
+            </div>
+            <div className="pm-rule-strip" style={{ marginTop: 0 }}>
+              <div className="pm-rule-card">
+                <div className="pm-rule-icon"><ShieldCheck size={19} /></div>
+                <h3>本人アカウント限定管理</h3>
+                <p>収支データと領収書画像は厳重なアクセス制御のもとで管理され、第三者や他アカウントからは一切閲覧できません。</p>
+              </div>
+              <div className="pm-rule-card">
+                <div className="pm-rule-icon"><HardDriveDownload size={19} /></div>
+                <h3>法定3年保存を見据えたデータ保全</h3>
+                <p>様式第7号CSV・全件CSV・A4領収書PDF・JSONバックアップをいつでも手元にダウンロード・保管できます。</p>
+              </div>
+              <div className="pm-rule-card">
+                <div className="pm-rule-icon"><MessageCircle size={19} /></div>
+                <h3>困ったときの相談窓口</h3>
+                <p>
+                  使い方の質問は{' '}
+                  <a href="https://lin.ee/yF63fbf" target="_blank" rel="noopener noreferrer" style={{ color: '#059669', fontWeight: 800, textDecoration: 'underline' }}>
+                    公式LINE
+                  </a>{' '}
+                  から気軽にどうぞ。継続的な伴走相談・HP運用は{' '}
+                  <a
+                    href={buildPoliStepUtmUrl('https://poliside.net/', 'report_trust_poliside', 'polireport_lp')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: '#EA580C', fontWeight: 800, textDecoration: 'underline' }}
+                  >
+                    PoliSide
+                  </a>{' '}
+                  でまとめてサポートします。
+                </p>
               </div>
             </div>
           </div>
@@ -894,8 +942,8 @@ export default function PoliMoneyLanding() {
       {showFloatingCta && (
         <div className="pm-mobile-float-bar">
           <div className="pm-mobile-float-text">
-            <span>2027年法改正 応援</span>
-            <strong>3ヶ月無料 → 月1,980円</strong>
+            <span>統一地方選 応援</span>
+            <strong>3ヶ月無料 → 月980円</strong>
           </div>
           <Link to={primaryCtaTo} className="pm-btn pm-btn-primary pm-btn-sm">
             無料で始める <ArrowRight size={15} />

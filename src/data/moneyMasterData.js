@@ -541,12 +541,45 @@ export function evaluateTransactionAlerts(tx, orgType, allTransactions = []) {
     });
   }
 
-  if (tx.category_code === 'party_income' && amount > 50000) {
-    alerts.push({
-      level: 'warning',
-      code: 'party_disclosure',
-      message: '政治資金パーティー対価が1回5万円超のため、購入者の氏名・住所・職業等の公開対象です（法改正対応）',
-    });
+  if (tx.category_code === 'party_income') {
+    const normalizedName = String(tx.counterparty_name || '')
+      .trim()
+      .replace(/[\s\u3000]+/g, '');
+    let partyTotal = amount;
+
+    if (normalizedName && Array.isArray(allTransactions) && allTransactions.length > 0) {
+      partyTotal = allTransactions.reduce((sum, item) => {
+        if (
+          item.tx_type === 'income' &&
+          item.category_code === 'party_income' &&
+          Number(item.fiscal_year) === Number(tx.fiscal_year) &&
+          String(item.counterparty_name || '')
+            .trim()
+            .replace(/[\s\u3000]+/g, '') === normalizedName
+        ) {
+          return sum + Number(item.amount || 0);
+        }
+        return sum;
+      }, 0);
+    }
+
+    if (partyTotal > 50000) {
+      const missingParts = [];
+      if (!String(tx.counterparty_address || '').trim()) missingParts.push('住所');
+      if (!String(tx.counterparty_occupation || '').trim()) missingParts.push('職業');
+      const totalNote =
+        normalizedName && partyTotal !== amount
+          ? `同一購入者の名寄せ累計が${partyTotal.toLocaleString()}円`
+          : `金額が${partyTotal.toLocaleString()}円`;
+      alerts.push({
+        level: 'warning',
+        code: 'party_disclosure',
+        message:
+          missingParts.length > 0
+            ? `政治資金パーティー対価の${totalNote}（5万円超）のため公開対象です（未入力: ${missingParts.join('・')}）`
+            : `政治資金パーティー対価の${totalNote}（5万円超）のため、氏名・住所・職業等の公開対象です`,
+      });
+    }
   }
 
   if (tx.category_code === 'donation_individual') {
@@ -595,10 +628,44 @@ export function evaluateTransactionAlerts(tx, orgType, allTransactions = []) {
   return alerts;
 }
 
+/**
+ * 提出エラー件数には含めない実務コンプライアンス確認ガイド（モーダル内表示用）
+ * 資金混在防止・外国人からの寄附／購入禁止の確認などを返す
+ */
+export function getComplianceTips(tx) {
+  if (!tx || tx.tx_type !== 'income') return [];
+  const tips = [];
+  if (tx.category_code === 'donation_group') {
+    tips.push({
+      code: 'fund_separation_party',
+      text: '政党・支部からの寄附は政治団体専用の銀行口座で管理し、個人資金と混在させないようにしてください。',
+    });
+  }
+  if (tx.category_code === 'loan_self') {
+    tips.push({
+      code: 'fund_separation_self',
+      text: '本人からの自己資金は「寄附」か「借入金（要返済）」かを明確にし、個人口座と団体口座を分けて記帳してください。',
+    });
+  }
+  if (tx.category_code === 'donation_individual') {
+    tips.push({
+      code: 'foreign_donation_check',
+      text: '政治資金規正法により、外国人・外国法人からの寄附は原則禁止されています。',
+    });
+  }
+  if (tx.category_code === 'party_income') {
+    tips.push({
+      code: 'foreign_party_check',
+      text: '外国人・外国法人へのパーティー券販売は原則禁止です。同一購入者の年・回あたりの合算（名寄せ）5万円超にもご注意ください。',
+    });
+  }
+  return tips;
+}
+
 export const MONEY_COMPARISON_ROWS = [
   {
     feature: '月額料金',
-    polimoney: '3ヶ月無料 → 月1,980円（無料プランあり）',
+    polimoney: '3ヶ月無料 → 月980円（無料プランあり）',
     polisuke: '4,400〜9,800円（税抜）',
     generic: '1,000〜3,000円前後',
     mic: '無料',
@@ -643,11 +710,11 @@ export const MONEY_COMPARISON_ROWS = [
 export const MONEY_FAQS = [
   {
     q: '料金体系と「3ヶ月無料キャンペーン」の内容を教えてください。',
-    a: '2027年1月の改正政治資金規正法施行にあわせ、スタンダードプラン（通常 月額1,980円・税込）を初回3ヶ月無料キャンペーンで開放しています。また、フリープラン（月額0円）でも記帳・領収書保管・法令アラート・会計帳簿CSV・A4領収書台紙印刷は無制限、レシートAI自動仕分けは毎月10枚までずっと無料で使えます。なお、PoliSide（月額5,000円・税別）をご契約の方は、スタンダードプランを含む全4DXアプリの有料機能が追加料金なしで利用可能です。',
+    a: 'スタンダードプラン（通常 月額980円・税込）を初回3ヶ月無料キャンペーンで開放しています。また、フリープラン（月額0円）でも記帳・領収書保管・法令アラート・会計帳簿CSV・A4領収書台紙印刷・3年保存用バックアップは無制限、レシートAI自動仕分けは毎月10枚までずっと無料で使えます。なお、PoliSide（月額5,000円・税別）をご契約の方は、スタンダードプランを含む全4DXアプリの有料機能が追加料金なしで利用可能です。',
   },
   {
     q: 'レシートAI自動仕分けが11枚目以降になった場合はどうなりますか？',
-    a: 'フリープランでは11枚目以降も「領収書画像の添付＋手動入力＋費目の自動候補」は無制限にご利用いただけます。AI自動仕分けを月100枚まで使いたい場合は、スタンダードプラン（月額1,980円・初回3ヶ月無料キャンペーン）をご利用ください。',
+    a: 'フリープランでは11枚目以降も「領収書画像の添付＋手動入力＋費目の自動候補」は無制限にご利用いただけます。AI自動仕分けを月100枚まで使いたい場合は、スタンダードプラン（月額980円・税込／初回3ヶ月無料キャンペーン）または全4アプリ込みのPoliSide（月額5,000円・税別）をご利用ください。',
   },
   {
     q: '総務省の「収支報告書等作成ソフト」へエクスポートできますか？',
@@ -658,11 +725,11 @@ export const MONEY_FAQS = [
     a: '「資金管理団体（5万円以上明細）」「その他の政治団体（原則総額記載）」「国会議員関係政治団体（1万円超明細）」の3区分に対応しています。初期設定で選択でき、あとからいつでも切り替えられます。',
   },
   {
-    q: '2027年1月からの政治資金パーティー公開基準引き下げ等にも対応していますか？',
-    a: 'はい。2027年1月1日以降の法改正（パーティー対価1回1人5万円超の公開義務化）をはじめ、企業・法人からの寄附NG警告、個人寄附の年間5万円超／150万円上限チェック、提出期限（3月31日等）カウントダウンを標準搭載しています。',
+    q: 'ネット公表や法改正への対応・領収書不備チェックはありますか？',
+    a: 'はい。全政治団体の収支報告書がネット公表される時代に向けて、AI読み取り時の領収書不備チェック（宛名の空欄・『上様』、但し書きのあいまいさ、日付や住所の欠落など）、企業・法人寄附NG警告、個人資金と団体口座の分離ガイド、個人寄附・パーティー対価の名寄せ5万円超チェックを標準搭載しています。',
   },
   {
-    q: '撮影した領収書画像や収支データは他のユーザーに見られませんか？',
-    a: '見られません。収支データと領収書画像は厳重なアクセス制御のもとで管理され、ご本人のアカウント以外からは一切閲覧できない仕組みです。',
+    q: '撮影した領収書画像や収支データは他のユーザーに見られませんか？法定3年保存にも使えますか？',
+    a: '見られません。収支データと領収書画像は厳重なアクセス制御のもとで管理され、ご本人のアカウント以外からは一切閲覧できません。また、法定3年保存を見据えて、いつでもCSV・A4領収書PDF・JSONバックアップを手元に保存できます。',
   },
 ];

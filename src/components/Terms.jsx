@@ -32,7 +32,7 @@ export default function Terms() {
       <ul style={{ paddingLeft: '1.5rem', marginBottom: '1rem', listStyleType: 'disc' }}>
         <li style={{ marginBottom: '0.35rem' }}><strong>PoliStart</strong>：完全無料（試算は登録不要、進捗保存は無料アカウント登録が必要）</li>
         <li style={{ marginBottom: '0.35rem' }}><strong>PoliStep</strong>：通常 月額980円（税込） ※2027年統一地方選応援キャンペーンにより現在0円</li>
-        <li style={{ marginBottom: '0.35rem' }}><strong>PoliReport</strong>：フリープラン 0円 ／ スタンダードプラン 通常 月額1,980円（税込） ※初回3ヶ月無料キャンペーン実施中</li>
+        <li style={{ marginBottom: '0.35rem' }}><strong>PoliReport</strong>：フリープラン 0円 ／ スタンダードプラン 通常 月額980円（税込） ※初回3ヶ月無料キャンペーン実施中</li>
         <li style={{ marginBottom: '0.35rem' }}><strong>PoliSide（月額5,000円・税別）ご契約者特典</strong>：上記全サービスおよびPoliDash Plusの有料機能を追加料金なしでご利用いただけます。</li>
       </ul>
 

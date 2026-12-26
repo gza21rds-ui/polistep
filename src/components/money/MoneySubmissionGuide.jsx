@@ -11,13 +11,14 @@ import {
   ArrowRight,
   Info,
 } from 'lucide-react';
-import { trackEvent } from '../../lib/analytics';
+import { buildPoliStepUtmUrl, trackEvent } from '../../lib/analytics';
 import {
   evaluateTransactionAlerts,
   getCategoryMeta,
   getOrgTypeMeta,
 } from '../../data/moneyMasterData';
 import {
+  exportBackupJson,
   exportSoumuExpenseCsv,
   exportSoumuIncomeCsv,
   exportTransactionsToCsv,
@@ -80,6 +81,16 @@ export default function MoneySubmissionGuide({
     });
   };
 
+  const handleBackupJson = () => {
+    exportBackupJson({ org, fiscalYear, transactions });
+    trackEvent('money_export_backup', {
+      event_category: 'export',
+      org_type: org?.org_type,
+      fiscal_year: fiscalYear,
+      count: transactions.length,
+    });
+  };
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
       {/* 1. 提出期限カウントダウン & 2027年1月法改正アラート */}
@@ -93,7 +104,7 @@ export default function MoneySubmissionGuide({
               {fiscalYear}年分 収支報告書の提出期限：{deadline.label}
             </h2>
             <p style={{ fontSize: '0.84rem', color: '#475569', margin: 0, lineHeight: 1.65 }}>
-              2027年1月1日以降の改正法施行により、パーティー対価公開基準が<strong>「5万円超」</strong>へ引き下げられます。国会議員関係政治団体・政党等はオンライン提出が義務化されています。
+              全政治団体の収支報告書がネット公表される時代に向けて、記載ミス・添付漏れ・資金混在を提出前に一括確認できます。提出期限とあわせて計画的に整理しましょう。
             </p>
           </div>
           <div className="pm-deadline-countdown">
@@ -240,6 +251,21 @@ export default function MoneySubmissionGuide({
               <Printer size={14} /> 印刷ビューへ <ArrowRight size={13} />
             </button>
           </div>
+
+          <div className="pm-export-tile" style={{ gridColumn: '1 / -1' }}>
+            <div>
+              <strong>⑤ 3年保存用バックアップ（JSON）</strong>
+              <span>法定保存期間を見据えて、団体情報・年度明細一式をいつでも手元へ保存できます（{transactions.length}件）。</span>
+            </div>
+            <button
+              type="button"
+              className="pm-btn pm-btn-outline pm-btn-sm"
+              disabled={transactions.length === 0}
+              onClick={handleBackupJson}
+            >
+              <Download size={14} /> バックアップ保存
+            </button>
+          </div>
         </div>
 
         <div className="pm-submit-steps">
@@ -270,6 +296,24 @@ export default function MoneySubmissionGuide({
           <Info size={14} style={{ flexShrink: 0 }} />
           <span>総務省ソフト公式配布元：政治資金関係申請・届出オンラインシステム（https://kyoudou.soumu.go.jp/）</span>
         </div>
+
+        <a
+          href={buildPoliStepUtmUrl('https://poliside.net/#pricing', 'report_submission_poliside', 'polireport_app')}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="pm-poliside-bundle-banner"
+          style={{ marginTop: '1rem' }}
+        >
+          <div style={{ flex: '1 1 280px' }}>
+            <div style={{ fontSize: '0.73rem', fontWeight: 800, color: '#EA580C', marginBottom: '0.15rem' }}>
+              ★ 収支・活動・HP運用までまとめて相談したい方へ
+            </div>
+            <div style={{ fontSize: '0.86rem', fontWeight: 800, color: '#0F172A', lineHeight: 1.5 }}>
+              PoliSide（月額5,000円・税別）なら、月1回60分の個別相談＋候補者HP保守に加え、PoliReportスタンダードを含む全4アプリが使い放題です。
+            </div>
+          </div>
+          <span className="pm-poliside-bundle-cta">PoliSideを見る →</span>
+        </a>
       </section>
     </div>
   );

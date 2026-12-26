@@ -367,3 +367,55 @@ export function exportSoumuIncomeCsv({ org, fiscalYear, transactions = [] }) {
 
   downloadUtf8BomCsv(`soumu_income_${safeOrgFilename(org?.name)}_${fiscalYear}.csv`, metaRows);
 }
+
+/**
+ * 法定3年保存・会計責任者共有用 JSON バックアップをダウンロード
+ */
+export function exportBackupJson({ org, fiscalYear, transactions = [] }) {
+  const orgMeta = getOrgTypeMeta(org?.org_type);
+  const payload = {
+    exported_at: new Date().toISOString(),
+    app: 'PoliReport',
+    fiscal_year: Number(fiscalYear),
+    organization: {
+      name: org?.name || '',
+      org_type: org?.org_type || 'fund_management',
+      org_type_label: orgMeta.label,
+      carryover_amount: Number(org?.carryover_amount || 0),
+    },
+    transactions_count: transactions.length,
+    transactions: transactions.map((tx) => {
+      const cat = getCategoryMeta(tx.tx_type, tx.category_code);
+      return {
+        id: tx.id,
+        tx_type: tx.tx_type,
+        tx_date: tx.tx_date,
+        wareki_date: toWarekiDate(tx.tx_date),
+        category_group: cat.group || '',
+        category_code: tx.category_code,
+        category_label: cat.label || '',
+        amount: Number(tx.amount || 0),
+        purpose: tx.purpose || '',
+        counterparty_name: tx.counterparty_name || '',
+        counterparty_address: tx.counterparty_address || '',
+        counterparty_occupation: tx.counterparty_occupation || '',
+        has_receipt: Boolean(tx.receipt_path),
+        receipt_path: tx.receipt_path || null,
+        ai_classified: Boolean(tx.ai_classified),
+        memo: tx.memo || '',
+      };
+    }),
+  };
+
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {
+    type: 'application/json;charset=utf-8;',
+  });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `polireport_backup_${safeOrgFilename(org?.name)}_${fiscalYear}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

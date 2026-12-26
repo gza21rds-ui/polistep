@@ -10,12 +10,13 @@ import {
   Image as ImageIcon,
 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
-import { trackEvent } from '../../lib/analytics';
+import { buildPoliStepUtmUrl, trackEvent } from '../../lib/analytics';
 import {
   EXPENSE_CATEGORIES,
   INCOME_CATEGORIES,
   diagnoseExpenseQuick,
   evaluateTransactionAlerts,
+  getComplianceTips,
 } from '../../data/moneyMasterData';
 import { compressReceiptImage, getTodayIso } from '../../lib/moneyUtils';
 
@@ -47,6 +48,8 @@ export default function MoneyTransactionModal({
   const [previewUrl, setPreviewUrl] = useState('');
   const [aiClassified, setAiClassified] = useState(false);
   const [aiReason, setAiReason] = useState('');
+  const [aiWarnings, setAiWarnings] = useState([]);
+  const [foreignConfirmed, setForeignConfirmed] = useState(false);
   const [aiStatusMsg, setAiStatusMsg] = useState('');
   const [ocrLoading, setOcrLoading] = useState(false);
   const [ocrQuota, setOcrQuota] = useState(null);
@@ -106,6 +109,8 @@ export default function MoneyTransactionModal({
     setPendingBlob(null);
     setPreviewUrl('');
     setAiReason('');
+    setAiWarnings([]);
+    setForeignConfirmed(Boolean(initialTx));
     setAiStatusMsg('');
     setError('');
 
@@ -191,6 +196,16 @@ export default function MoneyTransactionModal({
       .slice(0, 4);
   }, [allTransactions, counterpartyName]);
 
+  const complianceTips = useMemo(() => {
+    return getComplianceTips({
+      tx_type: txType,
+      category_code: categoryCode,
+    });
+  }, [txType, categoryCode]);
+
+  const needsForeignCheck =
+    txType === 'income' && ['donation_individual', 'donation_group', 'party_income'].includes(categoryCode);
+
   const isQuotaExhausted = ocrQuota !== null && ocrQuota.remaining <= 0;
 
   if (!isOpen) return null;
@@ -208,6 +223,7 @@ export default function MoneyTransactionModal({
     e.target.value = '';
     setError('');
     setAiReason('');
+    setAiWarnings([]);
     setAiStatusMsg('');
     setOcrLoading(true);
 
@@ -290,6 +306,7 @@ export default function MoneyTransactionModal({
       if (payload.purpose) setPurpose(payload.purpose);
       setAiClassified(true);
       setAiReason(payload.ai_reason || '領収書の内容から自動推定しました。内容を確認のうえ保存してください。');
+      setAiWarnings(Array.isArray(payload.receipt_warnings) ? payload.receipt_warnings : []);
       setAiStatusMsg(`AI読み取り完了（精度: ${payload.confidence || 'medium'}）`);
 
       trackEvent('money_ocr_scan', {
@@ -486,15 +503,23 @@ export default function MoneyTransactionModal({
             <div className="pm-inline-alert is-warning" style={{ marginTop: '0.65rem', textAlign: 'left' }}>
               <AlertTriangle size={15} style={{ flexShrink: 0, marginTop: '2px' }} />
               <div>
-                今月のAI自動仕分け無料枠（10枚）に達しました。11枚目以降は<strong>スタンダードプラン（月額1,980円税込・初回3ヶ月無料キャンペーン／月100枚までAI自動仕分け）</strong>でのご提供を予定しています。領収書画像の添付・手動登録・費目の自動候補は引き続き無料で無制限にご利用いただけます。
-                <div style={{ marginTop: '0.3rem' }}>
+                今月のAI自動仕分け無料枠（10枚）に達しました。11枚目以降は<strong>スタンダードプラン（月額980円税込・初回3ヶ月無料／月100枚まで）</strong>でのご提供を予定しています。領収書画像の添付・手動登録・費目の自動候補は引き続き無料で無制限にご利用いただけます。
+                <div style={{ marginTop: '0.35rem', display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+                  <a
+                    href={buildPoliStepUtmUrl('https://poliside.net/#pricing', 'report_modal_quota_poliside', 'polireport_app')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: '#C2410C', fontWeight: 900, textDecoration: 'underline' }}
+                  >
+                    全4アプリ込みのPoliSideを見る ↗
+                  </a>
                   <a
                     href="https://lin.ee/yF63fbf"
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{ color: '#92400E', fontWeight: 900, textDecoration: 'underline' }}
+                    style={{ color: '#92400E', fontWeight: 800, textDecoration: 'underline' }}
                   >
-                    公式LINEでスタンダードプランの先行案内を受け取る ↗
+                    公式LINEで先行案内を受け取る ↗
                   </a>
                 </div>
               </div>
@@ -510,6 +535,20 @@ export default function MoneyTransactionModal({
           {aiReason && (
             <div className="pm-ai-reason">
               <strong>AI仕分け理由：</strong>{aiReason}
+            </div>
+          )}
+
+          {aiWarnings.length > 0 && (
+            <div className="pm-inline-alert is-warning" style={{ marginTop: '0.55rem', textAlign: 'left', flexDirection: 'column', gap: '0.25rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontWeight: 900 }}>
+                <AlertTriangle size={14} style={{ flexShrink: 0 }} />
+                <span>領収書の不備チェック（AI確認）</span>
+              </div>
+              <ul style={{ margin: 0, paddingLeft: '1.15rem', lineHeight: 1.55 }}>
+                {aiWarnings.map((w, idx) => (
+                  <li key={`${idx}-${w}`}>{w}</li>
+                ))}
+              </ul>
             </div>
           )}
 
@@ -643,9 +682,9 @@ export default function MoneyTransactionModal({
                 </div>
               )}
             </div>
-            {txType === 'income' && categoryCode === 'donation_individual' && (
+            {txType === 'income' && (categoryCode === 'donation_individual' || categoryCode === 'party_income') && (
               <div className="pm-field">
-                <label htmlFor="pm-tx-occ">職業（年5万円超で必須）</label>
+                <label htmlFor="pm-tx-occ">職業（5万円超の公開対象で必須）</label>
                 <input
                   id="pm-tx-occ"
                   type="text"
@@ -692,6 +731,55 @@ export default function MoneyTransactionModal({
               placeholder="例：愛媛県松山市〇〇町1-2-3"
             />
           </div>
+
+          {needsForeignCheck && (
+            <label
+              style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                gap: '0.5rem',
+                padding: '0.65rem 0.8rem',
+                borderRadius: '10px',
+                background: foreignConfirmed ? '#ECFDF5' : '#FFFBEB',
+                border: `1px solid ${foreignConfirmed ? '#A7F3D0' : '#FCD34D'}`,
+                fontSize: '0.8rem',
+                fontWeight: 700,
+                color: foreignConfirmed ? '#065F46' : '#92400E',
+                cursor: 'pointer',
+              }}
+            >
+              <input
+                type="checkbox"
+                checked={foreignConfirmed}
+                onChange={(e) => setForeignConfirmed(e.target.checked)}
+                style={{ marginTop: '2px', flexShrink: 0 }}
+              />
+              <span>
+                外国人・外国法人からの寄附／購入でないことを確認しました（政治資金規正法）
+              </span>
+            </label>
+          )}
+
+          {complianceTips.length > 0 && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+              {complianceTips.map((tip) => (
+                <div
+                  key={tip.code}
+                  style={{
+                    fontSize: '0.76rem',
+                    lineHeight: 1.5,
+                    color: '#334155',
+                    background: '#F1F5F9',
+                    border: '1px solid #CBD5E1',
+                    borderRadius: '10px',
+                    padding: '0.5rem 0.75rem',
+                  }}
+                >
+                  <strong>実務メモ：</strong>{tip.text}
+                </div>
+              ))}
+            </div>
+          )}
 
           {liveAlerts.length > 0 && (
             <div className="pm-tx-alerts" aria-live="polite">
