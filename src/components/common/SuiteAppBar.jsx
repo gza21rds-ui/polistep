@@ -10,6 +10,7 @@ import {
   HeartHandshake,
 } from 'lucide-react';
 import { buildPoliStepUtmUrl, trackEvent } from '../../lib/analytics';
+import { supabase } from '../../lib/supabase';
 import './suiteAppBar.css';
 
 /**
@@ -33,6 +34,42 @@ export default function SuiteAppBar({ activeApp = 'polistep', user = null }) {
   const poliMoneyHref = user ? '/money/app' : '/money';
   const poliDashUrl = buildPoliStepUtmUrl('https://polidash.jp/', `suite_bar_${activeApp}`, 'suite_switcher');
   const poliSideUrl = buildPoliStepUtmUrl('https://poliside.net/', `suite_bar_${activeApp}`, 'suite_switcher');
+
+  const handlePoliDashClick = async (e) => {
+    handleSwitchTrack('polidash');
+    if (!user) return;
+    e.preventDefault();
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const accessToken = sessionData?.session?.access_token;
+      if (!accessToken) {
+        window.location.href = poliDashUrl;
+        return;
+      }
+      const res = await fetch('/api/sso-polidash', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${accessToken}`,
+        },
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data?.redirectUrl) {
+          trackEvent('sso_redirect', {
+            event_category: 'auth',
+            from_app: activeApp,
+            to_app: 'polidash',
+          });
+          window.location.href = data.redirectUrl;
+          return;
+        }
+      }
+    } catch (err) {
+      console.error('PoliDash SSO error:', err);
+    }
+    window.location.href = poliDashUrl;
+  };
   const loginHref =
     activeApp === 'polistart'
       ? '/auth?mode=login&from=start'
@@ -78,13 +115,13 @@ export default function SuiteAppBar({ activeApp = 'polistep', user = null }) {
             {activeApp !== 'polimoney' && <span className="suite-badge-new is-money">NEW</span>}
           </Link>
 
-          {/* 4. PoliDash（ポスター管理：外部連携） */}
+          {/* 4. PoliDash（ポスター管理：SSO連携） */}
           <a
             href={poliDashUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            target={user ? undefined : '_blank'}
+            rel={user ? undefined : 'noopener noreferrer'}
             data-cta-location={`suite_bar_${activeApp}_polidash`}
-            onClick={() => handleSwitchTrack('polidash')}
+            onClick={handlePoliDashClick}
             className="suite-app-tab is-external"
           >
             <Pin size={14} />
