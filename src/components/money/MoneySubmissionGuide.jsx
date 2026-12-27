@@ -1,15 +1,17 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   AlertTriangle,
   CalendarClock,
   CheckCircle2,
   Download,
+  FileCode2,
   Edit3,
   FileSpreadsheet,
   Printer,
   ShieldAlert,
   ArrowRight,
   Info,
+  Loader2,
 } from 'lucide-react';
 import { buildPoliStepUtmUrl, trackEvent } from '../../lib/analytics';
 import {
@@ -27,6 +29,7 @@ import {
   getSubmissionDeadlineInfo,
   toWarekiDate,
 } from '../../lib/moneyUtils';
+import { exportSoumuKaikeiXml } from '../../lib/soumuXmlExporter';
 
 export default function MoneySubmissionGuide({
   org,
@@ -35,6 +38,8 @@ export default function MoneySubmissionGuide({
   onEditTransaction,
   onGoPrintView,
 }) {
+  const [xmlExporting, setXmlExporting] = useState(false);
+  const [xmlNotice, setXmlNotice] = useState('');
   const orgMeta = getOrgTypeMeta(org?.org_type);
   const deadline = getSubmissionDeadlineInfo(fiscalYear, org?.org_type);
 
@@ -50,6 +55,25 @@ export default function MoneySubmissionGuide({
 
   const expenseCount = transactions.filter((t) => t.tx_type === 'expense').length;
   const incomeCount = transactions.filter((t) => t.tx_type === 'income').length;
+
+  const handleSoumuXml = async () => {
+    setXmlExporting(true);
+    setXmlNotice('');
+    try {
+      await exportSoumuKaikeiXml({ org, fiscalYear, transactions });
+      trackEvent('money_export_soumu_xml', {
+        event_category: 'export',
+        org_type: org?.org_type,
+        fiscal_year: fiscalYear,
+        count: transactions.length,
+      });
+      setXmlNotice('総務省「会計帳簿・収支報告書等作成ソフト」取込用XMLをダウンロードしました。公式ソフトの「XMLデータ読込」から取り込めます。');
+    } catch (err) {
+      setXmlNotice(err?.message || 'XML出力に失敗しました。時間をおいて再度お試しください。');
+    } finally {
+      setXmlExporting(false);
+    }
+  };
 
   const handleSoumuExpense = () => {
     exportSoumuExpenseCsv({ org, fiscalYear, transactions });
@@ -189,10 +213,42 @@ export default function MoneySubmissionGuide({
           総務省ソフト・選管様式向け エクスポートセンター
         </h2>
         <p style={{ fontSize: '0.82rem', color: '#475569', margin: '0 0 1rem', lineHeight: 1.65 }}>
-          総務省の公式デスクトップアプリ「会計帳簿・収支報告書等作成ソフト」は外部CSVの直接一括インポート仕様を非公開としているため、PoliReport では<strong>和暦日付・整理番号・様式第7号項目順</strong>に整形した転記用CSV（Excel文字化けゼロのBOM付きUTF-8）を出力します。
+          総務省「会計帳簿・収支報告書等作成ソフト」へそのまま取り込める<strong>会計帳簿XML（Shift_JIS）</strong>をワンクリック出力できます。読込後は公式ソフトの「収支報告書作成」でオンライン提出用XMLや印刷用PDFをすぐ作成できます。あわせて確認・転記用の和暦CSVやA4領収書台紙も出力可能です。
         </p>
 
+        {xmlNotice && (
+          <div className="pm-inline-alert" style={{ marginBottom: '0.85rem', background: '#ECFDF5', borderColor: '#A7F3D0', color: '#065F46' }}>
+            <CheckCircle2 size={15} style={{ flexShrink: 0, marginTop: '1px' }} />
+            <span>{xmlNotice}</span>
+          </div>
+        )}
+
         <div className="pm-export-grid">
+          <div
+            className="pm-export-tile"
+            style={{
+              gridColumn: '1 / -1',
+              background: 'linear-gradient(135deg, #ECFDF5 0%, #FFFFFF 100%)',
+              borderColor: '#6EE7B7',
+            }}
+          >
+            <div>
+              <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: '#065F46' }}>
+                <FileCode2 size={16} /> ★ 総務省公式ソフト取込用 XML（一括連携）
+              </strong>
+              <span>「会計帳簿・収支報告書等作成ソフト（20270101対応）」へそのまま読込可能（収入・支出全{transactions.length}件／Shift_JIS・和暦変換済）</span>
+            </div>
+            <button
+              type="button"
+              className="pm-btn pm-btn-primary pm-btn-sm"
+              disabled={xmlExporting || transactions.length === 0}
+              onClick={handleSoumuXml}
+            >
+              {xmlExporting ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />}
+              XML出力
+            </button>
+          </div>
+
           <div className="pm-export-tile">
             <div>
               <strong>① 総務省様式 支出明細CSV</strong>
@@ -279,15 +335,15 @@ export default function MoneySubmissionGuide({
           <div className="pm-submit-step">
             <span className="pm-submit-step-num">2</span>
             <div>
-              <strong>支出CSV・収入CSV・領収書A4台紙PDFを出力する</strong>
-              <span>Excel等で開き、総務省公式ソフトの支出簿・収入簿または管轄選管のExcel様式へそのまま転記。</span>
+              <strong>総務省ソフト用XMLを出力し「XMLデータ読込」</strong>
+              <span>公式ソフトで取り込むと、収入・支出の13費目がそのまま反映されます（A4領収書台紙もあわせて出力可能）。</span>
             </div>
           </div>
           <div className="pm-submit-step">
             <span className="pm-submit-step-num">3</span>
             <div>
-              <strong>提出期限（{deadline.label}）までにオンライン／窓口提出</strong>
-              <span>最終的な添付書類・記載ルールは必ず管轄の選挙管理委員会の最新手引きでご確認ください。</span>
+              <strong>公式ソフトで収支報告書作成＆提出（{deadline.label}期限）</strong>
+              <span>最終的な添付書類・記載ルール・エラーチェックは公式ソフトおよび管轄の選挙管理委員会の最新手引きでご確認ください。</span>
             </div>
           </div>
         </div>

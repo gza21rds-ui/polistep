@@ -112,8 +112,8 @@ const DEMO_STEPS = [
   {
     id: 3,
     badge: 'STEP 4',
-    title: '総務省様式CSV＆A4台紙を出力',
-    desc: '和暦付きの転記用CSVと、整理番号入りの領収書A4印刷台紙をワンタップで準備できます。',
+    title: '総務省ソフト用XML＆A4台紙を出力',
+    desc: '公式ソフトにそのまま取り込めるXMLと、和暦CSV・整理番号入りA4領収書台紙をワンタップ出力。',
     icon: FileSpreadsheet,
   },
 ];
@@ -503,8 +503,8 @@ export default function PoliMoneyLanding() {
                             <FileSpreadsheet size={18} />
                           </div>
                           <div className="pm-demo-export-body">
-                            <strong>総務省 様式第7号 CSV</strong>
-                            <span>和暦日付・整理番号付きで出力</span>
+                            <strong>総務省ソフト取込用 XML</strong>
+                            <span>公式ソフトにそのまま一括読込</span>
                           </div>
                           <Download size={15} color="#109B6B" />
                         </div>
@@ -688,7 +688,7 @@ export default function PoliMoneyLanding() {
             </div>
 
             <p className="pm-soumu-note">
-              ※ 総務省公式デスクトップソフトは外部CSVの直接一括取込仕様が非公開のため、PoliReportでは様式第7号の項目順・和暦日付に揃えた転記用CSVを出力し、手作業の転記ミス・時間ロスを大幅に削減します。
+              ※ 総務省公式「会計帳簿・収支報告書等作成ソフト（20270101対応）」の「XMLデータ読込」からそのまま取り込めます（読み込み後、公式ソフト側で収支報告書作成・エラーチェック・提出を行ってください）。あわせて確認・転記用の様式第7号CSV（和暦日付・BOM付きUTF-8）も出力できます。
             </p>
 
             {/* 3つの法令・実務サポートカード */}
@@ -762,7 +762,7 @@ export default function PoliMoneyLanding() {
                 </div>
                 <ul className="pm-plan-list">
                   <li><CheckCircle2 size={15} color="#059669" /> レシートAI自動仕分け <strong>月100枚まで</strong></li>
-                  <li><CheckCircle2 size={15} color="#059669" /> <strong>総務省 様式第7号エクスポート（和暦CSV）</strong></li>
+                  <li><CheckCircle2 size={15} color="#059669" /> <strong>総務省公式ソフト取込用 XML ＆ 和暦CSV出力</strong></li>
                   <li><CheckCircle2 size={15} color="#059669" /> 提出前エラー一括チェック（添付漏れ・不備警告）</li>
                   <li><CheckCircle2 size={15} color="#059669" /> 領収書写し A4台紙印刷（整理番号自動付番）</li>
                   <li><CheckCircle2 size={15} color="#059669" /> 資金管理団体・その他政治団体・国会議員関係の3区分</li>

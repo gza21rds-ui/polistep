@@ -60,13 +60,14 @@ test.describe('PoliReport (/report, /report/app) E2E 検証', () => {
     await expect(demoSection.locator('.pm-iphone-screen')).toContainText('領収書の宛名・但し書き不備');
     await expect(demoSection.locator('.pm-iphone-screen')).toContainText('企業献金NG・資金混在');
     await demoSection.getByRole('button', { name: /STEP 4/ }).click();
-    await expect(demoSection.locator('.pm-iphone-screen')).toContainText('総務省 様式第7号 CSV');
+    await expect(demoSection.locator('.pm-iphone-screen')).toContainText('総務省ソフト取込用 XML');
 
     // 4. #soumu 総務省様式第7号 Before/After セクション
     const soumuSection = page.locator('#soumu');
     await expect(soumuSection).toContainText('総務省 様式第7号');
     await expect(soumuSection).toContainText('R8/12/20');
     await expect(soumuSection).toContainText('領収書写し A4印刷台紙');
+    await expect(soumuSection).toContainText('XMLデータ読込');
     await expect(soumuSection).toContainText('ネット公表時代の記載ミス・資金混在を防止');
 
     // 5. #pricing 2プラン料金（980円）・PoliSide誘導＆比較テーブル
@@ -76,6 +77,7 @@ test.describe('PoliReport (/report, /report/app) E2E 検証', () => {
     await expect(pricingSection).toContainText('980');
     await expect(pricingSection.locator('.pm-poliside-bundle-banner')).toContainText('PoliSide');
     await expect(pricingSection.locator('.pm-compare-table')).toContainText('PoliReport');
+    await expect(pricingSection.locator('.pm-compare-table')).toContainText('公式ソフト取込用XML');
     await expect(pricingSection.locator('.pm-compare-table')).toContainText('団体3区分＆法定費目ルール');
 
     // 6. #security 安心材料セクション
