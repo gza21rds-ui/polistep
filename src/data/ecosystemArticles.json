@@ -1,5 +1,15 @@
 [
   {
+    "slug": "first-term-councilor-first-100-days-roadmap",
+    "title": "初当選した新人地方議員の「最初の100日間」ロードマップ｜会派選び・委員会・議会質問・活動発信の優先順位",
+    "category": "議会",
+    "published_at": "2026-12-27",
+    "date_jp": "2026年12月27日",
+    "url": "https://poliside.net/insight/posts/first-term-councilor-first-100-days-roadmap?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_first-term-councilor-first-100-days-roadmap",
+    "primary_product": "PoliSide",
+    "digest": "当選後も地域からの相談や挨拶回りをPoliStepに記録しておくと、議会質問のリアルな根拠データになります。"
+  },
+  {
     "slug": "election-bulletin-senkyo-koho-copywriting-guide",
     "title": "有権者が投票直前に必ず見る「選挙公報」の作り方｜限られた枠で記憶に残るレイアウトとキャッチコピー設計",
     "category": "発信",
@@ -48,15 +58,5 @@
     "url": "https://poliside.net/insight/posts/municipality-poster-board-count-and-time-simulation?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_municipality-poster-board-count-and-time-simulation",
     "primary_product": "PoliDash",
     "digest": "告示日前の地域回りや政治活動用ポスターの管理にはPoliStepの地図ログ機能をご活用ください。"
-  },
-  {
-    "slug": "local-election-posting-flyer-efficiency-and-legal-rules",
-    "title": "政治活動チラシのポスティング完全ガイド｜配布枚数の目安・反応率を上げるエリア選定と禁止事項チェック",
-    "category": "発信",
-    "published_at": "2026-12-20",
-    "date_jp": "2026年12月20日",
-    "url": "https://poliside.net/insight/posts/local-election-posting-flyer-efficiency-and-legal-rules?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_local-election-posting-flyer-efficiency-and-legal-rules",
-    "primary_product": "PoliStep",
-    "digest": "ポスティング済みエリアの塗り分け・1日の配布ノルマ逆算・重複防止をスマホ地図で完結できるのがPoliStep（無料）です。"
   }
 ]
