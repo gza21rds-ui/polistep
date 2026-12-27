@@ -50,9 +50,9 @@ export default function Legal() {
                 <td style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0' }}>
                   各サービスの購入ページにて表示する価格<br />
                   ・<strong>PoliStart</strong>：完全無料（0円・試算は登録不要、保存は無料登録）<br />
-                  ・<strong>PoliStep</strong>：通常 月額980円（税込）<span style={{ color: '#2563EB', fontWeight: 700 }}> ※2027年統一地方選 応援キャンペーンにて現在0円</span><br />
+                  ・<strong>PoliStep</strong>：完全無料（0円）<br />
                   ・<strong>PoliReport</strong>：フリープラン 0円 ／ スタンダードプラン 通常 月額980円（税込）<span style={{ color: '#109B6B', fontWeight: 700 }}> ※初回3ヶ月無料キャンペーン実施中</span><br />
-                  <strong style={{ color: '#EA580C' }}>※「PoliSide（月額5,000円・税別）」をご契約の方は、上記全サービスおよびPoliDash Plusの有料機能を追加料金なしでご利用いただけます。</strong>
+                  <strong style={{ color: '#EA580C' }}>※「PoliSide（月額5,500円税込・税抜5,000円）」をご契約の方は、PoliDash 1選挙パスおよびPoliReportスタンダードプランの有料機能を追加料金なしでご利用いただけます。</strong>
                 </td>
               </tr>
               <tr>
@@ -64,15 +64,15 @@ export default function Legal() {
               <tr>
                 <th style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0', backgroundColor: '#F8FAFC', textAlign: 'left', fontWeight: 'bold', color: '#1E293B' }}>支払方法</th>
                 <td style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0' }}>
-                  銀行振込<br />
-                  <span style={{ fontSize: '0.85rem', color: '#64748B' }}>（※現在キャンペーン期間中はお支払いは発生しません。振込先口座情報はキャンペーン終了後・有料プラン移行時にメール等にてご案内いたします。今後オンライン決済を導入する場合は別途お知らせします。）</span>
+                  クレジットカード決済（Stripe）または銀行振込<br />
+                  <span style={{ fontSize: '0.85rem', color: '#64748B' }}>（※現在キャンペーン期間中はお支払いは発生しません。お手続き・振込先口座情報はキャンペーン終了後・有料プラン移行時にメール等にてご案内いたします。）</span>
                 </td>
               </tr>
               <tr>
                 <th style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0', backgroundColor: '#F8FAFC', textAlign: 'left', fontWeight: 'bold', color: '#1E293B' }}>支払時期</th>
                 <td style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0' }}>
                   現在キャンペーン期間中のためお支払い不要です。<br />
-                  <span style={{ fontSize: '0.85rem', color: '#64748B' }}>（※有料プラン移行時は、当事務局よりご案内する期日までに銀行振込にてお支払いいただきます。事前の同意なく自動課金されることはありません。）</span>
+                  <span style={{ fontSize: '0.85rem', color: '#64748B' }}>（※有料プラン移行時、クレジットカード決済は申込時および毎月同日に自動決済、銀行振込はご案内する期日までにお支払いいただきます。事前の同意なく自動課金されることはありません。）</span>
                 </td>
               </tr>
               <tr>
@@ -90,7 +90,7 @@ export default function Legal() {
           </table>
           
           <div style={{ marginTop: '3rem', paddingTop: '1rem', borderTop: '1px solid #E2E8F0', fontSize: '0.9rem', color: '#64748B' }}>
-            <p>改定日：2026年12月26日（制定日：2026年8月23日）</p>
+            <p>改定日：2026年12月28日（制定日：2026年8月23日）</p>
             <p>PoliStep運営事務局</p>
           </div>
         </div>

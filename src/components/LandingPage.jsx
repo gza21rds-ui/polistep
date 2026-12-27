@@ -435,7 +435,7 @@ export default function LandingPage() {
         <div style={{ maxWidth: '900px', margin: '0 auto' }}>
           <div className="pd-section-head" style={{ marginBottom: '1.5rem' }}>
             <span className="pd-eyebrow sky">PRICING</span>
-            <h2>今なら全機能、完全0円。</h2>
+            <h2>全機能、ずっと完全無料。</h2>
           </div>
 
           <div className="pricing-visual-card" style={{ marginTop: 0 }}>
@@ -463,8 +463,8 @@ export default function LandingPage() {
                   <h3 style={{ fontSize: '1.15rem', fontWeight: 900, color: 'var(--text-main)', margin: '0 0 0.15rem 0' }}>
                     フルアクセス
                   </h3>
-                  <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', margin: 0, textDecoration: 'line-through' }}>
-                    通常 月額 980円
+                  <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', margin: 0 }}>
+                    追加課金・クレカ登録なし
                   </p>
                 </div>
                 <div style={{ fontSize: '2.65rem', fontWeight: 900, color: '#0284C7', lineHeight: 1 }}>
@@ -520,8 +520,8 @@ export default function LandingPage() {
                 }}
               >
                 <span>
-                  <strong style={{ color: '#C2410C' }}>PoliSide（月額5,000円・税別）ご契約者特典：</strong>
-                  候補者HP保守＋月1回相談に加え、PoliStart・PoliStep・PoliDash・PoliReportの全有料機能が追加料金なしで使えます。
+                  <strong style={{ color: '#C2410C' }}>PoliSide（月額5,500円税込・税抜5,000円）ご契約者特典：</strong>
+                  候補者HP保守＋月1回相談に加え、PoliDash 1選挙パス・PoliReportスタンダードプランの有料機能も追加料金なしで使えます。
                 </span>
                 <span style={{ whiteSpace: 'nowrap', fontWeight: 800, color: '#EA580C' }}>詳細 →</span>
               </a>

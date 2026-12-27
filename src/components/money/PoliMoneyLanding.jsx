@@ -771,7 +771,7 @@ export default function PoliMoneyLanding() {
                   {userRow ? 'アプリを開いて使う' : '3ヶ月無料で始めてみる'} <ArrowRight size={17} />
                 </Link>
                 <div className="pm-pricing-foot-note">
-                  ※ 現在は無料キャンペーン中のためお支払いは発生しません。有料プラン移行時のお支払い方法は銀行振込となり、振込先・お手続きは無料期間終了前にメール等でご案内します（自動課金はありません）。
+                  ※ 現在は無料キャンペーン中のためお支払いは発生しません。有料プラン移行時はクレジットカード決済（Stripe）または銀行振込に対応し、無料期間終了前にメール等でご案内します（自動課金はありません）。
                 </div>
               </div>
             </div>
@@ -784,7 +784,7 @@ export default function PoliMoneyLanding() {
             >
               <div style={{ flex: '1 1 300px' }}>
                 <div style={{ fontSize: '0.74rem', fontWeight: 800, color: '#EA580C', marginBottom: '0.2rem' }}>
-                  ★ PoliSide（月額5,000円・税別）ご契約者さま限定・いちばんお得
+                  ★ PoliSide（月額5,500円税込・税抜5,000円）ご契約者さま限定・いちばんお得
                 </div>
                 <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0F172A', lineHeight: 1.5 }}>
                   HP制作・保守＋月1回60分の個別相談＋PoliReportスタンダードを含む<span style={{ color: '#EA580C' }}>全4アプリが追加料金なし</span>で使い放題。

@@ -343,3 +343,27 @@ REVOKE ALL ON FUNCTION public.refund_money_ocr_quota(UUID, UUID) FROM PUBLIC, an
 GRANT EXECUTE ON FUNCTION public.get_money_ocr_quota() TO authenticated;
 GRANT EXECUTE ON FUNCTION public.consume_money_ocr_quota(TEXT, INTEGER, INTEGER, INTEGER) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.refund_money_ocr_quota(UUID, UUID) TO service_role;
+
+-- 11. PoliReport Stripe サブスクリプション状態テーブル（2027年4月以降の有償化用）
+CREATE TABLE IF NOT EXISTS public.money_subscriptions (
+  user_id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
+  stripe_customer_id TEXT UNIQUE,
+  stripe_subscription_id TEXT UNIQUE,
+  plan_code TEXT NOT NULL DEFAULT 'free' CHECK (plan_code IN ('free', 'standard')),
+  status TEXT NOT NULL DEFAULT 'inactive',
+  current_period_end TIMESTAMPTZ,
+  cancel_at_period_end BOOLEAN NOT NULL DEFAULT false,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+ALTER TABLE public.money_subscriptions ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Users can read own money subscription" ON public.money_subscriptions;
+CREATE POLICY "Users can read own money subscription"
+  ON public.money_subscriptions
+  FOR SELECT
+  TO authenticated
+  USING ((select auth.uid()) = user_id);
+
+-- 書き込みは Stripe Webhook（service_role）のみ許可
+REVOKE INSERT, UPDATE, DELETE ON public.money_subscriptions FROM anon, authenticated;

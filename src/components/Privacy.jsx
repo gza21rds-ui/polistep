@@ -48,6 +48,7 @@ export default function Privacy() {
       <ul style={{ paddingLeft: '1.5rem', marginBottom: '1rem', listStyleType: 'disc' }}>
         <li style={{ marginBottom: '0.5rem' }}><strong>姉妹サービスとの1アカウントSSO連携</strong>：ユーザーの利便性向上のため、ユーザー自身の操作により姉妹サービス「PoliDash（polidash.jp）」へ移動する際、署名付き一時トークンを用いてメールアドレス・表示名等の認証情報を安全に連携します。</li>
         <li style={{ marginBottom: '0.5rem' }}><strong>PoliReportにおける領収書画像のAI解析</strong>：ユーザーがアップロードした領収書画像は、費目・金額等の自動読取のために外部AI APIへ一時送信されます。当事務局はAIモデルの学習に利用されない設定のAPIを使用します。</li>
+        <li style={{ marginBottom: '0.5rem' }}><strong>決済処理（Stripe）</strong>：有料プランのクレジットカード決済には Stripe, Inc.（ストライプジャパン株式会社）を利用します。カード番号等の機微な決済情報は当事務局のサーバーには一切保存されません。</li>
         <li style={{ marginBottom: '0.5rem' }}><strong>アクセス解析</strong>：当事務局は利用状況把握・サービス改善のため Google アナリティクス（GA4）を利用し、Cookie等を通じて匿名のトラフィック情報を収集します。</li>
       </ul>
 
@@ -59,7 +60,7 @@ export default function Privacy() {
       </p>
 
       <div style={{ marginTop: '3rem', paddingTop: '1rem', borderTop: '1px solid #e2e8f0', fontSize: '0.9rem', color: '#64748b' }}>
-        <p>改定日：2026年12月26日</p>
+        <p>改定日：2026年12月28日</p>
         <p>PoliStep運営事務局</p>
       </div>
         </div>
