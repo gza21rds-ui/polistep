@@ -119,8 +119,8 @@ function buildOrgXmlSection(org) {
     xmlTag('TANTOU3_NM1', '', '\t\t\t'),
     xmlTag('TANTOU3_NM2', '', '\t\t\t'),
     xmlTag('TANTOU3_TEL', '', '\t\t\t'),
-    xmlTag('DANTAI_KBN', '2', '\t\t\t'),
-    xmlTag('KATU_KUKI', '1', '\t\t\t'),
+    xmlTag('DANTAI_KBN', '05', '\t\t\t'), // 05: その他の政治団体（資金管理団体・後援会等の標準区分）
+    xmlTag('KATU_KUKI', '2', '\t\t\t'), // 2: 同一の都道府県の区域内（都道府県選管届出の標準区分）
     xmlTag('SIKIN_UMU', sikinUmu, '\t\t\t'),
     xmlTag('SIKIN_KIKAN1', '', '\t\t\t'),
     xmlTag('SIKIN_KIKAN2', '', '\t\t\t'),

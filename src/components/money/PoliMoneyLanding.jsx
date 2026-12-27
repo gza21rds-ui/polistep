@@ -258,7 +258,7 @@ export default function PoliMoneyLanding() {
                 スマホで完結。
               </h1>
               <p className="pm-hero-lead">
-                撮るだけで法定13費目に自動仕分け。法令チェックから<strong>様式第7号CSV＆A4台紙</strong>まで出力できます。
+                撮るだけで法定13費目に自動仕分け。法令チェックから<strong>総務省ソフト取込用XML・和暦CSV＆A4台紙</strong>まで出力できます。
               </p>
 
               <div className="pm-hero-actions">
@@ -333,7 +333,7 @@ export default function PoliMoneyLanding() {
               <div className="pm-pain-icon"><Printer size={20} /></div>
               <div>
                 <strong>提出準備を一発出力</strong>
-                <span>和暦CSVとA4台紙をすぐ印刷。</span>
+                <span>総務省ソフト用XML・和暦CSV・A4台紙をすぐ出力。</span>
               </div>
             </div>
           </div>
@@ -587,7 +587,7 @@ export default function PoliMoneyLanding() {
               <span className="pm-eyebrow">BEFORE / AFTER · 総務省様式対応</span>
               <h2 className="pm-section-title">溜まったレシートが、そのまま「総務省 様式第7号」の形に整う。</h2>
               <p className="pm-section-desc">
-                和暦変換・費目分類・整理番号を自動整列。CSVとA4台紙をそのまま出力できます。
+                和暦変換・費目分類・整理番号を自動整列。総務省ソフト取込用XML・和暦CSV・A4台紙をそのまま出力できます。
               </p>
             </div>
 
@@ -625,7 +625,7 @@ export default function PoliMoneyLanding() {
                 <div className="pm-ba-tag after">AFTER：様式第7号 出力イメージ</div>
                 <div className="pm-form7-wrap">
                   <div className="pm-form7-head">
-                    <span><FileSpreadsheet size={15} /> 支出簿（総務省 様式第7号 準拠・BOM付きUTF-8 CSV）</span>
+                    <span><FileSpreadsheet size={15} /> 総務省ソフト取込用 XML ＆ 様式第7号 CSV</span>
                     <span className="pm-form7-badge">和暦自動変換</span>
                   </div>
                   <div className="pm-form7-scroll">

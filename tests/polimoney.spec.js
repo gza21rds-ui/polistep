@@ -20,9 +20,10 @@ test.describe('PoliReport (/report, /report/app) E2E 検証', () => {
     await expect(page.getByRole('banner').locator('img[alt="PoliReport"]')).toBeVisible();
     await expect(page.getByRole('navigation', { name: '連携ツール切替' })).toHaveCount(0);
 
-    // ヒーローにパーティー系の押し出し文言がないこと
+    // ヒーローにパーティー系の押し出し文言がないこと・XML訴求があること
     const heroText = await page.locator('.pm-hero-v2').innerText();
     expect(heroText).not.toContain('パーティー');
+    expect(heroText).toContain('総務省ソフト取込用XML');
 
     // ヘッダーナビのアンカーリンク確認
     const nav = page.getByRole('navigation', { name: 'PoliReport ナビゲーション' });
@@ -64,6 +65,7 @@ test.describe('PoliReport (/report, /report/app) E2E 検証', () => {
 
     // 4. #soumu 総務省様式第7号 Before/After セクション
     const soumuSection = page.locator('#soumu');
+    await expect(soumuSection).toContainText('総務省ソフト取込用 XML');
     await expect(soumuSection).toContainText('総務省 様式第7号');
     await expect(soumuSection).toContainText('R8/12/20');
     await expect(soumuSection).toContainText('領収書写し A4印刷台紙');
