@@ -53,6 +53,7 @@ export default function MoneyTransactionModal({
   const [aiStatusMsg, setAiStatusMsg] = useState('');
   const [ocrLoading, setOcrLoading] = useState(false);
   const [ocrQuota, setOcrQuota] = useState(null);
+  const [checkoutLoading, setCheckoutLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
@@ -207,6 +208,38 @@ export default function MoneyTransactionModal({
     txType === 'income' && ['donation_individual', 'donation_group', 'party_income'].includes(categoryCode);
 
   const isQuotaExhausted = ocrQuota !== null && ocrQuota.remaining <= 0;
+  const isStandardQuota = ocrQuota !== null && ocrQuota.limit >= 100;
+
+  const handleStartCheckoutFromModal = async () => {
+    setCheckoutLoading(true);
+    setError('');
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const accessToken = sessionData?.session?.access_token;
+      if (!accessToken) {
+        setError('決済手続きに進むには再ログインしてください。');
+        return;
+      }
+      const res = await fetch('/api/stripe-checkout', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${accessToken}`,
+        },
+      });
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok || !payload?.url) {
+        setError(payload?.error || '決済画面の起動に失敗しました。');
+        return;
+      }
+      trackEvent('money_checkout_start', { event_category: 'billing', source: 'ocr_quota_modal' });
+      window.location.href = payload.url;
+    } catch {
+      setError('決済画面の起動に失敗しました。時間をおいて再度お試しください。');
+    } finally {
+      setCheckoutLoading(false);
+    }
+  };
 
   if (!isOpen) return null;
 
@@ -494,34 +527,46 @@ export default function MoneyTransactionModal({
             <div style={{ fontSize: '0.76rem', color: isQuotaExhausted ? '#92400E' : '#065F46', marginTop: '0.45rem', fontWeight: 700 }}>
               <Sparkles size={13} style={{ verticalAlign: '-2px' }} />{' '}
               {ocrQuota
-                ? `今月のAI自動仕分け無料枠：残り ${ocrQuota.remaining} / ${ocrQuota.limit}枚`
+                ? isStandardQuota
+                  ? `スタンダード枠：残り ${ocrQuota.remaining} / ${ocrQuota.limit}枚`
+                  : `今月のAI自動仕分け無料枠：残り ${ocrQuota.remaining} / ${ocrQuota.limit}枚`
                 : 'AIが費目・金額を自動入力（月10枚まで無料）'}
             </div>
           )}
 
-          {txType === 'expense' && isQuotaExhausted && (
+          {txType === 'expense' && isQuotaExhausted && !isStandardQuota && (
             <div className="pm-inline-alert is-warning" style={{ marginTop: '0.65rem', textAlign: 'left' }}>
               <AlertTriangle size={15} style={{ flexShrink: 0, marginTop: '2px' }} />
               <div>
-                今月のAI自動仕分け無料枠（10枚）に達しました。11枚目以降は<strong>スタンダードプラン（月額980円税込・初回3ヶ月無料／月100枚まで）</strong>でのご提供を予定しています。領収書画像の添付・手動登録・費目の自動候補は引き続き無料で無制限にご利用いただけます。
-                <div style={{ marginTop: '0.35rem', display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+                今月のAI自動仕分け無料枠（10枚）に達しました。<strong>スタンダードプラン（申込時クレカ登録・初回90日間0円 → 4ヶ月目から月額980円税込／月100枚まで）</strong>なら期間内の解約で0円のままお試しいただけます。領収書画像の添付・手動登録・費目の自動候補は引き続き無料で無制限にご利用いただけます。
+                <div style={{ marginTop: '0.45rem', display: 'flex', flexWrap: 'wrap', gap: '0.6rem', alignItems: 'center' }}>
+                  <button
+                    type="button"
+                    className="pm-btn pm-btn-primary pm-btn-sm"
+                    disabled={checkoutLoading}
+                    onClick={handleStartCheckoutFromModal}
+                  >
+                    {checkoutLoading ? <Loader2 size={14} className="animate-spin" /> : null}
+                    初回3ヶ月無料でスタンダード開始（クレカ登録）
+                  </button>
                   <a
                     href={buildPoliStepUtmUrl('https://poliside.net/#pricing', 'report_modal_quota_poliside', 'polireport_app')}
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{ color: '#C2410C', fontWeight: 900, textDecoration: 'underline' }}
+                    style={{ color: '#C2410C', fontWeight: 900, textDecoration: 'underline', fontSize: '0.78rem' }}
                   >
-                    全4アプリ込みのPoliSideを見る ↗
-                  </a>
-                  <a
-                    href="https://lin.ee/yF63fbf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ color: '#92400E', fontWeight: 800, textDecoration: 'underline' }}
-                  >
-                    公式LINEで先行案内を受け取る ↗
+                    PoliSide込みプランを見る ↗
                   </a>
                 </div>
+              </div>
+            </div>
+          )}
+
+          {txType === 'expense' && isQuotaExhausted && isStandardQuota && (
+            <div className="pm-inline-alert is-warning" style={{ marginTop: '0.65rem', textAlign: 'left' }}>
+              <AlertTriangle size={15} style={{ flexShrink: 0, marginTop: '2px' }} />
+              <div>
+                今月のスタンダードプランAI自動仕分け上限（{ocrQuota.limit}枚）に達しました。来月に枠がリセットされます。領収書画像の添付・手動登録・費目の自動候補は引き続き無制限にご利用いただけます。
               </div>
             </div>
           )}

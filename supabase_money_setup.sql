@@ -180,6 +180,7 @@ DECLARE
   v_month TEXT := to_char(now() AT TIME ZONE 'Asia/Tokyo', 'YYYY-MM');
   v_limit INTEGER := 10;
   v_used INTEGER := 0;
+  v_is_standard BOOLEAN := false;
 BEGIN
   IF v_user_id IS NULL THEN
     RETURN jsonb_build_object(
@@ -187,8 +188,21 @@ BEGIN
       'used', 0,
       'limit', v_limit,
       'remaining', 0,
-      'usage_month', v_month
+      'usage_month', v_month,
+      'plan_code', 'free'
     );
+  END IF;
+
+  SELECT EXISTS (
+    SELECT 1
+      FROM public.money_subscriptions
+     WHERE user_id = v_user_id
+       AND plan_code = 'standard'
+       AND status IN ('active', 'trialing')
+  ) INTO v_is_standard;
+
+  IF v_is_standard THEN
+    v_limit := 100;
   END IF;
 
   SELECT COUNT(*)::INTEGER
@@ -202,7 +216,8 @@ BEGIN
     'used', v_used,
     'limit', v_limit,
     'remaining', GREATEST(0, v_limit - v_used),
-    'usage_month', v_month
+    'usage_month', v_month,
+    'plan_code', CASE WHEN v_is_standard THEN 'standard' ELSE 'free' END
   );
 END;
 $$;

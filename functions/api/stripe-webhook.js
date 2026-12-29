@@ -85,8 +85,12 @@ export async function onRequestPost({ request, env }) {
       return jsonResponse({ received: true, ignored: 'missing_polireport_metadata' });
     }
 
-    const periodEnd = sub.current_period_end
-      ? new Date(sub.current_period_end * 1000).toISOString()
+    const periodEndTs =
+      sub.status === 'trialing'
+        ? sub.trial_end || sub.current_period_end
+        : sub.current_period_end || sub.trial_end;
+    const periodEnd = periodEndTs
+      ? new Date(periodEndTs * 1000).toISOString()
       : null;
 
     await upsertSubscription(env, {

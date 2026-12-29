@@ -71,8 +71,8 @@ export default function Legal() {
               <tr>
                 <th style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0', backgroundColor: '#F8FAFC', textAlign: 'left', fontWeight: 'bold', color: '#1E293B' }}>支払時期</th>
                 <td style={{ padding: '1.25rem 1rem', borderBottom: '1px solid #E2E8F0' }}>
-                  現在キャンペーン期間中のためお支払い不要です。<br />
-                  <span style={{ fontSize: '0.85rem', color: '#64748B' }}>（※有料プラン移行時、クレジットカード決済は申込時および毎月同日に自動決済、銀行振込はご案内する期日までにお支払いいただきます。事前の同意なく自動課金されることはありません。）</span>
+                  ・<strong>PoliReportスタンダードプラン（Stripe）</strong>：利用開始時にクレジットカード登録が必要（初回90日間0円、4ヶ月目となる91日目から毎月同日に自動決済）。無料期間内にアプリ内「契約管理・解約」から解約した場合、料金は一切発生しません。<br />
+                  <span style={{ fontSize: '0.85rem', color: '#64748B' }}>（※フリープランはカード登録不要・0円で利用可能。銀行振込でのお支払いはご案内する期日までにお支払いいただきます。）</span>
                 </td>
               </tr>
               <tr>

@@ -20,6 +20,7 @@ import {
   ShieldCheck,
   CalendarClock,
   CheckCircle2,
+  CreditCard,
   X,
 } from 'lucide-react';
 import MoneySubNav from './MoneySubNav';
@@ -64,6 +65,8 @@ export default function PoliMoneyApp() {
   const [searchQuery, setSearchQuery] = useState('');
 
   const [showOrgModal, setShowOrgModal] = useState(false);
+  const [subscription, setSubscription] = useState(null);
+  const [billingLoading, setBillingLoading] = useState(false);
   const [txModalState, setTxModalState] = useState({
     open: false,
     mode: 'expense',
@@ -113,6 +116,7 @@ export default function PoliMoneyApp() {
         setOrg(null);
         setTransactions([]);
         setYearCounts({});
+        setSubscription(null);
       }
     });
     return () => {
@@ -196,11 +200,109 @@ export default function PoliMoneyApp() {
     }
   }, []);
 
+  const loadSubscription = useCallback(async (uid) => {
+    if (!uid) return;
+    try {
+      const { data, error } = await supabase
+        .from('money_subscriptions')
+        .select('plan_code, status, current_period_end, cancel_at_period_end')
+        .eq('user_id', uid)
+        .maybeSingle();
+      if (!error) {
+        setSubscription(data || null);
+      }
+    } catch {
+      // ignore subscription lookup errors
+    }
+  }, []);
+
   useEffect(() => {
     if (sessionUser?.id) {
       loadOrganization(sessionUser.id);
+      loadSubscription(sessionUser.id);
     }
-  }, [sessionUser?.id, loadOrganization]);
+  }, [sessionUser?.id, loadOrganization, loadSubscription]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const checkout = params.get('checkout');
+    if (!checkout) return;
+    if (checkout === 'success') {
+      showToast('スタンダードプランのお手続きを受け付けました。まもなく3ヶ月無料トライアル（AI月100枚）が反映されます。');
+      if (sessionUser?.id) {
+        setTimeout(() => loadSubscription(sessionUser.id), 1500);
+      }
+    } else if (checkout === 'cancel') {
+      showToast('クレジットカード登録をキャンセルしました。引き続きフリープラン（0円・AI月10枚）でご利用いただけます。');
+    }
+    params.delete('checkout');
+    const nextSearch = params.toString();
+    const nextUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}${window.location.hash}`;
+    window.history.replaceState({}, '', nextUrl);
+  }, [sessionUser?.id, showToast, loadSubscription]);
+
+  const handleStartCheckout = async () => {
+    setBillingLoading(true);
+    setDbError('');
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const accessToken = sessionData?.session?.access_token;
+      if (!accessToken) {
+        showToast('お手続きには再ログインが必要です。');
+        return;
+      }
+      const res = await fetch('/api/stripe-checkout', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${accessToken}`,
+        },
+      });
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok || !payload?.url) {
+        setDbError(payload?.error || '決済画面の起動に失敗しました。');
+        return;
+      }
+      trackEvent('money_checkout_start', { event_category: 'billing', source: 'app_banner' });
+      window.location.href = payload.url;
+    } catch {
+      setDbError('決済画面の起動に失敗しました。時間をおいて再度お試しください。');
+    } finally {
+      setBillingLoading(false);
+    }
+  };
+
+  const handleOpenPortal = async () => {
+    setBillingLoading(true);
+    setDbError('');
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const accessToken = sessionData?.session?.access_token;
+      if (!accessToken) {
+        showToast('契約管理を開くには再ログインが必要です。');
+        return;
+      }
+      const res = await fetch('/api/stripe-portal', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${accessToken}`,
+        },
+      });
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok || !payload?.url) {
+        setDbError(payload?.error || '契約管理画面の起動に失敗しました。');
+        return;
+      }
+      trackEvent('money_portal_open', { event_category: 'billing', source: 'app_banner' });
+      window.location.href = payload.url;
+    } catch {
+      setDbError('契約管理画面の起動に失敗しました。時間をおいて再度お試しください。');
+    } finally {
+      setBillingLoading(false);
+    }
+  };
 
   useEffect(() => {
     if (sessionUser?.id && org?.id) {
@@ -399,6 +501,12 @@ export default function PoliMoneyApp() {
 
   const orgMeta = getOrgTypeMeta(org?.org_type);
   const deadlineInfo = getSubmissionDeadlineInfo(fiscalYear, org?.org_type);
+  const isStandardActive =
+    subscription?.plan_code === 'standard' && ['active', 'trialing'].includes(subscription?.status);
+  const isTrialing = isStandardActive && subscription?.status === 'trialing';
+  const nextBillingLabel = subscription?.current_period_end
+    ? new Date(subscription.current_period_end).toLocaleDateString('ja-JP')
+    : '';
 
   // 1. 認証読み込み中
   if (authLoading) {
@@ -515,6 +623,67 @@ export default function PoliMoneyApp() {
             <span>{dbError}</span>
           </div>
         )}
+
+        {/* プラン・決済ステータスバー */}
+        <section
+          className="pm-panel pm-no-print"
+          aria-label="ご利用プラン状況"
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '0.75rem',
+            padding: '0.85rem 1.15rem',
+            marginBottom: '1rem',
+            background: isStandardActive ? '#ECFDF5' : '#FFFFFF',
+            borderColor: isStandardActive ? '#A7F3D0' : '#E2E8F0',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap', fontSize: '0.86rem' }}>
+            <CreditCard size={16} color={isStandardActive ? '#059669' : '#64748B'} />
+            {isTrialing ? (
+              <span style={{ fontWeight: 800, color: '#065F46' }}>
+                スタンダード（3ヶ月無料トライアル中・AI月100枚）
+                {nextBillingLabel ? `：${nextBillingLabel} から月額980円（税込）` : ''}
+                {subscription?.cancel_at_period_end ? '（※解約予約済み・自動課金なし）' : ''}
+              </span>
+            ) : isStandardActive ? (
+              <span style={{ fontWeight: 800, color: '#065F46' }}>
+                スタンダード契約中（AI月100枚・月額980円税込）
+                {nextBillingLabel ? `／次回更新日：${nextBillingLabel}` : ''}
+                {subscription?.cancel_at_period_end ? '（※解約予約済み）' : ''}
+              </span>
+            ) : (
+              <span style={{ fontWeight: 700, color: '#334155' }}>
+                現在のプラン：<strong>フリープラン</strong>（0円・AI自動仕分け月10枚まで無料）
+              </span>
+            )}
+          </div>
+          <div>
+            {isStandardActive ? (
+              <button
+                type="button"
+                className="pm-btn pm-btn-outline pm-btn-sm"
+                disabled={billingLoading}
+                onClick={handleOpenPortal}
+              >
+                {billingLoading ? <Loader2 size={14} className="animate-spin" /> : null}
+                契約管理・解約
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="pm-btn pm-btn-primary pm-btn-sm"
+                disabled={billingLoading}
+                onClick={handleStartCheckout}
+              >
+                {billingLoading ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
+                初回3ヶ月無料でスタンダード開始（クレカ登録）
+              </button>
+            )}
+          </div>
+        </section>
 
         {/* 4枚サマリーカード */}
         <section className="pm-summary-grid pm-no-print" aria-label="年間収支サマリー">

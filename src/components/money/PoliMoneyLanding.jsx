@@ -758,7 +758,7 @@ export default function PoliMoneyLanding() {
                   ¥980<span>/ 月（税込）</span>
                 </div>
                 <div className="pm-plan-campaign-note">
-                  今なら開始キャンペーンで <strong>最初の3ヶ月間 ¥0</strong>（期間内いつでも停止可）
+                  利用開始時にクレジットカード登録（Stripe）で <strong>初回90日間（約3ヶ月）¥0</strong>・4ヶ月目から月額980円（税込）
                 </div>
                 <ul className="pm-plan-list">
                   <li><CheckCircle2 size={15} color="#059669" /> レシートAI自動仕分け <strong>月100枚まで</strong></li>
@@ -771,7 +771,7 @@ export default function PoliMoneyLanding() {
                   {userRow ? 'アプリを開いて使う' : '3ヶ月無料で始めてみる'} <ArrowRight size={17} />
                 </Link>
                 <div className="pm-pricing-foot-note">
-                  ※ 現在は無料キャンペーン中のためお支払いは発生しません。有料プラン移行時はクレジットカード決済（Stripe）または銀行振込に対応し、無料期間終了前にメール等でご案内します（自動課金はありません）。
+                  ※ スタンダードプランは開始時にクレジットカード登録（Stripe）が必要です。登録から90日間は0円で、4ヶ月目（91日目）から月額980円（税込）が自動決済されます。無料期間内にアプリ内の「契約管理・解約」から解約すれば料金は一切かかりません。カード登録不要で使えるフリープラン（0円・AI月10枚）もございます。
                 </div>
               </div>
             </div>

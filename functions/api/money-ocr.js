@@ -7,6 +7,7 @@ const ALLOWED_MIME_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const MAX_IMAGE_BYTES = 3 * 1024 * 1024; // 3MB
 const MAX_BODY_BYTES = 4.5 * 1024 * 1024; // base64オーバーヘッド込み4.5MB
 const MONTHLY_FREE_LIMIT = 10;
+const MONTHLY_STANDARD_LIMIT = 100;
 const MINUTE_BURST_LIMIT = 3;
 const IP_DAILY_LIMIT = 30;
 
@@ -196,7 +197,30 @@ export async function onRequestPost(context) {
       return jsonResponse({ error: '画像サイズは3MB以下にしてください。' }, 413);
     }
 
-    // 4. 多層レート制限 ＆ 月間10枚無料枠チェック（Advisory Lock で並列突破防止）
+    // 4. サブスクリプション契約状態を確認し月間AI枠を決定（standard: 100枚 / free: 10枚）
+    let monthlyLimit = MONTHLY_FREE_LIMIT;
+    try {
+      const subRes = await fetch(
+        `${supabaseUrl}/rest/v1/money_subscriptions?select=plan_code,status&limit=1`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            apikey: supabaseAnonKey,
+          },
+        }
+      );
+      if (subRes.ok) {
+        const subRows = await subRes.json().catch(() => []);
+        const sub = subRows?.[0];
+        if (sub?.plan_code === 'standard' && ['active', 'trialing'].includes(sub.status)) {
+          monthlyLimit = MONTHLY_STANDARD_LIMIT;
+        }
+      }
+    } catch {
+      // ignore subscription lookup failure and fall back to free limit
+    }
+
+    // 5. 多層レート制限 ＆ 月間無料枠/スタンダード枠チェック（Advisory Lock で並列突破防止）
     const ipHash = await computeIpHash(request, env?.OCR_IP_SALT || supabaseUrl);
     const quotaRes = await fetch(`${supabaseUrl}/rest/v1/rpc/consume_money_ocr_quota`, {
       method: 'POST',
@@ -207,7 +231,7 @@ export async function onRequestPost(context) {
       },
       body: JSON.stringify({
         p_ip_hash: ipHash,
-        p_monthly_limit: MONTHLY_FREE_LIMIT,
+        p_monthly_limit: monthlyLimit,
         p_minute_limit: MINUTE_BURST_LIMIT,
         p_ip_daily_limit: IP_DAILY_LIMIT,
       }),
@@ -222,13 +246,16 @@ export async function onRequestPost(context) {
     if (!quotaData || !quotaData.allowed) {
       const reason = quotaData?.reason || 'unknown';
       if (reason === 'monthly_limit_exceeded') {
+        const isStandard = monthlyLimit >= MONTHLY_STANDARD_LIMIT;
         return jsonResponse(
           {
-            error: `今月のAI自動仕分け無料枠（${MONTHLY_FREE_LIMIT}枚）に達しました。11枚目以降はスタンダードプラン（月額980円税込・初回3ヶ月無料／月100枚までAI自動仕分け）でのご提供となります。領収書画像の添付・手動入力・費目の自動候補は引き続き無料で無制限にご利用いただけます。`,
+            error: isStandard
+              ? `今月のスタンダードプランAI自動仕分け上限（${monthlyLimit}枚）に達しました。来月に枠がリセットされます。領収書画像の添付・手動入力・費目の自動候補は引き続き無制限にご利用いただけます。`
+              : `今月のAI自動仕分け無料枠（${MONTHLY_FREE_LIMIT}枚）に達しました。11枚目以降はスタンダードプラン（月額980円税込・初回3ヶ月無料トライアル／月100枚までAI自動仕分け）でご利用いただけます。領収書画像の添付・手動入力・費目の自動候補は引き続き無料で無制限にご利用いただけます。`,
             code: 'QUOTA_EXCEEDED',
             quota: {
-              used: quotaData?.used ?? MONTHLY_FREE_LIMIT,
-              limit: quotaData?.limit ?? MONTHLY_FREE_LIMIT,
+              used: quotaData?.used ?? monthlyLimit,
+              limit: quotaData?.limit ?? monthlyLimit,
               remaining: 0,
               usage_month: quotaData?.usage_month || '',
             },

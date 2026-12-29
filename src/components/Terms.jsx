@@ -35,7 +35,7 @@ export default function Terms() {
         <li style={{ marginBottom: '0.35rem' }}><strong>PoliReport</strong>：フリープラン 0円 ／ スタンダードプラン 通常 月額980円（税込） ※初回3ヶ月無料キャンペーン実施中</li>
         <li style={{ marginBottom: '0.35rem' }}><strong>PoliSide（月額5,500円税込・税抜5,000円）ご契約者特典</strong>：PoliDash 1選挙パスおよびPoliReportスタンダードプランの有料機能を追加料金なしでご利用いただけます。</li>
       </ul>
-      <p style={{ marginBottom: '1rem' }}>3. 有料プラン移行時のお支払い方法は<strong>クレジットカード決済（Stripe）または銀行振込</strong>とし、お手続き・振込先口座はキャンペーン終了前・有料化のご案内時にご登録メールアドレス等へ個別にご案内します（事前の同意なく自動課金されることはありません）。クレジットカード決済で有料プランをご契約の場合は、次回更新日までにStripeカスタマーポータル等から解約いただけます。振込手数料はユーザー負担とします。</p>
+      <p style={{ marginBottom: '1rem' }}>3. PoliReportスタンダードプランのお支払い方法は<strong>クレジットカード決済（Stripe）</strong>です。利用開始時にカード情報をご登録いただき、初回90日間（約3ヶ月）は無料トライアルとして課金されません。無料期間内にアプリ内の「契約管理・解約（Stripeカスタマーポータル）」から解約しない場合、4ヶ月目（91日目）より月額980円（税込）が毎月自動決済されます。その他、個別案内による銀行振込にも対応する場合があり、振込手数料はユーザー負担とします。</p>
 
       <h2 style={{ fontSize: '1.5rem', marginTop: '2rem', marginBottom: '1rem', borderLeft: '4px solid #3b82f6', paddingLeft: '0.5rem' }}>第3条（禁止事項）</h2>
       <p style={{ marginBottom: '1rem' }}>ユーザーは、本サービスの利用にあたり、以下の行為をしてはなりません。</p>

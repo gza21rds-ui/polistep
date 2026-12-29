@@ -77,6 +77,8 @@ test.describe('PoliReport (/report, /report/app) E2E 検証', () => {
     await expect(pricingSection).toContainText('フリープラン');
     await expect(pricingSection).toContainText('スタンダードプラン');
     await expect(pricingSection).toContainText('980');
+    await expect(pricingSection).toContainText('初回90日間');
+    await expect(pricingSection).toContainText('クレジットカード登録');
     await expect(pricingSection.locator('.pm-poliside-bundle-banner')).toContainText('PoliSide');
     await expect(pricingSection.locator('.pm-compare-table')).toContainText('PoliReport');
     await expect(pricingSection.locator('.pm-compare-table')).toContainText('公式ソフト取込用XML');
