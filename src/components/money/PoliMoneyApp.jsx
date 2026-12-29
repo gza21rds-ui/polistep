@@ -545,7 +545,7 @@ export default function PoliMoneyApp() {
                 <LogIn size={16} /> 既存アカウントでログイン
               </Link>
               <Link to="/report" style={{ marginTop: '0.5rem', fontSize: '0.84rem', color: '#0D8259', fontWeight: 700, textDecoration: 'none' }}>
-                ← PoliReport サービス紹介・無料費目診断へ戻る
+                ← PoliReport サービス紹介へ戻る
               </Link>
             </div>
           </div>
@@ -600,7 +600,7 @@ export default function PoliMoneyApp() {
               to="/report"
               className="pm-btn pm-btn-outline pm-btn-sm"
             >
-              LP・無料費目診断
+              サービス紹介
             </Link>
           </div>
         </header>
@@ -675,11 +675,12 @@ export default function PoliMoneyApp() {
               <button
                 type="button"
                 className="pm-btn pm-btn-primary pm-btn-sm"
+                style={{ whiteSpace: 'normal', textAlign: 'center', lineHeight: 1.35, maxWidth: '100%' }}
                 disabled={billingLoading}
                 onClick={handleStartCheckout}
               >
-                {billingLoading ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
-                初回3ヶ月無料でスタンダード開始（クレカ登録）
+                {billingLoading ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} style={{ flexShrink: 0 }} />}
+                <span>初回3ヶ月無料でスタンダード開始（クレカ登録）</span>
               </button>
             )}
           </div>
