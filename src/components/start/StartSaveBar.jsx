@@ -11,7 +11,7 @@ export default function StartSaveBar({ checkedCount, totalCount, electionType, o
   return (
     <div className="ps-save-bar" role="region" aria-label="チェックリスト保存のご案内">
       <div className="ps-save-bar__inner">
-        <div style={{ flex: '1 1 220px', minWidth: 0 }}>
+        <div style={{ flex: '1 1 0', minWidth: 0 }}>
           <div className="ps-save-bar__text" style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
             <CloudUpload size={17} color="#38BDF8" style={{ flexShrink: 0 }} />
             <span>
