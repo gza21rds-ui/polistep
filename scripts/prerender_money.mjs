@@ -69,7 +69,7 @@ const JSON_LD = [
         '@type': 'Offer',
         price: '980',
         priceCurrency: 'JPY',
-        name: 'スタンダードプラン（通常月額980円税込・初回3ヶ月無料／PoliSide月額5,000円ご契約者は追加料金なし）',
+        name: 'スタンダードプラン（通常月額980円税込・初回3ヶ月無料／PoliSide月額5,500円税込ご契約者は追加料金なし）',
       },
     ],
     description: MONEY_META.description,

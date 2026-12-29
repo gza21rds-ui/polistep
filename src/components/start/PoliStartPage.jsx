@@ -850,12 +850,25 @@ export default function PoliStartPage() {
               <span className="ps-eyebrow">ECOSYSTEM · 1 ACCOUNT</span>
               <h2 className="ps-section-title">同じ無料アカウントで、準備・活動・収支までひとつに。</h2>
               <p className="ps-section-desc">
-                出馬手続きが終わったら、日々の駅頭・ポスター貼り・領収書整理までそのまま同じアカウントで連携できます。
+                出馬手続きが終わったら、日々の駅頭・ポスター貼り・領収書整理までそのまま同じアカウントで連携できます。{' '}
+                <a
+                  href={buildPoliStepUtmUrl('https://poliside.net/services', 'start_eco_all_services', 'polistart')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: '#EA580C', fontWeight: 800, textDecoration: 'none', whiteSpace: 'nowrap' }}
+                >
+                  全5サービス一覧を見る ↗
+                </a>
               </p>
             </div>
 
             <div className="ps-eco-grid">
-              <Link to={authUser ? '/admin' : '/'} className="ps-eco-card">
+              <a
+                href={buildPoliStepUtmUrl('https://poliside.net/services#polistep', 'start_eco_polistep', 'polistart')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ps-eco-card"
+              >
                 <div className="ps-eco-thumb">
                   <img src="/auth_visual_modern.jpg" alt="PoliStep 政治活動マップ" loading="lazy" decoding="async" />
                   <span className="ps-eco-badge sky">完全0円 · 活動マップ</span>
@@ -863,11 +876,16 @@ export default function PoliStartPage() {
                 <div className="ps-eco-body">
                   <h3><MapPin size={16} color="#0284C7" /> PoliStep</h3>
                   <p>地域訪問・駅頭・対話ログをスマホ地図に記録＆30秒SNS日報生成。</p>
-                  <span className="ps-eco-link">PoliStep を開く →</span>
+                  <span className="ps-eco-link">PoliStepの詳細を見る →</span>
                 </div>
-              </Link>
+              </a>
 
-              <Link to={authUser ? '/report/app' : '/report'} className="ps-eco-card">
+              <a
+                href={buildPoliStepUtmUrl('https://poliside.net/services#polireport', 'start_eco_polireport', 'polistart')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ps-eco-card"
+              >
                 <div className="ps-eco-thumb">
                   <img src="/money_hero_visual.jpg" alt="PoliReport 政治資金収支報告書サポート" loading="lazy" decoding="async" />
                   <span className="ps-eco-badge emerald">3ヶ月無料 · 収支報告書</span>
@@ -875,24 +893,24 @@ export default function PoliStartPage() {
                 <div className="ps-eco-body">
                   <h3><ReceiptText size={16} color="#109B6B" /> PoliReport</h3>
                   <p>レシート撮影で法定13費目へAI自動仕分け（月10枚無料）＆総務省様式CSV出力。</p>
-                  <span className="ps-eco-link emerald">PoliReport を開く →</span>
+                  <span className="ps-eco-link emerald">PoliReportの詳細を見る →</span>
                 </div>
-              </Link>
+              </a>
 
               <a
-                href={buildPoliStepUtmUrl('https://polidash.jp/', 'start_eco_polidash', 'polistart')}
+                href={buildPoliStepUtmUrl('https://poliside.net/services#polidash', 'start_eco_polidash', 'polistart')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="ps-eco-card"
               >
                 <div className="ps-eco-thumb">
                   <img src="/ecosystem_polidash.jpg" alt="PoliDash ポスター管理" loading="lazy" decoding="async" />
-                  <span className="ps-eco-badge orange">完全0円 · ポスター管理</span>
+                  <span className="ps-eco-badge orange">CP中0円 · ポスター管理</span>
                 </div>
                 <div className="ps-eco-body">
                   <h3><Pin size={16} color="#EA580C" /> PoliDash</h3>
                   <p>掲示板の一括地図化・AI最短ルート生成・スタッフ共有で初日完了。</p>
-                  <span className="ps-eco-link orange">PoliDash を見る →</span>
+                  <span className="ps-eco-link orange">PoliDashの詳細を見る →</span>
                 </div>
               </a>
             </div>
@@ -926,11 +944,11 @@ export default function PoliStartPage() {
                   </li>
                   <li>
                     <CheckCircle2 size={16} />
-                    <span>候補者HP保守＆月1回60分相談（月額5,000円・税別・先着で初期制作0円モニター※）</span>
+                    <span>候補者HP保守＆月1回60分相談（月額5,500円税込・税抜5,000円・先着で初期制作0円モニター※）</span>
                   </li>
                   <li>
                     <CheckCircle2 size={16} />
-                    <span><strong>PoliStart・PoliStep・PoliDash・PoliReportの全有料機能がすべて込み</strong>（追加料金なし）</span>
+                    <span><strong>PoliDash 1選挙パス・PoliReportスタンダードプランの有料機能もすべて込み</strong>（追加料金なし）</span>
                   </li>
                 </ul>
                 <p className="ps-poliside-banner__note">
@@ -940,7 +958,7 @@ export default function PoliStartPage() {
 
               <div className="ps-poliside-banner__actions">
                 <a
-                  href={buildPoliStepUtmUrl('https://poliside.net/', 'start_poliside_banner', 'polistart')}
+                  href={buildPoliStepUtmUrl('https://poliside.net/services#poliside', 'start_poliside_banner', 'polistart')}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="ps-poliside-primary-btn"

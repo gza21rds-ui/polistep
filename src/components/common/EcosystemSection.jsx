@@ -1,16 +1,16 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { CheckCircle2, MapPin, MessageCircle, Pin, ReceiptText, Rocket } from 'lucide-react';
 import { buildPoliStepUtmUrl, trackEvent } from '../../lib/analytics';
 
 /**
  * PoliStart 式の「連携ツール（写真付き3カード）＋ 統一・大型 PoliSide バナー」
+ * 各カードのクリック先は全5サービス一覧ページ（https://poliside.net/services#<key>）へ遷移
  */
-export default function EcosystemSection({ activeApp = 'polistep', user = null }) {
+export default function EcosystemSection({ activeApp = 'polistep' }) {
   const allCards = [
     {
       key: 'polistart',
-      to: '/start',
+      href: buildPoliStepUtmUrl('https://poliside.net/services#polistart', `${activeApp}_eco_polistart`, activeApp),
       img: '/start_roadmap.jpg',
       alt: 'PoliStart 出馬手続きナビ',
       badge: '完全0円 · 出馬手続き',
@@ -18,23 +18,23 @@ export default function EcosystemSection({ activeApp = 'polistep', user = null }
       icon: Rocket,
       title: 'PoliStart',
       desc: '供託金・公費負担上限・必要書類＆逆算スケジュールを一括管理。',
-      cta: 'PoliStart を開く →',
+      cta: 'PoliStartの詳細を見る →',
     },
     {
       key: 'polistep',
-      to: user ? '/admin' : '/',
+      href: buildPoliStepUtmUrl('https://poliside.net/services#polistep', `${activeApp}_eco_polistep`, activeApp),
       img: '/auth_visual_modern.jpg',
       alt: 'PoliStep 政治活動マップ',
-      badge: 'CP中0円 · 活動マップ',
+      badge: '完全0円 · 活動マップ',
       badgeColor: '#2563EB',
       icon: MapPin,
       title: 'PoliStep',
       desc: '地域訪問・駅頭・対話ログをスマホ地図に記録＆30秒SNS日報生成。',
-      cta: 'PoliStep を開く →',
+      cta: 'PoliStepの詳細を見る →',
     },
     {
       key: 'polireport',
-      to: user ? '/report/app' : '/report',
+      href: buildPoliStepUtmUrl('https://poliside.net/services#polireport', `${activeApp}_eco_polireport`, activeApp),
       img: '/money_hero_visual.jpg',
       alt: 'PoliReport 政治資金収支報告書サポート',
       badge: '3ヶ月0円 · 収支報告書',
@@ -42,11 +42,11 @@ export default function EcosystemSection({ activeApp = 'polistep', user = null }
       icon: ReceiptText,
       title: 'PoliReport',
       desc: 'レシート撮影で法定13費目へ自動仕分け＆総務省様式CSV・A4台紙出力。',
-      cta: 'PoliReport を開く →',
+      cta: 'PoliReportの詳細を見る →',
     },
     {
       key: 'polidash',
-      href: buildPoliStepUtmUrl('https://polidash.jp/', `${activeApp}_eco_polidash`, activeApp),
+      href: buildPoliStepUtmUrl('https://poliside.net/services#polidash', `${activeApp}_eco_polidash`, activeApp),
       img: '/ecosystem_polidash.jpg',
       alt: 'PoliDash ポスター管理',
       badge: 'CP中0円 · ポスター管理',
@@ -54,7 +54,7 @@ export default function EcosystemSection({ activeApp = 'polistep', user = null }
       icon: Pin,
       title: 'PoliDash',
       desc: '掲示板の一括地図化・AI最短ルート生成・スタッフ共有で初日完了。',
-      cta: 'PoliDash を見る →',
+      cta: 'PoliDashの詳細を見る →',
     },
   ].filter((c) => c.key !== activeApp);
 
@@ -64,14 +64,31 @@ export default function EcosystemSection({ activeApp = 'polistep', user = null }
         <div className="eco-head">
           <span className="eco-eyebrow">ECOSYSTEM · 1 ACCOUNT</span>
           <h2>同じアカウントで、準備・活動・収支までひとつに。</h2>
-          <p>出馬手続き・駅頭・ポスター貼り・領収書整理まで、1つのアカウントでシームレスに連携できます。</p>
+          <p>
+            出馬手続き・駅頭・ポスター貼り・領収書整理まで、1つのアカウントでシームレスに連携できます。{' '}
+            <a
+              href={buildPoliStepUtmUrl('https://poliside.net/services', `${activeApp}_eco_all_services`, activeApp)}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: '#EA580C', fontWeight: 800, textDecoration: 'none', whiteSpace: 'nowrap' }}
+            >
+              全5サービス一覧を見る ↗
+            </a>
+          </p>
         </div>
 
         <div className="eco-grid-3">
           {allCards.map((card) => {
             const Icon = card.icon;
-            const body = (
-              <>
+            return (
+              <a
+                key={card.key}
+                href={card.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="eco-card"
+                onClick={() => trackEvent('ecosystem_outbound_click', { target_product: card.key, cta_location: `${activeApp}_eco_${card.key}` })}
+              >
                 <div className="eco-card-thumb">
                   <img src={card.img} alt={card.alt} loading="lazy" decoding="async" />
                   <span className="eco-card-badge" style={{ background: card.badgeColor }}>
@@ -88,24 +105,7 @@ export default function EcosystemSection({ activeApp = 'polistep', user = null }
                     {card.cta}
                   </span>
                 </div>
-              </>
-            );
-
-            return card.href ? (
-              <a
-                key={card.key}
-                href={card.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="eco-card"
-                onClick={() => trackEvent('ecosystem_outbound_click', { target_product: card.key, cta_location: `${activeApp}_eco_${card.key}` })}
-              >
-                {body}
               </a>
-            ) : (
-              <Link key={card.key} to={card.to} className="eco-card">
-                {body}
-              </Link>
             );
           })}
         </div>
@@ -132,11 +132,11 @@ export default function EcosystemSection({ activeApp = 'polistep', user = null }
               </li>
               <li>
                 <CheckCircle2 size={15} />
-                <span>候補者HP保守＆月1回60分相談（月額5,000円・税別・先着で初期制作0円モニター※）</span>
+                <span>候補者HP保守＆月1回60分相談（月額5,500円税込・税抜5,000円・先着で初期制作0円モニター※）</span>
               </li>
               <li>
                 <CheckCircle2 size={15} />
-                <span><strong>PoliStart・PoliStep・PoliDash・PoliReportの全有料機能がすべて込み</strong>（追加料金なし）</span>
+                <span><strong>PoliDash 1選挙パス・PoliReportスタンダードプランの有料機能もすべて込み</strong>（追加料金なし）</span>
               </li>
             </ul>
             <p className="eco-poliside-note">
@@ -146,7 +146,7 @@ export default function EcosystemSection({ activeApp = 'polistep', user = null }
 
           <div className="eco-poliside-actions">
             <a
-              href={buildPoliStepUtmUrl('https://poliside.net/', `${activeApp}_poliside_banner`, activeApp)}
+              href={buildPoliStepUtmUrl('https://poliside.net/services#poliside', `${activeApp}_poliside_banner`, activeApp)}
               target="_blank"
               rel="noopener noreferrer"
               className="eco-poliside-btn-primary"
