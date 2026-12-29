@@ -4026,3 +4026,33 @@
 /* 姉妹カード：PoliStep 本来の青を維持 */
 .ps-eco-badge.sky { color: #0369A1; }
 .ps-eco-link.sky { color: #0284C7; }
+
+/* 1行にまとめた凡例＋目安注記＆スッキリ余白 */
+.ps-compact-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.55rem;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: #64748B;
+  margin-bottom: 0.75rem;
+  padding: 0 0.15rem;
+}
+
+.ps-compact-legend__note {
+  color: #64748B;
+  font-size: 0.72rem;
+}
+
+#ecosystem {
+  scroll-margin-top: 76px;
+}
+
+.ps-section {
+  padding: 2.65rem 1.25rem;
+}
+
+.ps-section-header {
+  margin: 0 auto 1.6rem;
+}

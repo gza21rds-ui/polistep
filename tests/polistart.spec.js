@@ -7,10 +7,9 @@ test.describe('PoliStart (/start) 1本道やることリスト＆安心サポー
 
     await page.goto('/start');
 
-    // ヒーロー（LP v2）＆共通アプリ切替バー＆課題解決ストリップ確認
+    // ヒーロー（LP v2）確認
     await expect(page.locator('.ps-hero-v2')).toBeVisible();
     await expect(page.locator('.ps-float-card')).toHaveCount(2);
-    await expect(page.locator('.ps-pain-strip')).toBeVisible();
     await expect(page.locator('h1')).toContainText('はじめての立候補を');
 
     // 独立サービスヘッダー：PoliStartロゴ＋自サービスナビ、上部の切替バーは無し
@@ -35,10 +34,11 @@ test.describe('PoliStart (/start) 1本道やることリスト＆安心サポー
     await showcase.getByRole('tab', { name: /STEP 3/ }).click();
     await expect(showcase.locator('.ps-iphone-screen')).toContainText('法定日を1タップ登録');
 
-    // ビジュアル料金カード・スイート連携3カード・クロージングCTA・独自フッター確認
-    await expect(page.locator('.ps-pricing-card')).toBeVisible();
+    // スイート連携3カード・独自フッター確認（スリム化で重複セクションは削除済み）
+    await expect(page.locator('.ps-pain-strip')).toHaveCount(0);
+    await expect(page.locator('.ps-pricing-card')).toHaveCount(0);
+    await expect(page.locator('.ps-final-cta')).toHaveCount(0);
     await expect(page.locator('.ps-eco-grid .ps-eco-card')).toHaveCount(3);
-    await expect(page.locator('.ps-final-cta')).toBeVisible();
     const footer = page.locator('footer.ps-footer');
     await expect(footer).toBeVisible();
     await expect(footer.locator('img[alt="PoliStart"]')).toBeVisible();
@@ -93,10 +93,10 @@ test.describe('PoliStart (/start) 1本道やることリスト＆安心サポー
 
     // STEP 2：質問メモ＆公費負担シミュレーターをインライン展開
     await page.locator('.ps-step-pill', { hasText: 'STEP 2' }).click();
-    await page.locator('.ps-task-card', { hasText: '立候補予定者説明会' }).locator('.ps-task-summary-btn').click();
+    await page.locator('.ps-task-card', { hasText: '選管の説明会' }).locator('.ps-task-summary-btn').click();
     await expect(page.locator('text=選管に電話・訪問するときにそのまま使える質問メモ')).toBeVisible();
 
-    await page.locator('.ps-task-card', { hasText: '出納責任者を決める（選挙事務所は任意・自宅指定も可）' }).locator('.ps-task-summary-btn').click();
+    await page.locator('.ps-task-card', { hasText: '出納責任者を決める（事務所は任意・自宅可）' }).locator('.ps-task-summary-btn').click();
     await expect(page.locator('.ps-task-detail')).toContainText('自宅を事務所として指定');
 
     await page.locator('.ps-task-card', { hasText: '公費負担対応確認' }).locator('.ps-task-summary-btn').click();

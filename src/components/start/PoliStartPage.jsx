@@ -357,7 +357,7 @@ export default function PoliStartPage() {
                 スマホで整理。
               </h1>
               <p className="ps-hero-v2-lead">
-                選挙区分と告示日を選ぶだけで、供託金・公費負担上限・必須書類・逆算スケジュールが一目でわかります。
+                選挙区分と告示日を選ぶだけで、供託金・公費上限・やることリストを一括整理。
               </p>
 
               <div className="ps-hero-actions">
@@ -478,56 +478,23 @@ export default function PoliStartPage() {
           )}
         </section>
 
-        {/* ===== 2. 課題解決ポイント 3枚ストリップ（ダークネイビー帯） ===== */}
-        <section className="ps-pain-strip" aria-label="PoliStartが選ばれる理由">
-          <div className="ps-container ps-pain-grid">
-            <div className="ps-pain-item">
-              <div className="ps-pain-icon"><Coins size={20} /></div>
-              <div>
-                <strong>お金の不安を3秒で解消</strong>
-                <span>供託金・公費負担上限・没収ラインを自動試算。</span>
-              </div>
-            </div>
-            <div className="ps-pain-item">
-              <div className="ps-pain-icon"><ListChecks size={20} /></div>
-              <div>
-                <strong>必須と任意が一目でわかる</strong>
-                <span>法的必須／ほぼ必須／任意を色分け。不要項目は除外OK。</span>
-              </div>
-            </div>
-            <div className="ps-pain-item">
-              <div className="ps-pain-icon"><Calendar size={20} /></div>
-              <div>
-                <strong>Googleカレンダー＆無料保存</strong>
-                <span>法定日を1タップ登録。無料アカウントでスマホ・PC同期。</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ===== 3. インタラクティブ iPhone デモ（3ステップ） ===== */}
+        {/* ===== 2. インタラクティブ iPhone デモ（3ステップ） ===== */}
         <section id="how-to-use" className="ps-section ps-section-warm">
           <div className="ps-container">
             <div className="ps-section-header">
-              <span className="ps-eyebrow">STEP BY STEP · LIVE DEMO</span>
-              <h2 className="ps-section-title">スマホ3ステップで、出馬準備の全体像がスッキリ。</h2>
-              <p className="ps-section-desc">
-                条件選択 → やることチェック＆試算 → カレンダー登録。実際の画面イメージをタップして体験できます。
-              </p>
+              <span className="ps-eyebrow">HOW TO USE</span>
+              <h2 className="ps-section-title">3ステップで、出馬準備がスッキリ。</h2>
             </div>
             <StartFeatureShowcase />
           </div>
         </section>
 
-        {/* ===== 4. 実践ツール本体：かんたん2タップ設定 ＋ 5ステップやることリスト ===== */}
+        {/* ===== 3. 実践ツール本体：かんたん2タップ設定 ＋ 5ステップやることリスト ===== */}
         <section id="start-nav-tool" className="ps-section ps-section-tool">
           <div className="ps-container">
             <div className="ps-section-header">
-              <span className="ps-eyebrow orange">試算はそのままOK（保存は無料登録）</span>
-              <h2 className="ps-section-title">あなたの選挙に合わせた「やること＆お金」を作成</h2>
-              <p className="ps-section-desc">
-                2つ選ぶだけで供託金・公費負担・提出スケジュールを自動反映。気になる行をタップすると詳細ツールが開きます。
-              </p>
+              <span className="ps-eyebrow orange">試算・閲覧は登録不要</span>
+              <h2 className="ps-section-title">やること＆お金リストを作成</h2>
             </div>
 
             {/* かんたん2タップ設定 ＋ 1行目安サマリー */}
@@ -566,7 +533,7 @@ export default function PoliStartPage() {
                     onClick={handleApplyUnified2027}
                   >
                     <Sparkles size={15} />
-                    <span>2027年 統一地方選（予定・自治体により対象外あり）</span>
+                    <span>2027 統一地方選（予定）</span>
                   </button>
 
                   <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
@@ -596,8 +563,8 @@ export default function PoliStartPage() {
                   <span className="ps-req-pill mini is-optional">任意</span>
                   <span>
                     {showAdvanced
-                      ? 'くわしい設定をとじる'
-                      : `政令市・知事・掲示場数などを調整する${isOtherElection ? `（選択中：${spec.shortLabel}）` : ''}`}
+                      ? '詳細設定をとじる'
+                      : `詳細設定（政令市・知事・掲示場数）${isOtherElection ? `：${spec.shortLabel}` : ''}`}
                   </span>
                   <ChevronDown
                     size={15}
@@ -705,13 +672,9 @@ export default function PoliStartPage() {
                     aria-expanded={showMoneyBasics}
                   >
                     <HelpCircle size={14} />
-                    <span>{showMoneyBasics ? '基礎解説をとじる' : 'そもそも供託金・公費負担とは？（30秒でわかる）'}</span>
+                    <span>{showMoneyBasics ? '基礎解説をとじる' : '供託金・公費とは？'}</span>
                     <ChevronDown size={14} className="ps-basics-chevron" />
                   </button>
-                </div>
-
-                <div className="ps-summary-hint">
-                  ※STEP 2・STEP 3 の該当項目をタップすると、公費試算・返還ライン・必須4点セットが開きます
                 </div>
 
                 {showMoneyBasics && (
@@ -758,13 +721,6 @@ export default function PoliStartPage() {
             </div>
 
             {/* 1本道のやること5ステップ */}
-            <div className="ps-section-heading">
-              <div>
-                <h2>3. やることリストを上から進めよう</h2>
-                <p>最初はシンプル。気になる行をタップすると、計算機・書類チェック・詳しい解説が開きます</p>
-              </div>
-            </div>
-
             {loading ? (
               <div className="ps-card" style={{ textAlign: 'center', padding: '2.5rem', color: '#64748B', fontWeight: 700 }}>
                 読み込み中...
@@ -783,83 +739,12 @@ export default function PoliStartPage() {
           </div>
         </section>
 
-        {/* ===== 5. ビジュアル ¥0 料金カード ===== */}
-        <section id="pricing" className="ps-section ps-section-warm">
+        {/* ===== 4. 連携ツール（写真付き3カード）＋ ビジュアル型 PoliSide バナー ===== */}
+        <section id="ecosystem" className="ps-section ps-section-white">
           <div className="ps-container">
             <div className="ps-section-header">
-              <span className="ps-eyebrow">PRICING</span>
-              <h2 className="ps-section-title">全機能、ずっと完全0円。</h2>
-              <p className="ps-section-desc">
-                はじめての挑戦で「調べるだけで疲れる」をなくすために、出馬手続きナビはすべて無料で開放しています。
-              </p>
-            </div>
-
-            <div className="ps-pricing-card">
-              <div className="ps-pricing-media">
-                <img
-                  src="/start_money.jpg"
-                  alt="供託金と公費負担をわかりやすく整理するイメージ"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div className="ps-pricing-overlay">
-                  <span className="ps-pricing-pill">● 2027 統一地方選 応援</span>
-                  <div className="ps-pricing-caption">クレカ不要・保存は無料登録</div>
-                </div>
-              </div>
-
-              <div className="ps-pricing-body">
-                <div className="ps-pricing-head">
-                  <div>
-                    <h3>PoliStart フル機能</h3>
-                    <p>出馬準備チェック・試算・カレンダー</p>
-                  </div>
-                  <div className="ps-pricing-amount">
-                    ¥0<span>/ 月</span>
-                  </div>
-                </div>
-
-                <div className="ps-pricing-chips">
-                  <div className="ps-pricing-chip"><ListChecks size={15} color="#5B4AE6" /> 全24項目ロードマップ</div>
-                  <div className="ps-pricing-chip"><Coins size={15} color="#EA580C" /> 公費・没収ライン試算</div>
-                  <div className="ps-pricing-chip"><FileCheck2 size={15} color="#059669" /> 必須4点セット確認</div>
-                  <div className="ps-pricing-chip"><Calendar size={15} color="#7C3AED" /> Googleカレンダー連携</div>
-                </div>
-
-                <Link
-                  to={primaryCtaTo}
-                  className="ps-btn-lg ps-btn-primary-lg ps-btn-block"
-                  onClick={() => {
-                    if (!authUser) handleSaveBeforeAuth();
-                  }}
-                >
-                  {authUser ? 'マイページを開く' : '無料で進捗をクラウド保存'} <ArrowRight size={17} />
-                </Link>
-                <div className="ps-pricing-foot-note">
-                  ※ チェックリストの閲覧・試算・カレンダー登録はアカウント登録なしでもそのままご利用いただけます。
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ===== 6. 連携ツール（写真付き3カード）＋ 統一・大型 PoliSide バナー ===== */}
-        <section className="ps-section ps-section-white">
-          <div className="ps-container">
-            <div className="ps-section-header">
-              <span className="ps-eyebrow">ECOSYSTEM · 1 ACCOUNT</span>
-              <h2 className="ps-section-title">同じ無料アカウントで、準備・活動・収支までひとつに。</h2>
-              <p className="ps-section-desc">
-                出馬手続きが終わったら、日々の駅頭・ポスター貼り・領収書整理までそのまま同じアカウントで連携できます。{' '}
-                <a
-                  href={buildPoliStepUtmUrl('https://poliside.net/services', 'start_eco_all_services', 'polistart')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ color: '#EA580C', fontWeight: 800, textDecoration: 'none', whiteSpace: 'nowrap' }}
-                >
-                  全5サービス一覧を見る ↗
-                </a>
-              </p>
+              <span className="ps-eyebrow">ECOSYSTEM</span>
+              <h2 className="ps-section-title">同じ無料アカウントで、選挙準備も活動もひとつに。</h2>
             </div>
 
             <div className="ps-eco-grid">
@@ -875,8 +760,8 @@ export default function PoliStartPage() {
                 </div>
                 <div className="ps-eco-body">
                   <h3><MapPin size={16} color="#0284C7" /> PoliStep</h3>
-                  <p>地域訪問・駅頭・対話ログをスマホ地図に記録＆30秒SNS日報生成。</p>
-                  <span className="ps-eco-link sky">PoliStepの詳細を見る →</span>
+                  <p>地域回り・駅頭を地図記録＆30秒SNS日報。</p>
+                  <span className="ps-eco-link sky">詳細を見る →</span>
                 </div>
               </a>
 
@@ -892,8 +777,8 @@ export default function PoliStartPage() {
                 </div>
                 <div className="ps-eco-body">
                   <h3><ReceiptText size={16} color="#109B6B" /> PoliReport</h3>
-                  <p>レシート撮影で法定13費目へAI自動仕分け（月10枚無料）＆総務省様式CSV出力。</p>
-                  <span className="ps-eco-link emerald">PoliReportの詳細を見る →</span>
+                  <p>領収書撮影でAI自動仕分け＆CSV出力。</p>
+                  <span className="ps-eco-link emerald">詳細を見る →</span>
                 </div>
               </a>
 
@@ -909,13 +794,13 @@ export default function PoliStartPage() {
                 </div>
                 <div className="ps-eco-body">
                   <h3><Pin size={16} color="#EA580C" /> PoliDash</h3>
-                  <p>掲示板の一括地図化・AI最短ルート生成・スタッフ共有で初日完了。</p>
-                  <span className="ps-eco-link orange">PoliDashの詳細を見る →</span>
+                  <p>掲示板マップ＆最短ルートで初日完了。</p>
+                  <span className="ps-eco-link orange">詳細を見る →</span>
                 </div>
               </a>
             </div>
 
-            {/* 統一・大型 PoliSide 伴走サポート誘導（ページ内1箇所に集約） */}
+            {/* 統一・ビジュアル型 PoliSide 伴走サポート誘導（ページ内1箇所に集約） */}
             <section className="ps-poliside-banner" aria-label="PoliSide 伴走サポート・候補者HP制作">
               <div className="ps-poliside-banner__media">
                 <img
@@ -929,30 +814,18 @@ export default function PoliStartPage() {
               <div className="ps-poliside-banner__content">
                 <div className="ps-poliside-banner__badge">
                   <MessageCircle size={14} />
-                  <span>PoliSide（ポリサイド）伴走サポート・候補者HP制作</span>
+                  <span>PoliSide 伴走サポート・HP制作</span>
                 </div>
                 <h2 className="ps-poliside-banner__title">
-                  「やることが多すぎて不安…」と感じたら、プロと壁打ちしませんか？
+                  ひとりで悩まず、
+                  <br />
+                  プロと壁打ちしませんか？
                 </h2>
-                <p className="ps-poliside-banner__lead">
-                  手続きの進め方、チラシや選挙公報の言葉選び、候補者ホームページ制作まで、無所属新人・若手挑戦者に特化して伴走します。
+                <p className="ps-poliside-banner__lead" style={{ marginBottom: '0.45rem' }}>
+                  初回60分無料LINE相談・候補者HP制作（月額5,000円〜・全DXアプリの有料機能込み※）
                 </p>
-                <ul className="ps-poliside-banner__list">
-                  <li>
-                    <CheckCircle2 size={16} />
-                    <span>初回60分 無料LINE相談（疑問の整理・壁打ちだけでもOK）</span>
-                  </li>
-                  <li>
-                    <CheckCircle2 size={16} />
-                    <span>候補者HP保守＆月1回60分相談（月額5,500円税込・税抜5,000円・先着で初期制作0円モニター※）</span>
-                  </li>
-                  <li>
-                    <CheckCircle2 size={16} />
-                    <span><strong>PoliDash 1選挙パス・PoliReportスタンダードプランの有料機能もすべて込み</strong>（追加料金なし）</span>
-                  </li>
-                </ul>
-                <p className="ps-poliside-banner__note">
-                  ※初期HP制作費0円モニターは先着枠・継続サポート等の適用条件があります。詳細はPoliSide公式サイトをご確認ください。
+                <p className="ps-poliside-banner__note" style={{ marginTop: 0 }}>
+                  ※先着の初期HP制作0円モニターは適用条件あり。
                 </p>
               </div>
 
@@ -970,7 +843,7 @@ export default function PoliStartPage() {
                     })
                   }
                 >
-                  <span>PoliSideの詳細・無料相談を見る ↗</span>
+                  <span>詳細・無料相談を見る ↗</span>
                 </a>
                 <a
                   href="https://lin.ee/en5smI7"
@@ -1069,43 +942,12 @@ export default function PoliStartPage() {
           </div>
         </section>
 
-        {/* ===== 8. クロージング CTA バンド ===== */}
-        <section className="ps-final-cta">
-          <div className="ps-container ps-final-cta-inner">
-            <span className="ps-final-badge">
-              <ShieldCheck size={14} /> 試算はそのまま・無料アカウントで進捗をクラウド保存
-            </span>
-            <h2>
-              出馬手続きの迷いをなくして、
-              <br />
-              地域に向き合う時間をつくろう。
-            </h2>
-            <p>
-              まずは自分の選挙区分を選ぶところから。30秒で供託金・公費負担・やることリストが手元に揃います。
-            </p>
-            <div className="ps-final-actions">
-              <Link
-                to={primaryCtaTo}
-                className="ps-btn-lg ps-btn-white"
-                onClick={() => {
-                  if (!authUser) handleSaveBeforeAuth();
-                }}
-              >
-                {authUser ? 'マイページを開く' : '無料で進捗を保存する'} <ArrowRight size={18} />
-              </Link>
-              <a href="#start-nav-tool" className="ps-btn-lg ps-btn-ghost-white">
-                <Rocket size={16} /> やることリストに戻る
-              </a>
-            </div>
-          </div>
-        </section>
-
         {/* 免責事項バンド */}
         <div className="ps-disclaimer-band">
           <div className="ps-container">
             <div className="ps-disclaimer" style={{ marginTop: 0 }}>
               <strong>【ご注意】</strong>
-              金額や時期の目安は令和7年6月公職選挙法施行令改正基準・2026年1月施行規格にもとづく一般的な参考です。説明会・事前審査の日程、戸籍の有効期限、公費負担の有無（特に町村は任意導入）や上限単価は<strong>各自治体により異なります</strong>。実際の手続きは必ず管轄の選挙管理委員会が配布する最新の手引きをご確認ください。
+              金額・日程は令和7年改正基準の一般的な目安です。公費負担の有無や提出期限は<strong>各自治体で異なる</strong>ため、必ず管轄の選挙管理委員会の最新案内をご確認ください。
             </div>
           </div>
         </div>

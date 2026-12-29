@@ -41,8 +41,8 @@ export default function StartHeader({ user = null, onBeforeRegister }) {
   const navItems = [
     { href: '#how-to-use', label: '使い方' },
     { href: '#start-nav-tool', label: 'やることリスト' },
-    { href: '#pricing', label: '料金' },
-    { href: '#faq', label: 'よくある質問' },
+    { href: '#ecosystem', label: '姉妹ツール' },
+    { href: '#faq', label: 'FAQ' },
   ];
 
   const suiteItems = [

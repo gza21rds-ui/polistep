@@ -190,8 +190,7 @@ export default function StartSchedulePanel({
         <div style={{ flex: 1 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.2rem' }}>
             <span style={{ fontSize: '0.73rem', fontWeight: 900, color: activePhase.color }}>
-              {activePhase.badge}・{activePhase.subtitle}（
-              法的必須 {legalReqCount} / ほぼ必須 {recCount} / 任意 {optCount}）
+              {activePhase.badge}・{activePhase.subtitle}
             </span>
 
             {legalReqCount > 0 && legalReqCount < activePhaseTasks.length && (
@@ -210,20 +209,12 @@ export default function StartSchedulePanel({
         </div>
       </div>
 
-      {/* 3段階バッジ凡例＋日程目安の注記 */}
-      <div className="ps-req-legend">
-        <span>
-          <span className="ps-req-pill mini is-required">法的必須</span> 法律でかならず必要
-        </span>
-        <span>
-          <span className="ps-req-pill mini is-recommended">ほぼ必須</span> 実務上やっておくと安全
-        </span>
-        <span>
-          <span className="ps-req-pill mini is-optional">任意</span> やらない（対象外）にできます
-        </span>
-      </div>
-      <div className="ps-approx-note">
-        ※「ごろ目安」の日程は一般的な参考です。説明会や事前審査の日程は<strong>自治体ごとに必ず異なります</strong>。各行をタップすると詳細解説・計算ツール・書類チェックが開きます。
+      {/* 1行にまとめた凡例＋目安注記 */}
+      <div className="ps-compact-legend">
+        <span className="ps-req-pill mini is-required">法的必須</span>
+        <span className="ps-req-pill mini is-recommended">ほぼ必須</span>
+        <span className="ps-req-pill mini is-optional">任意</span>
+        <span className="ps-compact-legend__note">※「ごろ目安」は自治体により異なります。各行をタップで詳細表示</span>
       </div>
 
       {/* このステップのやること一覧 */}

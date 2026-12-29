@@ -324,7 +324,7 @@ export const START_PHASES = [
   {
     id: 2,
     badge: 'STEP 2',
-    shortTitle: '説明会＆業者探し',
+    shortTitle: '説明会・業者',
     title: '選管説明会・業者手配・契約準備',
     subtitle: '告示の2〜1ヶ月前',
     beginnerLead: '市役所（選管）の説明会に出て、手引きをもらい、ポスターや車の段取りを進めます。',
@@ -394,7 +394,7 @@ export const START_TASKS = [
   {
     key: 'political_group_setup',
     phase: 1,
-    title: '政治団体の設立届を提出する（設立後7日以内）',
+    title: '政治団体の設立届を出す（設立7日以内）',
     description: '立候補の届出だけなら不要ですが、告示前に討議資料（政治活動チラシ）を配ったり寄附を受けたりする場合は、政治資金規正法により設立後7日以内の届出が必須です。代表者・会計責任者の最小2名体制で届け出ます。',
     offsetType: 'notice',
     offsetDays: -150,
@@ -411,7 +411,7 @@ export const START_TASKS = [
   {
     key: 'dedicated_bank_account',
     phase: 1,
-    title: '政治団体名義（または選挙専用）の銀行口座を開設する',
+    title: '選挙専用の銀行口座を開設',
     description: '個人の生活費と資金が混ざらないよう専用口座を用意するのが実務上おすすめです。設立届の控え（受理印付き）があるとスムーズです。',
     offsetType: 'notice',
     offsetDays: -135,
@@ -426,7 +426,7 @@ export const START_TASKS = [
   {
     key: 'employment_rules_check',
     phase: 1,
-    title: '就業規則・休職／退職タイミングの確認（会社員の方）',
+    title: '就業規則・休職タイミング確認',
     description: '兼業・政治活動規定を確認し、告示前後の有給取得や退職手続きの段取りを早めに整理しておきます。',
     offsetType: 'notice',
     offsetDays: -120,
@@ -443,7 +443,7 @@ export const START_TASKS = [
   {
     key: 'pre_election_rules_review',
     phase: 1,
-    title: '事前運動の禁止ラインと討議資料・2連ポスターのルール確認',
+    title: '事前運動の禁止ルールを確認',
     description: '告示日前の投票依頼や戸別訪問違反を防ぎつつ、討議資料チラシ・2連ポスター・駅立ちを適法に運用する基準を陣営全員で共有します。',
     offsetType: 'notice',
     offsetDays: -105,
@@ -461,7 +461,7 @@ export const START_TASKS = [
   {
     key: 'website_and_line_setup',
     phase: 1,
-    title: '公式ホームページ・公式LINE・SNSの立ち上げ',
+    title: '公式HP・LINE・SNSを準備',
     description: '名刺や討議資料のQRコードの受け皿となる公式HPと公式LINEを整備します。AEO（AI検索）対策としてプロフィールと政策3本柱を明記します。',
     offsetType: 'notice',
     offsetDays: -90,
@@ -479,7 +479,7 @@ export const START_TASKS = [
   {
     key: 'senkan_briefing_schedule',
     phase: 2,
-    title: '管轄の選挙管理委員会へ「立候補予定者説明会」の日程を確認・参加',
+    title: '選管の説明会を確認・参加',
     description: '開催時期は自治体ごとに大きく異なります（告示1〜2ヶ月前ごろが多い）。説明会で届出書類一式・公費負担マニュアル・掲示板リスト入手手順が配布されるため出席（または代理出席）しましょう。',
     offsetType: 'notice',
     offsetDays: -55,
@@ -494,7 +494,7 @@ export const START_TASKS = [
   {
     key: 'koseki_certificate',
     phase: 2,
-    title: '戸籍謄本または戸籍抄本を取得する',
+    title: '戸籍謄本または抄本を取得',
     description: '本籍地が遠方の場合はコンビニ交付または郵送請求が必要です。発行期限の目安は「告示日から逆算して3ヶ月以内」が多いですが、住民票の添付要否ふくめ自治体ごとに異なるため選管の案内を確認してください。',
     offsetType: 'notice',
     offsetDays: -45,
@@ -509,7 +509,7 @@ export const START_TASKS = [
   {
     key: 'treasurer_and_office',
     phase: 2,
-    title: '出納責任者を決める（選挙事務所は任意・自宅指定も可）',
+    title: '出納責任者を決める（事務所は任意・自宅可）',
     description: 'お金の出し入れを管理する「出納責任者」の選任は法律上の必須事項です（候補者本人の兼任も可・実務上は信頼できる別人が安心）。一方、「選挙事務所」の設置は必須ではなく任意です。費用をかけたくない場合は自宅を事務所として指定することもできます（1箇所まで・投票所から300m以上離れた場所）。',
     offsetType: 'notice',
     offsetDays: -45,
@@ -524,7 +524,7 @@ export const START_TASKS = [
   {
     key: 'vendor_quotes_subsidy',
     phase: 2,
-    title: 'ポスター・ビラ印刷＆選挙カー業者の見積と公費負担対応確認',
+    title: '印刷・選挙カーの公費負担対応確認',
     description: 'ネット印刷や地元業者が「選挙公営（公費負担）の請求書・証明書作成」に対応しているか事前確認します。公費負担の有無（特に町村は任意導入）や上限額は自治体の条例により異なります。',
     offsetType: 'notice',
     offsetDays: -40,
@@ -541,7 +541,7 @@ export const START_TASKS = [
   {
     key: 'poster_flyer_design',
     phase: 2,
-    title: '選挙ポスター・法定ビラ・選挙はがきのデザイン制作と入稿準備',
+    title: 'ポスター・ビラ・はがき入稿準備',
     description: '2026年1月1日施行の法改正により、ポスター規格は全選挙で「長さ42cm×幅40cm以内」に統一されています。また、品位保持規定（候補者氏名の見やすい表示義務・商品の広告など営業宣伝の禁止）および掲示責任者・印刷者の氏名住所記載も必ず確認してください。',
     offsetType: 'notice',
     offsetDays: -30,
@@ -558,7 +558,7 @@ export const START_TASKS = [
   {
     key: 'deposit_payment',
     phase: 3,
-    title: '法務局で供託金を納付し「供託証明書」を受け取る',
+    title: '法務局で供託金を納付',
     description: '管轄の法務局（供託所）で法定の供託金を納付します。法律上の期限は立候補届出時までですが、平日窓口のみのため事前審査前までに余裕を持って完了させておくと安心です。',
     offsetType: 'notice',
     offsetDays: -21,
@@ -575,7 +575,7 @@ export const START_TASKS = [
   {
     key: 'filing_four_docs',
     phase: 3,
-    title: '立候補届出「必須4点セット」の記入・押印を完了する',
+    title: '立候補届出「必須4点セット」準備',
     description: '①候補者届出書（投票日現在の年齢を記入）②供託証明書 ③宣誓書 ④戸籍謄本/抄本。政党公認時は所属党派証明書、通称希望時は通称認定申請書も揃えます。',
     offsetType: 'notice',
     offsetDays: -18,
@@ -590,7 +590,7 @@ export const START_TASKS = [
   {
     key: 'election_bulletin_draft',
     phase: 3,
-    title: '選挙公報の掲載申請書・原稿・顔写真データを作成する',
+    title: '選挙公報の原稿・写真を作成',
     description: '全世帯に配布される選挙公報は、事前審査時に確認を受けるのが一般的です。最終期限は多くの自治体で告示日17時までですが、事前審査時の提出を求められる場合もあります。',
     offsetType: 'notice',
     offsetDays: -18,
@@ -605,7 +605,7 @@ export const START_TASKS = [
   {
     key: 'pre_examination',
     phase: 3,
-    title: '選挙管理委員会の「立候補届出 事前審査」を受審する',
+    title: '選管の事前審査を受ける',
     description: '法律上の必須手続きではありませんが、告示日本番の書類不備（不受理リスク）を防ぐため全国ほぼすべての自治体で行われる実務上必須のステップです。開催日は選管の指定日をご確認ください。',
     offsetType: 'notice',
     offsetDays: -14,
@@ -620,7 +620,7 @@ export const START_TASKS = [
   {
     key: 'poster_board_list_polidash',
     phase: 3,
-    title: '公営ポスター掲示板の住所リストを入手し貼付ルート＆人員を割り振る',
+    title: 'ポスター掲示板リスト＆ルート作成',
     description: '選管から配布される掲示板リストの配布時期や形式（紙／CSV等）は自治体により異なります。入手したら早めに地図化して担当エリアを割り振っておきます。',
     offsetType: 'notice',
     offsetDays: -14,
@@ -636,7 +636,7 @@ export const START_TASKS = [
   {
     key: 'two_shot_poster_removal',
     phase: 3,
-    title: '2連ポスター等の政治活動用掲示物の撤去・切替スケジュール確認',
+    title: '2連ポスターの撤去時期を確認',
     description: '任期満了の6ヶ月前ルールや告示日以降の掲示制限に抵触しないよう、貼付箇所リストをもとに撤去漏れゼロで対応します。',
     offsetType: 'notice',
     offsetDays: -7,
@@ -655,7 +655,7 @@ export const START_TASKS = [
   {
     key: 'notice_day_filing',
     phase: 4,
-    title: '【告示日】立候補届出（8:30〜17:00）＆届出順抽選・七つ道具受領',
+    title: '【告示日】立候補届出・抽選・七つ道具',
     description: '8:30集合のくじ引きで届出順（ポスター掲示板番号）が確定します。受理後、腕章・標旗・証紙交付票などの「七つ道具」を受け取り選挙運動がスタートします。',
     offsetType: 'notice',
     offsetDays: 0,
@@ -670,7 +670,7 @@ export const START_TASKS = [
   {
     key: 'notice_day_poster_pasting',
     phase: 4,
-    title: '【告示日】掲示板番号を陣営へ一斉連絡し公営ポスターを一斉貼付',
+    title: '【告示日】公営ポスターを一斉貼付',
     description: '抽選で決まった番号を即座にボランティアへ共有し、PoliDashで貼付完了状況をリアルタイム確認しながら初日中に貼り切ります。',
     offsetType: 'notice',
     offsetDays: 0,
@@ -686,7 +686,7 @@ export const START_TASKS = [
   {
     key: 'office_and_treasurer_filing',
     phase: 4,
-    title: '出納責任者選任届（必須）＋ 設置時は選挙事務所設置届・公費契約届出',
+    title: '出納責任者選任届（必須）＋設置時・公費届出',
     description: '出納責任者を選任して届け出る前は、寄附の受け取りや費用の支出が原則できないため最優先で提出します。選挙事務所を設置する場合（自宅指定を含む）は「選挙事務所設置届」も直ちに提出します。公費負担を利用する場合は業者との契約書写しの提出期限も当日中に済ませるのが鉄則です。',
     offsetType: 'notice',
     offsetDays: 0,
@@ -701,7 +701,7 @@ export const START_TASKS = [
   {
     key: 'flyer_seal_and_postcard',
     phase: 4,
-    title: '選挙運動用ビラの証紙交付・貼付＆選挙はがきの郵便局差出し',
+    title: 'ビラ証紙貼付・選挙はがき差出し',
     description: '選管から交付された「証紙」を法定ビラ1枚ずつに貼付します（証紙なし配布は違反・ポスティング不可）。選挙はがきは指定郵便局で「選挙用」表示を受けて差し出します。',
     offsetType: 'notice',
     offsetDays: 1,
@@ -716,7 +716,7 @@ export const START_TASKS = [
   {
     key: 'campaign_end_rules',
     phase: 4,
-    title: '【投票日前日】20:00マイク納め・23:59ネット更新終了の確認',
+    title: '【投票日前日】20時マイク・24時ネット終了',
     description: '街頭演説・連呼は20:00まで、SNSやHPの新規更新は23:59まで。投票日当日の新たな投票依頼・更新・RT等は公選法違反になるため陣営全員へ周知します。',
     offsetType: 'voting',
     offsetDays: -1,
@@ -733,7 +733,7 @@ export const START_TASKS = [
   {
     key: 'campaign_expense_report',
     phase: 5,
-    title: '選挙運動費用収支報告書を提出する（投票日から15日以内）',
+    title: '選挙運動費用収支報告書を提出（15日以内）',
     description: '出納責任者が選挙運動に関する全収入・支出をまとめ、領収書写しを添付して選管へ提出します。提出義務違反は罰則対象となり得る最重要期限です（収支0円でも提出必須）。',
     offsetType: 'voting',
     offsetDays: 15,
@@ -749,7 +749,7 @@ export const START_TASKS = [
   {
     key: 'subsidy_claim_completion',
     phase: 5,
-    title: '公費負担（選挙公営）の実績確認・証明書交付と業者請求フォロー',
+    title: '公費負担の証明書提出・請求確認',
     description: 'ポスター・ビラ・選挙カーの納入証明書・確認書を選管へ提出し、契約業者から自治体への公費請求が滞りなく完了するようフォローします（没収点超え・条例導入自治体が条件）。',
     offsetType: 'voting',
     offsetDays: 14,
@@ -764,7 +764,7 @@ export const START_TASKS = [
   {
     key: 'deposit_refund_claim',
     phase: 5,
-    title: '法務局へ供託金の返還（取戻し）請求を行う',
+    title: '法務局へ供託金の返還請求',
     description: '没収点以上の得票があれば、選管から返還される供託証明書（返還事由証明付き）を持って法務局で口座振込による払渡請求を行います。',
     offsetType: 'voting',
     offsetDays: 21,

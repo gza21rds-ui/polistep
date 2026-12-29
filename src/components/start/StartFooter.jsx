@@ -19,7 +19,7 @@ export default function StartFooter() {
             <ul className="ps-footer-list">
               <li><a href="#how-to-use">使い方</a></li>
               <li><a href="#start-nav-tool">やることリスト</a></li>
-              <li><a href="#pricing">料金</a></li>
+              <li><a href="#ecosystem">姉妹ツール</a></li>
               <li><a href="#faq">よくある質問</a></li>
               <li>
                 <Link to="/auth?mode=register&from=start" className="ps-footer-accent">
