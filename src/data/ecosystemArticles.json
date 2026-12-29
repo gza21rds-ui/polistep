@@ -1,5 +1,15 @@
 [
   {
+    "slug": "election-campaign-office-setup-home-or-rental",
+    "title": "選挙事務所は自宅でもOK？新人候補者の事務所選び・費用相場・届出と看板ルールの注意点",
+    "category": "選挙",
+    "published_at": "2026-12-29",
+    "date_jp": "2026年12月29日",
+    "url": "https://poliside.net/insight/posts/election-campaign-office-setup-home-or-rental?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_election-campaign-office-setup-home-or-rental",
+    "primary_product": "PoliSide",
+    "digest": "事務所での待機時間を減らし、PoliStepで日々のフィールド活動量を最大化する運用が新人陣営の勝ち筋です。"
+  },
+  {
     "slug": "local-election-political-group-registration-minimal-setup",
     "title": "政治団体設立の最短手順｜後援会を作らず最小2名で届出を完了し政治活動を始める実務ガイド",
     "category": "選挙",
@@ -48,15 +58,5 @@
     "url": "https://poliside.net/insight/posts/election-daily-activity-kpi-and-reverse-calculation?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_election-daily-activity-kpi-and-reverse-calculation",
     "primary_product": "PoliStep",
     "digest": "当選ラインと選挙日を入れるだけで1日の活動ノルマを10秒で逆算できる無料アプリがPoliStepです。"
-  },
-  {
-    "slug": "candidate-official-line-rich-menu-and-welcome-message",
-    "title": "候補者・地方議員の公式LINE設計ガイド｜初回あいさつ・リッチメニュー・ブロックされない配信頻度の鉄則",
-    "category": "発信",
-    "published_at": "2026-12-22",
-    "date_jp": "2026年12月22日",
-    "url": "https://poliside.net/insight/posts/candidate-official-line-rich-menu-and-welcome-message?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_candidate-official-line-rich-menu-and-welcome-message",
-    "primary_product": "PoliSide",
-    "digest": "地域回りで出会った方へ名刺やチラシから公式LINE登録をご案内し、活動量はPoliStepで可視化しましょう。"
   }
 ]
