@@ -81,7 +81,7 @@ export default function StartCalendarModal({
         <div className="ps-modal-header">
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <span className="ps-modal-icon">
-              <Calendar size={18} color="#0284C7" />
+              <Calendar size={18} color="#5B4AE6" />
             </span>
             <div>
               <h3 id="ps-cal-modal-title" className="ps-modal-title">

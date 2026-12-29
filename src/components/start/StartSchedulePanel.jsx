@@ -294,7 +294,7 @@ export default function StartSchedulePanel({
                     <div>
                       <div className="ps-task-title">{task.title}</div>
                       {state.memo && !isOpen && (
-                        <div style={{ fontSize: '0.73rem', color: '#0369A1', fontWeight: 700, marginTop: '0.15rem' }}>
+                        <div style={{ fontSize: '0.73rem', color: '#4338CA', fontWeight: 700, marginTop: '0.15rem' }}>
                           メモ：{state.memo}
                         </div>
                       )}
@@ -460,7 +460,7 @@ export default function StartSchedulePanel({
                           gap: '0.3rem',
                           fontSize: '0.76rem',
                           fontWeight: 800,
-                          color: '#0284C7',
+                          color: '#5B4AE6',
                           textDecoration: 'none',
                         }}
                       >
@@ -567,7 +567,7 @@ export default function StartSchedulePanel({
           <Link
             to="/auth?mode=register&from=start"
             className="ps-action-btn"
-            style={{ borderColor: '#0284C7', color: '#0284C7', background: '#F0F9FF' }}
+            style={{ borderColor: '#5B4AE6', color: '#5B4AE6', background: '#F5F3FF' }}
             onClick={() => {
               if (onSaveBeforeAuth) onSaveBeforeAuth();
               trackEvent('start_save_cta_click', {

@@ -381,7 +381,7 @@ export default function PoliStartPage() {
                   <ArrowRight size={18} />
                 </Link>
                 <a href="#start-nav-tool" className="ps-btn-lg ps-btn-outline-lg">
-                  <Zap size={16} color="#0284C7" />
+                  <Zap size={16} color="#5B4AE6" />
                   <span>まずは無料で試算する</span>
                 </a>
               </div>
@@ -662,7 +662,7 @@ export default function PoliStartPage() {
                         gap: '0.45rem',
                         fontSize: '0.8rem',
                         fontWeight: 700,
-                        color: '#0C4A6E',
+                        color: '#3730A3',
                         cursor: 'pointer',
                       }}
                     >
@@ -820,7 +820,7 @@ export default function PoliStartPage() {
                 </div>
 
                 <div className="ps-pricing-chips">
-                  <div className="ps-pricing-chip"><ListChecks size={15} color="#0284C7" /> 全24項目ロードマップ</div>
+                  <div className="ps-pricing-chip"><ListChecks size={15} color="#5B4AE6" /> 全24項目ロードマップ</div>
                   <div className="ps-pricing-chip"><Coins size={15} color="#EA580C" /> 公費・没収ライン試算</div>
                   <div className="ps-pricing-chip"><FileCheck2 size={15} color="#059669" /> 必須4点セット確認</div>
                   <div className="ps-pricing-chip"><Calendar size={15} color="#7C3AED" /> Googleカレンダー連携</div>
@@ -876,7 +876,7 @@ export default function PoliStartPage() {
                 <div className="ps-eco-body">
                   <h3><MapPin size={16} color="#0284C7" /> PoliStep</h3>
                   <p>地域訪問・駅頭・対話ログをスマホ地図に記録＆30秒SNS日報生成。</p>
-                  <span className="ps-eco-link">PoliStepの詳細を見る →</span>
+                  <span className="ps-eco-link sky">PoliStepの詳細を見る →</span>
                 </div>
               </a>
 
@@ -1005,7 +1005,7 @@ export default function PoliStartPage() {
               <details className="ps-accordion">
                 <summary>
                   <span style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-                    <Table2 size={17} color="#0284C7" />
+                    <Table2 size={17} color="#5B4AE6" />
                     <span>地方選挙 全8区分の供託金・期間・上限を比較する</span>
                   </span>
                   <ChevronDown size={17} color="#64748B" />
@@ -1027,7 +1027,7 @@ export default function PoliStartPage() {
                         <tr
                           key={t.id}
                           style={{
-                            background: t.id === profile.election_type ? '#F0F9FF' : '#FFFFFF',
+                            background: t.id === profile.election_type ? '#F5F3FF' : '#FFFFFF',
                             fontWeight: t.id === profile.election_type ? 800 : 500,
                           }}
                         >
@@ -1047,7 +1047,7 @@ export default function PoliStartPage() {
               <details className="ps-accordion">
                 <summary>
                   <span style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-                    <HelpCircle size={17} color="#0284C7" />
+                    <HelpCircle size={17} color="#5B4AE6" />
                     <span>はじめての方のよくある質問（全{START_FAQS.length}問）</span>
                   </span>
                   <ChevronDown size={17} color="#64748B" />

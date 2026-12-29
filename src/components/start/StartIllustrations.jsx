@@ -111,7 +111,7 @@ export function DocumentsPreviewVisual({ docsDoneCount = 0 }) {
  */
 export function StepPhaseBadge({ phaseId = 1 }) {
   const configs = {
-    1: { icon: Users, bg: 'linear-gradient(135deg, #0284C7, #38BDF8)', shadow: 'rgba(2, 132, 199, 0.28)' },
+    1: { icon: Users, bg: 'linear-gradient(135deg, #5B4AE6, #818CF8)', shadow: 'rgba(91, 74, 230, 0.28)' },
     2: { icon: Building2, bg: 'linear-gradient(135deg, #7C3AED, #A78BFA)', shadow: 'rgba(124, 58, 237, 0.28)' },
     3: { icon: ClipboardCheck, bg: 'linear-gradient(135deg, #EA580C, #FB923C)', shadow: 'rgba(234, 88, 12, 0.28)' },
     4: { icon: Flag, bg: 'linear-gradient(135deg, #DC2626, #F87171)', shadow: 'rgba(220, 38, 38, 0.28)' },

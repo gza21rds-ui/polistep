@@ -71,7 +71,7 @@ function InlineSubsidyCalculator({ profile, onProfileChange }) {
         />
         <div>
           <div className="ps-inline-tool__title">
-            <Calculator size={16} color="#0284C7" />
+            <Calculator size={16} color="#5B4AE6" />
             <span>公費負担（選挙公営）上限シミュレーター</span>
           </div>
           <p className="ps-inline-tool__sub">
@@ -126,7 +126,7 @@ function InlineSubsidyCalculator({ profile, onProfileChange }) {
         <div className="ps-breakdown-row">
           <div>
             <div className="ps-breakdown-row__name" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-              <Car size={14} color="#0284C7" /> 選挙運動用自動車（{subsidy.days}日間）
+              <Car size={14} color="#5B4AE6" /> 選挙運動用自動車（{subsidy.days}日間）
             </div>
             {subsidy.carBreakdown.map((item, idx) => (
               <div key={idx} className="ps-breakdown-row__formula">
@@ -170,14 +170,14 @@ function InlineSubsidyCalculator({ profile, onProfileChange }) {
 
       <div className="ps-total-box" style={{ marginTop: '0.7rem', padding: '0.75rem 0.95rem' }}>
         <div>
-          <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#0369A1' }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#4338CA' }}>
             公費負担 上限合計（国の標準基準・令和7年6月改正）
           </div>
-          <div style={{ fontSize: '0.7rem', color: '#0C4A6E' }}>
+          <div style={{ fontSize: '0.7rem', color: '#3730A3' }}>
             ※自治体から契約業者へ直接支払われます
           </div>
         </div>
-        <div style={{ fontSize: '1.35rem', fontWeight: 900, color: '#0C4A6E' }}>
+        <div style={{ fontSize: '1.35rem', fontWeight: 900, color: '#3730A3' }}>
           最大 ¥<AnimatedNumber value={subsidy.grandTotal} />
         </div>
       </div>
@@ -352,7 +352,7 @@ function InlineFilingDocsChecklist({ taskStates, onToggleTask }) {
                     {item.name}
                   </span>
                 </div>
-                <div style={{ fontSize: '0.72rem', color: '#0369A1', fontWeight: 700, marginTop: '0.15rem' }}>
+                <div style={{ fontSize: '0.72rem', color: '#4338CA', fontWeight: 700, marginTop: '0.15rem' }}>
                   窓口：{item.where}
                 </div>
                 <div style={{ fontSize: '0.73rem', color: '#475569', marginTop: '0.1rem' }}>

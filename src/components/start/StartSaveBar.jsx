@@ -13,7 +13,7 @@ export default function StartSaveBar({ checkedCount, totalCount, electionType, o
       <div className="ps-save-bar__inner">
         <div style={{ flex: '1 1 0', minWidth: 0 }}>
           <div className="ps-save-bar__text" style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-            <CloudUpload size={17} color="#38BDF8" style={{ flexShrink: 0 }} />
+            <CloudUpload size={17} color="#A5B4FC" style={{ flexShrink: 0 }} />
             <span>
               {checkedCount > 0
                 ? `${checkedCount} / ${totalCount} 件チェック済み（ブラウザ一時保存中）`

@@ -312,8 +312,8 @@ export const START_PHASES = [
     title: '政治活動スタート・体制づくり',
     subtitle: '告示の6〜3ヶ月前',
     beginnerLead: 'まずは「政治団体」の届出から。2人いれば最短1日で適法に活動を始められます。',
-    color: '#0284C7',
-    bg: '#F0F9FF',
+    color: '#5B4AE6',
+    bg: '#F5F3FF',
     supportBox: {
       badge: 'PoliStep（完全0円）でサポート',
       title: '日々の駅頭・地域回りも、スマホ地図でラクに続けられます',

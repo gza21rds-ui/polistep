@@ -84,7 +84,7 @@ export default function StartFeatureShowcase() {
                   </div>
                   <div className="ps-demo-kpi-box sky">
                     <span>公費上限</span>
-                    <strong>約109万円</strong>
+                    <strong>約87万円</strong>
                   </div>
                   <div className="ps-demo-kpi-box orange">
                     <span>選挙期間</span>
@@ -93,7 +93,7 @@ export default function StartFeatureShowcase() {
                 </div>
 
                 <div className="ps-demo-bottom-note">
-                  <Coins size={14} color="#0284C7" />
+                  <Coins size={14} color="#5B4AE6" />
                   <span>公費負担の条件や没収ラインも自動連動 ✓</span>
                 </div>
               </div>
@@ -223,7 +223,7 @@ export default function StartFeatureShowcase() {
         })}
 
         <div className="ps-showcase-hint">
-          <CheckCircle2 size={15} color="#0284C7" />
+          <CheckCircle2 size={15} color="#5B4AE6" />
           <span>各ステップをタップすると、左のスマホ画面が切り替わります。</span>
         </div>
       </div>

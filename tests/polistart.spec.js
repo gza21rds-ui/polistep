@@ -136,4 +136,102 @@ test.describe('PoliStart (/start) 1本道やることリスト＆安心サポー
 
     expect(errors).toEqual([]);
   });
+
+  test('ログイン済みユーザーでクラウド同期・ユーザー表示・保存バー非表示・タスク保存が動作する', async ({ page }) => {
+    const errors = [];
+    const savedPayloads = [];
+    page.on('pageerror', (err) => errors.push(err.message));
+
+    const mockUserId = '11111111-2222-3333-4444-555555555555';
+    const mockSession = {
+      access_token: 'mock-access-token',
+      token_type: 'bearer',
+      expires_in: 3600,
+      expires_at: Math.floor(Date.now() / 1000) + 3600,
+      refresh_token: 'mock-refresh-token',
+      user: {
+        id: mockUserId,
+        aud: 'authenticated',
+        role: 'authenticated',
+        email: 'candidate@example.com',
+        app_metadata: { provider: 'email' },
+        user_metadata: { display_name: 'テスト候補' },
+        created_at: new Date().toISOString(),
+      },
+    };
+
+    await page.addInitScript((session) => {
+      window.localStorage.setItem('sb-twmtypawdoewcusmrobn-auth-token', JSON.stringify(session));
+    }, mockSession);
+
+    await page.route('**/auth/v1/user*', async (route) => {
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(mockSession.user) });
+    });
+
+    await page.route('**/rest/v1/users*', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          id: mockUserId,
+          display_name: 'テスト候補',
+          election_date: '2027-04-18',
+          team_id: mockUserId,
+          role: 'admin',
+        }),
+      });
+    });
+
+    await page.route('**/rest/v1/start_profiles*', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          user_id: mockUserId,
+          election_type: 'city_assembly',
+          municipality_name: '松山市',
+          notice_date: '2027-04-18',
+          voting_date: '2027-04-25',
+          poster_boards_count: 120,
+          car_contract_type: 'hire',
+          estimated_valid_votes: 40000,
+          seat_count: 24,
+        }),
+      });
+    });
+
+    await page.route('**/rest/v1/start_task_states*', async (route) => {
+      if (route.request().method() === 'POST' || route.request().method() === 'PATCH') {
+        const body = route.request().postDataJSON();
+        savedPayloads.push(body);
+        await route.fulfill({
+          status: 201,
+          contentType: 'application/json',
+          body: JSON.stringify(Array.isArray(body) ? body[0] : body),
+        });
+      } else {
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify([]),
+        });
+      }
+    });
+
+    await page.goto('/start');
+
+    const header = page.locator('header.ps-header');
+    await expect(header).toContainText('テスト候補');
+    await expect(header.getByRole('link', { name: 'ログイン' })).toHaveCount(0);
+    await expect(page.locator('.ps-hero-v2')).toContainText('クラウド同期中');
+    await expect(page.locator('.ps-save-bar')).toHaveCount(0);
+
+    // タスク完了チェック → Supabase start_task_states へのクラウド保存リクエストが飛ぶこと
+    await page.locator('.ps-task-card', { hasText: '政治団体の設立届' }).locator('.ps-check-btn').first().click();
+    await expect.poll(() => savedPayloads.length).toBeGreaterThan(0);
+    expect(JSON.stringify(savedPayloads[0])).toContain('political_group_setup');
+    expect(JSON.stringify(savedPayloads[0])).toContain('done');
+
+    expect(errors).toEqual([]);
+  });
 });

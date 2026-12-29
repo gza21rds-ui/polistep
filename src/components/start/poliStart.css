@@ -68,7 +68,7 @@
 
 /* ===== 1. 初心者向けビジュアル・ヒーロー ===== */
 .ps-hero {
-  background: radial-gradient(circle at 85% 20%, rgba(14, 165, 233, 0.09) 0%, transparent 50%),
+  background: radial-gradient(circle at 85% 20%, rgba(124, 108, 240, 0.09) 0%, transparent 50%),
               radial-gradient(circle at 12% 85%, rgba(249, 115, 22, 0.07) 0%, transparent 45%),
               #FFFFFF;
   border-bottom: 1px solid #E2E8F0;
@@ -105,8 +105,8 @@
   border-radius: 9999px;
   font-size: 0.75rem;
   font-weight: 800;
-  background: #E0F2FE;
-  color: #0369A1;
+  background: #EDE9FE;
+  color: #4338CA;
 }
 
 .ps-pill.orange {
@@ -130,7 +130,7 @@
 
 .ps-hero-title em {
   font-style: normal;
-  background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 55%, #F97316 100%);
+  background: linear-gradient(135deg, #5B4AE6 0%, #7C6CF0 55%, #F97316 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -159,7 +159,7 @@
   position: absolute;
   inset: -12px;
   border-radius: 30px;
-  background: radial-gradient(circle at 25% 20%, rgba(14, 165, 233, 0.24), transparent 55%),
+  background: radial-gradient(circle at 25% 20%, rgba(124, 108, 240, 0.24), transparent 55%),
               radial-gradient(circle at 80% 80%, rgba(249, 115, 22, 0.18), transparent 55%);
   filter: blur(22px);
   pointer-events: none;
@@ -227,7 +227,7 @@
 .ps-card-visual-frame.warm { background: #FFFBF7; }
 .ps-card-visual-frame.sky { background: #F8FCFF; }
 .ps-card-visual-frame.emerald {
-  background: linear-gradient(135deg, #ECFDF5 0%, #F0F9FF 100%);
+  background: linear-gradient(135deg, #ECFDF5 0%, #F5F3FF 100%);
   padding: 0.75rem;
 }
 
@@ -503,7 +503,7 @@
   width: 24px;
   height: 24px;
   border-radius: 9999px;
-  background: #0284C7;
+  background: #5B4AE6;
   color: #FFFFFF;
   font-size: 0.76rem;
   font-weight: 900;
@@ -539,14 +539,14 @@
 
 .ps-choice-card:hover {
   transform: translateY(-2px);
-  border-color: #7DD3FC;
+  border-color: #C4B5FD;
   background: #FFFFFF;
 }
 
 .ps-choice-card.is-active {
-  border-color: #0284C7;
-  background: #F0F9FF;
-  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.14);
+  border-color: #5B4AE6;
+  background: #F5F3FF;
+  box-shadow: 0 6px 18px rgba(91, 74, 230, 0.14);
 }
 
 .ps-choice-card__title {
@@ -562,7 +562,7 @@
 }
 
 .ps-choice-card.is-active .ps-choice-card__sub {
-  color: #0369A1;
+  color: #4338CA;
 }
 
 .ps-date-row {
@@ -578,9 +578,9 @@
   gap: 0.45rem;
   padding: 0.72rem 1.15rem;
   border-radius: 14px;
-  border: 2px solid #0284C7;
-  background: #F0F9FF;
-  color: #0369A1;
+  border: 2px solid #5B4AE6;
+  background: #F5F3FF;
+  color: #4338CA;
   font-size: 0.88rem;
   font-weight: 900;
   cursor: pointer;
@@ -588,9 +588,9 @@
 }
 
 .ps-unified-btn.is-active {
-  background: #0284C7;
+  background: #5B4AE6;
   color: #FFFFFF;
-  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+  box-shadow: 0 6px 16px rgba(91, 74, 230, 0.25);
 }
 
 .ps-advanced-toggle {
@@ -618,7 +618,7 @@
 }
 
 .ps-text-toggle-btn:hover {
-  color: #0284C7;
+  color: #5B4AE6;
 }
 
 .ps-advanced-grid {
@@ -666,8 +666,8 @@
 .ps-input:focus,
 .ps-select:focus {
   outline: none;
-  border-color: #0284C7;
-  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+  border-color: #5B4AE6;
+  box-shadow: 0 0 0 3px rgba(91, 74, 230, 0.14);
 }
 
 /* ===== 3. イラスト3枚でわかる「全体像」カード ===== */
@@ -725,14 +725,14 @@
 
 .ps-overview-card:hover {
   transform: translateY(-3px);
-  border-color: #7DD3FC;
+  border-color: #C4B5FD;
   box-shadow: 0 14px 30px rgba(15, 23, 42, 0.07);
 }
 
 .ps-overview-card.is-active {
-  border-color: #0284C7;
-  background: linear-gradient(180deg, #FFFFFF 0%, #F0F9FF 100%);
-  box-shadow: 0 12px 28px rgba(2, 132, 199, 0.16);
+  border-color: #5B4AE6;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5F3FF 100%);
+  box-shadow: 0 12px 28px rgba(91, 74, 230, 0.16);
 }
 
 .ps-nav-card.is-active::after {
@@ -743,9 +743,9 @@
   transform: translateX(-50%) rotate(45deg);
   width: 16px;
   height: 16px;
-  background: #F0F9FF;
-  border-right: 2px solid #0284C7;
-  border-bottom: 2px solid #0284C7;
+  background: #F5F3FF;
+  border-right: 2px solid #5B4AE6;
+  border-bottom: 2px solid #5B4AE6;
   z-index: 2;
 }
 
@@ -758,7 +758,7 @@
 .ps-overview-card__tag {
   font-size: 0.72rem;
   font-weight: 900;
-  color: #0284C7;
+  color: #5B4AE6;
   letter-spacing: 0.03em;
   margin-bottom: 0.2rem;
 }
@@ -784,7 +784,7 @@
   line-height: 1.15;
 }
 
-.ps-overview-stat__num.sky { color: #0284C7; }
+.ps-overview-stat__num.sky { color: #5B4AE6; }
 .ps-overview-stat__num.orange { color: #EA580C; }
 .ps-overview-stat__num.emerald { color: #059669; }
 
@@ -801,7 +801,7 @@
   gap: 0.3rem;
   font-size: 0.82rem;
   font-weight: 900;
-  color: #0284C7;
+  color: #5B4AE6;
   margin-top: auto;
 }
 
@@ -841,7 +841,7 @@
 
 .ps-tab-btn.is-active {
   background: #FFFFFF;
-  color: #0284C7;
+  color: #5B4AE6;
   box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
 }
 
@@ -854,8 +854,8 @@
 }
 
 .ps-tab-btn.is-active .ps-tab-count {
-  background: #E0F2FE;
-  color: #0369A1;
+  background: #EDE9FE;
+  color: #4338CA;
 }
 
 .ps-tool-actions {
@@ -881,19 +881,19 @@
 }
 
 .ps-action-btn:hover {
-  border-color: #0284C7;
-  color: #0284C7;
-  background: #F0F9FF;
+  border-color: #5B4AE6;
+  color: #5B4AE6;
+  background: #F5F3FF;
 }
 
 .ps-action-btn.primary {
-  background: #0284C7;
+  background: #5B4AE6;
   color: #FFFFFF;
-  border-color: #0284C7;
+  border-color: #5B4AE6;
 }
 
 .ps-action-btn.primary:hover {
-  background: #0369A1;
+  background: #4338CA;
   color: #FFFFFF;
 }
 
@@ -960,9 +960,9 @@
 }
 
 .ps-step-pill.is-active {
-  border-color: #0284C7;
-  background: #F0F9FF;
-  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.14);
+  border-color: #5B4AE6;
+  background: #F5F3FF;
+  box-shadow: 0 4px 12px rgba(91, 74, 230, 0.14);
 }
 
 .ps-step-pill.is-complete {
@@ -981,7 +981,7 @@
 }
 
 .ps-step-pill.is-active .ps-step-pill__top {
-  color: #0284C7;
+  color: #5B4AE6;
 }
 
 .ps-step-pill.is-complete .ps-step-pill__top {
@@ -1041,8 +1041,8 @@
 }
 
 .ps-task-card.is-open {
-  border-color: #7DD3FC;
-  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08);
+  border-color: #C4B5FD;
+  box-shadow: 0 4px 14px rgba(91, 74, 230, 0.08);
 }
 
 .ps-task-card.is-done {
@@ -1072,7 +1072,7 @@
 }
 
 .ps-check-btn:hover {
-  border-color: #0284C7;
+  border-color: #5B4AE6;
 }
 
 .ps-check-btn.is-done {
@@ -1132,7 +1132,7 @@
 
 .ps-due-pill.urgent { background: #FEF2F2; color: #B91C1C; }
 .ps-due-pill.soon { background: #FFF7ED; color: #C2410C; }
-.ps-due-pill.custom { background: #E0F2FE; color: #0369A1; }
+.ps-due-pill.custom { background: #EDE9FE; color: #4338CA; }
 
 .ps-expand-icon {
   color: #64748B;
@@ -1141,7 +1141,7 @@
 
 .ps-task-card.is-open .ps-expand-icon {
   transform: rotate(180deg);
-  color: #0284C7;
+  color: #5B4AE6;
 }
 
 /* 深い階層（展開された詳細） */
@@ -1204,7 +1204,7 @@
 }
 
 .ps-meta-tag.required { background: #FEF2F2; color: #B91C1C; }
-.ps-meta-tag.guide { background: #E0F2FE; color: #0369A1; }
+.ps-meta-tag.guide { background: #EDE9FE; color: #4338CA; }
 .ps-meta-tag.suite { background: #FFEDD5; color: #C2410C; }
 
 .ps-task-editor {
@@ -1287,7 +1287,7 @@
 
 .ps-contract-btn strong { display: block; font-size: 0.82rem; color: #0F172A; }
 .ps-contract-btn span { display: block; font-size: 0.7rem; color: #64748B; margin-top: 0.15rem; }
-.ps-contract-btn.is-active { border-color: #0284C7; background: #F0F9FF; }
+.ps-contract-btn.is-active { border-color: #5B4AE6; background: #F5F3FF; }
 
 .ps-breakdown-list { display: flex; flex-direction: column; gap: 0.6rem; }
 
@@ -1304,14 +1304,14 @@
 
 .ps-breakdown-row__name { font-size: 0.86rem; font-weight: 800; color: #0F172A; }
 .ps-breakdown-row__formula { font-size: 0.74rem; color: #64748B; margin-top: 0.15rem; }
-.ps-breakdown-row__amt { font-size: 1.05rem; font-weight: 900; color: #0369A1; white-space: nowrap; }
+.ps-breakdown-row__amt { font-size: 1.05rem; font-weight: 900; color: #4338CA; white-space: nowrap; }
 
 .ps-total-box {
   margin-top: 0.85rem;
   padding: 0.95rem 1.1rem;
   border-radius: 14px;
-  background: #F0F9FF;
-  border: 1.5px solid #7DD3FC;
+  background: #F5F3FF;
+  border: 1.5px solid #C4B5FD;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1397,7 +1397,7 @@
   background: rgba(15, 23, 42, 0.96);
   backdrop-filter: blur(10px);
   color: #FFFFFF;
-  border-top: 1px solid rgba(56, 189, 248, 0.3);
+  border-top: 1px solid rgba(165, 180, 252, 0.3);
   padding: 0.75rem 1.1rem;
   box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.2);
 }
@@ -1421,13 +1421,13 @@
   gap: 0.4rem;
   padding: 0.65rem 1.2rem;
   border-radius: 9999px;
-  background: linear-gradient(135deg, #0EA5E9, #0284C7);
+  background: linear-gradient(135deg, #7C6CF0, #5B4AE6);
   color: #FFFFFF;
   font-weight: 800;
   font-size: 0.86rem;
   text-decoration: none;
   white-space: nowrap;
-  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.4);
+  box-shadow: 0 4px 14px rgba(124, 108, 240, 0.4);
 }
 
 .ps-disclaimer {
@@ -1445,8 +1445,8 @@
   margin-top: 1rem;
   padding: 0.78rem 0.95rem;
   border-radius: 14px;
-  background: linear-gradient(135deg, #F0F9FF 0%, #F8FAFC 100%);
-  border: 1px solid #BAE6FD;
+  background: linear-gradient(135deg, #F5F3FF 0%, #F8FAFC 100%);
+  border: 1px solid #DDD6FE;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
@@ -1466,9 +1466,9 @@
   gap: 0.35rem;
   padding: 0.34rem 0.72rem;
   border-radius: 9999px;
-  border: 1.5px solid #0284C7;
+  border: 1.5px solid #5B4AE6;
   background: #FFFFFF;
-  color: #0369A1;
+  color: #4338CA;
   font-size: 0.74rem;
   font-weight: 800;
   cursor: pointer;
@@ -1478,7 +1478,7 @@
 
 .ps-basics-btn:hover,
 .ps-basics-btn.is-open {
-  background: #0284C7;
+  background: #5B4AE6;
   color: #FFFFFF;
 }
 
@@ -1496,8 +1496,8 @@
   padding: 0.95rem;
   border-radius: 14px;
   background: #FFFFFF;
-  border: 1.5px solid #7DD3FC;
-  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.08);
+  border: 1.5px solid #C4B5FD;
+  box-shadow: 0 8px 20px rgba(91, 74, 230, 0.08);
 }
 
 .ps-basics-head {
@@ -1552,8 +1552,8 @@
 }
 
 .ps-basics-card.sky {
-  background: #F0F9FF;
-  border-color: #BAE6FD;
+  background: #F5F3FF;
+  border-color: #DDD6FE;
 }
 
 .ps-basics-card.orange {
@@ -1571,7 +1571,7 @@
 }
 
 .ps-basics-tag.sky {
-  background: #0284C7;
+  background: #5B4AE6;
   color: #FFFFFF;
 }
 
@@ -1602,7 +1602,7 @@
   gap: 0.25rem;
   font-size: 0.76rem;
   font-weight: 800;
-  color: #0284C7;
+  color: #5B4AE6;
   text-decoration: none;
   margin-top: auto;
 }
@@ -1627,8 +1627,8 @@
 }
 
 .ps-inline-intro-tip.sky {
-  background: #E0F2FE;
-  color: #0C4A6E;
+  background: #EDE9FE;
+  color: #3730A3;
 }
 
 .ps-inline-intro-tip.orange {
@@ -1641,7 +1641,7 @@
   align-items: center;
   gap: 0.25rem;
   font-weight: 800;
-  color: #0369A1;
+  color: #4338CA;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -1732,9 +1732,9 @@
   gap: 0.25rem;
   padding: 0.24rem 0.58rem;
   border-radius: 9999px;
-  border: 1px solid #0284C7;
-  background: #F0F9FF;
-  color: #0369A1;
+  border: 1px solid #5B4AE6;
+  background: #F5F3FF;
+  color: #4338CA;
   font-size: 0.7rem;
   font-weight: 800;
   cursor: pointer;
@@ -1747,8 +1747,8 @@
   margin-top: 1.15rem;
   padding: 1rem 1.15rem;
   border-radius: 16px;
-  background: linear-gradient(135deg, #F0F9FF 0%, #FFFFFF 55%, #ECFDF5 100%);
-  border: 1.5px solid #BAE6FD;
+  background: linear-gradient(135deg, #F5F3FF 0%, #FFFFFF 55%, #ECFDF5 100%);
+  border: 1.5px solid #DDD6FE;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1766,8 +1766,8 @@
   gap: 0.3rem;
   padding: 0.18rem 0.58rem;
   border-radius: 9999px;
-  background: #E0F2FE;
-  color: #0369A1;
+  background: #EDE9FE;
+  color: #4338CA;
   font-size: 0.68rem;
   font-weight: 900;
   margin-bottom: 0.35rem;
@@ -1820,7 +1820,7 @@
   color: #0F172A;
 }
 
-.ps-summary-items strong.sky { color: #0284C7; }
+.ps-summary-items strong.sky { color: #5B4AE6; }
 .ps-summary-items strong.emerald { color: #059669; }
 
 .ps-summary-sep {
@@ -1860,7 +1860,7 @@
 
 .ps-inline-tool.sky {
   background: #F8FCFF;
-  border-color: #BAE6FD;
+  border-color: #DDD6FE;
 }
 
 .ps-inline-tool.orange {
@@ -2043,7 +2043,7 @@
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: #E0F2FE;
+  background: #EDE9FE;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2113,7 +2113,7 @@
 .ps-cal-row__date {
   font-size: 0.76rem;
   font-weight: 900;
-  color: #0284C7;
+  color: #5B4AE6;
 }
 
 .ps-cal-row__label {
@@ -2137,7 +2137,7 @@
   gap: 0.35rem;
   padding: 0.54rem 0.9rem;
   border-radius: 9999px;
-  background: #0284C7;
+  background: #5B4AE6;
   color: #FFFFFF;
   font-size: 0.78rem;
   font-weight: 800;
@@ -2147,21 +2147,21 @@
 }
 
 .ps-gcal-btn:hover {
-  background: #0369A1;
+  background: #4338CA;
   transform: translateY(-1px);
 }
 
 .ps-gcal-btn.is-compact {
   padding: 0.42rem 0.82rem;
   font-size: 0.75rem;
-  background: #F0F9FF;
-  color: #0369A1;
-  border: 1px solid #7DD3FC;
+  background: #F5F3FF;
+  color: #4338CA;
+  border: 1px solid #C4B5FD;
 }
 
 .ps-gcal-btn.is-compact:hover {
-  background: #E0F2FE;
-  color: #0C4A6E;
+  background: #EDE9FE;
+  color: #3730A3;
 }
 
 .ps-task-gcal-row {
@@ -2191,9 +2191,9 @@
   gap: 0.45rem;
   padding: 0.65rem 0.8rem;
   border-radius: 10px;
-  background: #F0F9FF;
-  border: 1px solid #BAE6FD;
-  color: #0C4A6E;
+  background: #F5F3FF;
+  border: 1px solid #DDD6FE;
+  color: #3730A3;
   font-size: 0.76rem;
   line-height: 1.55;
   font-weight: 600;
@@ -2248,7 +2248,7 @@
   margin-top: 2rem;
   padding: 1.85rem 1.95rem;
   border-radius: 22px;
-  background: linear-gradient(135deg, #ECFDF5 0%, #FFFFFF 48%, #F0F9FF 100%);
+  background: linear-gradient(135deg, #ECFDF5 0%, #FFFFFF 48%, #F5F3FF 100%);
   border: 2px solid #6EE7B7;
   box-shadow: 0 14px 36px rgba(5, 150, 105, 0.1);
   display: grid;
@@ -2378,10 +2378,10 @@
 /* 1. ビジュアルスプリット・ヒーロー */
 .ps-hero-v2 {
   background:
-    radial-gradient(circle at 84% 18%, rgba(14, 165, 233, 0.14) 0%, transparent 46%),
+    radial-gradient(circle at 84% 18%, rgba(124, 108, 240, 0.14) 0%, transparent 46%),
     radial-gradient(circle at 10% 82%, rgba(249, 115, 22, 0.1) 0%, transparent 42%),
-    linear-gradient(180deg, #FFFFFF 0%, #F0F9FF 100%);
-  border-bottom: 1px solid #BAE6FD;
+    linear-gradient(180deg, #FFFFFF 0%, #F5F3FF 100%);
+  border-bottom: 1px solid #DDD6FE;
   padding: 3rem 1.25rem 3.4rem;
   overflow: hidden;
 }
@@ -2408,7 +2408,7 @@
 }
 
 .ps-hero-accent {
-  background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 52%, #F97316 100%);
+  background: linear-gradient(135deg, #5B4AE6 0%, #7C6CF0 52%, #F97316 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -2445,14 +2445,14 @@
 }
 
 .ps-btn-primary-lg {
-  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+  background: linear-gradient(135deg, #5B4AE6 0%, #4338CA 100%);
   color: #FFFFFF;
-  box-shadow: 0 10px 24px -6px rgba(2, 132, 199, 0.42);
+  box-shadow: 0 10px 24px -6px rgba(91, 74, 230, 0.42);
 }
 
 .ps-btn-primary-lg:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px -6px rgba(2, 132, 199, 0.52);
+  box-shadow: 0 14px 30px -6px rgba(91, 74, 230, 0.52);
 }
 
 .ps-btn-outline-lg {
@@ -2462,8 +2462,8 @@
 }
 
 .ps-btn-outline-lg:hover {
-  border-color: #0284C7;
-  background: #F0F9FF;
+  border-color: #5B4AE6;
+  background: #F5F3FF;
   transform: translateY(-1px);
 }
 
@@ -2473,12 +2473,12 @@
 
 .ps-btn-white {
   background: #FFFFFF;
-  color: #0369A1;
+  color: #4338CA;
   box-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.25);
 }
 
 .ps-btn-white:hover {
-  background: #F0F9FF;
+  background: #F5F3FF;
   transform: translateY(-2px);
 }
 
@@ -2515,7 +2515,7 @@
 }
 
 .ps-hero-checks svg {
-  color: #0284C7;
+  color: #5B4AE6;
 }
 
 .ps-hero-visual-stage {
@@ -2528,9 +2528,9 @@
   border-radius: 26px;
   overflow: hidden;
   aspect-ratio: 16 / 10;
-  background: #E0F2FE;
+  background: #EDE9FE;
   border: 4px solid #FFFFFF;
-  box-shadow: 0 28px 60px -20px rgba(3, 105, 161, 0.28);
+  box-shadow: 0 28px 60px -20px rgba(67, 56, 202, 0.28);
 }
 
 .ps-hero-photo {
@@ -2543,7 +2543,7 @@
 .ps-hero-photo-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(2, 132, 199, 0.03) 0%, rgba(15, 23, 42, 0.14) 100%);
+  background: linear-gradient(180deg, rgba(91, 74, 230, 0.03) 0%, rgba(15, 23, 42, 0.14) 100%);
   pointer-events: none;
 }
 
@@ -2583,8 +2583,8 @@
 }
 
 .ps-float-icon.sky {
-  background: #E0F2FE;
-  color: #0284C7;
+  background: #EDE9FE;
+  color: #5B4AE6;
 }
 
 .ps-float-icon.orange {
@@ -2630,8 +2630,8 @@
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: rgba(14, 165, 233, 0.2);
-  color: #38BDF8;
+  background: rgba(124, 108, 240, 0.2);
+  color: #A5B4FC;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2683,8 +2683,8 @@
   display: inline-block;
   padding: 0.26rem 0.78rem;
   border-radius: 9999px;
-  background: #E0F2FE;
-  color: #0369A1;
+  background: #EDE9FE;
+  color: #4338CA;
   font-size: 0.72rem;
   font-weight: 900;
   letter-spacing: 0.05em;
@@ -2734,7 +2734,7 @@
   width: 280px;
   height: 460px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(14, 165, 233, 0.24) 0%, rgba(249, 115, 22, 0.12) 55%, transparent 75%);
+  background: radial-gradient(circle, rgba(124, 108, 240, 0.24) 0%, rgba(249, 115, 22, 0.12) 55%, transparent 75%);
   filter: blur(28px);
   pointer-events: none;
 }
@@ -2788,8 +2788,8 @@
 .ps-iphone-app-tag {
   font-size: 0.66rem;
   font-weight: 900;
-  color: #0284C7;
-  background: #E0F2FE;
+  color: #5B4AE6;
+  background: #EDE9FE;
   padding: 0.1rem 0.48rem;
   border-radius: 9999px;
   margin-top: 16px;
@@ -2815,8 +2815,8 @@
   gap: 0.35rem;
   padding: 0.42rem 0.75rem;
   border-radius: 9999px;
-  background: #E0F2FE;
-  color: #0369A1;
+  background: #EDE9FE;
+  color: #4338CA;
   font-size: 0.74rem;
   font-weight: 900;
 }
@@ -2847,8 +2847,8 @@
 }
 
 .ps-demo-choice.is-selected {
-  border-color: #0284C7;
-  background: #F0F9FF;
+  border-color: #5B4AE6;
+  background: #F5F3FF;
 }
 
 .ps-demo-choice strong {
@@ -2871,7 +2871,7 @@
   gap: 0.4rem;
   padding: 0.55rem 0.75rem;
   border-radius: 12px;
-  background: #0284C7;
+  background: #5B4AE6;
   color: #FFFFFF;
   font-size: 0.74rem;
   font-weight: 800;
@@ -2893,8 +2893,8 @@
 }
 
 .ps-demo-kpi-box.sky {
-  background: #F0F9FF;
-  border-color: #BAE6FD;
+  background: #F5F3FF;
+  border-color: #DDD6FE;
 }
 
 .ps-demo-kpi-box.orange {
@@ -2926,10 +2926,10 @@
   padding: 0.62rem 0.7rem;
   border-radius: 12px;
   background: #FFFFFF;
-  border: 1px solid #BAE6FD;
+  border: 1px solid #DDD6FE;
   font-size: 0.69rem;
   font-weight: 800;
-  color: #0369A1;
+  color: #4338CA;
 }
 
 /* STEP 2 デモ */
@@ -2950,7 +2950,7 @@
 }
 
 .ps-demo-progress-head strong {
-  color: #0284C7;
+  color: #5B4AE6;
 }
 
 .ps-demo-progress-track {
@@ -2963,7 +2963,7 @@
 .ps-demo-progress-fill {
   height: 100%;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #0284C7, #F97316);
+  background: linear-gradient(90deg, #5B4AE6, #F97316);
 }
 
 .ps-demo-task-list {
@@ -3033,8 +3033,8 @@
 .ps-demo-open-chip {
   font-size: 0.62rem;
   font-weight: 900;
-  color: #0284C7;
-  background: #E0F2FE;
+  color: #5B4AE6;
+  background: #EDE9FE;
   padding: 0.18rem 0.48rem;
   border-radius: 9999px;
 }
@@ -3090,7 +3090,7 @@
   display: block;
   font-size: 0.66rem;
   font-weight: 900;
-  color: #0284C7;
+  color: #5B4AE6;
 }
 
 .ps-demo-cal-card strong {
@@ -3107,7 +3107,7 @@
   gap: 0.22rem;
   padding: 0.22rem 0.55rem;
   border-radius: 9999px;
-  background: #0284C7;
+  background: #5B4AE6;
   color: #FFFFFF;
   font-size: 0.62rem;
   font-weight: 800;
@@ -3149,14 +3149,14 @@
 }
 
 .ps-step-tab:hover {
-  border-color: #7DD3FC;
+  border-color: #C4B5FD;
   transform: translateY(-2px);
 }
 
 .ps-step-tab.is-active {
-  border-color: #0284C7;
-  background: linear-gradient(135deg, #F0F9FF 0%, #FFFFFF 100%);
-  box-shadow: 0 12px 28px -12px rgba(2, 132, 199, 0.25);
+  border-color: #5B4AE6;
+  background: linear-gradient(135deg, #F5F3FF 0%, #FFFFFF 100%);
+  box-shadow: 0 12px 28px -12px rgba(91, 74, 230, 0.25);
 }
 
 .ps-step-tab-icon {
@@ -3172,7 +3172,7 @@
 }
 
 .ps-step-tab.is-active .ps-step-tab-icon {
-  background: #0284C7;
+  background: #5B4AE6;
   color: #FFFFFF;
 }
 
@@ -3180,7 +3180,7 @@
   display: inline-block;
   font-size: 0.7rem;
   font-weight: 900;
-  color: #0284C7;
+  color: #5B4AE6;
   margin-bottom: 0.15rem;
 }
 
@@ -3217,15 +3217,15 @@
   grid-template-columns: 0.92fr 1.08fr;
   background: #FFFFFF;
   border-radius: 24px;
-  border: 2px solid #BAE6FD;
+  border: 2px solid #DDD6FE;
   overflow: hidden;
-  box-shadow: 0 20px 44px -16px rgba(2, 132, 199, 0.18);
+  box-shadow: 0 20px 44px -16px rgba(91, 74, 230, 0.18);
 }
 
 .ps-pricing-media {
   position: relative;
   min-height: 260px;
-  background: #F0F9FF;
+  background: #F5F3FF;
 }
 
 .ps-pricing-media img {
@@ -3248,7 +3248,7 @@
 .ps-pricing-pill {
   align-self: flex-start;
   background: rgba(255, 255, 255, 0.94);
-  color: #0369A1;
+  color: #4338CA;
   padding: 0.28rem 0.72rem;
   border-radius: 9999px;
   font-size: 0.72rem;
@@ -3295,7 +3295,7 @@
 .ps-pricing-amount {
   font-size: 2.5rem;
   font-weight: 900;
-  color: #0284C7;
+  color: #5B4AE6;
   line-height: 1;
   white-space: nowrap;
 }
@@ -3355,7 +3355,7 @@
 
 .ps-eco-card:hover {
   transform: translateY(-4px);
-  border-color: #7DD3FC;
+  border-color: #C4B5FD;
   box-shadow: 0 18px 34px -14px rgba(15, 23, 42, 0.14);
 }
 
@@ -3387,7 +3387,7 @@
   font-size: 0.68rem;
   font-weight: 900;
   background: rgba(255, 255, 255, 0.94);
-  color: #0369A1;
+  color: #4338CA;
 }
 
 .ps-eco-badge.emerald {
@@ -3427,7 +3427,7 @@
 .ps-eco-link {
   font-size: 0.8rem;
   font-weight: 900;
-  color: #0284C7;
+  color: #5B4AE6;
 }
 
 .ps-eco-link.emerald {
@@ -3460,7 +3460,7 @@
 
 /* 8. クロージング CTA バンド & 免責事項バンド */
 .ps-final-cta {
-  background: linear-gradient(135deg, #0284C7 0%, #0369A1 55%, #0F172A 100%);
+  background: linear-gradient(135deg, #5B4AE6 0%, #4338CA 55%, #0F172A 100%);
   color: #FFFFFF;
   padding: 3.75rem 1.25rem;
   text-align: center;
@@ -3478,7 +3478,7 @@
   padding: 0.3rem 0.85rem;
   border-radius: 9999px;
   background: rgba(255, 255, 255, 0.16);
-  color: #E0F2FE;
+  color: #EDE9FE;
   font-size: 0.76rem;
   font-weight: 800;
   margin-bottom: 1rem;
@@ -3494,7 +3494,7 @@
 .ps-final-cta p {
   margin: 0 0 1.5rem;
   font-size: 0.94rem;
-  color: #E0F2FE;
+  color: #EDE9FE;
   line-height: 1.65;
   font-weight: 600;
 }
@@ -4022,3 +4022,7 @@
     margin-top: 0.15rem;
   }
 }
+
+/* 姉妹カード：PoliStep 本来の青を維持 */
+.ps-eco-badge.sky { color: #0369A1; }
+.ps-eco-link.sky { color: #0284C7; }
