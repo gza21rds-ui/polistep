@@ -49,8 +49,8 @@ export default function ActionBottomSheet({ onAction, onClose, selectedPin, onDe
             <Users size={20} />
           </div>
           <div>
-            <div style={{ fontSize: '0.95rem', fontWeight: 800 }}>対話・ご挨拶</div>
-            <div style={{ fontSize: '0.75rem', color: '#64748B', fontWeight: 500 }}>有権者と会話</div>
+            <div style={{ fontSize: '0.88rem', fontWeight: 800, whiteSpace: 'nowrap' }}>対話・挨拶</div>
+            <div style={{ fontSize: '0.7rem', color: '#64748B', fontWeight: 500 }}>有権者と会話</div>
           </div>
         </button>
 
@@ -59,8 +59,8 @@ export default function ActionBottomSheet({ onAction, onClose, selectedPin, onDe
             <Building2 size={20} />
           </div>
           <div>
-            <div style={{ fontSize: '0.95rem', fontWeight: 800 }}>マンション・集合住宅</div>
-            <div style={{ fontSize: '0.75rem', color: '#64748B', fontWeight: 500 }}>複数戸の訪問・部屋メモ</div>
+            <div style={{ fontSize: '0.88rem', fontWeight: 800, whiteSpace: 'nowrap' }}>マンション</div>
+            <div style={{ fontSize: '0.7rem', color: '#64748B', fontWeight: 500 }}>戸数・部屋メモ</div>
           </div>
         </button>
 
@@ -69,8 +69,8 @@ export default function ActionBottomSheet({ onAction, onClose, selectedPin, onDe
             <Pin size={20} />
           </div>
           <div>
-            <div style={{ fontSize: '0.95rem', fontWeight: 800 }}>ポスター貼付</div>
-            <div style={{ fontSize: '0.75rem', color: '#64748B', fontWeight: 500 }}>掲示完了箇所</div>
+            <div style={{ fontSize: '0.88rem', fontWeight: 800, whiteSpace: 'nowrap' }}>ポスター貼付</div>
+            <div style={{ fontSize: '0.7rem', color: '#64748B', fontWeight: 500 }}>掲示完了箇所</div>
           </div>
         </button>
 
@@ -79,8 +79,8 @@ export default function ActionBottomSheet({ onAction, onClose, selectedPin, onDe
             <CheckCircle2 size={20} />
           </div>
           <div>
-            <div style={{ fontSize: '0.95rem', fontWeight: 800 }}>ポスター許可</div>
-            <div style={{ fontSize: '0.75rem', color: '#64748B', fontWeight: 500 }}>貼付OK獲得</div>
+            <div style={{ fontSize: '0.88rem', fontWeight: 800, whiteSpace: 'nowrap' }}>ポスター許可</div>
+            <div style={{ fontSize: '0.7rem', color: '#64748B', fontWeight: 500 }}>貼付OK獲得</div>
           </div>
         </button>
 
@@ -89,8 +89,8 @@ export default function ActionBottomSheet({ onAction, onClose, selectedPin, onDe
             <FileText size={20} />
           </div>
           <div>
-            <div style={{ fontSize: '0.95rem', fontWeight: 800 }}>駅頭ビラ配り</div>
-            <div style={{ fontSize: '0.75rem', color: '#64748B', fontWeight: 500 }}>チラシ手渡し</div>
+            <div style={{ fontSize: '0.88rem', fontWeight: 800, whiteSpace: 'nowrap' }}>駅頭ビラ</div>
+            <div style={{ fontSize: '0.7rem', color: '#64748B', fontWeight: 500 }}>チラシ手渡し</div>
           </div>
         </button>
 

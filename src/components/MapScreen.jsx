@@ -89,6 +89,11 @@ const getCurrentLocationIcon = () => {
 
 function MapEventHandler({ onMapClick, onMapMove }) {
   const map = useMap();
+  useEffect(() => {
+    if (onMapMove) {
+      onMapMove(map.getCenter());
+    }
+  }, [map, onMapMove]);
   useMapEvents({
     click(e) {
       onMapClick(e.latlng);

@@ -604,7 +604,7 @@ ${url}`;
               </div>
               <div>
                 <h3 className="heading-responsive-tight" style={{ fontSize: 'clamp(1.05rem, 3.5vw, 1.25rem)', fontWeight: 800, color: 'var(--text-main)' }}>活動種別ごとの実績サマリー</h3>
-                <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>全メンバーによる活動実績のリアルタイム合計</p>
+                <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>全メンバーのリアルタイム合計</p>
               </div>
             </div>
             <button onClick={() => setSnsModalVisible(true)} className="btn-outline tap-scale" style={{ borderRadius: 'var(--radius-md)', display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.65rem 1.25rem', fontSize: '0.875rem', fontWeight: 700 }}>
