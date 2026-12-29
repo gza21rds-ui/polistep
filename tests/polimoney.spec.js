@@ -74,20 +74,27 @@ test.describe('PoliReport (/report, /report/app) E2E 検証', () => {
     await expect(soumuSection).toContainText('XMLデータ読込');
     await expect(soumuSection).toContainText('ネット公表時代の記載ミス・資金混在を防止');
 
-    // 5. #pricing 2プラン料金（980円）・PoliSide誘導＆比較テーブル
+    // 5. #pricing 2プラン料金（980円）・折りたたみ比較テーブル＆EcosystemSectionのPoliSide誘導
     const pricingSection = page.locator('#pricing');
     await expect(pricingSection).toContainText('フリープラン');
     await expect(pricingSection).toContainText('スタンダードプラン');
     await expect(pricingSection).toContainText('980');
     await expect(pricingSection).toContainText('初回90日間');
     await expect(pricingSection).toContainText('クレジットカード登録');
-    await expect(pricingSection.locator('.pm-poliside-bundle-banner')).toContainText('PoliSide');
-    await expect(pricingSection.locator('.pm-compare-table')).toContainText('PoliReport');
-    await expect(pricingSection.locator('.pm-compare-table')).toContainText('公式ソフト取込用XML');
-    await expect(pricingSection.locator('.pm-compare-table')).toContainText('団体3区分＆法定費目ルール');
+    await expect(pricingSection.locator('.pm-poliside-bundle-banner')).toHaveCount(0);
+    await expect(page.locator('.eco-poliside-banner')).toContainText('PoliSide');
 
-    // 6. #security 安心材料セクション
+    // 折りたたみ比較表は初期状態で閉じており、クリックで開いて全項目確認できる
+    const compareDetails = pricingSection.locator('.pm-compare-details');
+    await expect(compareDetails).not.toHaveAttribute('open', '');
+    await compareDetails.locator('summary').click();
+    await expect(compareDetails.locator('.pm-compare-table')).toContainText('PoliReport');
+    await expect(compareDetails.locator('.pm-compare-table')).toContainText('公式ソフト取込用XML');
+    await expect(compareDetails.locator('.pm-compare-table')).toContainText('団体3区分＆法定費目ルール');
+
+    // 6. #security コンパクト安心トラスト帯
     const securitySection = page.locator('#security');
+    await expect(securitySection.locator('.pm-trust-item')).toHaveCount(3);
     await expect(securitySection).toContainText('本人アカウント限定管理');
     await expect(securitySection).toContainText('法定3年保存を見据えたデータ保全');
     await expect(securitySection).toContainText('困ったときの相談窓口');

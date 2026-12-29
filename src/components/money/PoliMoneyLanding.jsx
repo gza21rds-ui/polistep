@@ -91,29 +91,33 @@ const DEMO_STEPS = [
   {
     id: 0,
     badge: 'STEP 1',
+    shortLabel: '1. 撮影',
     title: 'レシートをスマホで撮る',
-    desc: '受け取ったらその場でパシャリ。斜めや少し暗い写真でもそのまま取り込めます。',
+    desc: '受け取ったらその場でパシャリ。斜めや暗い写真もOK。',
     icon: Camera,
   },
   {
     id: 1,
     badge: 'STEP 2',
+    shortLabel: '2. AI仕分け',
     title: 'AIが法定費目へ自動仕分け',
-    desc: '日付・金額・支払先・住所・費目を一瞬で読み取り。手入力の手間がグッと減ります。',
+    desc: '日付・金額・支払先・住所・費目を一瞬で読み取り。',
     icon: Sparkles,
   },
   {
     id: 2,
     badge: 'STEP 3',
+    shortLabel: '3. チェック',
     title: '法令ミス・添付漏れを自動チェック',
-    desc: '5万円以上の写し添付や企業献金NGなど、うっかりしやすいルールをその場でお知らせ。',
+    desc: '5万円以上の写し添付や企業献金NGをその場で通知。',
     icon: ShieldAlert,
   },
   {
     id: 3,
     badge: 'STEP 4',
+    shortLabel: '4. 出力',
     title: '総務省ソフト用XML＆A4台紙を出力',
-    desc: '公式ソフトにそのまま取り込めるXMLと、和暦CSV・整理番号入りA4領収書台紙をワンタップ出力。',
+    desc: '公式ソフト取込用XML・和暦CSV・A4台紙をワンタップ出力。',
     icon: FileSpreadsheet,
   },
 ];
@@ -258,7 +262,7 @@ export default function PoliMoneyLanding() {
                 スマホで完結。
               </h1>
               <p className="pm-hero-lead">
-                撮るだけで法定13費目に自動仕分け。法令チェックから<strong>総務省ソフト取込用XML・和暦CSV＆A4台紙</strong>まで出力できます。
+                撮るだけで法定13費目に自動仕分け。法令チェックから<strong>総務省ソフト取込用XML</strong>・和暦CSV・A4台紙まで出力。
               </p>
 
               <div className="pm-hero-actions">
@@ -326,14 +330,14 @@ export default function PoliMoneyLanding() {
               <div className="pm-pain-icon"><ShieldAlert size={20} /></div>
               <div>
                 <strong>法令ミス・不備を防止</strong>
-                <span>記載ミス・領収書不備・添付漏れ・企業献金NGを自動チェック。</span>
+                <span>不備・添付漏れ・企業献金NGを警告。</span>
               </div>
             </div>
             <div className="pm-pain-item">
               <div className="pm-pain-icon"><Printer size={20} /></div>
               <div>
                 <strong>提出準備を一発出力</strong>
-                <span>総務省ソフト用XML・和暦CSV・A4台紙をすぐ出力。</span>
+                <span>総務省用XML・和暦CSV・A4台紙。</span>
               </div>
             </div>
           </div>
@@ -346,7 +350,7 @@ export default function PoliMoneyLanding() {
               <span className="pm-eyebrow">15秒でわかる操作デモ</span>
               <h2 className="pm-section-title">撮影から提出準備まで、4ステップで完了。</h2>
               <p className="pm-section-desc">
-                実際の画面の流れをそのまま自動再生でご覧いただけます（2連ポスター印刷 ¥68,000 の例）。
+                実際の流れを自動再生でご覧いただけます（¥68,000 の例）。
               </p>
             </div>
 
@@ -554,6 +558,25 @@ export default function PoliMoneyLanding() {
                   </span>
                 </div>
 
+                <div className="pm-mobile-step-pills" role="tablist" aria-label="デモステップ切替">
+                  {DEMO_STEPS.map((step, idx) => (
+                    <button
+                      key={`m-${step.id}`}
+                      type="button"
+                      role="tab"
+                      aria-selected={stepIdx === idx}
+                      onClick={() => handleStepSelect(idx)}
+                      className={`pm-mobile-pill ${stepIdx === idx ? 'is-active' : ''}`}
+                    >
+                      {step.shortLabel}
+                    </button>
+                  ))}
+                </div>
+                <div className="pm-mobile-step-caption">
+                  <strong>{DEMO_STEPS[stepIdx].title}</strong>
+                  <span>{DEMO_STEPS[stepIdx].desc}</span>
+                </div>
+
                 {DEMO_STEPS.map((step, idx) => {
                   const Icon = step.icon;
                   const isActive = stepIdx === idx;
@@ -585,9 +608,9 @@ export default function PoliMoneyLanding() {
           <div className="pm-container">
             <div className="pm-section-header">
               <span className="pm-eyebrow">BEFORE / AFTER · 総務省様式対応</span>
-              <h2 className="pm-section-title">溜まったレシートが、そのまま「総務省 様式第7号」の形に整う。</h2>
+              <h2 className="pm-section-title">レシートがそのまま「総務省 様式第7号」に整う。</h2>
               <p className="pm-section-desc">
-                和暦変換・費目分類・整理番号を自動整列。総務省ソフト取込用XML・和暦CSV・A4台紙をそのまま出力できます。
+                和暦変換・費目分類・整理番号を自動整列し、XML・CSV・A4台紙を出力。
               </p>
             </div>
 
@@ -610,7 +633,7 @@ export default function PoliMoneyLanding() {
                   </div>
                 </div>
                 <p className="pm-ba-caption">
-                  費目の判定・和暦変換・5万円以上の仕分け・台紙への糊付けが毎年大変…
+                  費目判定・和暦変換・仕分け・台紙貼付を自動化。
                 </p>
               </div>
 
@@ -671,7 +694,7 @@ export default function PoliMoneyLanding() {
                   </div>
                   <div className="pm-a4-preview-text">
                     <strong>あわせて「領収書写し A4印刷台紙」も自動整列</strong>
-                    <span>整理番号・日付・金額・支払先・法定費目と画像をA4縦にレイアウトし、そのままPDF保存・印刷できます。</span>
+                    <span>整理番号・金額・支払先・画像をA4縦に自動レイアウト。</span>
                   </div>
                   <div className="pm-a4-mini-pages" aria-hidden="true">
                     <div className="pm-a4-mini-page">
@@ -688,7 +711,7 @@ export default function PoliMoneyLanding() {
             </div>
 
             <p className="pm-soumu-note">
-              ※ 総務省公式「会計帳簿・収支報告書等作成ソフト（20270101対応）」の「XMLデータ読込」からそのまま取り込めます（読み込み後、公式ソフト側で収支報告書作成・エラーチェック・提出を行ってください）。あわせて確認・転記用の様式第7号CSV（和暦日付・BOM付きUTF-8）も出力できます。
+              ※ 総務省公式ソフトの「XMLデータ読込」へそのまま取込可能（様式第7号CSVも出力可）。
             </p>
 
             {/* 3つの法令・実務サポートカード */}
@@ -696,17 +719,17 @@ export default function PoliMoneyLanding() {
               <div className="pm-rule-card">
                 <div className="pm-rule-icon"><Building2 size={19} /></div>
                 <h3>政治団体の3区分に対応</h3>
-                <p>資金管理団体・その他政治団体・国会議員関係を切替OK。基準額を自動判定。</p>
+                <p>資金管理・その他・国会議員関係の基準を自動判定。</p>
               </div>
               <div className="pm-rule-card">
                 <div className="pm-rule-icon"><Scale size={19} /></div>
                 <h3>ネット公表時代の記載ミス・資金混在を防止</h3>
-                <p>領収書の宛名・但し書き不備のAI警告、企業献金NG、個人資金と団体会計の分離チェックを搭載。</p>
+                <p>宛名不備のAI警告・企業献金NG・口座分離ガイド。</p>
               </div>
               <div className="pm-rule-card">
                 <div className="pm-rule-icon"><CalendarClock size={19} /></div>
                 <h3>提出前チェック＆3月31日期限管理</h3>
-                <p>3月31日までの残日数表示と、添付漏れ・住所未入力の一括抽出で直前の慌てを防止。</p>
+                <p>残日数表示と添付漏れ・住所未入力の一括抽出。</p>
               </div>
             </div>
           </div>
@@ -758,7 +781,7 @@ export default function PoliMoneyLanding() {
                   ¥980<span>/ 月（税込）</span>
                 </div>
                 <div className="pm-plan-campaign-note">
-                  利用開始時にクレジットカード登録（Stripe）で <strong>初回90日間（約3ヶ月）¥0</strong>・4ヶ月目から月額980円（税込）
+                  開始時にクレカ登録（Stripe）で <strong>初回90日間 ¥0</strong> → 4ヶ月目から月980円（税込）
                 </div>
                 <ul className="pm-plan-list">
                   <li><CheckCircle2 size={15} color="#059669" /> レシートAI自動仕分け <strong>月100枚まで</strong></li>
@@ -771,104 +794,88 @@ export default function PoliMoneyLanding() {
                   {userRow ? 'アプリを開いて使う' : '3ヶ月無料で始めてみる'} <ArrowRight size={17} />
                 </Link>
                 <div className="pm-pricing-foot-note">
-                  ※ スタンダードプランは開始時にクレジットカード登録（Stripe）が必要です。登録から90日間は0円で、4ヶ月目（91日目）から月額980円（税込）が自動決済されます。無料期間内にアプリ内の「契約管理・解約」から解約すれば料金は一切かかりません。カード登録不要で使えるフリープラン（0円・AI月10枚）もございます。
+                  ※ 開始時にクレジットカード登録（Stripe）が必要。初回90日間0円・4ヶ月目から自動決済。期間内のポータル解約で0円（登録不要のフリープランあり）。
                 </div>
               </div>
             </div>
 
-            <a
-              href={buildPoliStepUtmUrl('https://poliside.net/#pricing', 'money_pricing_poliside_bundle', 'polireport_lp')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pm-poliside-bundle-banner"
-            >
-              <div style={{ flex: '1 1 300px' }}>
-                <div style={{ fontSize: '0.74rem', fontWeight: 800, color: '#EA580C', marginBottom: '0.2rem' }}>
-                  ★ PoliSide（月額5,500円税込・税抜5,000円）ご契約者さま限定・いちばんお得
-                </div>
-                <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0F172A', lineHeight: 1.5 }}>
-                  HP制作・保守＋月1回60分の個別相談＋PoliReportスタンダードを含む<span style={{ color: '#EA580C' }}>全4アプリが追加料金なし</span>で使い放題。
-                </div>
-              </div>
-              <span className="pm-poliside-bundle-cta">
-                PoliSideを見る →
-              </span>
-            </a>
-
-            {/* 比較テーブル */}
+            {/* 比較テーブル（折りたたみ式） */}
             <div className="pm-compare-block">
-              <div className="pm-compare-head">
-                <h3><FileCheck2 size={18} color="#059669" /> 他の管理方法との比較</h3>
-                <p>エクセル・汎用会計・公式デスクトップソフトと、実務のしやすさを比較しました。</p>
-              </div>
-              <div className="pm-table-wrap">
-                <table className="pm-compare-table">
-                  <thead>
-                    <tr>
-                      <th>比較項目</th>
-                      <th className="is-highlight">PoliReport</th>
-                      <th>政治資金向け民間SaaS</th>
-                      <th>汎用クラウド会計</th>
-                      <th>総務省ソフト</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {MONEY_COMPARISON_ROWS.map((row) => (
-                      <tr key={row.feature}>
-                        <th>{row.feature}</th>
-                        <td className="is-highlight">{row.polimoney}</td>
-                        <td>{row.polisuke}</td>
-                        <td>{row.generic}</td>
-                        <td>{row.mic}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <details className="pm-compare-details">
+                <summary className="pm-compare-summary">
+                  <span>
+                    <FileCheck2 size={17} color="#059669" />
+                    他の管理方法と比較する（全{MONEY_COMPARISON_ROWS.length}項目）
+                  </span>
+                  <ChevronDown size={18} className="pm-compare-chevron" />
+                </summary>
+                <div className="pm-compare-content">
+                  <div className="pm-table-wrap">
+                    <table className="pm-compare-table">
+                      <thead>
+                        <tr>
+                          <th>比較項目</th>
+                          <th className="is-highlight">PoliReport</th>
+                          <th>政治資金向け民間SaaS</th>
+                          <th>汎用クラウド会計</th>
+                          <th>総務省ソフト</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {MONEY_COMPARISON_ROWS.map((row) => (
+                          <tr key={row.feature}>
+                            <th>{row.feature}</th>
+                            <td className="is-highlight">{row.polimoney}</td>
+                            <td>{row.polisuke}</td>
+                            <td>{row.generic}</td>
+                            <td>{row.mic}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </details>
             </div>
           </div>
         </section>
 
-        {/* 5.5 安心材料（セキュリティ・3年保存・相談窓口） */}
-        <section id="security" className="pm-section pm-section-alt pm-anchor-section">
+        {/* 5.5 安心材料（コンパクト・トラスト帯） */}
+        <section id="security" className="pm-trust-band pm-anchor-section" aria-label="セキュリティとサポート">
           <div className="pm-container">
-            <div className="pm-section-header">
-              <span className="pm-eyebrow">SECURITY & SUPPORT</span>
-              <h2 className="pm-section-title">大切な収支データを、安心して管理できる仕組み。</h2>
-              <p className="pm-section-desc">
-                政治資金データは機密性の高い情報だからこそ、データ分離・手元保存・相談窓口を整えています。
-              </p>
-            </div>
-            <div className="pm-rule-strip" style={{ marginTop: 0 }}>
-              <div className="pm-rule-card">
-                <div className="pm-rule-icon"><ShieldCheck size={19} /></div>
-                <h3>本人アカウント限定管理</h3>
-                <p>収支データと領収書画像は厳重なアクセス制御のもとで管理され、第三者や他アカウントからは一切閲覧できません。</p>
+            <div className="pm-trust-strip">
+              <div className="pm-trust-item">
+                <div className="pm-trust-icon"><ShieldCheck size={18} /></div>
+                <div>
+                  <strong>本人アカウント限定管理</strong>
+                  <span>第三者・他アカウントからは閲覧不可。</span>
+                </div>
               </div>
-              <div className="pm-rule-card">
-                <div className="pm-rule-icon"><HardDriveDownload size={19} /></div>
-                <h3>法定3年保存を見据えたデータ保全</h3>
-                <p>様式第7号CSV・全件CSV・A4領収書PDF・JSONバックアップをいつでも手元にダウンロード・保管できます。</p>
+              <div className="pm-trust-item">
+                <div className="pm-trust-icon"><HardDriveDownload size={18} /></div>
+                <div>
+                  <strong>法定3年保存を見据えたデータ保全</strong>
+                  <span>CSV・A4 PDF・JSONを手元保存可能。</span>
+                </div>
               </div>
-              <div className="pm-rule-card">
-                <div className="pm-rule-icon"><MessageCircle size={19} /></div>
-                <h3>困ったときの相談窓口</h3>
-                <p>
-                  使い方の質問は{' '}
-                  <a href="https://lin.ee/yF63fbf" target="_blank" rel="noopener noreferrer" style={{ color: '#059669', fontWeight: 800, textDecoration: 'underline' }}>
-                    公式LINE
-                  </a>{' '}
-                  から気軽にどうぞ。継続的な伴走相談・HP運用は{' '}
-                  <a
-                    href={buildPoliStepUtmUrl('https://poliside.net/', 'report_trust_poliside', 'polireport_lp')}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ color: '#EA580C', fontWeight: 800, textDecoration: 'underline' }}
-                  >
-                    PoliSide
-                  </a>{' '}
-                  でまとめてサポートします。
-                </p>
+              <div className="pm-trust-item">
+                <div className="pm-trust-icon"><MessageCircle size={18} /></div>
+                <div>
+                  <strong>困ったときの相談窓口</strong>
+                  <span>
+                    <a href="https://lin.ee/yF63fbf" target="_blank" rel="noopener noreferrer" className="pm-trust-link-green">公式LINE</a>
+                    {' '}・{' '}
+                    <a
+                      href={buildPoliStepUtmUrl('https://poliside.net/', 'report_trust_poliside', 'polireport_lp')}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="pm-trust-link-orange"
+                    >
+                      PoliSide
+                    </a>
+                    で気軽に相談OK。
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -909,7 +916,7 @@ export default function PoliMoneyLanding() {
               今日からスマホで終わらせよう。
             </h2>
             <p>
-              まずは無料アカウントで政治団体の初期設定（30秒）。レシート1枚からその軽快さを体験できます。
+              まずは初期設定（30秒）。レシート1枚からその軽快さを体験できます。
             </p>
             <div className="pm-final-actions">
               <Link to={primaryCtaTo} className="pm-btn pm-btn-white pm-btn-lg">
