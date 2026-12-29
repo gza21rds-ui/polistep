@@ -17,7 +17,7 @@ export default function EcosystemSection({ activeApp = 'polistep' }) {
       badgeColor: '#5B4AE6',
       icon: Rocket,
       title: 'PoliStart',
-      desc: '供託金・公費負担上限・必要書類＆逆算スケジュールを一括管理。',
+      desc: '供託金・必要書類・逆算スケジュールを一括管理。',
       cta: 'PoliStartの詳細を見る →',
     },
     {
@@ -29,7 +29,7 @@ export default function EcosystemSection({ activeApp = 'polistep' }) {
       badgeColor: '#2563EB',
       icon: MapPin,
       title: 'PoliStep',
-      desc: '地域訪問・駅頭・対話ログをスマホ地図に記録＆30秒SNS日報生成。',
+      desc: '訪問・駅頭・対話ログを地図記録＆30秒SNS日報化。',
       cta: 'PoliStepの詳細を見る →',
     },
     {
@@ -41,7 +41,7 @@ export default function EcosystemSection({ activeApp = 'polistep' }) {
       badgeColor: '#109B6B',
       icon: ReceiptText,
       title: 'PoliReport',
-      desc: 'レシート撮影で法定13費目へ自動仕分け＆総務省様式CSV・A4台紙出力。',
+      desc: 'レシート撮影で自動仕分け＆収支報告書を出力。',
       cta: 'PoliReportの詳細を見る →',
     },
     {
@@ -53,7 +53,7 @@ export default function EcosystemSection({ activeApp = 'polistep' }) {
       badgeColor: '#1AA7EC',
       icon: Pin,
       title: 'PoliDash',
-      desc: '掲示板の一括地図化・AI最短ルート生成・スタッフ共有で初日完了。',
+      desc: '掲示板を一括地図化・AI最短ルートで初日完了。',
       cta: 'PoliDashの詳細を見る →',
     },
   ].filter((c) => c.key !== activeApp);
@@ -63,16 +63,16 @@ export default function EcosystemSection({ activeApp = 'polistep' }) {
       <div className="eco-inner">
         <div className="eco-head">
           <span className="eco-eyebrow">ECOSYSTEM · 1 ACCOUNT</span>
-          <h2>同じアカウントで、準備・活動・収支までひとつに。</h2>
+          <h2>同じアカウントで、準備から収支まで。</h2>
           <p>
-            出馬手続き・駅頭・ポスター貼り・領収書整理まで、1つのアカウントでシームレスに連携できます。{' '}
+            1つのアカウントでシームレスに連携。{' '}
             <a
               href={buildPoliStepUtmUrl('https://poliside.net/services', `${activeApp}_eco_all_services`, activeApp)}
               target="_blank"
               rel="noopener noreferrer"
               style={{ color: '#EA580C', fontWeight: 800, textDecoration: 'none', whiteSpace: 'nowrap' }}
             >
-              全5サービス一覧を見る ↗
+              全5サービス一覧 ↗
             </a>
           </p>
         </div>
@@ -119,12 +119,9 @@ export default function EcosystemSection({ activeApp = 'polistep' }) {
           <div className="eco-poliside-content">
             <div className="eco-poliside-badge">
               <MessageCircle size={14} />
-              <span>PoliSide（ポリサイド）伴走サポート・候補者HP制作</span>
+              <span>PoliSide 伴走サポート・HP制作</span>
             </div>
-            <h3>「やることが多すぎて不安…」と感じたら、プロと壁打ちしませんか？</h3>
-            <p className="eco-poliside-lead">
-              手続きの進め方、チラシや選挙公報の言葉選び、候補者ホームページ制作まで、無所属新人・若手挑戦者に特化して伴走します。
-            </p>
+            <h3>迷ったら、プロと壁打ちしませんか？</h3>
             <ul className="eco-poliside-list">
               <li>
                 <CheckCircle2 size={15} />
@@ -132,15 +129,15 @@ export default function EcosystemSection({ activeApp = 'polistep' }) {
               </li>
               <li>
                 <CheckCircle2 size={15} />
-                <span>候補者HP保守＆月1回60分相談（月額5,500円税込・税抜5,000円・先着で初期制作0円モニター※）</span>
+                <span>候補者HP保守＋月1相談（月額5,500円税込・初期0円モニター※）</span>
               </li>
               <li>
                 <CheckCircle2 size={15} />
-                <span><strong>PoliDash 1選挙パス・PoliReportスタンダードプランの有料機能もすべて込み</strong>（追加料金なし）</span>
+                <span><strong>PoliDash・PoliReport の有料機能も追加料金なし</strong></span>
               </li>
             </ul>
             <p className="eco-poliside-note">
-              ※初期HP制作費0円モニターは先着枠・継続サポート等の適用条件があります。
+              ※初期0円モニターは先着・条件あり
             </p>
           </div>
 

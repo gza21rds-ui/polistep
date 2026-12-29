@@ -272,7 +272,7 @@ const GOAL_STEPS = [
     badge: 'STEP 01 · ゴールを数値化',
     badgeStyle: { background: '#F0F9FF', color: '#0369A1', borderColor: '#BAE6FD' },
     title: '目標票数と残り日数を指定',
-    desc: '目指す当選ラインと選挙までの日数を入力するだけ。必要な活動件数の総量を自動で見積もります。',
+    desc: '当選ラインと日数を決めるだけで、必要な活動量を自動見積もり。',
   },
   {
     idx: 1,
@@ -280,15 +280,15 @@ const GOAL_STEPS = [
     badge: 'STEP 02 · 働き方に合わせる',
     badgeStyle: { background: '#FFF7ED', color: '#C2410C', borderColor: '#FED7AA' },
     title: '稼働スタイルと人数を選択',
-    desc: '会社員・子育てとの両立か、毎日稼働か、協力スタッフは何名か。無理なく続けられる配分を自動調整します。',
+    desc: '仕事との両立や協力人数に合わせ、無理のない配分を自動調整。',
   },
   {
     idx: 2,
     tabLabel: '③ 1日の目安',
     badge: 'STEP 03 · 今日の行動へ落とし込む',
     badgeStyle: { background: '#ECFDF5', color: '#047857', borderColor: '#A7F3D0' },
-    title: '「今日やるべき活動目安」を自動算出',
-    desc: '平日・土日別の1日目標と週間リズムを可視化。活動ログを登録するたびに残りペースがリアルタイム更新されます。',
+    title: '「今日の目安」を自動算出',
+    desc: '1日の行動目標を可視化。記録するたび残りペースが更新されます。',
   },
 ];
 
@@ -822,24 +822,24 @@ const ACTIVITY_STEPS = [
     tabLabel: '① 駅頭・ビラ',
     badge: 'LOG 01 · 駅頭・街頭活動',
     badgeStyle: { background: '#F0F9FF', color: '#0369A1', borderColor: '#BAE6FD' },
-    title: '駅頭やビラ配布の枚数・感触を3秒記録',
-    desc: '駅前やスーパー前での配布枚数と手応えメモを場所とセットで記録。反応の良いスポットが一目でわかります。',
+    title: '駅頭・ビラ配布を3秒記録',
+    desc: '配布枚数と手応えメモを場所とセットで記録。反応の良い場所が一目でわかります。',
   },
   {
     idx: 1,
     tabLabel: '② 訪問・対話',
     badge: 'LOG 02 · 個別訪問・住民の声',
     badgeStyle: { background: '#FFF7ED', color: '#C2410C', borderColor: '#FED7AA' },
-    title: '個別訪問や対話メモをその場で地図に蓄積',
-    desc: '地域回りで聞いた要望や反応を場所と紐づけて記録。政策のヒントになる住民の声が毎日貯まります。',
+    title: '訪問・対話メモを地図に蓄積',
+    desc: '地域回りで聞いた要望を地図に紐づけて保存。住民の声が資産になります。',
   },
   {
     idx: 2,
     tabLabel: '③ 30秒SNS',
     badge: 'LOG 03 · 発信の自動化',
     badgeStyle: { background: '#FAF5FF', color: '#6D28D9', borderColor: '#E9D5FF' },
-    title: '日々の記録を1タップでSNS日報化',
-    desc: '記録した駅頭ビラ枚数や訪問件数を自動でレポート画像化。現場写真の背景合成もワンタップで完了します。',
+    title: '1タップでSNS日報画像を作成',
+    desc: '日々の記録を自動でレポート画像化。現場写真の合成もワンタップです。',
   },
 ];
 

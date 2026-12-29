@@ -284,7 +284,7 @@ export default function LandingPage() {
               <button
                 type="button"
                 onClick={() => openVideoModal('hero_cta_video')}
-                className="pd-cta-video-btn tap-scale"
+                className="pd-cta-video-btn desktop-only tap-scale"
               >
                 <Play size={14} fill="#0284C7" color="#0284C7" />
                 <span>1分動画を音声ありで見る</span>
@@ -368,8 +368,8 @@ export default function LandingPage() {
       <section id="how-to-use" className="pd-section pd-bg-warm">
         <div className="pd-section-inner">
           <div className="pd-section-head">
-            <span className="pd-eyebrow sky">STEP BY STEP · GOAL PLANNING</span>
-            <h2>目標から逆算。今日やるべき行動がわかる。</h2>
+            <span className="pd-eyebrow sky">GOAL PLANNING</span>
+            <h2>目標から逆算。今日の行動がわかる。</h2>
           </div>
           <GoalReverseCalcShowcase />
         </div>
@@ -381,8 +381,8 @@ export default function LandingPage() {
       <section id="features" className="pd-section pd-bg-white">
         <div className="pd-section-inner">
           <div className="pd-section-head">
-            <span className="pd-eyebrow orange">DAILY ACTIVITY LOG</span>
-            <h2>駅頭も、地域回りも。日々の活動を地図とメモに。</h2>
+            <span className="pd-eyebrow orange">DAILY LOG</span>
+            <h2>駅頭も訪問も、地図とメモに。</h2>
           </div>
           <DailyActivityPhoneShowcase />
         </div>
@@ -497,162 +497,57 @@ export default function LandingPage() {
               >
                 今すぐ無料で始める <ArrowRight size={17} />
               </Link>
-              <a
-                href={buildPoliStepUtmUrl('https://poliside.net/#pricing', 'home_pricing_poliside_bundle', 'homepage')}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '0.6rem',
-                  marginTop: '0.85rem',
-                  padding: '0.7rem 0.9rem',
-                  borderRadius: '12px',
-                  background: '#FFF7ED',
-                  border: '1px solid #FDBA74',
-                  color: '#9A3412',
-                  textDecoration: 'none',
-                  fontSize: '0.78rem',
-                  fontWeight: 700,
-                  textAlign: 'left',
-                  lineHeight: 1.5,
-                }}
-              >
-                <span>
-                  <strong style={{ color: '#C2410C' }}>PoliSide（月額5,500円税込・税抜5,000円）ご契約者特典：</strong>
-                  候補者HP保守＋月1回相談に加え、PoliDash 1選挙パス・PoliReportスタンダードプランの有料機能も追加料金なしで使えます。
-                </span>
-                <span style={{ whiteSpace: 'nowrap', fontWeight: 800, color: '#EA580C' }}>詳細 →</span>
-              </a>
             </div>
           </div>
         </div>
       </section>
 
       {/* ============================================
-          6. 連携ツール・伴走支援（PoliStart 統一フォーマット）＋ DXブログ導線
+          6. 連携ツール・伴走支援 ＋ コンパクト導線バー（ブログ・比較・安全設計）
          ============================================ */}
       <EcosystemSection activeApp="polistep" />
 
-      <section className="pd-section pd-bg-warm" style={{ paddingTop: '1.75rem', paddingBottom: '2.25rem' }}>
-        <div style={{ maxWidth: '960px', margin: '0 auto' }}>
-          <div className="blog-callout-bar" style={{ marginTop: 0, padding: '1rem 1.25rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flex: '1 1 220px' }}>
-              <div
-                style={{
-                  width: '36px',
-                  height: '36px',
-                  borderRadius: '10px',
-                  background: '#F0F9FF',
-                  color: '#0284C7',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0,
-                }}
-              >
-                <BookOpen size={18} />
-              </div>
-              <div style={{ fontSize: '0.9rem', fontWeight: 900, color: '#0F172A' }}>
-                政治活動DXブログ（全{polistepGuides.length}記事）
-              </div>
-            </div>
-            <a
-              href="/guides/"
-              data-cta-location="home_guides_all"
-              className="btn-outline tap-scale"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.35rem',
-                padding: '0.5rem 1rem',
-                fontSize: '0.82rem',
-                fontWeight: 800,
-                color: '#0369A1',
-                borderColor: '#BAE6FD',
-                background: '#FFFFFF',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              読む <ArrowRight size={14} />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================
-          6.5 現場の声・選ばれる理由（コンパクト3カード）
-         ============================================ */}
-      <section className="pd-section pd-bg-white" style={{ paddingTop: '3.25rem', paddingBottom: '3.25rem' }}>
-        <div className="pd-section-inner">
-          <div className="pd-section-head" style={{ marginBottom: '1.75rem' }}>
-            <span className="pd-eyebrow orange">VOICES &amp; REASONS</span>
-            <h2>現場の悩みは、こう変わります。</h2>
-          </div>
-
-          <div className="pd-voices-grid">
-            <div className="pd-voice-card">
-              <span className="pd-voice-tag sky">市議選準備中 · 会社員両立</span>
-              <p className="pd-voice-quote">
-                「今日あと何件動くべきか」を数字で逆算できるので、<strong>平日朝の駅頭と土日の地域回りで迷わなくなりました</strong>。
-              </p>
-            </div>
-            <div className="pd-voice-card">
-              <span className="pd-voice-tag orange">無所属新人 · 少人数陣営</span>
-              <p className="pd-voice-quote">
-                紙の住宅地図だと集計が追いつかなかったのが、<strong>LINEでURLを配るだけで同じ家への重複訪問がゼロ</strong>に。
-              </p>
-            </div>
-            <div className="pd-voice-card">
-              <span className="pd-voice-tag indigo">現職 · 地域活動継続</span>
-              <p className="pd-voice-quote">
-                その日のビラ枚数と対話メモからそのまま日報画像が作れるので、<strong>毎晩のSNS発信が30秒で終わる</strong>ようになりました。
-              </p>
-            </div>
-          </div>
-
-          <div className="pd-voices-links">
-            <p className="pd-voices-note">※ 実際の現場課題・利用シーンをもとに整理した導入イメージです。</p>
-            <div className="pd-voices-cta-links">
-              <Link to="/compare" data-cta-location="home_voices_compare" className="pd-text-link">
-                紙地図・Googleマイマップ・有料ソフトと比較する <ArrowRight size={14} />
-              </Link>
-              <Link to="/security" data-cta-location="home_voices_security" className="pd-text-link">
-                <ShieldCheck size={14} /> セキュリティ・安全設計を見る
-              </Link>
-            </div>
-          </div>
+      <section className="pd-section pd-bg-white pd-quick-links-section">
+        <div className="pd-quick-links-bar" aria-label="関連ページへのショートカット">
+          <a href="/guides/" data-cta-location="home_guides_all" className="pd-quick-link-pill primary tap-scale">
+            <BookOpen size={15} />
+            <span>政治活動DXブログ（全{polistepGuides.length}記事）</span>
+            <ArrowRight size={13} />
+          </a>
+          <Link to="/compare" data-cta-location="home_quick_compare" className="pd-quick-link-pill tap-scale">
+            <span>他社・紙地図と比較</span>
+            <ArrowRight size={13} />
+          </Link>
+          <Link to="/security" data-cta-location="home_quick_security" className="pd-quick-link-pill tap-scale">
+            <ShieldCheck size={14} />
+            <span>セキュリティ・安全設計</span>
+          </Link>
         </div>
       </section>
 
       {/* ============================================
           7. コンパクト FAQ（アコーディオン）
          ============================================ */}
-      <section className="pd-section pd-bg-warm" style={{ paddingTop: '3rem', paddingBottom: '3rem' }}>
+      <section className="pd-section pd-bg-warm" style={{ paddingTop: '2.75rem', paddingBottom: '2.75rem' }}>
         <div style={{ maxWidth: '760px', margin: '0 auto' }}>
-          <div className="pd-section-head" style={{ marginBottom: '1.5rem' }}>
+          <div className="pd-section-head" style={{ marginBottom: '1.25rem' }}>
             <span className="pd-eyebrow sky">FAQ</span>
             <h2>よくある質問</h2>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
             {[
               {
                 q: 'スタッフも登録やアプリが必要？',
-                a: '不要です。専用URLをLINE等で送るだけで、スマホブラウザからすぐ地図に参加できます。',
+                a: '不要です。専用URLをLINE等で送るだけで、スマホブラウザからすぐ参加できます。',
               },
               {
                 q: '本当に完全無料ですか？',
-                a: 'はい。2027年統一地方選挙応援キャンペーン中は、マップ共有・ペース管理・SNS日報まで全機能無料です。',
+                a: 'はい。2027年統一地方選の応援キャンペーン中は、全機能を無料で使えます。',
               },
               {
                 q: '紙地図やGoogleマップとの違いは？',
-                a: '重複訪問のリアルタイム防止、3秒ピン記録、マンション一括管理、ペース算出、SNS日報生成が1つにまとまっています。',
-              },
-              {
-                q: '歩きながら片手で使えますか？',
-                a: 'はい。スマホ片手操作前提で設計されており、GPS連動で現在地から3秒で記録できます。',
+                a: '重複訪問の防止、3秒ピン記録、ペース自動算出、SNS日報生成が1つにまとまっています。',
               },
             ].map((item, idx) => (
               <details key={idx} className="faq-accordion">

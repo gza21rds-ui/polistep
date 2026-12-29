@@ -1,41 +1,61 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Calculator, Sparkles } from 'lucide-react';
+import { ArrowRight, Calculator, ChevronDown, Sparkles } from 'lucide-react';
 import { buildPoliStepUtmUrl } from '../../lib/analytics';
 import EcosystemDropdown from './EcosystemDropdown';
 
 export function SeoFooter() {
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 769px)').matches : true
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 769px)');
+    const onChange = (e) => setIsDesktop(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
   return (
     <footer className="footer-clean">
       <div className="footer-inner-clean">
-        <div className="footer-disclaimer-box" style={{ fontSize: '0.76rem', padding: '1rem 1.15rem', marginBottom: '2.25rem' }}>
+        <div className="footer-disclaimer-box">
           <strong>【ご利用について】</strong>
-          当サービスは平時の政治活動（地域対話・後援会活動等）の効率化ツールです。公職選挙法の選挙運動を直接目的とするものではありません。現在キャンペーン無料提供中（β版）のためデータ消失等の完全保証は致しかねます。
+          平時の政治活動（地域対話・後援会等）向けの無料βツールです。公選法上の選挙運動を直接目的とするものではありません。
         </div>
 
         <div className="footer-seo-grid">
-          <div className="footer-seo-col">
-            <h3 className="footer-seo-heading">PoliStepについて</h3>
+          <details className="footer-seo-col" open={isDesktop}>
+            <summary className="footer-seo-heading">
+              <span>PoliStepについて</span>
+              <ChevronDown size={15} className="footer-seo-chevron" aria-hidden="true" />
+            </summary>
             <ul className="footer-seo-list">
               <li><Link to="/auth?mode=register" data-cta-location="footer_signup" className="footer-seo-accent">無料で始める</Link></li>
               <li><Link to="/compare" data-cta-location="footer_compare">他社・紙地図と比較</Link></li>
               <li><Link to="/touitsu-2027" data-cta-location="footer_touitsu_2027">2027統一地方選の準備</Link></li>
               <li><Link to="/security" data-cta-location="footer_security">セキュリティ・安全設計</Link></li>
             </ul>
-          </div>
+          </details>
 
-          <div className="footer-seo-col">
-            <h3 className="footer-seo-heading">連携ツール</h3>
+          <details className="footer-seo-col" open={isDesktop}>
+            <summary className="footer-seo-heading">
+              <span>連携ツール</span>
+              <ChevronDown size={15} className="footer-seo-chevron" aria-hidden="true" />
+            </summary>
             <ul className="footer-seo-list">
               <li><Link to="/start" data-cta-location="footer_polistart">PoliStart（出馬手続き）</Link></li>
               <li><Link to="/report" data-cta-location="footer_polireport">PoliReport（収支報告書）</Link></li>
               <li><a href={buildPoliStepUtmUrl('https://polidash.jp/', 'footer_polidash', 'footer')} data-cta-location="footer_polidash" target="_blank" rel="noopener noreferrer">PoliDash（ポスター管理）</a></li>
               <li><a href={buildPoliStepUtmUrl('https://poliside.net/', 'footer_poliside', 'footer')} data-cta-location="footer_poliside" target="_blank" rel="noopener noreferrer">PoliSide（伴走支援・HP）</a></li>
             </ul>
-          </div>
+          </details>
 
-          <div className="footer-seo-col">
-            <h3 className="footer-seo-heading">人気の実践ガイド</h3>
+          <details className="footer-seo-col" open={isDesktop}>
+            <summary className="footer-seo-heading">
+              <span>人気の実践ガイド</span>
+              <ChevronDown size={15} className="footer-seo-chevron" aria-hidden="true" />
+            </summary>
             <ul className="footer-seo-list">
               <li><a href="/guides/door-to-door-activity-map-dx" data-cta-location="footer_guide_map">紙地図卒業・重複ゼロ</a></li>
               <li><a href="/guides/daily-activity-goal-reverse-calculation" data-cta-location="footer_guide_goal">目標逆算ノルマ設計</a></li>
@@ -44,10 +64,13 @@ export function SeoFooter() {
               <li><a href="/guides/local-election-deposit-and-forfeiture-line-guide" data-cta-location="footer_guide_deposit">供託金・公費負担ガイド</a></li>
               <li><a href="/guides/" data-cta-location="footer_guides">実践ガイド一覧</a></li>
             </ul>
-          </div>
+          </details>
 
-          <div className="footer-seo-col">
-            <h3 className="footer-seo-heading">運営・法務</h3>
+          <details className="footer-seo-col" open={isDesktop}>
+            <summary className="footer-seo-heading">
+              <span>運営・法務</span>
+              <ChevronDown size={15} className="footer-seo-chevron" aria-hidden="true" />
+            </summary>
             <ul className="footer-seo-list">
               <li><a href={buildPoliStepUtmUrl('https://poliside.net/', 'footer_poliside', 'footer')} data-cta-location="footer_poliside" target="_blank" rel="noopener noreferrer">PoliSide（伴走支援）</a></li>
               <li><Link to="/terms">利用規約</Link></li>
@@ -55,7 +78,7 @@ export function SeoFooter() {
               <li><Link to="/legal">特定商取引法に基づく表記</Link></li>
               <li><Link to="/auth?mode=login">ログイン</Link></li>
             </ul>
-          </div>
+          </details>
         </div>
 
         <div className="footer-seo-bottom">
