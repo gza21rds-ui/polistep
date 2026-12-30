@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
-import { ArrowLeft, Mail, Lock, User, Eye, EyeOff, Loader2, Sparkles, CheckCircle2, Users, LogIn, UserPlus, Compass, MessageSquare, ChevronDown } from 'lucide-react';
+import { ArrowLeft, Mail, Lock, User, Eye, EyeOff, Loader2, Sparkles, CheckCircle2, Users, LogIn, UserPlus, Compass, ShieldCheck } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import useNoIndex from '../hooks/useNoIndex';
 import { captureUtmParams, getStoredUtmParams, trackEvent } from '../lib/analytics';
@@ -35,23 +35,77 @@ function resolveSignupService(fromSource) {
   return { key: 'polistep', label: 'PoliStep' };
 }
 
-function mapUtmToReferral(utmSource) {
-  const src = String(utmSource || '').trim().toLowerCase();
-  if (!src) return '';
-  if (src === 'poliside') return 'poliside';
-  if (src === 'polidash') return 'polidash';
-  if (src === 'polistart' || src === 'start') return 'polistart';
-  if (src === 'polistep') return 'polistep';
-  if (src === 'polireport' || src === 'polimoney' || src === 'report') return 'polireport';
-  if (src === 'x' || src === 'twitter') return 'x';
-  if (src === 'instagram' || src === 'ig') return 'instagram';
-  if (src === 'threads') return 'threads';
-  if (src === 'facebook' || src === 'fb') return 'facebook';
-  if (src === 'youtube' || src === 'yt') return 'youtube';
-  if (src === 'tiktok') return 'tiktok';
-  if (src === 'line') return 'line';
-  return '';
-}
+const SERVICE_BRAND = {
+  polistep: {
+    key: 'polistep',
+    name: 'PoliStep',
+    homeHref: '/',
+    backLabel: 'ホームへ',
+    darkLogo: '/brand/polistep-logo-dark-accent.svg?v=20261226d',
+    lightLogo: '/brand/polistep-logo-light.svg?v=20261226d',
+    accent: '#0284C7',
+    accentBg: '#F0F9FF',
+    accentBorder: '#BAE6FD',
+    chipColor: '#38BDF8',
+    badge: 'ずっと完全無料・0円',
+    quote: 'チームの歩みが、\n地域を変える。',
+    desc: 'ドブ板活動をデジタル地図とデータで可視化し、\n陣営の一体感と推進力を最大化する政治活動DXツール。',
+    pills: ['GPSリアルタイム同期', '目標自動逆算', '日報画像ワンタップ生成'],
+    loginTitle: 'おかえりなさい 👋',
+    loginSub: 'アカウントにログインして、本日の活動を開始しましょう。',
+    regTitle: '管理者アカウント作成 ✨',
+    regSub: '陣営の代表者としてチームをデジタル化し、効率的に管理しましょう。',
+    trustNote: 'クレジットカード不要・登録後30秒で活動マップを作成できます（完全0円）',
+    submitRegLabel: '登録して始める',
+    footerBoxType: 'staff',
+  },
+  polistart: {
+    key: 'polistart',
+    name: 'PoliStart',
+    homeHref: '/start',
+    backLabel: 'PoliStartへ',
+    darkLogo: '/brand/polistart-logo-dark-accent.svg?v=20261226d',
+    lightLogo: '/brand/polistart-logo-light.svg?v=20261226d',
+    accent: '#5B4AE6',
+    accentBg: '#F5F3FF',
+    accentBorder: '#DDD6FE',
+    chipColor: '#A78BFA',
+    badge: 'ずっと完全無料・0円',
+    quote: '出馬準備の不安を、\n見える安心へ。',
+    desc: '告示日から必要書類・供託金・締切を自動逆算。\n初めての立候補でも迷わず準備を進められます。',
+    pills: ['告示日から自動逆算', '必要書類チェックリスト', 'クラウド進捗保存'],
+    loginTitle: 'PoliStart にログイン',
+    loginSub: '保存した出馬準備スケジュール・チェックリストを開きます。',
+    regTitle: 'PoliStart 無料アカウント作成',
+    regSub: '出馬手続きの進捗やチェック内容をクラウドに安全保存できます。',
+    trustNote: 'ずっと完全無料・登録後すぐに出馬手続きデータを自動保存できます',
+    submitRegLabel: '登録して進捗を保存する',
+    footerBoxType: 'shared',
+  },
+  polireport: {
+    key: 'polireport',
+    name: 'PoliReport',
+    homeHref: '/report',
+    backLabel: 'PoliReportへ',
+    darkLogo: '/brand/polireport-logo-dark-accent.svg?v=20261226d',
+    lightLogo: '/brand/polireport-logo-light.svg?v=20261226d',
+    accent: '#109B6B',
+    accentBg: '#ECFDF5',
+    accentBorder: '#A7F3D0',
+    chipColor: '#34D399',
+    badge: '初回3ヶ月0円・フリーずっと無料',
+    quote: '収支報告の手間と不安を、\nスマホでスマートに。',
+    desc: 'レシートを撮るだけで法定13費目へAI自動仕分け。\n総務省ソフト取込用XML・和暦CSVまでワンストップ対応。',
+    pills: ['AIレシート自動仕分け', '法定13費目チェック', '総務省XML / 和暦CSV'],
+    loginTitle: 'PoliReport にログイン',
+    loginSub: '政治資金の記帳・収支ダッシュボードを開きます。',
+    regTitle: 'PoliReport 無料アカウント作成',
+    regSub: '登録後そのまま団体初期設定＆レシートAI仕分けが使えます。',
+    trustNote: 'クレジットカード不要・フリープランはずっと0円（初回3ヶ月は標準プランも0円）',
+    submitRegLabel: '登録して収支管理を始める',
+    footerBoxType: 'shared',
+  },
+};
 
 export default function AuthScreen() {
   useNoIndex();
@@ -61,22 +115,24 @@ export default function AuthScreen() {
   const fromSource = searchParams.get('from') || '';
   const signupServiceInfo = resolveSignupService(fromSource);
   const signupService = signupServiceInfo.key;
+  const brand = SERVICE_BRAND[signupService] || SERVICE_BRAND.polistep;
   const isLogin = mode !== 'register';
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
-  const [referralCategory, setReferralCategory] = useState('');
-  const [referralDetail, setReferralDetail] = useState('');
+  const [selectedReferrals, setSelectedReferrals] = useState([]);
   const [simPreset, setSimPreset] = useState(null);
   const [startPreset, setStartPreset] = useState(null);
 
+  const toggleReferral = (val) => {
+    setSelectedReferrals((prev) =>
+      prev.includes(val) ? prev.filter((item) => item !== val) : [...prev, val]
+    );
+  };
+
   useEffect(() => {
-    const utm = captureUtmParams();
-    if (!referralCategory) {
-      const mapped = mapUtmToReferral(utm.utm_source);
-      if (mapped) setReferralCategory(mapped);
-    }
+    captureUtmParams();
     try {
       const simDays = parseInt(searchParams.get('sim_days') || '', 10);
       const simGoal = parseInt(searchParams.get('sim_goal') || '', 10);
@@ -108,7 +164,7 @@ export default function AuthScreen() {
     } catch {
       // ignore storage errors
     }
-  }, [referralCategory, searchParams]);
+  }, [searchParams]);
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -270,18 +326,12 @@ export default function AuthScreen() {
           cta_location: 'auth_register_submit',
         });
 
-        let referralSourceText = '';
-        if (referralCategory) {
-          const matched = REFERRAL_OPTIONS.find((o) => o.value === referralCategory);
-          const categoryLabel = matched ? matched.label : referralCategory;
-          if (referralDetail.trim()) {
-            referralSourceText = `${categoryLabel}（${referralDetail.trim()}）`;
-          } else {
-            referralSourceText = categoryLabel;
-          }
-        } else if (referralDetail.trim()) {
-          referralSourceText = referralDetail.trim();
-        }
+        const referralSourceText = selectedReferrals
+          .map((val) => {
+            const matched = REFERRAL_OPTIONS.find((o) => o.value === val);
+            return matched ? matched.label : val;
+          })
+          .join(' / ');
 
         const { data: authData, error: authError } = await supabase.auth.signUp({
           email: normalizedEmail,
@@ -413,59 +463,55 @@ export default function AuthScreen() {
     <div className="auth-page-container">
       {/* ===== 左側: ビジュアルエリア (PCのみ) ===== */}
       <div className="auth-visual-side">
-        <img src="/auth_visual_modern.jpg" alt="PoliStep 活動マップ" className="auth-visual-img" />
+        <img src="/auth_visual_modern.jpg" alt={`${brand.name} 背景ビジュアル`} className="auth-visual-img" />
         <div className="auth-visual-overlay"></div>
 
         {/* 上部ロゴ */}
-        <Link to="/" className="auth-logo tap-scale" aria-label="PoliStep ホーム" style={{ display: 'inline-flex', alignItems: 'center', lineHeight: 1 }}>
-          <img src="/brand/polistep-logo-dark-accent.svg?v=20261226d" alt="PoliStep" style={{ height: '38px', width: 'auto', display: 'block' }} />
+        <Link to={brand.homeHref} className="auth-logo tap-scale" aria-label={`${brand.name} ホーム`} style={{ display: 'inline-flex', alignItems: 'center', lineHeight: 1 }}>
+          <img src={brand.darkLogo} alt={brand.name} style={{ height: '38px', width: 'auto', display: 'block' }} />
         </Link>
 
         {/* 下部メッセージ＆ハイライト */}
         <div className="auth-quote-box">
           <div className="auth-quote-badge">
             <Sparkles size={14} />
-            <span>2027年 統一地方選 応援中 · 完全0円</span>
+            <span>{brand.badge}</span>
           </div>
-          <div className="auth-quote">
-            チームの歩みが、<br/>地域を変える。
+          <div className="auth-quote" style={{ whiteSpace: 'pre-line' }}>
+            {brand.quote}
           </div>
-          <div className="auth-quote-author">
-            ドブ板活動をデジタル地図とデータで可視化し、<br/>陣営の一体感と推進力を最大化する政治活動DXツール。
+          <div className="auth-quote-author" style={{ whiteSpace: 'pre-line' }}>
+            {brand.desc}
           </div>
 
           <div className="auth-feature-pills">
-            <span className="auth-pill-item">
-              <CheckCircle2 size={13} color="#38BDF8" /> GPSリアルタイム同期
-            </span>
-            <span className="auth-pill-item">
-              <CheckCircle2 size={13} color="#38BDF8" /> 目標自動逆算
-            </span>
-            <span className="auth-pill-item">
-              <CheckCircle2 size={13} color="#38BDF8" /> 日報画像ワンタップ生成
-            </span>
+            {brand.pills.map((pill) => (
+              <span key={pill} className="auth-pill-item">
+                <CheckCircle2 size={13} color={brand.chipColor} /> {pill}
+              </span>
+            ))}
           </div>
         </div>
       </div>
 
       {/* ===== 右側: フォームエリア ===== */}
       <div className="auth-form-side">
-        <Link to="/" className="auth-back-btn tap-scale">
-          <ArrowLeft size={16} /> ホームへ
+        <Link to={brand.homeHref} className="auth-back-btn tap-scale">
+          <ArrowLeft size={16} /> {brand.backLabel}
         </Link>
         
         <div className="auth-form-wrapper">
           
           {/* モバイル用ロゴ表示 */}
           <div className="auth-mobile-logo" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.75rem' }}>
-            <img src="/brand/polistep-logo-light.svg?v=20261226d" alt="PoliStep" style={{ height: '40px', width: 'auto', display: 'block' }} />
+            <img src={brand.lightLogo} alt={brand.name} style={{ height: '40px', width: 'auto', display: 'block' }} />
           </div>
 
           <h2 className="auth-title" style={{ textAlign: 'center' }}>
-            {isLogin ? 'おかえりなさい 👋' : '管理者アカウント作成 ✨'}
+            {isLogin ? brand.loginTitle : brand.regTitle}
           </h2>
           <p className="auth-subtitle" style={{ textAlign: 'center' }}>
-            {isLogin ? 'アカウントにログインして、本日の活動を開始しましょう。' : '陣営の代表者としてチームをデジタル化し、効率的に管理しましょう。'}
+            {isLogin ? brand.loginSub : brand.regSub}
           </p>
 
           <div className="auth-toggle-group">
@@ -649,76 +695,79 @@ export default function AuthScreen() {
                   />
                 </div>
 
-                {/* どこで知りましたか？（任意） */}
-                <div className="auth-input-container" style={{ animation: 'popIn 0.3s ease-out', marginBottom: referralCategory ? '0.75rem' : '1.25rem' }}>
-                  <span className="auth-input-icon">
-                    <Compass size={18} />
-                  </span>
-                  <select 
-                    aria-label={`${signupServiceInfo.label}を知ったきっかけ`}
-                    className="input-premium has-icon has-toggle" 
-                    value={referralCategory}
-                    onChange={(e) => setReferralCategory(e.target.value)}
-                    style={{ 
-                      cursor: 'pointer', 
-                      appearance: 'none', 
-                      WebkitAppearance: 'none',
-                      color: referralCategory ? 'var(--text-main)' : 'var(--text-light)',
-                      fontWeight: referralCategory ? 600 : 400
+                {/* どこで知りましたか？（任意・複数選択） */}
+                <div
+                  style={{
+                    background: '#F8FAFC',
+                    border: '1px solid #E2E8F0',
+                    borderRadius: '14px',
+                    padding: '0.85rem 0.95rem',
+                    marginBottom: '1rem',
+                    animation: 'popIn 0.3s ease-out',
+                  }}
+                >
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '0.5rem',
+                      marginBottom: '0.6rem',
                     }}
                   >
-                    <option value="" style={{ color: 'var(--text-light)' }}>
-                      どこで{signupServiceInfo.label}を知りましたか？（任意）
-                    </option>
-                    {REFERRAL_OPTIONS.map((opt) => (
-                      <option key={opt.value} value={opt.value} style={{ color: 'var(--text-main)' }}>
-                        {opt.label}
-                      </option>
-                    ))}
-                  </select>
-                  <span style={{ position: 'absolute', right: '1rem', pointerEvents: 'none', color: '#94A3B8', display: 'flex', alignItems: 'center' }}>
-                    <ChevronDown size={18} />
-                  </span>
-                </div>
-
-                {/* 選択に応じた詳細入力欄（任意） */}
-                {referralCategory && (
-                  <div className="auth-input-container" style={{ animation: 'popIn 0.2s ease-out' }}>
-                    <span className="auth-input-icon">
-                      <MessageSquare size={18} />
+                    <span
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.35rem',
+                        fontSize: '0.8rem',
+                        fontWeight: 800,
+                        color: '#0F172A',
+                      }}
+                    >
+                      <Compass size={14} color={brand.accent} />
+                      どこで{brand.name}を知りましたか？
                     </span>
-                    <input 
-                      type="text" 
-                      placeholder={
-                        referralCategory === 'introduction'
-                          ? 'ご紹介者のお名前・陣営名（任意）'
-                          : referralCategory === 'search' || referralCategory === 'ai_search'
-                          ? '検索キーワードやAI名（任意）'
-                          : referralCategory === 'event'
-                          ? '勉強会・政治塾名など（任意）'
-                          : referralCategory === 'other'
-                          ? '具体的な媒体やきっかけ（任意）'
-                          : 'アカウント名や投稿・詳細があれば（任意）'
-                      }
-                      className="input-premium has-icon" 
-                      value={referralDetail}
-                      onChange={(e) => setReferralDetail(e.target.value)}
-                    />
+                    <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748B' }}>
+                      任意・複数選択可
+                    </span>
                   </div>
-                )}
+                  <div
+                    role="group"
+                    aria-label={`どこで${brand.name}を知りましたか？（複数選択可）`}
+                    style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}
+                  >
+                    {REFERRAL_OPTIONS.filter((opt) => opt.value !== signupService).map((opt) => {
+                      const active = selectedReferrals.includes(opt.value);
+                      return (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          onClick={() => toggleReferral(opt.value)}
+                          aria-pressed={active}
+                          style={{
+                            border: `1.5px solid ${active ? brand.accent : '#CBD5E1'}`,
+                            background: active ? brand.accentBg : '#FFFFFF',
+                            color: active ? brand.accent : '#334155',
+                            borderRadius: '9999px',
+                            padding: '0.34rem 0.72rem',
+                            fontSize: '0.75rem',
+                            fontWeight: active ? 800 : 600,
+                            cursor: 'pointer',
+                            lineHeight: 1.3,
+                            transition: 'all 0.14s ease',
+                          }}
+                        >
+                          {active ? `✓ ${opt.label}` : opt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
               </>
             )}
-            
-            {(fromSource === 'report' || fromSource === 'money') && (
-              <div style={{ fontSize: '0.8rem', color: '#065F46', background: 'linear-gradient(135deg, #ECFDF5, #F0FDF4)', border: '1.5px solid #6EE7B7', borderRadius: '12px', padding: '0.7rem 0.85rem', marginBottom: '0.75rem', lineHeight: 1.5, fontWeight: 700 }}>
-                🧾 PoliReport（政治資金収支管理）へ進みます<br />
-                <span style={{ fontSize: '0.76rem', fontWeight: 600, color: '#0D8259' }}>
-                  {isLogin ? 'ログイン後に収支ダッシュボードを開きます' : '登録後そのまま団体初期設定＆レシートAI仕分けが使えます（3ヶ月無料）'}
-                </span>
-              </div>
-            )}
 
-            {!isLogin && startPreset && fromSource !== 'report' && fromSource !== 'money' && (
+            {!isLogin && startPreset && signupService === 'polistart' && (
               <div style={{ fontSize: '0.8rem', color: '#065F46', background: 'linear-gradient(135deg, #ECFDF5, #F0F9FF)', border: '1.5px solid #6EE7B7', borderRadius: '12px', padding: '0.7rem 0.85rem', marginBottom: '0.75rem', lineHeight: 1.5, fontWeight: 700 }}>
                 🚀 PoliStart の出馬手続き設定を引き継ぎます<br />
                 <span style={{ fontSize: '0.76rem', fontWeight: 600, color: '#047857' }}>
@@ -729,7 +778,7 @@ export default function AuthScreen() {
               </div>
             )}
 
-            {!isLogin && simPreset && !startPreset && (
+            {!isLogin && simPreset && signupService === 'polistep' && !startPreset && (
               <div style={{ fontSize: '0.8rem', color: '#1E40AF', background: 'linear-gradient(135deg, #F0F9FF, #E0F2FE)', border: '1.5px solid #7DD3FC', borderRadius: '12px', padding: '0.7rem 0.85rem', marginBottom: '0.75rem', lineHeight: 1.5, fontWeight: 700 }}>
                 🎯 シミュレーターの目標を引き継ぎます<br />
                 <span style={{ fontSize: '0.76rem', fontWeight: 600, color: '#0C4A6E' }}>
@@ -739,8 +788,8 @@ export default function AuthScreen() {
             )}
 
             {!isLogin && (
-              <div style={{ fontSize: '0.78rem', color: '#0369A1', background: '#F0F9FF', border: '1px solid #BAE6FD', borderRadius: '10px', padding: '0.55rem 0.75rem', marginBottom: '0.75rem', textAlign: 'center', fontWeight: 700 }}>
-                クレジットカード不要・登録後30秒で活動マップを作成できます（完全0円）
+              <div style={{ fontSize: '0.78rem', color: brand.accent, background: brand.accentBg, border: `1px solid ${brand.accentBorder}`, borderRadius: '10px', padding: '0.55rem 0.75rem', marginBottom: '0.75rem', textAlign: 'center', fontWeight: 700 }}>
+                {brand.trustNote}
               </div>
             )}
 
@@ -756,7 +805,7 @@ export default function AuthScreen() {
                   <span>処理中...</span>
                 </>
               ) : (
-                isLogin ? 'ログインする' : '登録して始める'
+                isLogin ? 'ログインする' : brand.submitRegLabel
               )}
             </button>
 
@@ -772,16 +821,28 @@ export default function AuthScreen() {
           </form>
           )}
 
-          {/* ボランティアスタッフ向けガイダンス */}
-          <div style={{ marginTop: '2rem', padding: '1rem 1.15rem', background: '#F8FAFC', borderRadius: '14px', border: '1px solid #E2E8F0', display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
-            <div style={{ background: '#F0F9FF', color: '#0284C7', padding: '0.45rem', borderRadius: '8px', flexShrink: 0 }}>
-              <Users size={18} />
+          {/* 下部ガイダンス（サービスごとに適切に切替） */}
+          {brand.footerBoxType === 'staff' ? (
+            <div style={{ marginTop: '2rem', padding: '1rem 1.15rem', background: '#F8FAFC', borderRadius: '14px', border: '1px solid #E2E8F0', display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
+              <div style={{ background: '#F0F9FF', color: '#0284C7', padding: '0.45rem', borderRadius: '8px', flexShrink: 0 }}>
+                <Users size={18} />
+              </div>
+              <div style={{ fontSize: '0.825rem', color: '#475569', lineHeight: 1.5 }}>
+                <strong style={{ color: '#0F172A', display: 'block', marginBottom: '0.2rem', fontSize: '0.85rem' }}>ボランティアスタッフの方へ</strong>
+                スタッフのアカウント登録は不要です。陣営の管理者から共有された専用マップURLに直接アクセスしてください。
+              </div>
             </div>
-            <div style={{ fontSize: '0.825rem', color: '#475569', lineHeight: 1.5 }}>
-              <strong style={{ color: '#0F172A', display: 'block', marginBottom: '0.2rem', fontSize: '0.85rem' }}>ボランティアスタッフの方へ</strong>
-              スタッフのアカウント登録は不要です。陣営の管理者から共有された専用マップURLに直接アクセスしてください。
+          ) : (
+            <div style={{ marginTop: '2rem', padding: '1rem 1.15rem', background: brand.accentBg, borderRadius: '14px', border: `1px solid ${brand.accentBorder}`, display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
+              <div style={{ background: '#FFFFFF', color: brand.accent, padding: '0.45rem', borderRadius: '8px', flexShrink: 0 }}>
+                <ShieldCheck size={18} />
+              </div>
+              <div style={{ fontSize: '0.825rem', color: '#334155', lineHeight: 1.55 }}>
+                <strong style={{ color: '#0F172A', display: 'block', marginBottom: '0.2rem', fontSize: '0.85rem' }}>1つのアカウントで連携ツール共通利用</strong>
+                このアカウントは <strong>PoliStart / PoliStep / PoliReport</strong> の共通アカウントです。一度登録すれば、追加登録なしで行き来できます。
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </div>
