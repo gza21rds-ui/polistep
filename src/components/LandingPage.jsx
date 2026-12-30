@@ -503,6 +503,77 @@ export default function LandingPage() {
       </section>
 
       {/* ============================================
+          5.5 PoliStep × PoliSide：AI時代（AIEO）の発信連携
+         ============================================ */}
+      <section className="pd-section pd-bg-white" style={{ paddingTop: '2.25rem', paddingBottom: '0.5rem' }}>
+        <div
+          style={{
+            maxWidth: '900px',
+            margin: '0 auto',
+            background: 'linear-gradient(135deg, #FFF7ED 0%, #FFFFFF 55%, #F0F9FF 100%)',
+            border: '1.5px solid #FED7AA',
+            borderRadius: '20px',
+            padding: '1.5rem 1.75rem',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '1.1rem',
+            boxShadow: '0 8px 24px rgba(15, 23, 42, 0.04)',
+          }}
+        >
+          <div style={{ flex: '1 1 360px', textAlign: 'left' }}>
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.35rem',
+                padding: '0.24rem 0.7rem',
+                borderRadius: '9999px',
+                background: '#FFEDD5',
+                color: '#C2410C',
+                fontSize: '0.73rem',
+                fontWeight: 800,
+                marginBottom: '0.55rem',
+              }}
+            >
+              <Sparkles size={12} /> AI検索（AIEO）・SNS運営連携
+            </span>
+            <h3 style={{ fontSize: 'clamp(1.05rem, 2.2vw, 1.25rem)', fontWeight: 900, color: '#0F172A', margin: '0 0 0.45rem 0', lineHeight: 1.4 }}>
+              AI時代こそ「リアルな活動記録」×「AIEO対応の公式HP・SNS」
+            </h3>
+            <p style={{ fontSize: '0.86rem', color: '#475569', margin: 0, lineHeight: 1.65 }}>
+              ChatGPTやGeminiで候補者を調べる時代、一番の信頼は“普段から地域を歩いている一次実績”です。PoliStepで貯めた活動ログを、姉妹サービス <strong>PoliSide</strong> のAI検索（AIEO）対応HP・SNS運営にそのまま活かせます。
+            </p>
+          </div>
+          <a
+            href={buildPoliStepUtmUrl('https://poliside.net/', 'home_aieo_banner', 'homepage')}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cta-location="home_aieo_poliside"
+            className="tap-scale"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.45rem',
+              padding: '0.8rem 1.3rem',
+              borderRadius: '9999px',
+              background: '#EA580C',
+              color: '#FFFFFF',
+              fontSize: '0.86rem',
+              fontWeight: 800,
+              textDecoration: 'none',
+              whiteSpace: 'nowrap',
+              boxShadow: '0 6px 16px rgba(234, 88, 12, 0.25)',
+            }}
+          >
+            <span>PoliSide（AIEO対応HP・SNS伴走）を見る</span>
+            <ArrowRight size={15} />
+          </a>
+        </div>
+      </section>
+
+      {/* ============================================
           6. 連携ツール・伴走支援 ＋ コンパクト導線バー（ブログ・比較・安全設計）
          ============================================ */}
       <EcosystemSection activeApp="polistep" />
@@ -543,7 +614,7 @@ export default function LandingPage() {
               },
               {
                 q: '本当に完全無料ですか？',
-                a: 'はい。2027年統一地方選の応援キャンペーン中は、全機能を無料で使えます。',
+                a: 'はい。PoliStepは全機能をずっと完全無料で使えます。',
               },
               {
                 q: '紙地図やGoogleマップとの違いは？',
