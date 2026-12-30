@@ -3,15 +3,19 @@ import {
   AlertTriangle,
   CheckCircle2,
   ChevronDown,
+  Download,
   FileSpreadsheet,
+  Info,
   Loader2,
   ShieldCheck,
   Upload,
   X,
 } from 'lucide-react';
 import { EXPENSE_CATEGORIES, INCOME_CATEGORIES } from '../../data/moneyMasterData';
-import { buildBankImportRows, parseBankCsvBuffer } from '../../lib/bankCsvParser';
+import { buildBankImportRows, downloadBankCsvTemplate, parseBankCsvBuffer } from '../../lib/bankCsvParser';
 import { formatDateJp, formatYen } from '../../lib/moneyUtils';
+
+const UNSUPPORTED_EXT_REGEX = /\.(xlsx|xls|xlsm|xlsb|pdf|numbers|ods|doc|docx|jpg|jpeg|png|heic|webp|zip)$/i;
 
 export default function MoneyBankCsvModal({
   isOpen,
@@ -41,6 +45,8 @@ export default function MoneyBankCsvModal({
   });
   const [rows, setRows] = useState([]);
   const [typeFilter, setTypeFilter] = useState('income'); // 'income' | 'all' | 'expense'
+  const [mappingOpen, setMappingOpen] = useState(false);
+  const [fileMeta, setFileMeta] = useState({ encoding: '', delimiter: '' });
 
   const resetState = () => {
     setErrorMsg('');
@@ -50,6 +56,8 @@ export default function MoneyBankCsvModal({
     setHeaders([]);
     setRows([]);
     setTypeFilter('income');
+    setMappingOpen(false);
+    setFileMeta({ encoding: '', delimiter: '' });
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
@@ -61,6 +69,13 @@ export default function MoneyBankCsvModal({
 
   const processFile = async (file) => {
     if (!file) return;
+    if (UNSUPPORTED_EXT_REGEX.test(file.name || '')) {
+      setErrorMsg(
+        'Excel（.xlsx / .xls）・PDF・画像などはそのまま読み込めません。銀行サイトから「CSV」形式でダウンロードするか、Excelで「CSV（コンマ区切り）」として保存してから選択してください。'
+      );
+      if (fileInputRef.current) fileInputRef.current.value = '';
+      return;
+    }
     if (file.size > 5 * 1024 * 1024) {
       setErrorMsg('ファイルサイズは5MB以下にしてください。');
       return;
@@ -76,9 +91,15 @@ export default function MoneyBankCsvModal({
       setHeaders(result.headers);
       setMapping(result.mapping);
       setRows(result.rows);
+      setFileMeta({
+        encoding: result.detectedEncoding || '',
+        delimiter: result.delimiter || 'CSV',
+      });
       if (result.rows.length === 0) {
-        setErrorMsg('日付と金額の行を読み取れませんでした。「列の割り当てを調整する」から列を選んでください。');
+        setMappingOpen(true);
+        setErrorMsg('日付と金額の行を読み取れませんでした。自動で開いた「列の割り当てを調整する」から各列を選んでください。');
       } else {
+        setMappingOpen(false);
         const hasIncome = result.rows.some((r) => r.tx_type === 'income');
         setTypeFilter(hasIncome ? 'income' : 'all');
       }
@@ -208,44 +229,74 @@ export default function MoneyBankCsvModal({
 
           {/* ファイル選択／ドロップゾーン */}
           {!parsedMatrix ? (
-            <div
-              className={`pm-csv-dropzone ${dragging ? 'is-dragging' : ''}`}
-              onDragOver={(e) => {
-                e.preventDefault();
-                setDragging(true);
-              }}
-              onDragLeave={() => setDragging(false)}
-              onDrop={handleDrop}
-              onClick={() => fileInputRef.current?.click()}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
+            <>
+              <div
+                className={`pm-csv-dropzone ${dragging ? 'is-dragging' : ''}`}
+                onDragOver={(e) => {
                   e.preventDefault();
-                  fileInputRef.current?.click();
-                }
-              }}
-            >
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept=".csv,text/csv,text/plain,.txt"
-                onChange={handleFileChange}
-                style={{ display: 'none' }}
-              />
-              {parsing ? (
-                <>
-                  <Loader2 size={28} className="animate-spin" color="#059669" />
-                  <strong>CSVを解析しています...</strong>
-                </>
-              ) : (
-                <>
-                  <Upload size={30} color="#059669" />
-                  <strong>銀行の入出金明細CSVを選択、またはここにドロップ</strong>
-                  <span>三菱UFJ・三井住友・みずほ・ゆうちょ・楽天・住信SBI・各地銀に対応</span>
-                </>
-              )}
-            </div>
+                  setDragging(true);
+                }}
+                onDragLeave={() => setDragging(false)}
+                onDrop={handleDrop}
+                onClick={() => fileInputRef.current?.click()}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    fileInputRef.current?.click();
+                  }
+                }}
+              >
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept=".csv,text/csv,text/plain,.txt"
+                  onChange={handleFileChange}
+                  style={{ display: 'none' }}
+                />
+                {parsing ? (
+                  <>
+                    <Loader2 size={28} className="animate-spin" color="#059669" />
+                    <strong>CSVを解析しています...</strong>
+                  </>
+                ) : (
+                  <>
+                    <Upload size={30} color="#059669" />
+                    <strong>銀行の入出金明細CSVを選択、またはここにドロップ</strong>
+                    <span>三菱UFJ・三井住友・みずほ・ゆうちょ・楽天・住信SBI・各地銀に対応</span>
+                  </>
+                )}
+              </div>
+
+              <div className="pm-csv-format-guide" aria-label="取り込めるファイル形式">
+                <div className="pm-csv-format-head">
+                  <Info size={16} color="#059669" style={{ flexShrink: 0 }} />
+                  <strong>取り込める形式（かんたん確認）</strong>
+                </div>
+                <ul className="pm-csv-format-list">
+                  <li>
+                    <strong>ファイル：</strong>CSV形式（<code>.csv</code> / <code>.txt</code>、Shift_JIS・UTF-8・タブ区切り・Mac/Windows自動対応・5MBまで）
+                  </li>
+                  <li>
+                    <strong>必要な3項目：</strong>①日付（例：<code>2026/05/12</code>・<code>R8/5/12</code>）、②入金 または 出金（金額）、③摘要（相手先・内容）
+                  </li>
+                  <li>
+                    <strong>非対応：</strong>Excel（<code>.xlsx</code> / <code>.xls</code>）やPDFは不可。CSV形式で保存してご利用ください。
+                  </li>
+                </ul>
+                <div className="pm-csv-format-actions">
+                  <button
+                    type="button"
+                    className="pm-btn pm-btn-outline pm-btn-sm"
+                    onClick={downloadBankCsvTemplate}
+                  >
+                    <Download size={14} /> 見本CSVをダウンロード
+                  </button>
+                  <span>※ 列順・見出し名が異なっても自動判定＆手動調整できます</span>
+                </div>
+              </div>
+            </>
           ) : (
             <>
               {/* ファイル情報バー */}
@@ -255,6 +306,7 @@ export default function MoneyBankCsvModal({
                   <strong>{fileName}</strong>
                   <span>
                     全{counts.all}件（入金 {counts.income} / 出金 {counts.expense}）
+                    {fileMeta.encoding ? ` ・ ${fileMeta.delimiter} / ${fileMeta.encoding}` : ''}
                     {counts.duplicateCount > 0 ? ` ・ 重複 ${counts.duplicateCount}件を自動OFF` : ''}
                   </span>
                 </div>
@@ -321,8 +373,12 @@ export default function MoneyBankCsvModal({
                 </label>
               </div>
 
-              {/* 列割り当て調整（折りたたみ） */}
-              <details className="pm-csv-mapping-details">
+              {/* 列割り当て調整（折りたたみ・0件時は自動展開） */}
+              <details
+                className="pm-csv-mapping-details"
+                open={mappingOpen}
+                onToggle={(e) => setMappingOpen(e.currentTarget.open)}
+              >
                 <summary className="pm-csv-mapping-summary">
                   <span>列の割り当てを調整する（自動判定がずれた場合）</span>
                   <ChevronDown size={16} className="pm-csv-mapping-chevron" />

@@ -45,19 +45,19 @@ const DESC_PREFIX_REGEX = /^(?:口座振替|口振|自動引落|自振|振込|�
 /**
  * ArrayBuffer を自動文字コード判別して UTF-8 文字列に変換する
  */
-export async function decodeBankCsvBuffer(arrayBuffer) {
+export async function decodeBankCsvBufferWithMeta(arrayBuffer) {
   const bytes = new Uint8Array(arrayBuffer);
-  if (bytes.length === 0) return '';
+  if (bytes.length === 0) return { text: '', encoding: 'UTF-8' };
 
   // BOM を優先確認
   if (bytes.length >= 3 && bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf) {
-    return new TextDecoder('utf-8').decode(bytes.subarray(3));
+    return { text: new TextDecoder('utf-8').decode(bytes.subarray(3)), encoding: 'UTF-8 (BOM)' };
   }
   if (bytes.length >= 2 && bytes[0] === 0xff && bytes[1] === 0xfe) {
-    return new TextDecoder('utf-16le').decode(bytes.subarray(2));
+    return { text: new TextDecoder('utf-16le').decode(bytes.subarray(2)), encoding: 'UTF-16LE' };
   }
   if (bytes.length >= 2 && bytes[0] === 0xfe && bytes[1] === 0xff) {
-    return new TextDecoder('utf-16be').decode(bytes.subarray(2));
+    return { text: new TextDecoder('utf-16be').decode(bytes.subarray(2)), encoding: 'UTF-16BE' };
   }
 
   const EncodingModule = await import('encoding-japanese');
@@ -65,22 +65,29 @@ export async function decodeBankCsvBuffer(arrayBuffer) {
 
   const detected = Encoding.detect(bytes);
   let targetFrom;
+  let label;
   if (detected === 'UTF8' || detected === 'ASCII') {
     targetFrom = 'UTF8';
+    label = detected === 'ASCII' ? 'ASCII / UTF-8' : 'UTF-8';
   } else if (detected === 'SJIS') {
     targetFrom = 'SJIS';
+    label = 'Shift_JIS';
   } else if (detected === 'EUCJP') {
     targetFrom = 'EUCJP';
+    label = 'EUC-JP';
   } else if (detected === 'JIS') {
     targetFrom = 'JIS';
+    label = 'JIS';
   } else if (detected === 'UTF16' || detected === 'UTF16BE' || detected === 'UTF16LE') {
     targetFrom = detected;
+    label = 'UTF-16';
   } else {
     // 判別不能時は UTF-8 の厳格デコードを試み、失敗したら Shift_JIS へ
     try {
-      return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+      return { text: new TextDecoder('utf-8', { fatal: true }).decode(bytes), encoding: 'UTF-8' };
     } catch {
       targetFrom = 'SJIS';
+      label = 'Shift_JIS';
     }
   }
 
@@ -88,14 +95,55 @@ export async function decodeBankCsvBuffer(arrayBuffer) {
     to: 'UNICODE',
     from: targetFrom,
   });
-  return Encoding.codeToString(unicodeCodes).replace(/^\uFEFF/, '');
+  return {
+    text: Encoding.codeToString(unicodeCodes).replace(/^\uFEFF/, ''),
+    encoding: label,
+  };
+}
+
+export async function decodeBankCsvBuffer(arrayBuffer) {
+  const { text } = await decodeBankCsvBufferWithMeta(arrayBuffer);
+  return text;
 }
 
 /**
- * RFC 4180 準拠の CSV パーサー（CRLF / LF / CR すべて対応）
+ * 区切り文字（カンマ / タブ）を自動判別する
  */
-export function parseCsvText(rawText) {
+export function detectDelimiter(rawText) {
+  const sampleLines = String(rawText || '')
+    .replace(/^\uFEFF/, '')
+    .split(/\r\n|\r|\n/)
+    .filter((line) => line.trim() !== '')
+    .slice(0, 10);
+
+  let commaCount = 0;
+  let tabCount = 0;
+  sampleLines.forEach((line) => {
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i += 1) {
+      const ch = line[i];
+      if (ch === '"') {
+        if (inQuotes && line[i + 1] === '"') {
+          i += 1;
+        } else {
+          inQuotes = !inQuotes;
+        }
+      } else if (!inQuotes) {
+        if (ch === ',') commaCount += 1;
+        else if (ch === '\t') tabCount += 1;
+      }
+    }
+  });
+
+  return tabCount > commaCount ? '\t' : ',';
+}
+
+/**
+ * RFC 4180 準拠の CSV / TSV パーサー（CRLF / LF / CR すべて対応）
+ */
+export function parseCsvText(rawText, delimiterOverride) {
   const text = String(rawText || '').replace(/^\uFEFF/, '');
+  const delimiter = delimiterOverride || detectDelimiter(text);
   const rows = [];
   let row = [];
   let field = '';
@@ -120,7 +168,7 @@ export function parseCsvText(rawText) {
 
     if (ch === '"') {
       inQuotes = true;
-    } else if (ch === ',') {
+    } else if (ch === delimiter) {
       row.push(field.trim());
       field = '';
     } else if (ch === '\r') {
@@ -515,13 +563,45 @@ export function buildBankImportRows(matrix = [], headerRowIdx = 0, mapping = {},
  * ArrayBuffer から一括パースし、UI用の初期状態を返す
  */
 export async function parseBankCsvBuffer(arrayBuffer, existingTransactions = []) {
-  const text = await decodeBankCsvBuffer(arrayBuffer);
-  const matrix = parseCsvText(text);
+  const { text, encoding } = await decodeBankCsvBufferWithMeta(arrayBuffer);
+  const delimiter = detectDelimiter(text);
+  const matrix = parseCsvText(text, delimiter);
   if (matrix.length < 2) {
-    throw new Error('有効なデータ行が見つかりませんでした。銀行の入出金明細CSVか確認してください。');
+    throw new Error('有効なデータ行が見つかりませんでした。1行目に見出し、2行目以降に明細が入ったCSV（.csv / .txt）か確認してください。');
   }
   const { headerRowIdx, mapping } = detectHeaderAndMapping(matrix);
   const headers = matrix[headerRowIdx] || [];
   const rows = buildBankImportRows(matrix, headerRowIdx, mapping, existingTransactions);
-  return { matrix, headerRowIdx, headers, mapping, rows };
+  return {
+    matrix,
+    headerRowIdx,
+    headers,
+    mapping,
+    rows,
+    detectedEncoding: encoding,
+    delimiter: delimiter === '\t' ? 'TSV' : 'CSV',
+  };
+}
+
+/**
+ * 銀行CSV取込の見本テンプレート（BOM付きUTF-8・CRLF）をダウンロードする
+ * Windows Excel / Mac Numbers のどちらで開いても文字化けしない形式。
+ */
+export function downloadBankCsvTemplate() {
+  const lines = [
+    '取引日,入金金額,出金金額,摘要',
+    '2026/05/10,30000,,振込 ヤマダ タロウ（個人寄附）',
+    '2026/05/15,5000,,後援会 会費',
+    '2026/05/20,,8500,口座振替 電気料金',
+  ];
+  const csvContent = `\uFEFF${lines.join('\r\n')}\r\n`;
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'polireport_bank_template.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

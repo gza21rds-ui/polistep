@@ -3443,6 +3443,57 @@
   color: #475569;
 }
 
+.pm-csv-format-guide {
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 0.95rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.pm-csv-format-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  color: #0F172A;
+}
+
+.pm-csv-format-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+  color: #334155;
+  line-height: 1.55;
+}
+
+.pm-csv-format-list code {
+  background: #E2E8F0;
+  color: #0F172A;
+  padding: 0.08rem 0.32rem;
+  border-radius: 5px;
+  font-size: 0.82em;
+  font-weight: 700;
+}
+
+.pm-csv-format-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  padding-top: 0.25rem;
+}
+
+.pm-csv-format-actions span {
+  font-size: 0.78rem;
+  color: #64748B;
+}
+
 .pm-csv-file-bar {
   display: flex;
   flex-wrap: wrap;

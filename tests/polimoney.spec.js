@@ -439,10 +439,27 @@ test.describe('PoliReport (/report, /report/app) E2E 検証', () => {
     const jsonContent = JSON.parse(await fs.readFile(await jsonDl.path(), 'utf-8'));
     expect(jsonContent.transactions_count).toBe(2);
 
-    // 7.5 銀行CSV一括取込（Shift_JIS + CRLF・Windows銀行CSV想定）
+    // 7.5 銀行CSV一括取込（対応形式ガイド・見本CSV・.xlsxガード・Shift_JIS + CRLF取込）
     await page.getByRole('button', { name: '銀行CSV取込' }).click();
     const csvDialog = page.getByRole('dialog', { name: /銀行CSV一括取込/ });
     await expect(csvDialog).toContainText('外部AIへは送信されません');
+    await expect(csvDialog).toContainText('取り込める形式');
+    await expect(csvDialog).toContainText('.csv');
+    await expect(csvDialog).toContainText('Excel（.xlsx / .xls）やPDFは不可');
+
+    // 見本CSVテンプレートダウンロード検証
+    const tplPromise = page.waitForEvent('download');
+    await csvDialog.getByRole('button', { name: '見本CSVをダウンロード' }).click();
+    const tplDl = await tplPromise;
+    expect(tplDl.suggestedFilename()).toBe('polireport_bank_template.csv');
+
+    // 非対応形式（.xlsx）ガード検証
+    await csvDialog.locator('input[type="file"]').setInputFiles({
+      name: 'bank.xlsx',
+      mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      buffer: Buffer.from('dummy'),
+    });
+    await expect(csvDialog).toContainText('Excel（.xlsx / .xls）・PDF・画像などはそのまま読み込めません');
 
     const bankCsvUnicode = [
       '取引日,お預かり金額,お引き出し金額,摘要',
