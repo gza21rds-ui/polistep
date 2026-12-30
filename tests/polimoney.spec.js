@@ -232,9 +232,14 @@ test.describe('PoliReport (/report, /report/app) E2E 検証', () => {
       }
       if (method === 'POST') {
         const body = JSON.parse(req.postData() || '{}');
-        const created = { id: `tx-${nextTxSeq++}`, ...body, created_at: new Date().toISOString() };
-        mockTxs.push(created);
-        await route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify([created]) });
+        const items = Array.isArray(body) ? body : [body];
+        const createdList = items.map((item) => ({
+          id: `tx-${nextTxSeq++}`,
+          ...item,
+          created_at: new Date().toISOString(),
+        }));
+        mockTxs.push(...createdList);
+        await route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify(createdList) });
         return;
       }
       if (method === 'PATCH') {
@@ -433,6 +438,48 @@ test.describe('PoliReport (/report, /report/app) E2E 検証', () => {
     expect(jsonDl.suggestedFilename()).toMatch(/^polireport_backup_.*\.json$/);
     const jsonContent = JSON.parse(await fs.readFile(await jsonDl.path(), 'utf-8'));
     expect(jsonContent.transactions_count).toBe(2);
+
+    // 7.5 銀行CSV一括取込（Shift_JIS + CRLF・Windows銀行CSV想定）
+    await page.getByRole('button', { name: '銀行CSV取込' }).click();
+    const csvDialog = page.getByRole('dialog', { name: /銀行CSV一括取込/ });
+    await expect(csvDialog).toContainText('外部AIへは送信されません');
+
+    const bankCsvUnicode = [
+      '取引日,お預かり金額,お引き出し金額,摘要',
+      '2026/08/10,30000,,ﾌﾘｺﾐ ﾔﾏﾀﾞ ﾊﾅｺ',
+      '2026/08/12,20000,,ﾌﾘｺﾐ ｶ)ﾃｽﾄｼｮｳｼﾞ',
+      '2026/08/15,,8500,口座振替 ﾃﾞﾝｷﾘｮｳｷﾝ',
+      '2026/05/12,,70000,2連ポスター印刷',
+    ].join('\r\n');
+    const sjisArray = Encoding.convert(Encoding.stringToCode(bankCsvUnicode), { to: 'SJIS', from: 'UNICODE' });
+    await csvDialog.locator('input[type="file"]').setInputFiles({
+      name: 'bank_win_sjis.csv',
+      mimeType: 'text/csv',
+      buffer: Buffer.from(sjisArray),
+    });
+
+    // 初期表示：「入金（収入）のみ」タブで2件（個人寄附 + 法人警告）
+    await expect(csvDialog).toContainText('入金（収入）のみ (2)');
+    await expect(csvDialog).toContainText('法人名義と思われる入金が');
+    await expect(csvDialog).toContainText('企業寄附NG確認');
+    const corpRow = csvDialog.locator('tbody tr').filter({ hasText: '企業寄附NG確認' });
+    await expect(corpRow.locator('select')).toHaveValue('donation_corp_alert');
+
+    // 「すべて（入金＋出金）」へ切替：電気代→光熱水費、重複→自動OFF
+    await csvDialog.getByRole('tab', { name: /すべて（入金＋出金）/ }).click();
+    const elecRow = csvDialog.locator('tbody tr').filter({ hasText: '8,500円' });
+    await expect(elecRow.locator('select')).toHaveValue('utilities');
+    const dupRow = csvDialog.locator('tbody tr').filter({ hasText: '登録済み（重複）' });
+    await expect(dupRow.locator('input[type="checkbox"]')).not.toBeChecked();
+
+    // 法人行のチェックを外して個人寄附＋電気代の2件を一括登録
+    await corpRow.locator('input[type="checkbox"]').uncheck();
+    await csvDialog.getByRole('button', { name: '選択した 2件 を一括登録する' }).click();
+    await expect(page.locator('.pm-toast')).toContainText('銀行CSVから2件の収支明細を一括登録しました');
+
+    await page.getByRole('tab', { name: '明細一覧' }).click();
+    await expect(page.locator('.pm-tx-list')).toContainText('ヤマダ ハナコ');
+    await expect(page.locator('.pm-tx-list')).toContainText('デンキリョウキン');
 
     // 8. フリープラン → Stripe Checkout ボタン呼び出し検証
     await page.getByRole('button', { name: '初回3ヶ月無料でスタンダード開始（クレカ登録）' }).click();

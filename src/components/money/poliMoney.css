@@ -3375,6 +3375,267 @@
   background: #E2E8F0;
 }
 
+/* ===== 銀行CSV一括取込モーダル ===== */
+.pm-modal-wide {
+  max-width: 980px;
+  display: flex;
+  flex-direction: column;
+  padding: 1.35rem 1.5rem;
+}
+
+.pm-csv-subtitle {
+  font-size: 0.82rem;
+  color: #64748B;
+  margin-top: 0.2rem;
+  font-weight: 600;
+}
+
+.pm-csv-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.pm-csv-safe-note {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  color: #065F46;
+  border-radius: 10px;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.pm-csv-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  text-align: center;
+  padding: 2.6rem 1.5rem;
+  border: 2px dashed #6EE7B7;
+  border-radius: 18px;
+  background: #F0FDF4;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.pm-csv-dropzone:hover,
+.pm-csv-dropzone.is-dragging {
+  border-color: #059669;
+  background: #DCFCE7;
+}
+
+.pm-csv-dropzone strong {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #065F46;
+}
+
+.pm-csv-dropzone span {
+  font-size: 0.82rem;
+  color: #475569;
+}
+
+.pm-csv-file-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+}
+
+.pm-csv-file-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+}
+
+.pm-csv-file-info span {
+  color: #475569;
+  font-size: 0.8rem;
+}
+
+.pm-csv-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.pm-csv-checkall {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #334155;
+  cursor: pointer;
+}
+
+.pm-csv-mapping-details {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.pm-csv-mapping-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #475569;
+  cursor: pointer;
+}
+
+.pm-csv-mapping-summary::-webkit-details-marker {
+  display: none;
+}
+
+.pm-csv-mapping-chevron {
+  transition: transform 0.2s ease;
+}
+
+.pm-csv-mapping-details[open] .pm-csv-mapping-chevron {
+  transform: rotate(180deg);
+}
+
+.pm-csv-mapping-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  padding: 0.75rem 0.9rem 0.9rem;
+  border-top: 1px solid #E2E8F0;
+}
+
+.pm-csv-map-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.pm-csv-preview-wrap {
+  max-height: 360px;
+  overflow: auto;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  background: #FFFFFF;
+}
+
+.pm-csv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  min-width: 720px;
+}
+
+.pm-csv-table th,
+.pm-csv-table td {
+  padding: 0.55rem 0.6rem;
+  border-bottom: 1px solid #F1F5F9;
+  text-align: left;
+  vertical-align: top;
+}
+
+.pm-csv-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #F8FAFC;
+  font-weight: 800;
+  color: #334155;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.pm-csv-table th.num,
+.pm-csv-table td.num {
+  text-align: right;
+}
+
+.pm-csv-table tr.is-dup {
+  background: #FFFBEB;
+  opacity: 0.82;
+}
+
+.pm-csv-table tr.is-corp {
+  background: #FEF2F2;
+}
+
+.pm-csv-nowrap {
+  white-space: nowrap;
+}
+
+.pm-csv-cell-input,
+.pm-csv-cell-select {
+  padding: 0.32rem 0.48rem;
+  font-size: 0.8rem;
+  min-width: 120px;
+}
+
+.pm-csv-row-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+}
+
+.pm-csv-foot-hint {
+  font-size: 0.78rem;
+  color: #64748B;
+  line-height: 1.5;
+}
+
+.pm-csv-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  padding-top: 1rem;
+  margin-top: 0.75rem;
+  border-top: 1px solid #E2E8F0;
+}
+
+@media (max-width: 720px) {
+  .pm-modal-wide {
+    padding: 1.05rem;
+    max-height: 94vh;
+  }
+  .pm-csv-mapping-grid {
+    grid-template-columns: 1fr;
+  }
+  .pm-csv-dropzone {
+    padding: 2rem 1rem;
+  }
+  .pm-csv-modal-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .pm-csv-modal-footer .pm-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 .pm-form-stack {
   display: flex;
   flex-direction: column;

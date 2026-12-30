@@ -21,6 +21,7 @@ import {
   CalendarClock,
   CheckCircle2,
   CreditCard,
+  Upload,
   X,
 } from 'lucide-react';
 import MoneySubNav from './MoneySubNav';
@@ -40,6 +41,7 @@ import MoneyOrgSetupModal from './MoneyOrgSetupModal';
 import MoneyTransactionModal from './MoneyTransactionModal';
 import MoneyReceiptPrintView from './MoneyReceiptPrintView';
 import MoneySubmissionGuide from './MoneySubmissionGuide';
+import MoneyBankCsvModal from './MoneyBankCsvModal';
 import './poliMoney.css';
 
 const DEFAULT_YEARS = [2025, 2026, 2027, 2028];
@@ -65,6 +67,7 @@ export default function PoliMoneyApp() {
   const [searchQuery, setSearchQuery] = useState('');
 
   const [showOrgModal, setShowOrgModal] = useState(false);
+  const [showCsvModal, setShowCsvModal] = useState(false);
   const [subscription, setSubscription] = useState(null);
   const [billingLoading, setBillingLoading] = useState(false);
   const [txModalState, setTxModalState] = useState({
@@ -388,6 +391,50 @@ export default function PoliMoneyApp() {
       loadYearCounts(sessionUser.id, org.id),
     ]);
     showToast('収支明細を削除しました');
+  };
+
+  const handleBulkImportTx = async (rows) => {
+    if (!sessionUser?.id || !org?.id || !Array.isArray(rows) || rows.length === 0) return;
+    const payloads = rows.map((row) => {
+      const parsedYear = Number(String(row.tx_date || '').slice(0, 4));
+      const rowYear = Number.isFinite(parsedYear) && parsedYear >= 2000 && parsedYear <= 2100 ? parsedYear : fiscalYear;
+      return {
+        user_id: sessionUser.id,
+        org_id: org.id,
+        fiscal_year: rowYear,
+        tx_type: row.tx_type === 'income' ? 'income' : 'expense',
+        tx_date: row.tx_date,
+        amount: Math.round(Number(row.amount || 0)),
+        category_code: row.category_code,
+        purpose: String(row.purpose || '').trim(),
+        counterparty_name: String(row.counterparty_name || '').trim(),
+        counterparty_address: '',
+        counterparty_occupation: '',
+        receipt_path: null,
+        ai_classified: false,
+        memo: String(row.memo || '').trim(),
+      };
+    });
+
+    const { error } = await supabase.from('money_transactions').insert(payloads);
+    if (error) throw error;
+
+    await Promise.all([
+      loadTransactions(sessionUser.id, org.id, fiscalYear),
+      loadYearCounts(sessionUser.id, org.id),
+    ]);
+    trackEvent('money_bank_csv_import', {
+      event_category: 'transaction',
+      org_type: org.org_type,
+      fiscal_year: fiscalYear,
+      count: payloads.length,
+    });
+    const otherYears = [...new Set(payloads.map((p) => p.fiscal_year).filter((y) => y !== fiscalYear))];
+    if (otherYears.length > 0) {
+      showToast(`銀行CSVから${payloads.length}件を一括登録しました（${otherYears.join('・')}年分の明細は年度切替で確認できます）`);
+    } else {
+      showToast(`銀行CSVから${payloads.length}件の収支明細を一括登録しました`);
+    }
   };
 
   const annotatedTransactions = useMemo(() => {
@@ -797,6 +844,14 @@ export default function PoliMoneyApp() {
             <button
               type="button"
               className="pm-btn pm-btn-outline pm-btn-sm"
+              disabled={!org}
+              onClick={() => setShowCsvModal(true)}
+            >
+              <Upload size={15} /> 銀行CSV取込
+            </button>
+            <button
+              type="button"
+              className="pm-btn pm-btn-outline pm-btn-sm"
               disabled={!org || transactions.length === 0}
               onClick={handleExportCsv}
             >
@@ -1070,6 +1125,15 @@ export default function PoliMoneyApp() {
         onClose={() =>
           setTxModalState({ open: false, mode: 'expense', tx: null })
         }
+      />
+
+      <MoneyBankCsvModal
+        isOpen={showCsvModal}
+        org={org}
+        fiscalYear={fiscalYear}
+        existingTransactions={transactions}
+        onImport={handleBulkImportTx}
+        onClose={() => setShowCsvModal(false)}
       />
     </div>
   );

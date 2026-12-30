@@ -758,7 +758,7 @@ export default function PoliMoneyLanding() {
                   ¥0<span>/ 月</span>
                 </div>
                 <ul className="pm-plan-list">
-                  <li><CheckCircle2 size={15} color="#059669" /> 収支記帳・領収書画像保管 <strong>無制限</strong></li>
+                  <li><CheckCircle2 size={15} color="#059669" /> 収支記帳・銀行CSV取込・領収書保管 <strong>無制限</strong></li>
                   <li><CheckCircle2 size={15} color="#059669" /> レシートAI自動仕分け <strong>月10枚まで無料</strong></li>
                   <li><CheckCircle2 size={15} color="#059669" /> 費目の自動候補・支払先補完 <strong>無制限</strong></li>
                   <li><CheckCircle2 size={15} color="#059669" /> 法令アラート・提出期限カウントダウン</li>
