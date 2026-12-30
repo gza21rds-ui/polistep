@@ -48,7 +48,7 @@ const SERVICE_BRAND = {
     loginTitle: 'ログイン',
     loginSub: 'アカウントにログインします',
     regTitle: 'アカウント作成',
-    regSub: 'クレジットカード不要・ずっと完全0円です',
+    regSub: 'クレジットカード不要・ずっと無料で利用できます',
     submitRegLabel: '無料アカウントを作成',
     showSharedNote: false,
   },
@@ -64,7 +64,7 @@ const SERVICE_BRAND = {
     loginTitle: 'ログイン',
     loginSub: '保存した出馬準備データを表示します',
     regTitle: 'アカウント作成',
-    regSub: 'クレジットカード不要・ずっと完全0円です',
+    regSub: 'クレジットカード不要・ずっと無料で利用できます',
     submitRegLabel: '無料アカウントを作成',
     showSharedNote: true,
   },
@@ -80,7 +80,7 @@ const SERVICE_BRAND = {
     loginTitle: 'ログイン',
     loginSub: '収支ダッシュボードを開きます',
     regTitle: 'アカウント作成',
-    regSub: 'クレジットカード不要・フリーずっと0円です',
+    regSub: 'クレジットカード不要・初回3ヶ月無料で始められます',
     submitRegLabel: '無料アカウントを作成',
     showSharedNote: true,
   },
@@ -652,36 +652,36 @@ export default function AuthScreen() {
                     />
                   </div>
 
-                  {/* どこで知りましたか？（任意・複数選択・折りたたみでシンプルに） */}
-                  <details
+                  {/* どこで知りましたか？（任意・複数選択・常時表示） */}
+                  <div
                     style={{
                       background: '#F8FAFC',
                       border: '1px solid #E2E8F0',
                       borderRadius: '12px',
-                      padding: '0.65rem 0.85rem',
+                      padding: '0.75rem 0.85rem',
                       marginBottom: '1rem',
                     }}
                   >
-                    <summary
+                    <div
                       style={{
-                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '0.5rem',
                         fontSize: '0.78rem',
                         fontWeight: 700,
                         color: '#475569',
-                        userSelect: 'none',
                       }}
                     >
-                      どこで{brand.name}を知りましたか？（任意・複数選択可）
-                      {selectedReferrals.length > 0 && (
-                        <span style={{ marginLeft: '0.4rem', color: brand.accent, fontWeight: 800 }}>
-                          {selectedReferrals.length}件選択中
-                        </span>
-                      )}
-                    </summary>
+                      <span>どこで{brand.name}を知りましたか？</span>
+                      <span style={{ fontSize: '0.7rem', color: '#64748B', fontWeight: 600 }}>
+                        {selectedReferrals.length > 0 ? `${selectedReferrals.length}件選択中` : '任意・複数選択可'}
+                      </span>
+                    </div>
                     <div
                       role="group"
                       aria-label={`どこで${brand.name}を知りましたか？（複数選択可）`}
-                      style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', marginTop: '0.65rem' }}
+                      style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', marginTop: '0.6rem' }}
                     >
                       {REFERRAL_OPTIONS.filter((opt) => opt.value !== signupService).map((opt) => {
                         const active = selectedReferrals.includes(opt.value);
@@ -708,7 +708,7 @@ export default function AuthScreen() {
                         );
                       })}
                     </div>
-                  </details>
+                  </div>
                 </>
               )}
 
