@@ -69,6 +69,17 @@ function formatPinMemo(type, memo, actionCount) {
   return memo || '（メモなし）';
 }
 
+const SERVICE_BADGE_META = {
+  polistep: { label: 'PoliStep', color: '#0369A1', bg: '#E0F2FE', border: '#BAE6FD' },
+  polistart: { label: 'PoliStart', color: '#6D28D9', bg: '#EDE9FE', border: '#DDD6FE' },
+  polireport: { label: 'PoliReport', color: '#047857', bg: '#D1FAE5', border: '#A7F3D0' },
+};
+
+function getServiceMeta(key) {
+  const normalized = String(key || 'polistep').toLowerCase();
+  return SERVICE_BADGE_META[normalized] || SERVICE_BADGE_META.polistep;
+}
+
 function csvEscape(val) {
   const str = String(val ?? '');
   if (/[",\r\n]/.test(str)) {
@@ -97,6 +108,7 @@ export default function OwnerDashboard() {
 
   // filters & UI state
   const [hideTest, setHideTest] = useState(true);
+  const [serviceFilter, setServiceFilter] = useState('all'); // 'all' | 'polistep' | 'polistart' | 'polireport'
   const [search, setSearch] = useState('');
   const [sortBy, setSortBy] = useState('created_at'); // 'created_at' | 'pin_count' | 'last_sign_in_at' | 'last_pin_at'
   const [activeTab, setActiveTab] = useState('users'); // 'users' | 'activity'
@@ -196,15 +208,24 @@ export default function OwnerDashboard() {
 
   const filteredUsers = useMemo(() => {
     const q = search.trim().toLowerCase();
+    const byService =
+      serviceFilter === 'all'
+        ? baseUsers
+        : baseUsers.filter((u) => (u.signup_service || 'polistep') === serviceFilter);
     const list = q
-      ? baseUsers.filter((u) => {
-          const hay = [u.display_name, u.email, u.referral_source]
+      ? byService.filter((u) => {
+          const hay = [
+            u.display_name,
+            u.email,
+            u.referral_source,
+            getServiceMeta(u.signup_service).label,
+          ]
             .filter(Boolean)
             .join(' ')
             .toLowerCase();
           return hay.includes(q);
         })
-      : [...baseUsers];
+      : [...byService];
 
     list.sort((a, b) => {
       if (sortBy === 'pin_count') return (b.pin_count || 0) - (a.pin_count || 0);
@@ -213,7 +234,7 @@ export default function OwnerDashboard() {
       return tb - ta;
     });
     return list;
-  }, [baseUsers, search, sortBy]);
+  }, [baseUsers, serviceFilter, search, sortBy]);
 
   const filteredRecentPins = useMemo(
     () => (hideTest ? recentPins.filter((p) => !p.is_test) : recentPins),
@@ -250,10 +271,20 @@ export default function OwnerDashboard() {
       .sort((a, b) => b.count - a.count);
   }, [baseUsers]);
 
+  const serviceBreakdown = useMemo(() => {
+    const keys = ['polistep', 'polistart', 'polireport'];
+    return keys.map((key) => ({
+      key,
+      meta: SERVICE_BADGE_META[key],
+      count: baseUsers.filter((u) => (u.signup_service || 'polistep') === key).length,
+    }));
+  }, [baseUsers]);
+
   const handleExportCsv = () => {
     const headers = [
       '表示名',
       'メールアドレス',
+      '登録元サービス',
       '種別',
       '登録日(JST)',
       '最終ログイン(JST)',
@@ -273,6 +304,7 @@ export default function OwnerDashboard() {
     const rows = filteredUsers.map((u) => [
       u.display_name || '',
       u.email || '',
+      getServiceMeta(u.signup_service).label,
       u.is_test ? 'テスト' : '実ユーザー',
       formatJstDate(u.created_at, true),
       formatJstDate(u.last_sign_in_at, true),
@@ -533,6 +565,18 @@ export default function OwnerDashboard() {
 
                 <select
                   className="owner-select"
+                  value={serviceFilter}
+                  onChange={(e) => setServiceFilter(e.target.value)}
+                  aria-label="登録元サービスで絞り込み"
+                >
+                  <option value="all">全サービス</option>
+                  <option value="polistep">PoliStep</option>
+                  <option value="polistart">PoliStart</option>
+                  <option value="polireport">PoliReport</option>
+                </select>
+
+                <select
+                  className="owner-select"
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
                   aria-label="並び替え"
@@ -572,11 +616,28 @@ export default function OwnerDashboard() {
                         </tr>
                       </thead>
                       <tbody>
-                        {filteredUsers.map((u) => (
+                        {filteredUsers.map((u) => {
+                          const svc = getServiceMeta(u.signup_service);
+                          return (
                           <tr key={u.id} className={u.is_test ? 'is-test-row' : ''}>
                             <td>
                               <div className="owner-user-name">
                                 <strong>{u.display_name || '（未設定）'}</strong>
+                                <span
+                                  style={{
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    padding: '1px 7px',
+                                    borderRadius: '999px',
+                                    fontSize: '0.68rem',
+                                    fontWeight: 800,
+                                    color: svc.color,
+                                    background: svc.bg,
+                                    border: `1px solid ${svc.border}`,
+                                  }}
+                                >
+                                  {svc.label}
+                                </span>
                                 {u.is_test && <span className="owner-test-chip">TEST</span>}
                                 {u.email_confirmed_at && (
                                   <CheckCircle2 size={13} color="#16A34A" title="メール確認済" />
@@ -657,19 +718,37 @@ export default function OwnerDashboard() {
                               </div>
                             </td>
                           </tr>
-                        ))}
+                          );
+                        })}
                       </tbody>
                     </table>
                   </div>
 
                   {/* スマホ用カードリスト */}
                   <div className="owner-mobile-cards">
-                    {filteredUsers.map((u) => (
+                    {filteredUsers.map((u) => {
+                      const svc = getServiceMeta(u.signup_service);
+                      return (
                       <div key={u.id} className={`owner-m-card ${u.is_test ? 'is-test-row' : ''}`}>
                         <div className="owner-m-head">
                           <div>
                             <div className="owner-user-name">
                               <strong>{u.display_name || '（未設定）'}</strong>
+                              <span
+                                style={{
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  padding: '1px 7px',
+                                  borderRadius: '999px',
+                                  fontSize: '0.68rem',
+                                  fontWeight: 800,
+                                  color: svc.color,
+                                  background: svc.bg,
+                                  border: `1px solid ${svc.border}`,
+                                }}
+                              >
+                                {svc.label}
+                              </span>
                               {u.is_test && <span className="owner-test-chip">TEST</span>}
                               {u.email_confirmed_at && <CheckCircle2 size={13} color="#16A34A" />}
                             </div>
@@ -735,10 +814,35 @@ export default function OwnerDashboard() {
                           </button>
                         </div>
                       </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </>
               )}
+            </section>
+
+            {/* 登録元サービス内訳サマリー */}
+            <section className="owner-card" style={{ marginTop: '1rem', padding: '1.15rem 1.25rem' }}>
+              <h2 className="owner-subhead">登録元サービスの内訳（{hideTest ? '実ユーザー' : '全ユーザー'}）</h2>
+              <div className="owner-ref-list">
+                {serviceBreakdown.map((item) => {
+                  const pct = kpis.total > 0 ? Math.round((item.count / kpis.total) * 100) : 0;
+                  return (
+                    <div key={item.key} className="owner-ref-row">
+                      <span className="owner-ref-label">{item.meta.label}</span>
+                      <div className="owner-ref-track">
+                        <div
+                          className="owner-ref-fill"
+                          style={{ width: `${item.count > 0 ? Math.max(4, pct) : 0}%`, background: item.meta.color }}
+                        />
+                      </div>
+                      <strong className="owner-ref-val">
+                        {item.count}名 ({pct}%)
+                      </strong>
+                    </div>
+                  );
+                })}
+              </div>
             </section>
 
             {/* 認知経路サマリー */}

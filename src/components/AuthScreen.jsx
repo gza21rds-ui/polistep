@@ -8,16 +8,50 @@ import { loadLocalStartDraft, syncLocalStartDraftToSupabase } from '../lib/start
 import { getElectionType } from '../data/startMasterData';
 
 const REFERRAL_OPTIONS = [
-  { value: '', label: 'どこでPoliStepを知りましたか？（任意）' },
   { value: 'x', label: 'X（旧Twitter）' },
-  { value: 'sns', label: 'Instagram / Facebook' },
-  { value: 'introduction', label: '知人・議員・秘書からの紹介' },
+  { value: 'instagram', label: 'Instagram（リール・投稿）' },
+  { value: 'threads', label: 'Threads' },
+  { value: 'facebook', label: 'Facebook' },
+  { value: 'youtube', label: 'YouTube' },
+  { value: 'tiktok', label: 'TikTok' },
   { value: 'search', label: 'Web検索（Google / Yahoo!など）' },
+  { value: 'ai_search', label: 'AI検索（ChatGPT / Gemini / Perplexity等）' },
+  { value: 'line', label: '公式LINE' },
   { value: 'media', label: 'ニュース・政治系メディア・選挙ドットコム' },
-  { value: 'poliside', label: 'PoliSide / PoliDash（関連サービス）' },
-  { value: 'event', label: 'セミナー・勉強会・イベント' },
+  { value: 'poliside', label: 'PoliSide（HP制作・伴走支援）' },
+  { value: 'polidash', label: 'PoliDash（ポスター貼り管理）' },
+  { value: 'polistart', label: 'PoliStart（出馬手続きナビ）' },
+  { value: 'polistep', label: 'PoliStep（活動記録マップ）' },
+  { value: 'polireport', label: 'PoliReport（収支報告書管理）' },
+  { value: 'introduction', label: '知人・議員・秘書・陣営からの紹介' },
+  { value: 'event', label: '政党・政治塾・勉強会・セミナー' },
   { value: 'other', label: 'その他' },
 ];
+
+function resolveSignupService(fromSource) {
+  const val = String(fromSource || '').trim().toLowerCase();
+  if (val === 'start') return { key: 'polistart', label: 'PoliStart' };
+  if (val === 'report' || val === 'money') return { key: 'polireport', label: 'PoliReport' };
+  return { key: 'polistep', label: 'PoliStep' };
+}
+
+function mapUtmToReferral(utmSource) {
+  const src = String(utmSource || '').trim().toLowerCase();
+  if (!src) return '';
+  if (src === 'poliside') return 'poliside';
+  if (src === 'polidash') return 'polidash';
+  if (src === 'polistart' || src === 'start') return 'polistart';
+  if (src === 'polistep') return 'polistep';
+  if (src === 'polireport' || src === 'polimoney' || src === 'report') return 'polireport';
+  if (src === 'x' || src === 'twitter') return 'x';
+  if (src === 'instagram' || src === 'ig') return 'instagram';
+  if (src === 'threads') return 'threads';
+  if (src === 'facebook' || src === 'fb') return 'facebook';
+  if (src === 'youtube' || src === 'yt') return 'youtube';
+  if (src === 'tiktok') return 'tiktok';
+  if (src === 'line') return 'line';
+  return '';
+}
 
 export default function AuthScreen() {
   useNoIndex();
@@ -25,6 +59,8 @@ export default function AuthScreen() {
   const [searchParams, setSearchParams] = useSearchParams();
   const mode = searchParams.get('mode');
   const fromSource = searchParams.get('from') || '';
+  const signupServiceInfo = resolveSignupService(fromSource);
+  const signupService = signupServiceInfo.key;
   const isLogin = mode !== 'register';
 
   const [email, setEmail] = useState('');
@@ -37,8 +73,9 @@ export default function AuthScreen() {
 
   useEffect(() => {
     const utm = captureUtmParams();
-    if (!referralCategory && (utm.utm_source === 'poliside' || utm.utm_source === 'polidash')) {
-      setReferralCategory('poliside');
+    if (!referralCategory) {
+      const mapped = mapUtmToReferral(utm.utm_source);
+      if (mapped) setReferralCategory(mapped);
     }
     try {
       const simDays = parseInt(searchParams.get('sim_days') || '', 10);
@@ -191,8 +228,14 @@ export default function AuthScreen() {
             display_name: authData.user.user_metadata?.display_name || '管理者',
             team_id: authData.user.id,
             referral_source: authData.user.user_metadata?.referral_source || null,
+            signup_service: authData.user.user_metadata?.signup_service || signupService,
           };
           let { error: ensureErr } = await supabase.from('users').insert(fallbackPayload);
+          if (ensureErr && (ensureErr.message?.includes('signup_service') || ensureErr.code === 'PGRST204')) {
+            delete fallbackPayload.signup_service;
+            const retryService = await supabase.from('users').insert(fallbackPayload);
+            ensureErr = retryService.error;
+          }
           if (ensureErr && (ensureErr.message?.includes('referral_source') || ensureErr.code === 'PGRST204')) {
             delete fallbackPayload.referral_source;
             const retry = await supabase.from('users').insert(fallbackPayload);
@@ -247,6 +290,7 @@ export default function AuthScreen() {
             data: {
               display_name: displayName || '管理者',
               referral_source: referralSourceText || null,
+              signup_service: signupService,
             },
           },
         });
@@ -262,9 +306,17 @@ export default function AuthScreen() {
               display_name: displayName || '管理者',
               team_id: authData.user.id,
               referral_source: referralSourceText || null,
+              signup_service: signupService,
             };
 
             let { error: insertError } = await supabase.from('users').insert(userPayload);
+
+            // signup_serviceカラムがDBに未追加の場合のフォールバック
+            if (insertError && (insertError.message?.includes('signup_service') || insertError.code === 'PGRST204')) {
+              delete userPayload.signup_service;
+              const retryService = await supabase.from('users').insert(userPayload);
+              insertError = retryService.error;
+            }
 
             // referral_sourceカラムがDBに未追加の場合のフォールバック
             if (insertError && (insertError.message?.includes('referral_source') || insertError.code === 'PGRST204')) {
@@ -281,6 +333,7 @@ export default function AuthScreen() {
           trackEvent('sign_up', {
             event_category: 'conversion',
             method: 'email',
+            signup_service: signupService,
             referral_source: referralSourceText || 'unspecified',
             utm_source: utm.utm_source || '(direct)',
             utm_medium: utm.utm_medium || '(none)',
@@ -297,6 +350,8 @@ export default function AuthScreen() {
                 email: normalizedEmail,
                 displayName: displayName || '管理者',
                 role: 'admin',
+                signupService,
+                signup_service: signupService,
                 referralSource: referralSourceText || '未回答',
                 referral_source: referralSourceText || '未回答',
               }),
@@ -600,7 +655,7 @@ export default function AuthScreen() {
                     <Compass size={18} />
                   </span>
                   <select 
-                    aria-label="PoliStepを知ったきっかけ"
+                    aria-label={`${signupServiceInfo.label}を知ったきっかけ`}
                     className="input-premium has-icon has-toggle" 
                     value={referralCategory}
                     onChange={(e) => setReferralCategory(e.target.value)}
@@ -612,8 +667,11 @@ export default function AuthScreen() {
                       fontWeight: referralCategory ? 600 : 400
                     }}
                   >
+                    <option value="" style={{ color: 'var(--text-light)' }}>
+                      どこで{signupServiceInfo.label}を知りましたか？（任意）
+                    </option>
                     {REFERRAL_OPTIONS.map((opt) => (
-                      <option key={opt.value} value={opt.value} style={{ color: opt.value ? 'var(--text-main)' : 'var(--text-light)' }}>
+                      <option key={opt.value} value={opt.value} style={{ color: 'var(--text-main)' }}>
                         {opt.label}
                       </option>
                     ))}
@@ -633,10 +691,14 @@ export default function AuthScreen() {
                       type="text" 
                       placeholder={
                         referralCategory === 'introduction'
-                          ? 'ご紹介者のお名前（任意）'
+                          ? 'ご紹介者のお名前・陣営名（任意）'
+                          : referralCategory === 'search' || referralCategory === 'ai_search'
+                          ? '検索キーワードやAI名（任意）'
+                          : referralCategory === 'event'
+                          ? '勉強会・政治塾名など（任意）'
                           : referralCategory === 'other'
                           ? '具体的な媒体やきっかけ（任意）'
-                          : 'アカウント名や詳細があれば（任意）'
+                          : 'アカウント名や投稿・詳細があれば（任意）'
                       }
                       className="input-premium has-icon" 
                       value={referralDetail}
