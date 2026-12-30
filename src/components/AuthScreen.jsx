@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
-import { ArrowLeft, Mail, Lock, User, Eye, EyeOff, Loader2, Sparkles, CheckCircle2, Users, LogIn, UserPlus, Compass, ShieldCheck } from 'lucide-react';
+import { Mail, Lock, User, Eye, EyeOff, Loader2, LogIn, UserPlus } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import useNoIndex from '../hooks/useNoIndex';
 import { captureUtmParams, getStoredUtmParams, trackEvent } from '../lib/analytics';
@@ -40,70 +40,49 @@ const SERVICE_BRAND = {
     key: 'polistep',
     name: 'PoliStep',
     homeHref: '/',
-    backLabel: 'ホームへ',
-    darkLogo: '/brand/polistep-logo-dark-accent.svg?v=20261226d',
+    backLabel: 'トップページに戻る',
     lightLogo: '/brand/polistep-logo-light.svg?v=20261226d',
     accent: '#0284C7',
     accentBg: '#F0F9FF',
     accentBorder: '#BAE6FD',
-    chipColor: '#38BDF8',
-    badge: 'ずっと完全無料・0円',
-    quote: 'チームの歩みが、\n地域を変える。',
-    desc: 'ドブ板活動をデジタル地図とデータで可視化し、\n陣営の一体感と推進力を最大化する政治活動DXツール。',
-    pills: ['GPSリアルタイム同期', '目標自動逆算', '日報画像ワンタップ生成'],
-    loginTitle: 'おかえりなさい 👋',
-    loginSub: 'アカウントにログインして、本日の活動を開始しましょう。',
-    regTitle: '管理者アカウント作成 ✨',
-    regSub: '陣営の代表者としてチームをデジタル化し、効率的に管理しましょう。',
-    trustNote: 'クレジットカード不要・登録後30秒で活動マップを作成できます（完全0円）',
-    submitRegLabel: '登録して始める',
-    footerBoxType: 'staff',
+    loginTitle: 'ログイン',
+    loginSub: 'アカウントにログインします',
+    regTitle: 'アカウント作成',
+    regSub: 'クレジットカード不要・ずっと完全0円です',
+    submitRegLabel: '無料アカウントを作成',
+    showSharedNote: false,
   },
   polistart: {
     key: 'polistart',
     name: 'PoliStart',
     homeHref: '/start',
-    backLabel: 'PoliStartへ',
-    darkLogo: '/brand/polistart-logo-dark-accent.svg?v=20261226d',
+    backLabel: 'PoliStartに戻る',
     lightLogo: '/brand/polistart-logo-light.svg?v=20261226d',
     accent: '#5B4AE6',
     accentBg: '#F5F3FF',
     accentBorder: '#DDD6FE',
-    chipColor: '#A78BFA',
-    badge: 'ずっと完全無料・0円',
-    quote: '出馬準備の不安を、\n見える安心へ。',
-    desc: '告示日から必要書類・供託金・締切を自動逆算。\n初めての立候補でも迷わず準備を進められます。',
-    pills: ['告示日から自動逆算', '必要書類チェックリスト', 'クラウド進捗保存'],
-    loginTitle: 'PoliStart にログイン',
-    loginSub: '保存した出馬準備スケジュール・チェックリストを開きます。',
-    regTitle: 'PoliStart 無料アカウント作成',
-    regSub: '出馬手続きの進捗やチェック内容をクラウドに安全保存できます。',
-    trustNote: 'ずっと完全無料・登録後すぐに出馬手続きデータを自動保存できます',
-    submitRegLabel: '登録して進捗を保存する',
-    footerBoxType: 'shared',
+    loginTitle: 'ログイン',
+    loginSub: '保存した出馬準備データを表示します',
+    regTitle: 'アカウント作成',
+    regSub: 'クレジットカード不要・ずっと完全0円です',
+    submitRegLabel: '無料アカウントを作成',
+    showSharedNote: true,
   },
   polireport: {
     key: 'polireport',
     name: 'PoliReport',
     homeHref: '/report',
-    backLabel: 'PoliReportへ',
-    darkLogo: '/brand/polireport-logo-dark-accent.svg?v=20261226d',
+    backLabel: 'PoliReportに戻る',
     lightLogo: '/brand/polireport-logo-light.svg?v=20261226d',
     accent: '#109B6B',
     accentBg: '#ECFDF5',
     accentBorder: '#A7F3D0',
-    chipColor: '#34D399',
-    badge: '初回3ヶ月0円・フリーずっと無料',
-    quote: '収支報告の手間と不安を、\nスマホでスマートに。',
-    desc: 'レシートを撮るだけで法定13費目へAI自動仕分け。\n総務省ソフト取込用XML・和暦CSVまでワンストップ対応。',
-    pills: ['AIレシート自動仕分け', '法定13費目チェック', '総務省XML / 和暦CSV'],
-    loginTitle: 'PoliReport にログイン',
-    loginSub: '政治資金の記帳・収支ダッシュボードを開きます。',
-    regTitle: 'PoliReport 無料アカウント作成',
-    regSub: '登録後そのまま団体初期設定＆レシートAI仕分けが使えます。',
-    trustNote: 'クレジットカード不要・フリープランはずっと0円（初回3ヶ月は標準プランも0円）',
-    submitRegLabel: '登録して収支管理を始める',
-    footerBoxType: 'shared',
+    loginTitle: 'ログイン',
+    loginSub: '収支ダッシュボードを開きます',
+    regTitle: 'アカウント作成',
+    regSub: 'クレジットカード不要・フリーずっと0円です',
+    submitRegLabel: '無料アカウントを作成',
+    showSharedNote: true,
   },
 };
 
@@ -460,70 +439,53 @@ export default function AuthScreen() {
   };
 
   return (
-    <div className="auth-page-container">
-      {/* ===== 左側: ビジュアルエリア (PCのみ) ===== */}
-      <div className="auth-visual-side">
-        <img src="/auth_visual_modern.jpg" alt={`${brand.name} 背景ビジュアル`} className="auth-visual-img" />
-        <div className="auth-visual-overlay"></div>
-
-        {/* 上部ロゴ */}
-        <Link to={brand.homeHref} className="auth-logo tap-scale" aria-label={`${brand.name} ホーム`} style={{ display: 'inline-flex', alignItems: 'center', lineHeight: 1 }}>
-          <img src={brand.darkLogo} alt={brand.name} style={{ height: '38px', width: 'auto', display: 'block' }} />
-        </Link>
-
-        {/* 下部メッセージ＆ハイライト */}
-        <div className="auth-quote-box">
-          <div className="auth-quote-badge">
-            <Sparkles size={14} />
-            <span>{brand.badge}</span>
-          </div>
-          <div className="auth-quote" style={{ whiteSpace: 'pre-line' }}>
-            {brand.quote}
-          </div>
-          <div className="auth-quote-author" style={{ whiteSpace: 'pre-line' }}>
-            {brand.desc}
-          </div>
-
-          <div className="auth-feature-pills">
-            {brand.pills.map((pill) => (
-              <span key={pill} className="auth-pill-item">
-                <CheckCircle2 size={13} color={brand.chipColor} /> {pill}
-              </span>
-            ))}
-          </div>
+    <div
+      style={{
+        minHeight: '100vh',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '3rem 1rem',
+        background: '#F8FAFC',
+      }}
+    >
+      <div style={{ width: '100%', maxWidth: '440px' }}>
+        {/* 中央ロゴ */}
+        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.75rem' }}>
+          <Link to={brand.homeHref} aria-label={`${brand.name} ホーム`} style={{ display: 'inline-flex', alignItems: 'center', lineHeight: 1 }}>
+            <img src={brand.lightLogo} alt={brand.name} style={{ height: '38px', width: 'auto', display: 'block' }} />
+          </Link>
         </div>
-      </div>
 
-      {/* ===== 右側: フォームエリア ===== */}
-      <div className="auth-form-side">
-        <Link to={brand.homeHref} className="auth-back-btn tap-scale">
-          <ArrowLeft size={16} /> {brand.backLabel}
-        </Link>
-        
-        <div className="auth-form-wrapper">
-          
-          {/* モバイル用ロゴ表示 */}
-          <div className="auth-mobile-logo" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.75rem' }}>
-            <img src={brand.lightLogo} alt={brand.name} style={{ height: '40px', width: 'auto', display: 'block' }} />
+        {/* シンプル中央白カード */}
+        <div
+          style={{
+            background: '#FFFFFF',
+            border: '1px solid #E2E8F0',
+            borderRadius: '18px',
+            boxShadow: '0 4px 20px rgba(15, 23, 42, 0.04)',
+            padding: '2rem 1.75rem',
+          }}
+        >
+          <div style={{ textAlign: 'center', marginBottom: '1.25rem' }}>
+            <h1 style={{ fontSize: '1.4rem', fontWeight: 900, color: '#0F172A', margin: '0 0 0.35rem', letterSpacing: '-0.02em' }}>
+              {isLogin ? brand.loginTitle : brand.regTitle}
+            </h1>
+            <p style={{ fontSize: '0.84rem', color: '#64748B', margin: 0, fontWeight: 500 }}>
+              {isLogin ? brand.loginSub : brand.regSub}
+            </p>
           </div>
 
-          <h2 className="auth-title" style={{ textAlign: 'center' }}>
-            {isLogin ? brand.loginTitle : brand.regTitle}
-          </h2>
-          <p className="auth-subtitle" style={{ textAlign: 'center' }}>
-            {isLogin ? brand.loginSub : brand.regSub}
-          </p>
-
-          <div className="auth-toggle-group">
-            <button 
-              type="button" 
+          <div className="auth-toggle-group" style={{ marginBottom: '1.25rem' }}>
+            <button
+              type="button"
               className={`auth-toggle-btn ${isLogin ? 'active' : ''}`}
               onClick={() => handleToggleMode(true)}
             >
               <LogIn size={15} /> ログイン
             </button>
-            <button 
-              type="button" 
+            <button
+              type="button"
               className={`auth-toggle-btn ${!isLogin ? 'active' : ''}`}
               onClick={() => handleToggleMode(false)}
             >
@@ -532,21 +494,21 @@ export default function AuthScreen() {
           </div>
 
           {notice && (
-            <div style={{ background: '#F0FDF4', color: '#166534', padding: '0.875rem 1rem', borderRadius: '12px', marginBottom: '1.25rem', fontSize: '0.875rem', fontWeight: 600, border: '1px solid #BBF7D0', lineHeight: 1.6 }}>
+            <div style={{ background: '#F0FDF4', color: '#166534', padding: '0.75rem 0.9rem', borderRadius: '10px', marginBottom: '1rem', fontSize: '0.82rem', fontWeight: 600, border: '1px solid #BBF7D0', lineHeight: 1.55 }}>
               ✅ {notice}
             </div>
           )}
 
           {error && (
-            <div style={{ background: '#FEF2F2', color: '#B91C1C', padding: '0.875rem 1rem', borderRadius: '12px', marginBottom: '1.25rem', fontSize: '0.875rem', fontWeight: 600, border: '1px solid #FECACA', display: 'flex', alignItems: 'flex-start', gap: '0.5rem', animation: 'shake 0.4s ease-in-out' }}>
-              <span style={{ flexShrink: 0, marginTop: '2px' }}>⚠️</span>
+            <div style={{ background: '#FEF2F2', color: '#B91C1C', padding: '0.75rem 0.9rem', borderRadius: '10px', marginBottom: '1rem', fontSize: '0.82rem', fontWeight: 600, border: '1px solid #FECACA', display: 'flex', alignItems: 'flex-start', gap: '0.45rem' }}>
+              <span style={{ flexShrink: 0, marginTop: '1px' }}>⚠️</span>
               <span>{error}</span>
             </div>
           )}
 
           {recoveryMode ? (
             <form onSubmit={handleUpdatePassword} style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              <p style={{ fontSize: '0.85rem', color: '#475569', margin: '0 0 0.25rem', lineHeight: 1.6 }}>
+              <p style={{ fontSize: '0.84rem', color: '#475569', margin: '0 0 0.25rem', lineHeight: 1.6 }}>
                 新しいパスワード（6文字以上）を入力してください。
               </p>
               <div className="auth-input-container">
@@ -583,14 +545,14 @@ export default function AuthScreen() {
               <button
                 type="button"
                 onClick={() => { setRecoveryMode(false); setError(null); setNotice(null); setSearchParams({ mode: 'login' }); }}
-                style={{ background: 'none', border: 'none', color: '#0284C7', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer', padding: '0.4rem' }}
+                style={{ background: 'none', border: 'none', color: '#0284C7', fontSize: '0.84rem', fontWeight: 700, cursor: 'pointer', padding: '0.35rem' }}
               >
                 ← ログイン画面に戻る
               </button>
             </form>
           ) : resetMode ? (
             <form onSubmit={handlePasswordReset} style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              <p style={{ fontSize: '0.85rem', color: '#475569', margin: '0 0 0.25rem', lineHeight: 1.6 }}>
+              <p style={{ fontSize: '0.84rem', color: '#475569', margin: '0 0 0.25rem', lineHeight: 1.6 }}>
                 登録済みのメールアドレスを入力してください。パスワード再設定用のリンクをお送りします。
               </p>
               <div className="auth-input-container">
@@ -613,236 +575,197 @@ export default function AuthScreen() {
               <button
                 type="button"
                 onClick={() => { setResetMode(false); setError(null); setNotice(null); }}
-                style={{ background: 'none', border: 'none', color: '#0284C7', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer', padding: '0.4rem' }}
+                style={{ background: 'none', border: 'none', color: '#0284C7', fontSize: '0.84rem', fontWeight: 700, cursor: 'pointer', padding: '0.35rem' }}
               >
                 ← ログイン画面に戻る
               </button>
             </form>
           ) : (
-          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column' }}>
-            {/* メールアドレス入力 */}
-            <div className="auth-input-container">
-              <span className="auth-input-icon">
-                <Mail size={18} />
-              </span>
-              <input 
-                type="email" 
-                aria-label="メールアドレス"
-                placeholder="メールアドレス" 
-                className="input-premium has-icon" 
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                autoComplete="email"
-                inputMode="email"
-                required 
-              />
-            </div>
+            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column' }}>
+              {/* メールアドレス */}
+              <div className="auth-input-container">
+                <span className="auth-input-icon"><Mail size={18} /></span>
+                <input
+                  type="email"
+                  aria-label="メールアドレス"
+                  placeholder="メールアドレス"
+                  className="input-premium has-icon"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  autoComplete="email"
+                  inputMode="email"
+                  required
+                />
+              </div>
 
-            {/* パスワード入力 */}
-            <div className="auth-input-container">
-              <span className="auth-input-icon">
-                <Lock size={18} />
-              </span>
-              <input 
-                type={showPassword ? 'text' : 'password'} 
-                aria-label="パスワード"
-                placeholder={isLogin ? "パスワード" : "パスワード (6文字以上)"} 
-                className="input-premium has-icon has-toggle" 
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                autoComplete={isLogin ? "current-password" : "new-password"}
-                minLength={isLogin ? undefined : 6}
-                required 
-              />
-              <button
-                type="button"
-                className="auth-password-toggle-btn"
-                onClick={() => setShowPassword(!showPassword)}
-                aria-label={showPassword ? "パスワードを隠す" : "パスワードを表示"}
-                tabIndex={-1}
-              >
-                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-              </button>
-            </div>
-            {isLogin && (
-              <div style={{ textAlign: 'right', marginTop: '-0.5rem', marginBottom: '0.75rem' }}>
+              {/* パスワード */}
+              <div className="auth-input-container">
+                <span className="auth-input-icon"><Lock size={18} /></span>
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  aria-label="パスワード"
+                  placeholder={isLogin ? 'パスワード' : 'パスワード（6文字以上）'}
+                  className="input-premium has-icon has-toggle"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete={isLogin ? 'current-password' : 'new-password'}
+                  minLength={isLogin ? undefined : 6}
+                  required
+                />
                 <button
                   type="button"
-                  onClick={() => { setResetMode(true); setError(null); setNotice(null); }}
-                  style={{ background: 'none', border: 'none', color: '#0284C7', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', padding: 0 }}
+                  className="auth-password-toggle-btn"
+                  onClick={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? 'パスワードを隠す' : 'パスワードを表示'}
+                  tabIndex={-1}
                 >
-                  パスワードをお忘れですか？
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
-            )}
-            
-            {/* 候補者・代表者名入力（新規登録時のみ） */}
-            {!isLogin && (
-              <>
-                <div className="auth-input-container" style={{ animation: 'popIn 0.25s ease-out' }}>
-                  <span className="auth-input-icon">
-                    <User size={18} />
-                  </span>
-                  <input 
-                    type="text" 
-                    aria-label="代表者・候補者名"
-                    placeholder="代表者・候補者名（例: 山田太郎）" 
-                    className="input-premium has-icon" 
-                    value={displayName}
-                    onChange={(e) => setDisplayName(e.target.value)}
-                    autoComplete="name"
-                    required 
-                  />
-                </div>
 
-                {/* どこで知りましたか？（任意・複数選択） */}
-                <div
-                  style={{
-                    background: '#F8FAFC',
-                    border: '1px solid #E2E8F0',
-                    borderRadius: '14px',
-                    padding: '0.85rem 0.95rem',
-                    marginBottom: '1rem',
-                    animation: 'popIn 0.3s ease-out',
-                  }}
-                >
-                  <div
+              {isLogin && (
+                <div style={{ textAlign: 'right', marginTop: '-0.5rem', marginBottom: '0.75rem' }}>
+                  <button
+                    type="button"
+                    onClick={() => { setResetMode(true); setError(null); setNotice(null); }}
+                    style={{ background: 'none', border: 'none', color: brand.accent, fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', padding: 0 }}
+                  >
+                    パスワードをお忘れですか？
+                  </button>
+                </div>
+              )}
+
+              {!isLogin && (
+                <>
+                  {/* お名前 */}
+                  <div className="auth-input-container">
+                    <span className="auth-input-icon"><User size={18} /></span>
+                    <input
+                      type="text"
+                      aria-label="お名前"
+                      placeholder="お名前（例: 山田太郎）"
+                      className="input-premium has-icon"
+                      value={displayName}
+                      onChange={(e) => setDisplayName(e.target.value)}
+                      autoComplete="name"
+                      required
+                    />
+                  </div>
+
+                  {/* どこで知りましたか？（任意・複数選択・折りたたみでシンプルに） */}
+                  <details
                     style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: '0.5rem',
-                      marginBottom: '0.6rem',
+                      background: '#F8FAFC',
+                      border: '1px solid #E2E8F0',
+                      borderRadius: '12px',
+                      padding: '0.65rem 0.85rem',
+                      marginBottom: '1rem',
                     }}
                   >
-                    <span
+                    <summary
                       style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.35rem',
-                        fontSize: '0.8rem',
-                        fontWeight: 800,
-                        color: '#0F172A',
+                        cursor: 'pointer',
+                        fontSize: '0.78rem',
+                        fontWeight: 700,
+                        color: '#475569',
+                        userSelect: 'none',
                       }}
                     >
-                      <Compass size={14} color={brand.accent} />
-                      どこで{brand.name}を知りましたか？
-                    </span>
-                    <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748B' }}>
-                      任意・複数選択可
-                    </span>
-                  </div>
-                  <div
-                    role="group"
-                    aria-label={`どこで${brand.name}を知りましたか？（複数選択可）`}
-                    style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}
-                  >
-                    {REFERRAL_OPTIONS.filter((opt) => opt.value !== signupService).map((opt) => {
-                      const active = selectedReferrals.includes(opt.value);
-                      return (
-                        <button
-                          key={opt.value}
-                          type="button"
-                          onClick={() => toggleReferral(opt.value)}
-                          aria-pressed={active}
-                          style={{
-                            border: `1.5px solid ${active ? brand.accent : '#CBD5E1'}`,
-                            background: active ? brand.accentBg : '#FFFFFF',
-                            color: active ? brand.accent : '#334155',
-                            borderRadius: '9999px',
-                            padding: '0.34rem 0.72rem',
-                            fontSize: '0.75rem',
-                            fontWeight: active ? 800 : 600,
-                            cursor: 'pointer',
-                            lineHeight: 1.3,
-                            transition: 'all 0.14s ease',
-                          }}
-                        >
-                          {active ? `✓ ${opt.label}` : opt.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              </>
-            )}
-
-            {!isLogin && startPreset && signupService === 'polistart' && (
-              <div style={{ fontSize: '0.8rem', color: '#065F46', background: 'linear-gradient(135deg, #ECFDF5, #F0F9FF)', border: '1.5px solid #6EE7B7', borderRadius: '12px', padding: '0.7rem 0.85rem', marginBottom: '0.75rem', lineHeight: 1.5, fontWeight: 700 }}>
-                🚀 PoliStart の出馬手続き設定を引き継ぎます<br />
-                <span style={{ fontSize: '0.76rem', fontWeight: 600, color: '#047857' }}>
-                  {startPreset.label}
-                  {startPreset.noticeDate ? `（告示予定 ${startPreset.noticeDate}）` : ''}
-                  {startPreset.checkedCount > 0 ? `・チェック済み ${startPreset.checkedCount}件` : ''}を登録後に自動保存
-                </span>
-              </div>
-            )}
-
-            {!isLogin && simPreset && signupService === 'polistep' && !startPreset && (
-              <div style={{ fontSize: '0.8rem', color: '#1E40AF', background: 'linear-gradient(135deg, #F0F9FF, #E0F2FE)', border: '1.5px solid #7DD3FC', borderRadius: '12px', padding: '0.7rem 0.85rem', marginBottom: '0.75rem', lineHeight: 1.5, fontWeight: 700 }}>
-                🎯 シミュレーターの目標を引き継ぎます<br />
-                <span style={{ fontSize: '0.76rem', fontWeight: 600, color: '#0C4A6E' }}>
-                  {simPreset.label}・残り{simPreset.days}日 / 目標 {Number(simPreset.goal).toLocaleString()}件（1日約{simPreset.dailyAvg}件）を登録後に自動セット
-                </span>
-              </div>
-            )}
-
-            {!isLogin && (
-              <div style={{ fontSize: '0.78rem', color: brand.accent, background: brand.accentBg, border: `1px solid ${brand.accentBorder}`, borderRadius: '10px', padding: '0.55rem 0.75rem', marginBottom: '0.75rem', textAlign: 'center', fontWeight: 700 }}>
-                {brand.trustNote}
-              </div>
-            )}
-
-            <button 
-              type="submit" 
-              className="btn-premium tap-scale" 
-              style={{ marginTop: '0.5rem' }} 
-              disabled={loading}
-            >
-              {loading ? (
-                <>
-                  <Loader2 size={18} className="animate-spin" />
-                  <span>処理中...</span>
+                      どこで{brand.name}を知りましたか？（任意・複数選択可）
+                      {selectedReferrals.length > 0 && (
+                        <span style={{ marginLeft: '0.4rem', color: brand.accent, fontWeight: 800 }}>
+                          {selectedReferrals.length}件選択中
+                        </span>
+                      )}
+                    </summary>
+                    <div
+                      role="group"
+                      aria-label={`どこで${brand.name}を知りましたか？（複数選択可）`}
+                      style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', marginTop: '0.65rem' }}
+                    >
+                      {REFERRAL_OPTIONS.filter((opt) => opt.value !== signupService).map((opt) => {
+                        const active = selectedReferrals.includes(opt.value);
+                        return (
+                          <button
+                            key={opt.value}
+                            type="button"
+                            onClick={() => toggleReferral(opt.value)}
+                            aria-pressed={active}
+                            style={{
+                              border: `1px solid ${active ? brand.accent : '#CBD5E1'}`,
+                              background: active ? brand.accentBg : '#FFFFFF',
+                              color: active ? brand.accent : '#475569',
+                              borderRadius: '9999px',
+                              padding: '0.28rem 0.65rem',
+                              fontSize: '0.72rem',
+                              fontWeight: active ? 800 : 500,
+                              cursor: 'pointer',
+                              lineHeight: 1.3,
+                            }}
+                          >
+                            {active ? `✓ ${opt.label}` : opt.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </details>
                 </>
-              ) : (
-                isLogin ? 'ログインする' : brand.submitRegLabel
               )}
-            </button>
 
-            {!isLogin && (
-              <p style={{ fontSize: '0.78rem', color: '#64748B', textAlign: 'center', marginTop: '0.85rem', lineHeight: 1.5 }}>
-                アカウント作成により、
-                <Link to="/terms" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--primary)', textDecoration: 'underline' }}>利用規約</Link>
-                および
-                <Link to="/privacy" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--primary)', textDecoration: 'underline' }}>プライバシーポリシー</Link>
-                に同意したものとみなされます。
-              </p>
-            )}
-          </form>
-          )}
+              {!isLogin && startPreset && signupService === 'polistart' && (
+                <div style={{ fontSize: '0.78rem', color: '#065F46', background: '#ECFDF5', border: '1px solid #A7F3D0', borderRadius: '10px', padding: '0.55rem 0.75rem', marginBottom: '0.75rem', lineHeight: 1.5, fontWeight: 700 }}>
+                  PoliStart の入力内容（{startPreset.label}
+                  {startPreset.noticeDate ? `・告示 ${startPreset.noticeDate}` : ''}
+                  {startPreset.checkedCount > 0 ? `・済 ${startPreset.checkedCount}件` : ''}）を登録後に保存します
+                </div>
+              )}
 
-          {/* 下部ガイダンス（サービスごとに適切に切替） */}
-          {brand.footerBoxType === 'staff' ? (
-            <div style={{ marginTop: '2rem', padding: '1rem 1.15rem', background: '#F8FAFC', borderRadius: '14px', border: '1px solid #E2E8F0', display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
-              <div style={{ background: '#F0F9FF', color: '#0284C7', padding: '0.45rem', borderRadius: '8px', flexShrink: 0 }}>
-                <Users size={18} />
-              </div>
-              <div style={{ fontSize: '0.825rem', color: '#475569', lineHeight: 1.5 }}>
-                <strong style={{ color: '#0F172A', display: 'block', marginBottom: '0.2rem', fontSize: '0.85rem' }}>ボランティアスタッフの方へ</strong>
-                スタッフのアカウント登録は不要です。陣営の管理者から共有された専用マップURLに直接アクセスしてください。
-              </div>
-            </div>
-          ) : (
-            <div style={{ marginTop: '2rem', padding: '1rem 1.15rem', background: brand.accentBg, borderRadius: '14px', border: `1px solid ${brand.accentBorder}`, display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
-              <div style={{ background: '#FFFFFF', color: brand.accent, padding: '0.45rem', borderRadius: '8px', flexShrink: 0 }}>
-                <ShieldCheck size={18} />
-              </div>
-              <div style={{ fontSize: '0.825rem', color: '#334155', lineHeight: 1.55 }}>
-                <strong style={{ color: '#0F172A', display: 'block', marginBottom: '0.2rem', fontSize: '0.85rem' }}>1つのアカウントで連携ツール共通利用</strong>
-                このアカウントは <strong>PoliStart / PoliStep / PoliReport</strong> の共通アカウントです。一度登録すれば、追加登録なしで行き来できます。
-              </div>
-            </div>
+              {!isLogin && simPreset && signupService === 'polistep' && !startPreset && (
+                <div style={{ fontSize: '0.78rem', color: '#0369A1', background: '#F0F9FF', border: '1px solid #BAE6FD', borderRadius: '10px', padding: '0.55rem 0.75rem', marginBottom: '0.75rem', lineHeight: 1.5, fontWeight: 700 }}>
+                  試算目標（{simPreset.label}・目標 {Number(simPreset.goal).toLocaleString()}件）を登録後にセットします
+                </div>
+              )}
+
+              <button
+                type="submit"
+                className="btn-premium tap-scale"
+                style={{ marginTop: '0.25rem' }}
+                disabled={loading}
+              >
+                {loading ? (
+                  <>
+                    <Loader2 size={18} className="animate-spin" />
+                    <span>処理中...</span>
+                  </>
+                ) : (
+                  isLogin ? 'ログインする' : brand.submitRegLabel
+                )}
+              </button>
+
+              {!isLogin && (
+                <p style={{ fontSize: '0.74rem', color: '#64748B', textAlign: 'center', marginTop: '0.85rem', marginBottom: 0, lineHeight: 1.55 }}>
+                  登録により
+                  <Link to="/terms" target="_blank" rel="noopener noreferrer" style={{ color: brand.accent, textDecoration: 'underline', margin: '0 0.15rem' }}>利用規約</Link>
+                  と
+                  <Link to="/privacy" target="_blank" rel="noopener noreferrer" style={{ color: brand.accent, textDecoration: 'underline', margin: '0 0.15rem' }}>プライバシーポリシー</Link>
+                  に同意したものとみなされます。
+                </p>
+              )}
+
+              {brand.showSharedNote && (
+                <p style={{ fontSize: '0.72rem', color: '#94A3B8', textAlign: 'center', marginTop: '0.6rem', marginBottom: 0 }}>
+                  ※ PoliStart / PoliStep / PoliReport 共通アカウントです
+                </p>
+              )}
+            </form>
           )}
+        </div>
+
+        {/* カード下部：戻るリンク */}
+        <div style={{ marginTop: '1.25rem', textAlign: 'center' }}>
+          <Link to={brand.homeHref} style={{ fontSize: '0.78rem', color: '#64748B', textDecoration: 'none', fontWeight: 600 }}>
+            ← {brand.backLabel}
+          </Link>
         </div>
       </div>
     </div>
