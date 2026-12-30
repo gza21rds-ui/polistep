@@ -116,7 +116,7 @@ test.describe('PoliReport (/report, /report/app) E2E 検証', () => {
     // 8. 登録CTA遷移
     await page.locator('.pm-hero-actions a[href="/auth?mode=register&from=report"]').click();
     await expect(page).toHaveURL(/\/auth\?mode=register&from=report/);
-    await expect(page.locator('text=PoliReport（政治資金収支管理）へ進みます')).toBeVisible();
+    await expect(page.getByRole('link', { name: '← PoliReportに戻る' })).toBeVisible();
 
     // 9. /report/app 未ログインガード表示
     await page.goto('/report/app');
@@ -309,7 +309,8 @@ test.describe('PoliReport (/report, /report/app) E2E 検証', () => {
     // 1. 初回アクセス → 団体初期設定モーダル自動表示＆保存（lazy chunk 初回読み込み猶予 20s）
     await page.goto('/report/app');
     await expect(page.getByRole('dialog')).toContainText('政治団体の初期設定', { timeout: 20000 });
-    await expect(page.locator('.pm-app-header').getByRole('link', { name: 'サービス紹介' })).toBeVisible();
+    await expect(page.locator('.pm-app-header').getByRole('link', { name: 'サービス紹介' })).toHaveCount(0);
+    await expect(page.locator('header.pm-header').getByRole('link', { name: 'サービス紹介' })).toHaveCount(0);
     await page.fill('#pm-org-name', 'テスト後援会');
     await page.selectOption('#pm-org-year', '2026');
     await page.fill('#pm-org-carry', '100000');
@@ -391,8 +392,11 @@ test.describe('PoliReport (/report, /report/app) E2E 検証', () => {
     await page.getByRole('tab', { name: '領収書A4印刷' }).click();
     await expect(page.locator('main')).toContainText('印刷');
 
-    // 7. 提出チェック＆総務省出力タブ（XML / 支出CSV / 収入CSV / 全件CSV / JSONバックアップ）
+    // 7. 提出チェック＆総務省出力タブ（3ステップ表示・XML / 折りたたみCSV・JSONバックアップ）
     await page.getByRole('tab', { name: /提出チェック＆総務省出力/ }).click();
+    await expect(page.locator('.pm-submit-flow')).toContainText('STEP 1');
+    await expect(page.locator('.pm-submit-flow')).toContainText('STEP 2');
+    await expect(page.locator('.pm-submit-flow')).toContainText('STEP 3');
 
     const xmlDlPromise = page.waitForEvent('download');
     await page.getByRole('button', { name: 'XML出力' }).click();
@@ -405,6 +409,11 @@ test.describe('PoliReport (/report, /report/app) E2E 検証', () => {
     expect(xmlText).toContain('<KATU_KUKI>2</KATU_KUKI>');
     expect(xmlText).toContain('2連ポスター印刷');
     expect(xmlText).toContain('70000');
+
+    // その他の出力（折りたたみ）を開いてCSV/JSONダウンロード検証
+    const otherExports = page.locator('.pm-other-exports');
+    await expect(otherExports).not.toHaveAttribute('open', '');
+    await otherExports.locator('summary').click();
 
     const expCsvPromise = page.waitForEvent('download');
     await page.getByRole('button', { name: '支出CSV' }).click();

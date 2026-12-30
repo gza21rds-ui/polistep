@@ -596,12 +596,6 @@ export default function PoliMoneyApp() {
             >
               <Settings size={15} /> 団体設定
             </button>
-            <Link
-              to="/report"
-              className="pm-btn pm-btn-outline pm-btn-sm"
-            >
-              サービス紹介
-            </Link>
           </div>
         </header>
 

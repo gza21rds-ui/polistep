@@ -136,13 +136,9 @@ export default function MoneySubNav({ activePath = '/report', user = null }) {
         <div className="pm-header-actions">
           {user ? (
             <>
-              {!isApp ? (
+              {!isApp && (
                 <Link to="/report/app" className="pm-btn pm-btn-primary pm-btn-sm">
                   アプリを開く <ArrowRight size={14} />
-                </Link>
-              ) : (
-                <Link to="/report" className="pm-btn pm-btn-outline pm-btn-sm pm-hide-sm">
-                  サービス紹介
                 </Link>
               )}
               <Link to="/admin" className="pm-user-chip pm-hide-sm" title="PoliStep アカウントへ">
