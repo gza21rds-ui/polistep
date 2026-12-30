@@ -752,11 +752,9 @@ export default function AuthScreen() {
                 </p>
               )}
 
-              {brand.showSharedNote && (
-                <p style={{ fontSize: '0.72rem', color: '#94A3B8', textAlign: 'center', marginTop: '0.6rem', marginBottom: 0 }}>
-                  ※ PoliStart / PoliStep / PoliReport 共通アカウントです
-                </p>
-              )}
+              <p style={{ fontSize: '0.72rem', color: '#94A3B8', textAlign: 'center', marginTop: '0.6rem', marginBottom: 0 }}>
+                ※ PoliStart / PoliStep / PoliReport / PoliDash で共通利用できます
+              </p>
             </form>
           )}
         </div>
