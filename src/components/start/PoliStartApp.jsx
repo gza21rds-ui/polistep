@@ -436,7 +436,7 @@ export default function PoliStartApp() {
                 </Link>
               </div>
               <Link to="/start" className="ps-app-auth-back">
-                登録不要で試算・確認する（LPへ） <ArrowRight size={14} />
+                登録不要で試算・確認する <ArrowRight size={14} />
               </Link>
             </div>
           </div>

@@ -113,14 +113,9 @@ export default function StartHeader({ activePath = '/start', user = null, onBefo
         {/* 中央：デスクトップナビ */}
         <nav className="ps-header-nav" aria-label="PoliStart ナビゲーション">
           {isApp ? (
-            <>
-              <Link to="/start/app" className="ps-header-link is-active">
-                マイページ
-              </Link>
-              <Link to="/start" className="ps-header-link">
-                LP・使い方
-              </Link>
-            </>
+            <Link to="/start/app" className="ps-header-link is-active">
+              マイページ
+            </Link>
           ) : (
             navItems.map((item) => (
               <a key={item.href} href={item.href} className="ps-header-link">
@@ -190,14 +185,9 @@ export default function StartHeader({ activePath = '/start', user = null, onBefo
         <div className="ps-mobile-drawer">
           <div className="ps-container ps-mobile-drawer-inner">
             {isApp ? (
-              <>
-                <Link to="/start/app" className="ps-mobile-link" onClick={() => setMobileOpen(false)}>
-                  マイページ（一覧管理）
-                </Link>
-                <Link to="/start" className="ps-mobile-link" onClick={() => setMobileOpen(false)}>
-                  LP・使い方を見る
-                </Link>
-              </>
+              <Link to="/start/app" className="ps-mobile-link" onClick={() => setMobileOpen(false)}>
+                マイページ（一覧管理）
+              </Link>
             ) : (
               navItems.map((item) => (
                 <a key={item.href} href={item.href} className="ps-mobile-link" onClick={() => setMobileOpen(false)}>
