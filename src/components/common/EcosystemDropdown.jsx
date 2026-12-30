@@ -31,7 +31,7 @@ export default function EcosystemDropdown({ activeApp = 'polistep', user = null 
   const poliSideUrl = buildPoliStepUtmUrl('https://poliside.net/', `${activeApp}_header`, activeApp);
 
   const items = [
-    { key: 'polistart', to: '/start', mark: 'polistart-mark.svg', name: 'PoliStart', desc: '出馬手続き・供託金＆締切ナビ' },
+    { key: 'polistart', to: user ? '/start/app' : '/start', mark: 'polistart-mark.svg', name: 'PoliStart', desc: '出馬手続き・供託金＆締切ナビ' },
     { key: 'polireport', to: user ? '/report/app' : '/report', mark: 'polireport-mark.svg', name: 'PoliReport', desc: '政治資金の収支報告書サポート' },
     { key: 'polidash', href: poliDashUrl, mark: 'polidash-mark.svg', name: 'PoliDash', desc: '選挙ポスター掲示板＆ルート管理' },
     { key: 'poliside', href: poliSideUrl, mark: 'poliside-mark.svg', name: 'PoliSide', desc: '伴走支援・候補者HP制作' },

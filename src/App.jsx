@@ -24,6 +24,7 @@ const Privacy = lazy(() => import('./components/Privacy'));
 const Legal = lazy(() => import('./components/Legal'));
 const StaffDashboard = lazy(() => import('./components/StaffDashboard'));
 const PoliStartPage = lazy(() => import('./components/start/PoliStartPage'));
+const PoliStartApp = lazy(() => import('./components/start/PoliStartApp'));
 const PoliMoneyLanding = lazy(() => import('./components/money/PoliMoneyLanding'));
 const PoliMoneyApp = lazy(() => import('./components/money/PoliMoneyApp'));
 const ComparePage = lazy(() => import('./components/ComparePage'));
@@ -156,6 +157,7 @@ export default function App() {
           <Route path="/" element={<LandingPage />} />
           <Route path="/auth" element={<AuthScreen />} />
           <Route path="/start" element={<PoliStartPage />} />
+          <Route path="/start/app" element={<PoliStartApp />} />
           <Route path="/report" element={<PoliMoneyLanding />} />
           <Route path="/report/demo" element={<Navigate to="/report" replace />} />
           <Route path="/report/guide" element={<Navigate to="/report" replace />} />

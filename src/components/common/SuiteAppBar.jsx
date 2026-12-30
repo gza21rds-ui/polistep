@@ -78,7 +78,7 @@ export default function SuiteAppBar({ activeApp = 'polistep', user = null }) {
         <div className="suite-app-bar__tabs">
           {/* 1. PoliStart（出馬手続き・最初の一歩） */}
           <Link
-            to="/start"
+            to={user ? '/start/app' : '/start'}
             onClick={() => handleSwitchTrack('polistart')}
             className={`suite-app-tab is-start ${activeApp === 'polistart' ? 'is-active' : ''}`}
           >

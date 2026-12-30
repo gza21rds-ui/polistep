@@ -325,7 +325,7 @@ export default function PoliStartPage() {
   const totalActiveAll = activeScheduleTasks.length + activeDocItems.length;
   const isUnifiedDate = profile.notice_date === spec.unified2027Notice;
   const isOtherElection = OTHER_ELECTION_IDS.includes(profile.election_type);
-  const primaryCtaTo = authUser ? '/admin' : '/auth?mode=register&from=start';
+  const primaryCtaTo = authUser ? '/start/app' : '/auth?mode=register&from=start';
 
   return (
     <div className="ps-page">

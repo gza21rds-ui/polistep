@@ -286,7 +286,7 @@ export default function AuthScreen() {
         );
 
         if (fromSource === 'start') {
-          navigate('/start?synced=1');
+          navigate('/start/app?synced=1');
         } else if (fromSource === 'report' || fromSource === 'money') {
           navigate('/report/app');
         } else if (userData.role === 'staff') {
@@ -405,7 +405,7 @@ export default function AuthScreen() {
           });
 
           if (fromSource === 'start') {
-            navigate(syncRes?.synced ? '/start?synced=1' : '/start');
+            navigate(syncRes?.synced ? '/start/app?synced=1' : '/start/app');
           } else if (fromSource === 'report' || fromSource === 'money') {
             navigate('/report/app');
           } else {

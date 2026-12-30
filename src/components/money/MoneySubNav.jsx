@@ -87,7 +87,7 @@ export default function MoneySubNav({ activePath = '/report', user = null }) {
             {suiteOpen && (
               <div className="pm-suite-dropdown" role="menu">
                 <div className="pm-suite-dd-title">1アカウントで使える姉妹サービス</div>
-                <Link to="/start" className="pm-suite-dd-item" onClick={() => setSuiteOpen(false)}>
+                <Link to={user ? '/start/app' : '/start'} className="pm-suite-dd-item" onClick={() => setSuiteOpen(false)}>
                   <img src="/brand/polistart-mark.svg?v=20261226c" alt="" />
                   <div>
                     <strong>PoliStart</strong>
@@ -186,7 +186,7 @@ export default function MoneySubNav({ activePath = '/report', user = null }) {
 
             <div className="pm-mobile-divider">姉妹サービス（1アカウント共通）</div>
             <div className="pm-mobile-suite-grid">
-              <Link to="/start" className="pm-mobile-suite-item" onClick={() => setMobileOpen(false)}>
+              <Link to={user ? '/start/app' : '/start'} className="pm-mobile-suite-item" onClick={() => setMobileOpen(false)}>
                 <img src="/brand/polistart-mark.svg?v=20261226c" alt="" />
                 <span>PoliStart</span>
               </Link>

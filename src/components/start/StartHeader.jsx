@@ -8,7 +8,8 @@ import { buildPoliStepUtmUrl, trackEvent } from '../../lib/analytics';
  * PoliSide / PoliReport と同じ「ロゴ＋自サービスのナビ＋CTA」構成。
  * 姉妹サービスへは「連携ツール ▾」からのみ控えめに誘導する。
  */
-export default function StartHeader({ user = null, onBeforeRegister }) {
+export default function StartHeader({ activePath = '/start', user = null, onBeforeRegister }) {
+  const isApp = activePath === '/start/app';
   const [suiteOpen, setSuiteOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const dropdownRef = useRef(null);
@@ -105,17 +106,28 @@ export default function StartHeader({ user = null, onBeforeRegister }) {
     <header className="ps-header">
       <div className="ps-container ps-header-inner">
         {/* 左：独立サービスロゴ */}
-        <Link to="/start" className="ps-header-brand" aria-label="PoliStart ホーム">
+        <Link to={isApp ? '/start/app' : '/start'} className="ps-header-brand" aria-label="PoliStart ホーム">
           <img src="/brand/polistart-logo-light.svg?v=20261226d" alt="PoliStart" className="ps-header-logo" />
         </Link>
 
         {/* 中央：デスクトップナビ */}
         <nav className="ps-header-nav" aria-label="PoliStart ナビゲーション">
-          {navItems.map((item) => (
-            <a key={item.href} href={item.href} className="ps-header-link">
-              {item.label}
-            </a>
-          ))}
+          {isApp ? (
+            <>
+              <Link to="/start/app" className="ps-header-link is-active">
+                マイページ
+              </Link>
+              <Link to="/start" className="ps-header-link">
+                LP・使い方
+              </Link>
+            </>
+          ) : (
+            navItems.map((item) => (
+              <a key={item.href} href={item.href} className="ps-header-link">
+                {item.label}
+              </a>
+            ))
+          )}
 
           <div className="ps-suite-wrap" ref={dropdownRef}>
             <button
@@ -139,10 +151,17 @@ export default function StartHeader({ user = null, onBeforeRegister }) {
         {/* 右：CTA / ユーザー表示 */}
         <div className="ps-header-actions">
           {user ? (
-            <span className="ps-user-chip ps-hide-sm" title="ログイン中">
-              <span className="ps-user-dot" />
-              <span>{user.display_name || 'ログイン中'}</span>
-            </span>
+            <>
+              {!isApp && (
+                <Link to="/start/app" className="ps-header-btn ps-header-btn-primary">
+                  マイページを開く <ArrowRight size={14} className="ps-hide-sm" />
+                </Link>
+              )}
+              <span className="ps-user-chip ps-hide-sm" title="ログイン中">
+                <span className="ps-user-dot" />
+                <span>{user.display_name || 'ログイン中'}</span>
+              </span>
+            </>
           ) : (
             <>
               <Link to={loginHref} className="ps-header-btn ps-header-btn-outline ps-hide-sm">
@@ -170,11 +189,33 @@ export default function StartHeader({ user = null, onBeforeRegister }) {
       {mobileOpen && (
         <div className="ps-mobile-drawer">
           <div className="ps-container ps-mobile-drawer-inner">
-            {navItems.map((item) => (
-              <a key={item.href} href={item.href} className="ps-mobile-link" onClick={() => setMobileOpen(false)}>
-                {item.label}
-              </a>
-            ))}
+            {isApp ? (
+              <>
+                <Link to="/start/app" className="ps-mobile-link" onClick={() => setMobileOpen(false)}>
+                  マイページ（一覧管理）
+                </Link>
+                <Link to="/start" className="ps-mobile-link" onClick={() => setMobileOpen(false)}>
+                  LP・使い方を見る
+                </Link>
+              </>
+            ) : (
+              navItems.map((item) => (
+                <a key={item.href} href={item.href} className="ps-mobile-link" onClick={() => setMobileOpen(false)}>
+                  {item.label}
+                </a>
+              ))
+            )}
+
+            {user && !isApp && (
+              <Link
+                to="/start/app"
+                className="ps-header-btn ps-header-btn-primary"
+                style={{ marginTop: '0.35rem' }}
+                onClick={() => setMobileOpen(false)}
+              >
+                マイページを開く <ArrowRight size={14} />
+              </Link>
+            )}
 
             <div className="ps-mobile-divider">姉妹サービス（同じ無料アカウントで利用可）</div>
             <div className="ps-mobile-suite-grid">{suiteItems.map((item) => renderSuiteItem(item, 'mobile'))}</div>

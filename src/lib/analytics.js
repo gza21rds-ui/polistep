@@ -106,6 +106,11 @@ const ROUTE_SEO = {
       '自治体区分と告示予定日を選ぶだけで、地方選挙の供託金・公費負担上限（令和7年改正対応）・立候補届出書類・逆算スケジュールを無料チェック。試算は登録不要、進捗保存＆同期はPoliStepの無料アカウント連携で行えます。',
     canonical: 'https://polistep.jp/start',
   },
+  '/start/app': {
+    title: 'マイページ｜PoliStart（出馬手続き・進捗管理）',
+    description: '保存済みの選挙条件・やること進捗・確定日・メモを一覧管理できるPoliStartマイページです。',
+    canonical: 'https://polistep.jp/start/app',
+  },
   '/report': {
     title: 'PoliReport（ポリレポート）｜政治資金収支報告書サポート・領収書AI自動仕分け',
     description:

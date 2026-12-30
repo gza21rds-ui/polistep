@@ -532,7 +532,7 @@ ${url}`;
           </div>
 
           <Link
-            to="/start"
+            to="/start/app"
             className="btn-primary tap-scale"
             style={{
               padding: '0.6rem 1.15rem',

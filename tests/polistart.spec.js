@@ -126,7 +126,7 @@ test.describe('PoliStart (/start) 1本道やることリスト＆安心サポー
     // 下部スティッキー保存バーから無料登録へ遷移 → PoliStart引き継ぎバナー確認
     await page.locator('.ps-save-bar__cta').click();
     await expect(page).toHaveURL(/\/auth\?mode=register&from=start/);
-    await expect(page.locator('text=PoliStart の出馬手続き設定を引き継ぎます')).toBeVisible();
+    await expect(page.locator('text=PoliStart の入力内容（')).toBeVisible();
     await expect(page.locator('text=町村議選')).toBeVisible();
 
     // 事前運動違反チェックリスト配下ページが404にならずHTTP 200で表示されることを確認
@@ -222,6 +222,7 @@ test.describe('PoliStart (/start) 1本道やることリスト＆安心サポー
 
     const header = page.locator('header.ps-header');
     await expect(header).toContainText('テスト候補');
+    await expect(header.getByRole('link', { name: 'マイページを開く' })).toHaveAttribute('href', '/start/app');
     await expect(header.getByRole('link', { name: 'ログイン' })).toHaveCount(0);
     await expect(page.locator('.ps-hero-v2')).toContainText('クラウド同期中');
     await expect(page.locator('.ps-save-bar')).toHaveCount(0);
@@ -232,6 +233,34 @@ test.describe('PoliStart (/start) 1本道やることリスト＆安心サポー
     expect(JSON.stringify(savedPayloads[0])).toContain('political_group_setup');
     expect(JSON.stringify(savedPayloads[0])).toContain('done');
 
+    // 専用マイページ (/start/app) へ遷移 → 一覧・保存ステータス・自治体名・4KPI・タブ切替を検証
+    await header.getByRole('link', { name: 'マイページを開く' }).click();
+    await expect(page).toHaveURL(/\/start\/app/);
+    await expect(page.locator('.ps-app-title')).toContainText('テスト候補さんの出馬準備');
+    await expect(page.locator('.ps-app-save-pill')).toContainText('クラウド保存済み');
+    await expect(page.locator('.ps-app-profile-bar')).toContainText('松山市');
+    await expect(page.locator('.ps-app-kpi-card')).toHaveCount(4);
+    await expect(page.locator('.ps-app-group')).toHaveCount(5);
+
+    // フィルタ切替（法的必須のみ表示）
+    await page.locator('.ps-app-filter-pill', { hasText: '法的必須' }).click();
+    await expect(page.locator('.ps-app-filter-pill.is-active')).toContainText('法的必須');
+    await page.locator('.ps-app-filter-pill', { hasText: 'すべて' }).click();
+
+    // タブ切替（必須書類一覧 / お金・公費試算）
+    await page.getByRole('tab', { name: /必須書類一覧/ }).click();
+    await expect(page.locator('body')).toContainText('立候補届出「必須4点セット」');
+    await page.getByRole('tab', { name: /お金・公費試算/ }).click();
+    await expect(page.locator('body')).toContainText('公費負担（選挙公営）上限シミュレーター');
+    await expect(page.locator('body')).toContainText('供託金が戻ってくるライン（没収点）試算');
+
     expect(errors).toEqual([]);
+  });
+
+  test('未ログインで /start/app を開くとログイン案内画面が表示される', async ({ page }) => {
+    await page.goto('/start/app');
+    await expect(page.locator('.ps-app-auth-card')).toBeVisible();
+    await expect(page.locator('.ps-app-auth-card')).toContainText('PoliStart マイページ');
+    await expect(page.locator('.ps-app-auth-card a[href="/auth?mode=login&from=start"]')).toBeVisible();
   });
 });
