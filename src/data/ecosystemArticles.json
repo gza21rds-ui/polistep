@@ -1,13 +1,23 @@
 [
   {
+    "slug": "candidate-portrait-photo-shooting-and-clothing-guide",
+    "title": "選挙ポスター＆公式HPで損しない写真撮影ガイド｜20〜40代候補者の服装・表情・撮影費用の目安",
+    "category": "発信",
+    "published_at": "2026-12-30",
+    "date_jp": "2026年12月30日",
+    "url": "https://poliside.net/insight/posts/candidate-portrait-photo-shooting-and-clothing-guide?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_candidate-portrait-photo-shooting-and-clothing-guide",
+    "primary_product": "PoliSide",
+    "digest": "屋外の活動スナップ写真は、PoliStepでの日々の駅頭・地域活動の記録発信にもそのまま活用できます。"
+  },
+  {
     "slug": "election-campaign-office-setup-home-or-rental",
     "title": "選挙事務所は自宅でもOK？新人候補者の事務所選び・費用相場・届出と看板ルールの注意点",
     "category": "選挙",
-    "published_at": "2026-12-30",
-    "date_jp": "2026年12月30日",
-    "url": "https://poliside.net/insight/posts/election-campaign-office-setup-home-or-rental",
+    "published_at": "2026-12-29",
+    "date_jp": "2026年12月29日",
+    "url": "https://poliside.net/insight/posts/election-campaign-office-setup-home-or-rental?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_election-campaign-office-setup-home-or-rental",
     "primary_product": "PoliSide",
-    "digest": "選挙事務所を自宅にする際の注意点と届出基準を整理。拠点に頼らず地域の声を拾う日々の活動記録にはPoliStepが最適です。"
+    "digest": "事務所での待機時間を減らし、PoliStepで日々のフィールド活動量を最大化する運用が新人陣営の勝ち筋です。"
   },
   {
     "slug": "local-election-political-group-registration-minimal-setup",
@@ -48,15 +58,5 @@
     "url": "https://poliside.net/insight/posts/election-poster-board-number-lottery-and-day1-workflow?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_election-poster-board-number-lottery-and-day1-workflow",
     "primary_product": "PoliDash",
     "digest": "告示日までの事前活動ログはPoliStepで整理し、告示日当日のチーム編成に活かしましょう。"
-  },
-  {
-    "slug": "election-daily-activity-kpi-and-reverse-calculation",
-    "title": "地方選挙で当選ラインから逆算する「日々の活動KPI」設計法｜駅頭・チラシ・対話件数の目標を毎日可視化する",
-    "category": "考え方",
-    "published_at": "2026-12-23",
-    "date_jp": "2026年12月23日",
-    "url": "https://poliside.net/insight/posts/election-daily-activity-kpi-and-reverse-calculation?utm_source=polistep&utm_medium=ecosystem_feed&utm_campaign=homepage&utm_content=feed_election-daily-activity-kpi-and-reverse-calculation",
-    "primary_product": "PoliStep",
-    "digest": "当選ラインと選挙日を入れるだけで1日の活動ノルマを10秒で逆算できる無料アプリがPoliStepです。"
   }
 ]
