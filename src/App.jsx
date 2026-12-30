@@ -1,6 +1,7 @@
 import React, { useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
 import LandingPage from './components/LandingPage';
+import BugReportWidget from './components/common/BugReportWidget';
 import useNoIndex from './hooks/useNoIndex';
 import {
   captureUtmParams,
@@ -178,6 +179,7 @@ export default function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
+      <BugReportWidget />
     </BrowserRouter>
   );
 }
